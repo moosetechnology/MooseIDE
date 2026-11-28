@@ -7,7 +7,7 @@ Centralizes bus and browser creation and managment.
 
 "
 Class {
-	#name : 'MiOverviewBrowser',
+	#name : 'MiOverviewPresenter',
 	#superclass : 'MiPresenter',
 	#instVars : [
 		'browsersPage',
@@ -23,7 +23,7 @@ Class {
 }
 
 { #category : 'height' }
-MiOverviewBrowser class >> browsersTabHeight [
+MiOverviewPresenter class >> browsersTabHeight [
 
 	^ self currentApplication browsers size * self toolbarHeight
 	  + (self currentApplication browsers size
@@ -32,7 +32,7 @@ MiOverviewBrowser class >> browsersTabHeight [
 ]
 
 { #category : 'height' }
-MiOverviewBrowser class >> busesTabHeight [
+MiOverviewPresenter class >> busesTabHeight [
 
 	^ self currentApplication buses size * self toolbarHeight
 	  + (self currentApplication buses size
@@ -41,33 +41,33 @@ MiOverviewBrowser class >> busesTabHeight [
 ]
 
 { #category : 'height' }
-MiOverviewBrowser class >> defaultHeight [
+MiOverviewPresenter class >> defaultHeight [
 
 	^ 400
 ]
 
 { #category : 'height' }
-MiOverviewBrowser class >> emptyBrowserHeight [
+MiOverviewPresenter class >> emptyBrowserHeight [
 
 	^ 75
 ]
 
 { #category : 'height' }
-MiOverviewBrowser class >> height [
+MiOverviewPresenter class >> height [
 
 	^ (self busesTabHeight max: self browsersTabHeight)
 	  + self emptyBrowserHeight max: self defaultHeight
 ]
 
 { #category : 'world menu' }
-MiOverviewBrowser class >> helpMessage [
+MiOverviewPresenter class >> helpMessage [
 
 	^ (self comment lines copyUpTo: '') fold: [ :s1 :s2 | 
 		  s1 , Character cr asString , s2 ]
 ]
 
 { #category : 'world menu' }
-MiOverviewBrowser class >> menuCommandOn: aBuilder [
+MiOverviewPresenter class >> menuCommandOn: aBuilder [
 
 	<worldMenu>
 	(aBuilder item: self menuItem)
@@ -80,50 +80,50 @@ MiOverviewBrowser class >> menuCommandOn: aBuilder [
 ]
 
 { #category : 'world menu' }
-MiOverviewBrowser class >> menuIcon [
+MiOverviewPresenter class >> menuIcon [
 
 	^ MooseIcons mooseIcon
 ]
 
 { #category : 'world menu' }
-MiOverviewBrowser class >> menuItem [
+MiOverviewPresenter class >> menuItem [
 
 	^ #MiOverview
 ]
 
 { #category : 'world menu' }
-MiOverviewBrowser class >> menuLabel [
+MiOverviewPresenter class >> menuLabel [
 
 	^ self title
 ]
 
 { #category : 'world menu' }
-MiOverviewBrowser class >> menuParent [
+MiOverviewPresenter class >> menuParent [
 
 	^ MiAbstractBrowser menuParent
 ]
 
 { #category : 'world menu' }
-MiOverviewBrowser class >> menuPriority [
+MiOverviewPresenter class >> menuPriority [
 
 	^ MiAbstractBrowser menuMainToolsPriority + 1
 ]
 
 { #category : 'specs' }
-MiOverviewBrowser class >> open [
+MiOverviewPresenter class >> open [
 
 	<script>
 	self new open
 ]
 
 { #category : 'specs' }
-MiOverviewBrowser class >> title [
+MiOverviewPresenter class >> title [
 
 	^ 'MooseIDE Overview'
 ]
 
 { #category : 'presenters' }
-MiOverviewBrowser >> addBrowser: aMiPresenterClass asPage: aString [
+MiOverviewPresenter >> addBrowser: aMiPresenterClass asPage: aString [
 
 	| spPage |
 	spPage := self
@@ -139,19 +139,19 @@ MiOverviewBrowser >> addBrowser: aMiPresenterClass asPage: aString [
 ]
 
 { #category : 'toolbar' }
-MiOverviewBrowser >> browsersMenu [
+MiOverviewPresenter >> browsersMenu [
 
 	^ MiAbstractBrowser miBrowsersMenuPresenter
 ]
 
 { #category : 'accessing' }
-MiOverviewBrowser >> buses [
+MiOverviewPresenter >> buses [
 
 	^ self application buses
 ]
 
 { #category : 'layout' }
-MiOverviewBrowser >> defaultLayout [
+MiOverviewPresenter >> defaultLayout [
 
 	^ SpBoxLayout newVertical
 		  spacing: 10;
@@ -161,13 +161,13 @@ MiOverviewBrowser >> defaultLayout [
 ]
 
 { #category : 'actions' }
-MiOverviewBrowser >> followBus: aBus [
+MiOverviewPresenter >> followBus: aBus [
 
 	self updateBusesPage
 ]
 
 { #category : 'initialization' }
-MiOverviewBrowser >> initializeBrowsersList [
+MiOverviewPresenter >> initializeBrowsersList [
 
 	browsersListPresenter := self newComponentList
 		propagateNaturalHeight: true;
@@ -178,7 +178,7 @@ MiOverviewBrowser >> initializeBrowsersList [
 ]
 
 { #category : 'initialization' }
-MiOverviewBrowser >> initializeBrowsersPage [
+MiOverviewPresenter >> initializeBrowsersPage [
 
 	self initializeBrowsersList.
 	
@@ -188,7 +188,7 @@ MiOverviewBrowser >> initializeBrowsersPage [
 ]
 
 { #category : 'initialization' }
-MiOverviewBrowser >> initializeBusesList [
+MiOverviewPresenter >> initializeBusesList [
 
 	 busesListPresenter :=  self newComponentList
 		  propagateNaturalHeight: true;
@@ -197,14 +197,14 @@ MiOverviewBrowser >> initializeBusesList [
 ]
 
 { #category : 'initialization' }
-MiOverviewBrowser >> initializeBusesPage [
+MiOverviewPresenter >> initializeBusesPage [
 
 	self initializeBusesList.
 	busesPage := self pageNamed: 'Buses' presenter: [ busesListPresenter ]
 ]
 
 { #category : 'initialization' }
-MiOverviewBrowser >> initializeNotebook [
+MiOverviewPresenter >> initializeNotebook [
 
 	mainPresenter := self newNotebook.
 	
@@ -216,14 +216,14 @@ MiOverviewBrowser >> initializeNotebook [
 ]
 
 { #category : 'initialization' }
-MiOverviewBrowser >> initializePresenters [
+MiOverviewPresenter >> initializePresenters [
 
 	self initializeToolbar.
 	self initializeNotebook
 ]
 
 { #category : 'initialization' }
-MiOverviewBrowser >> initializeToolbar [
+MiOverviewPresenter >> initializeToolbar [
 
 	toolbar := self newToolbar.
 
@@ -240,21 +240,21 @@ MiOverviewBrowser >> initializeToolbar [
 ]
 
 { #category : 'initialization' }
-MiOverviewBrowser >> initializeWindow: aWindowPresenter [
+MiOverviewPresenter >> initializeWindow: aWindowPresenter [
 
 	super initializeWindow: aWindowPresenter.
 	aWindowPresenter initialExtent: 500 @ self class height
 ]
 
 { #category : 'presenters' }
-MiOverviewBrowser >> openedBrowsers [
+MiOverviewPresenter >> openedBrowsers [
 
 	^ self application openedBrowsers asOrderedCollection
 		collect: [ :browser | MiBrowserPresenter on: browser ]
 ]
 
 { #category : 'presenters' }
-MiOverviewBrowser >> pageNamed: aName presenter: aComponentList [
+MiOverviewPresenter >> pageNamed: aName presenter: aComponentList [
 	^ self newNotebookPage
 		title: aName;
 		presenterProvider: aComponentList;
@@ -262,7 +262,7 @@ MiOverviewBrowser >> pageNamed: aName presenter: aComponentList [
 ]
 
 { #category : 'toolbar' }
-MiOverviewBrowser >> replaceMenuItemAction: aMenuItem [
+MiOverviewPresenter >> replaceMenuItemAction: aMenuItem [
 
 	| itemAction |
 	itemAction := aMenuItem action.
@@ -271,19 +271,19 @@ MiOverviewBrowser >> replaceMenuItemAction: aMenuItem [
 ]
 
 { #category : 'actions' }
-MiOverviewBrowser >> unfollowBus: aBus [
+MiOverviewPresenter >> unfollowBus: aBus [
 
 	self updateBusesPage
 ]
 
 { #category : 'actions' }
-MiOverviewBrowser >> updateBrowsersListItems [
+MiOverviewPresenter >> updateBrowsersListItems [
 
 	browsersListPresenter items: self openedBrowsers
 ]
 
 { #category : 'actions' }
-MiOverviewBrowser >> updateBusesPage [
+MiOverviewPresenter >> updateBusesPage [
 
 	busesListPresenter items:
 		(self application buses collect: [ :bus | MiBusPresenter on: bus ])

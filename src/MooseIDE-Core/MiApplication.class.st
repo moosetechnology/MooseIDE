@@ -536,7 +536,7 @@ MiApplication >> updateOverviewBrowsers [
 
 	(self windows
 		collect: [ :each | each presenter]
-		thenSelect: [ :presenter | presenter class == MiOverviewBrowser ])
+		thenSelect: [ :presenter | presenter class == MiOverviewPresenter ])
 		do: [ :each | each updateBrowsersListItems]
 ]
 
