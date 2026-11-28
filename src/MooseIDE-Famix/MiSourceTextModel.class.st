@@ -1,11 +1,11 @@
 "
 I am the model of MiSourceTextBrowser.
 
-Purpose: keep the displayed entity and the entity selected in its source text, and delegate the computation of the text and its highlights to my renderer model.
+Purpose: keep the displayed entity and the entity selected in its source text, and delegate the computation of the text and its highlights to my highlighter (slot renderer, accessor #rendererModel).
 
 Collaborators:
 - browser: MiSourceTextBrowser;
-- renderer: an MiSourceTextRendererModel, which gets the source code of the entity and computes the highlights;
+- renderer: an MiSourceTextHighlighter, which gets the source code of the entity and computes the highlights;
 - the settings: whether to highlight the children of the displayed entity.
 
 Invariants:
@@ -95,7 +95,7 @@ MiSourceTextModel >> hasSettings [
 MiSourceTextModel >> initialize [
 	super initialize.
 
-	renderer := MiSourceTextRendererModel new.
+	renderer := MiSourceTextHighlighter new.
 	renderer resetHighlights
 ]
 

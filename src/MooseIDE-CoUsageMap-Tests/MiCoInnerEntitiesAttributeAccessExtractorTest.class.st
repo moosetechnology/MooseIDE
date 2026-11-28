@@ -14,7 +14,7 @@ Class {
 MiCoInnerEntitiesAttributeAccessExtractorTest >> setUp [
 	super setUp.
 
-	mooseModel := MiCoUsageTestFamixModel new.
+	mooseModel := MiCoUsageTestFamixFixture new.
 	extractor := MiCoInnerEntitiesAttributeAccessExtractor new
 ]
 

@@ -89,7 +89,7 @@ MiDuplicationBrowserClonePresenter >> initialize [
 
 	super initialize.
 
-	model := MiDuplicationClonePresenterModel new.
+	model := MiDuplicationCloneHierarchy new.
 	model browser: self
 ]
 

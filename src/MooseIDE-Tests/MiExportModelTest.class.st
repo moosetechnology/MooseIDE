@@ -24,5 +24,5 @@ MiExportModelTest >> testaddColumnForQuerywithNameReturnAColumn [
 
 	| returned |
 	returned := model addColumnForQuery: [ :param |  ] withName: #aName.
-	self assert: returned class equals: MiExportQueryColumnModel
+	self assert: returned class equals: MiExportQueryColumn
 ]

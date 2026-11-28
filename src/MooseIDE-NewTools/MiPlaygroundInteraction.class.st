@@ -12,7 +12,7 @@ Invariants: I am not a browser model.
 Main API: #application, and the bindings protocol of my superclass (#addBinding:, #bindingOf:, ...).
 "
 Class {
-	#name : 'MiPlaygroundInteractionModel',
+	#name : 'MiPlaygroundInteraction',
 	#superclass : 'StPlaygroundInteractionModel',
 	#category : 'MooseIDE-NewTools-Playground',
 	#package : 'MooseIDE-NewTools',
@@ -20,7 +20,7 @@ Class {
 }
 
 { #category : 'as yet unclassified' }
-MiPlaygroundInteractionModel >> application [
+MiPlaygroundInteraction >> application [
 
 	^ MiApplication current
 ]

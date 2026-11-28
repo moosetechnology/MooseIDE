@@ -1,5 +1,5 @@
 "
-I am the model of MiDuplicationBrowserClonePresenter, the part of the duplication browser that shows the replicas (clones) of the selected duplicated fragments. I am not a browser model.
+I compute, for MiDuplicationBrowserClonePresenter (the part of the duplication browser that shows the replicas, or clones, of the selected duplicated fragments), the hierarchy of the entities containing these replicas. I am not a browser model.
 
 Purpose: from the selected replicas, build the hierarchy of the entities containing them (parents and children), compress it so that only interesting levels are visible, and tell the presenter which replica to show for a selected entity.
 
@@ -17,7 +17,7 @@ Main API:
 - #showContentForEntity:, #replicaFor:.
 "
 Class {
-	#name : 'MiDuplicationClonePresenterModel',
+	#name : 'MiDuplicationCloneHierarchy',
 	#superclass : 'Object',
 	#instVars : [
 		'browser',
@@ -33,19 +33,19 @@ Class {
 }
 
 { #category : 'accessing' }
-MiDuplicationClonePresenterModel >> browser [
+MiDuplicationCloneHierarchy >> browser [
 
 	^ browser
 ]
 
 { #category : 'accessing' }
-MiDuplicationClonePresenterModel >> browser: anObject [
+MiDuplicationCloneHierarchy >> browser: anObject [
 
 	browser := anObject
 ]
 
 { #category : 'steps' }
-MiDuplicationClonePresenterModel >> buildEntityHierarchy [
+MiDuplicationCloneHierarchy >> buildEntityHierarchy [
 
 	"Breath First Search upward — build a map of entity -> its single direct parent (or nil)"
 	| queue |
@@ -71,7 +71,7 @@ MiDuplicationClonePresenterModel >> buildEntityHierarchy [
 ]
 
 { #category : 'steps' }
-MiDuplicationClonePresenterModel >> compressHierarchy [
+MiDuplicationCloneHierarchy >> compressHierarchy [
 
 	visibleChildren := IdentityDictionary new.
 	visibleRoots := OrderedCollection new.
@@ -81,7 +81,7 @@ MiDuplicationClonePresenterModel >> compressHierarchy [
 ]
 
 { #category : 'steps' }
-MiDuplicationClonePresenterModel >> computeVisibleRootsOf: entity [
+MiDuplicationCloneHierarchy >> computeVisibleRootsOf: entity [
 	"Return an OrderedCollection of the visible roots of the subtree rooted at entity.
 	A visible root is either a leaf (has a replica) or a branch node (>= 2 visible children).
 	Populates visibleChildren as a side effect for every branch node found."
@@ -103,7 +103,7 @@ MiDuplicationClonePresenterModel >> computeVisibleRootsOf: entity [
 ]
 
 { #category : 'api' }
-MiDuplicationClonePresenterModel >> displayStringOf: anEntity [
+MiDuplicationCloneHierarchy >> displayStringOf: anEntity [
 	"the name of a visible parent is stripped from the mooseName of a child entity"
 	| prefix fullname |
 
@@ -114,7 +114,7 @@ MiDuplicationClonePresenterModel >> displayStringOf: anEntity [
 ]
 
 { #category : 'initialization' }
-MiDuplicationClonePresenterModel >> initialize [
+MiDuplicationCloneHierarchy >> initialize [
 
 	super initialize.
 
@@ -128,23 +128,23 @@ MiDuplicationClonePresenterModel >> initialize [
 ]
 
 { #category : 'testing' }
-MiDuplicationClonePresenterModel >> isLeaf: entity [
+MiDuplicationCloneHierarchy >> isLeaf: entity [
 	^ self leafEntities includes: entity
 ]
 
 { #category : 'testing' }
-MiDuplicationClonePresenterModel >> isVisible: entity [
+MiDuplicationCloneHierarchy >> isVisible: entity [
 	^ visibleChildren includesKey: entity
 ]
 
 { #category : 'accessing' }
-MiDuplicationClonePresenterModel >> leafEntities [
+MiDuplicationCloneHierarchy >> leafEntities [
 
 	^(replicas collect: #entity) asOrderedCollection 
 ]
 
 { #category : 'accessing' }
-MiDuplicationClonePresenterModel >> registerParent: parent child: entity [
+MiDuplicationCloneHierarchy >> registerParent: parent child: entity [
 
 	entityParentMap at: entity put: parent.
 
@@ -154,7 +154,7 @@ MiDuplicationClonePresenterModel >> registerParent: parent child: entity [
 ]
 
 { #category : 'accessing' }
-MiDuplicationClonePresenterModel >> replicaFor: anEntity [
+MiDuplicationCloneHierarchy >> replicaFor: anEntity [
 
 	^replicas
 		detect: [ :replica | replica entity = anEntity ] 
@@ -162,13 +162,13 @@ MiDuplicationClonePresenterModel >> replicaFor: anEntity [
 ]
 
 { #category : 'accessing' }
-MiDuplicationClonePresenterModel >> roots [
+MiDuplicationCloneHierarchy >> roots [
 
 	^visibleRoots
 ]
 
 { #category : 'api' }
-MiDuplicationClonePresenterModel >> showContentForEntity: entity [
+MiDuplicationCloneHierarchy >> showContentForEntity: entity [
 
 	| replica |
 
@@ -180,7 +180,7 @@ MiDuplicationClonePresenterModel >> showContentForEntity: entity [
 ]
 
 { #category : 'api' }
-MiDuplicationClonePresenterModel >> showReplicas: selectedReplicas [
+MiDuplicationCloneHierarchy >> showReplicas: selectedReplicas [
 
 	replicas := selectedReplicas.
 	self buildEntityHierarchy.
@@ -190,7 +190,7 @@ MiDuplicationClonePresenterModel >> showReplicas: selectedReplicas [
 ]
 
 { #category : 'accessing' }
-MiDuplicationClonePresenterModel >> topEntities [
+MiDuplicationCloneHierarchy >> topEntities [
 
 	^entityParentMap associations
 		select: [ :assoc | assoc value isNil ]
@@ -199,12 +199,12 @@ MiDuplicationClonePresenterModel >> topEntities [
 ]
 
 { #category : 'accessing' }
-MiDuplicationClonePresenterModel >> visibleChildrenOf: entity [
+MiDuplicationCloneHierarchy >> visibleChildrenOf: entity [
 	^ visibleChildren at: entity ifAbsent: [ OrderedCollection new ]
 ]
 
 { #category : 'accessing' }
-MiDuplicationClonePresenterModel >> visibleParentOf: anEntity [
+MiDuplicationCloneHierarchy >> visibleParentOf: anEntity [
 
 	^(entityParentMap at: anEntity)
 		ifNotNil: [ :parentEntity |

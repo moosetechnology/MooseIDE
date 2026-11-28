@@ -17,7 +17,7 @@ Invariants: I cannot be imported from a file (class-side #canBeImportedFromFile 
 Main API: #method1 to #method5, #att1, #att3 to #att6, #var2 answer the corresponding entities.
 "
 Class {
-	#name : 'MiCoUsageTestFamixModel',
+	#name : 'MiCoUsageTestFamixFixture',
 	#superclass : 'FamixStModel',
 	#category : 'MooseIDE-CoUsageMap-Tests-Resource',
 	#package : 'MooseIDE-CoUsageMap-Tests',
@@ -25,43 +25,43 @@ Class {
 }
 
 { #category : 'testing' }
-MiCoUsageTestFamixModel class >> canBeImportedFromFile [
+MiCoUsageTestFamixFixture class >> canBeImportedFromFile [
 
 	^ false
 ]
 
 { #category : 'accessing' }
-MiCoUsageTestFamixModel >> att1 [
+MiCoUsageTestFamixFixture >> att1 [
 
 	^self entityNamed: 'att1'
 ]
 
 { #category : 'accessing' }
-MiCoUsageTestFamixModel >> att3 [
+MiCoUsageTestFamixFixture >> att3 [
 
 	^self entityNamed: 'att3'
 ]
 
 { #category : 'accessing' }
-MiCoUsageTestFamixModel >> att4 [
+MiCoUsageTestFamixFixture >> att4 [
 
 	^self entityNamed: 'att4'
 ]
 
 { #category : 'accessing' }
-MiCoUsageTestFamixModel >> att5 [
+MiCoUsageTestFamixFixture >> att5 [
 
 	^self entityNamed: 'att5'
 ]
 
 { #category : 'accessing' }
-MiCoUsageTestFamixModel >> att6 [
+MiCoUsageTestFamixFixture >> att6 [
 
 	^self entityNamed: 'att6'
 ]
 
 { #category : 'initialization' }
-MiCoUsageTestFamixModel >> initialize [
+MiCoUsageTestFamixFixture >> initialize [
 
 	super initialize.
 	self name: 'Test model for CoUsageMap'.
@@ -72,7 +72,7 @@ MiCoUsageTestFamixModel >> initialize [
 ]
 
 { #category : 'initialization' }
-MiCoUsageTestFamixModel >> initializeAccesses [
+MiCoUsageTestFamixFixture >> initializeAccesses [
 
 
 	self newAccess accessor: self method1 ; variable: self att1.
@@ -94,7 +94,7 @@ MiCoUsageTestFamixModel >> initializeAccesses [
 ]
 
 { #category : 'initialization' }
-MiCoUsageTestFamixModel >> initializeAttributes [
+MiCoUsageTestFamixFixture >> initializeAttributes [
 
 	self newAttributeNamed: 'att1'.
 	self newLocalVariableNamed: 'var2'.
@@ -105,7 +105,7 @@ MiCoUsageTestFamixModel >> initializeAttributes [
 ]
 
 { #category : 'initialization' }
-MiCoUsageTestFamixModel >> initializeMethods [
+MiCoUsageTestFamixFixture >> initializeMethods [
 
 	self newMethodNamed: 'method1'.
 	self newMethodNamed: 'method2'.
@@ -115,37 +115,37 @@ MiCoUsageTestFamixModel >> initializeMethods [
 ]
 
 { #category : 'accessing' }
-MiCoUsageTestFamixModel >> method1 [
+MiCoUsageTestFamixFixture >> method1 [
 
 	^self entityNamed: 'method1'
 ]
 
 { #category : 'accessing' }
-MiCoUsageTestFamixModel >> method2 [
+MiCoUsageTestFamixFixture >> method2 [
 
 	^self entityNamed: 'method2'
 ]
 
 { #category : 'accessing' }
-MiCoUsageTestFamixModel >> method3 [
+MiCoUsageTestFamixFixture >> method3 [
 
 	^self entityNamed: 'method3'
 ]
 
 { #category : 'accessing' }
-MiCoUsageTestFamixModel >> method4 [
+MiCoUsageTestFamixFixture >> method4 [
 
 	^self entityNamed: 'method4'
 ]
 
 { #category : 'accessing' }
-MiCoUsageTestFamixModel >> method5 [
+MiCoUsageTestFamixFixture >> method5 [
 
 	^self entityNamed: 'method5'
 ]
 
 { #category : 'accessing' }
-MiCoUsageTestFamixModel >> var2 [
+MiCoUsageTestFamixFixture >> var2 [
 
 	^self entityNamed: 'var2'
 ]

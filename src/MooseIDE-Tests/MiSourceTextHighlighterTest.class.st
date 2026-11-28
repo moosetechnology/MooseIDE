@@ -1,5 +1,5 @@
 Class {
-	#name : 'MiSourceTextRendererModelTest',
+	#name : 'MiSourceTextHighlighterTest',
 	#superclass : 'TestCase',
 	#instVars : [
 		'rendererModel'
@@ -10,20 +10,20 @@ Class {
 }
 
 { #category : 'running' }
-MiSourceTextRendererModelTest >> browserClass [
+MiSourceTextHighlighterTest >> browserClass [
 	^ MiSourceTextBrowser
 ]
 
 { #category : 'running' }
-MiSourceTextRendererModelTest >> setUp [
+MiSourceTextHighlighterTest >> setUp [
 	super setUp.
 
-	rendererModel := MiSourceTextRendererModel new.
+	rendererModel := MiSourceTextHighlighter new.
 	rendererModel renderer: Mock new
 ]
 
 { #category : 'running' }
-MiSourceTextRendererModelTest >> stubImmediateAnchorText: aString [
+MiSourceTextHighlighterTest >> stubImmediateAnchorText: aString [
 	^FamixTest1SourceTextAnchor new
 		source: aString 
 		yourself.
@@ -31,12 +31,12 @@ MiSourceTextRendererModelTest >> stubImmediateAnchorText: aString [
 ]
 
 { #category : 'running' }
-MiSourceTextRendererModelTest >> stubIndexedAnchorText: aString [
+MiSourceTextHighlighterTest >> stubIndexedAnchorText: aString [
 	^self stubIndexedAnchorText: aString positions: 1@(aString size)
 ]
 
 { #category : 'running' }
-MiSourceTextRendererModelTest >> stubIndexedAnchorText: aString positions: startEndPos [
+MiSourceTextHighlighterTest >> stubIndexedAnchorText: aString positions: startEndPos [
 	^FamixStubIndexedFileAnchor new
 		source: aString ;
 		startPos: startEndPos x ;
@@ -46,7 +46,7 @@ MiSourceTextRendererModelTest >> stubIndexedAnchorText: aString positions: start
 ]
 
 { #category : 'tests - click' }
-MiSourceTextRendererModelTest >> testClickTargetOfAccessIsAttribute [
+MiSourceTextHighlighterTest >> testClickTargetOfAccessIsAttribute [
 
 	| attribute access |
 	attribute := FamixJavaAttribute new name: 'declaredMethod'.
@@ -56,7 +56,7 @@ MiSourceTextRendererModelTest >> testClickTargetOfAccessIsAttribute [
 ]
 
 { #category : 'tests - click' }
-MiSourceTextRendererModelTest >> testClickTargetOfEntityIsEntity [
+MiSourceTextHighlighterTest >> testClickTargetOfEntityIsEntity [
 
 	| method |
 	method := FamixJavaMethod new name: 'aMethod'.
@@ -65,7 +65,7 @@ MiSourceTextRendererModelTest >> testClickTargetOfEntityIsEntity [
 ]
 
 { #category : 'tests - click' }
-MiSourceTextRendererModelTest >> testClickTargetOfInvocationWithSeveralCandidatesIsGroupWithoutStubs [
+MiSourceTextHighlighterTest >> testClickTargetOfInvocationWithSeveralCandidatesIsGroupWithoutStubs [
 
 	| method1 method2 stub invocation target |
 	method1 := FamixJavaMethod new name: 'm'.
@@ -89,7 +89,7 @@ MiSourceTextRendererModelTest >> testClickTargetOfInvocationWithSeveralCandidate
 ]
 
 { #category : 'tests - highlighting' }
-MiSourceTextRendererModelTest >> testDoNotHighlightChildren [
+MiSourceTextHighlighterTest >> testDoNotHighlightChildren [
 	| entity |
 
 	entity := FamixStClass new
@@ -115,7 +115,7 @@ aClass >> aMethod()
 ]
 
 { #category : 'tests - highlighting' }
-MiSourceTextRendererModelTest >> testHighlightChildWithImmediateTextAnchor [
+MiSourceTextHighlighterTest >> testHighlightChildWithImmediateTextAnchor [
 	| entity |
 
 	entity := FamixStClass new
@@ -146,7 +146,7 @@ aClass >> aMethod()
 ]
 
 { #category : 'tests - highlighting' }
-MiSourceTextRendererModelTest >> testHighlightChildWithIndexedFileAnchor [
+MiSourceTextHighlighterTest >> testHighlightChildWithIndexedFileAnchor [
 	| entity |
 	entity := FamixJavaClass new
 		name: 'aClass' ;
@@ -171,7 +171,7 @@ MiSourceTextRendererModelTest >> testHighlightChildWithIndexedFileAnchor [
 ]
 
 { #category : 'tests - highlighting' }
-MiSourceTextRendererModelTest >> testHighlightChildWithNoAnchor [
+MiSourceTextHighlighterTest >> testHighlightChildWithNoAnchor [
 	"Although it uses FamixStClass and FamixStMethod, the code given in sourceAnchor is not
 	 formated as normal Pharo code.
 	 This is not a problem as long the entities' names are found in it"
@@ -198,7 +198,7 @@ MiSourceTextRendererModelTest >> testHighlightChildWithNoAnchor [
 ]
 
 { #category : 'tests - highlighting' }
-MiSourceTextRendererModelTest >> testHighlightJavaComment [
+MiSourceTextHighlighterTest >> testHighlightJavaComment [
 
 	| entity highlight |
 	entity := FamixJavaClass new
@@ -224,7 +224,7 @@ MiSourceTextRendererModelTest >> testHighlightJavaComment [
 ]
 
 { #category : 'tests - highlighting' }
-MiSourceTextRendererModelTest >> testHighlightJavaKeywords [
+MiSourceTextHighlighterTest >> testHighlightJavaKeywords [
 
 	| entity positions |
 	entity := FamixJavaClass new
@@ -247,7 +247,7 @@ MiSourceTextRendererModelTest >> testHighlightJavaKeywords [
 ]
 
 { #category : 'tests - highlighting' }
-MiSourceTextRendererModelTest >> testHighlightNoAnchor [
+MiSourceTextHighlighterTest >> testHighlightNoAnchor [
 	| entity |
 	entity := FamixStClass new
 		name: 'aClass'.
@@ -262,7 +262,7 @@ MiSourceTextRendererModelTest >> testHighlightNoAnchor [
 ]
 
 { #category : 'tests - highlighting' }
-MiSourceTextRendererModelTest >> testHighlightNoChild [
+MiSourceTextHighlighterTest >> testHighlightNoChild [
 	| entity |
 	entity := FamixStClass new
 		name: 'aClass' ;
@@ -280,7 +280,7 @@ MiSourceTextRendererModelTest >> testHighlightNoChild [
 ]
 
 { #category : 'tests - highlighting' }
-MiSourceTextRendererModelTest >> testHighlightNoKeywordInComment [
+MiSourceTextHighlighterTest >> testHighlightNoKeywordInComment [
 
 	| entity |
 	entity := FamixJavaClass new
@@ -302,7 +302,7 @@ MiSourceTextRendererModelTest >> testHighlightNoKeywordInComment [
 ]
 
 { #category : 'tests - highlighting' }
-MiSourceTextRendererModelTest >> testHighlightStComment [
+MiSourceTextHighlighterTest >> testHighlightStComment [
 
 	| entity highlight |
 	entity := FamixStClass new
@@ -326,7 +326,7 @@ MiSourceTextRendererModelTest >> testHighlightStComment [
 ]
 
 { #category : 'tests - highlighting' }
-MiSourceTextRendererModelTest >> testHighlightStCommentForClass [
+MiSourceTextHighlighterTest >> testHighlightStCommentForClass [
 	"class comment appear before the class in Pharo"
 
 	| entity highlight |
@@ -351,7 +351,7 @@ code of aClass {
 ]
 
 { #category : 'tests' }
-MiSourceTextRendererModelTest >> testShowNoSourceCodeMessage [
+MiSourceTextHighlighterTest >> testShowNoSourceCodeMessage [
 
 	rendererModel renderTextFor: (FamixStClass named: 'TestClass').
 

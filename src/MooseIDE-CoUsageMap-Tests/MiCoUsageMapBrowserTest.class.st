@@ -37,7 +37,7 @@ MiCoUsageMapBrowserTest >> setUp [
 
 	super setUp.
 
-	mooseModel := MiCoUsageTestFamixModel new.
+	mooseModel := MiCoUsageTestFamixFixture new.
 
 	browser followEntity: mooseModel allMethods.
 

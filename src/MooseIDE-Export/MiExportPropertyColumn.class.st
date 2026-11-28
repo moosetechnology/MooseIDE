@@ -14,8 +14,8 @@ Main API:
 - #property, #property:, #printValueFor: (inherited).
 "
 Class {
-	#name : 'MiExportPropertyColumnModel',
-	#superclass : 'MiExportAbstractColumnModel',
+	#name : 'MiExportPropertyColumn',
+	#superclass : 'MiExportAbstractColumn',
 	#instVars : [
 		'property'
 	],
@@ -25,7 +25,7 @@ Class {
 }
 
 { #category : 'as yet unclassified' }
-MiExportPropertyColumnModel class >> forProperty: aFM3Property [
+MiExportPropertyColumn class >> forProperty: aFM3Property [
 
 	^ self new
 		  name: aFM3Property name;
@@ -34,24 +34,24 @@ MiExportPropertyColumnModel class >> forProperty: aFM3Property [
 ]
 
 { #category : 'testing' }
-MiExportPropertyColumnModel >> isPropertyColumn [
+MiExportPropertyColumn >> isPropertyColumn [
 
 	^ true
 ]
 
 { #category : 'private' }
-MiExportPropertyColumnModel >> privatePrintValueFor: anEntity [
+MiExportPropertyColumn >> privatePrintValueFor: anEntity [
 	^ anEntity propertyNamed: self property name
 ]
 
 { #category : 'accessing' }
-MiExportPropertyColumnModel >> property [
+MiExportPropertyColumn >> property [
 
 	^ property
 ]
 
 { #category : 'accessing' }
-MiExportPropertyColumnModel >> property: anObject [
+MiExportPropertyColumn >> property: anObject [
 
 	property := anObject
 ]

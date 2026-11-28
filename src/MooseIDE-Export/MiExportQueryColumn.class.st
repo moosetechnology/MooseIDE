@@ -11,8 +11,8 @@ Invariants: the query understands #value: with an entity as argument.
 Main API: #query, #query:, #name:, #printValueFor: (inherited).
 "
 Class {
-	#name : 'MiExportQueryColumnModel',
-	#superclass : 'MiExportAbstractColumnModel',
+	#name : 'MiExportQueryColumn',
+	#superclass : 'MiExportAbstractColumn',
 	#instVars : [
 		'query'
 	],
@@ -22,24 +22,24 @@ Class {
 }
 
 { #category : 'testing' }
-MiExportQueryColumnModel >> isQueryColumn [
+MiExportQueryColumn >> isQueryColumn [
 
 	^ true
 ]
 
 { #category : 'accessing' }
-MiExportQueryColumnModel >> privatePrintValueFor: anEntity [
+MiExportQueryColumn >> privatePrintValueFor: anEntity [
 	^ query value: anEntity
 ]
 
 { #category : 'accessing' }
-MiExportQueryColumnModel >> query [
+MiExportQueryColumn >> query [
 
 	^ query
 ]
 
 { #category : 'accessing' }
-MiExportQueryColumnModel >> query: anObject [
+MiExportQueryColumn >> query: anObject [
 
 	query := anObject
 ]

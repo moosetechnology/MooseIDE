@@ -5,7 +5,7 @@ Purpose: a column has a name (its header in the table and in the exported CSV fi
 
 Collaborators:
 - MiExportModel, which keeps the list of columns and uses them to fill the table and write the CSV file;
-- my subclasses: MiExportPropertyColumnModel (a property of the metamodel) and MiExportQueryColumnModel (a block or symbol).
+- my subclasses: MiExportPropertyColumn (a property of the metamodel) and MiExportQueryColumn (a block or symbol).
 
 Invariants:
 - I am abstract; subclasses implement #privatePrintValueFor:;
@@ -17,7 +17,7 @@ Main API:
 - #isPropertyColumn, #isQueryColumn.
 "
 Class {
-	#name : 'MiExportAbstractColumnModel',
+	#name : 'MiExportAbstractColumn',
 	#superclass : 'Object',
 	#instVars : [
 		'name'
@@ -28,42 +28,42 @@ Class {
 }
 
 { #category : 'testing' }
-MiExportAbstractColumnModel class >> isAbstract [
-	
-	^self  == MiExportAbstractColumnModel
+MiExportAbstractColumn class >> isAbstract [
+
+	^ self == MiExportAbstractColumn
 ]
 
 { #category : 'api' }
-MiExportAbstractColumnModel >> exportValueFor: anEntity [
+MiExportAbstractColumn >> exportValueFor: anEntity [
 	^ self printValueFor: anEntity
 ]
 
 { #category : 'testing' }
-MiExportAbstractColumnModel >> isPropertyColumn [
+MiExportAbstractColumn >> isPropertyColumn [
 
 	^ false
 ]
 
 { #category : 'testing' }
-MiExportAbstractColumnModel >> isQueryColumn [
+MiExportAbstractColumn >> isQueryColumn [
 
 	^ false
 ]
 
 { #category : 'accessing' }
-MiExportAbstractColumnModel >> name [
+MiExportAbstractColumn >> name [
 
 	^ name
 ]
 
 { #category : 'accessing' }
-MiExportAbstractColumnModel >> name: anObject [
+MiExportAbstractColumn >> name: anObject [
 
 	name := anObject
 ]
 
 { #category : 'api' }
-MiExportAbstractColumnModel >> printValueFor: anEntity [
+MiExportAbstractColumn >> printValueFor: anEntity [
 
 	^ [ self privatePrintValueFor: anEntity ]
 		  on: Exception
@@ -71,6 +71,6 @@ MiExportAbstractColumnModel >> printValueFor: anEntity [
 ]
 
 { #category : 'private' }
-MiExportAbstractColumnModel >> privatePrintValueFor: anEntity [
+MiExportAbstractColumn >> privatePrintValueFor: anEntity [
 	self subclassResponsibility
 ]

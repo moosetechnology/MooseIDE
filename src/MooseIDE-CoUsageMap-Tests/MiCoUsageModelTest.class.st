@@ -23,7 +23,7 @@ MiCoUsageModelTest >> setUp [
 	MiApplication current: application.
 
 	MiCoUsageMapBrowser newApplication: application model: specModel.
-	specModel followEntity: MiCoUsageTestFamixModel new allMethods
+	specModel followEntity: MiCoUsageTestFamixFixture new allMethods
 ]
 
 { #category : 'initialization' }

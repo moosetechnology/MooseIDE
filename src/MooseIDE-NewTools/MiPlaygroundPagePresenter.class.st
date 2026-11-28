@@ -45,7 +45,7 @@ MiPlaygroundPagePresenter >> evaluate [
 MiPlaygroundPagePresenter >> initializePresenters [
 
 	super initializePresenters.
-	text interactionModel: MiPlaygroundInteractionModel new
+	text interactionModel: MiPlaygroundInteraction new
 ]
 
 { #category : 'private' }
