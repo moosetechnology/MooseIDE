@@ -7,7 +7,7 @@ Propagate: the entity selected in the source text (by clicking on it), or the di
 Control+click on an entity in the source text inspects it. The toolbar allows to open the source in an external editor.
 
 Collaborators:
-- MiSourceTextModel, my model, keeps the displayed and selected entities, and its highlighter (MiSourceTextHighlighter) computes the text and its highlights;
+- MiSourceTextModel, my model, keeps the displayed and selected entities, and its renderer (MiSourceTextRenderer) computes the text and its highlights;
 - textRenderer, an MiSourceTextSpecRenderer, which displays the text;
 - toolBarExternalEditor, an MiSourceTextToolBar, to choose and open an external editor.
 
@@ -136,7 +136,7 @@ MiSourceTextBrowser >> initializePresenters [
 
 	toolBarExternalEditor := self instantiate: MiSourceTextToolBar on: self.
 
-	textRenderer := self instantiate: MiSourceTextSpecRenderer on: specModel rendererModel
+	textRenderer := self instantiate: MiSourceTextSpecRenderer on: specModel renderer
 ]
 
 { #category : 'accessing' }

@@ -1,11 +1,11 @@
 "
 I am the model of MiSourceTextBrowser.
 
-Purpose: keep the displayed entity and the entity selected in its source text, and delegate the computation of the text and its highlights to my highlighter (slot renderer, accessor #rendererModel).
+Purpose: keep the displayed entity and the entity selected in its source text, and delegate the computation of the text and its highlights to my renderer.
 
 Collaborators:
 - browser: MiSourceTextBrowser;
-- renderer: an MiSourceTextHighlighter, which gets the source code of the entity and computes the highlights;
+- renderer: an MiSourceTextRenderer, which gets the source code of the entity and computes the highlights;
 - the settings: whether to highlight the children of the displayed entity.
 
 Invariants:
@@ -14,7 +14,7 @@ Invariants:
 
 Main API:
 - #displayedEntity:, #selectedEntity, #selectedEntity:, #event:selectedEntity: (control+click inspects);
-- #entities, #miSelectedItem, #rendererModel;
+- #entities, #miSelectedItem, #renderer;
 - settings: #hasSettings, #shouldHighlightChildren:.
 "
 Class {
@@ -95,7 +95,7 @@ MiSourceTextModel >> hasSettings [
 MiSourceTextModel >> initialize [
 	super initialize.
 
-	renderer := MiSourceTextHighlighter new.
+	renderer := MiSourceTextRenderer new.
 	renderer resetHighlights
 ]
 
@@ -112,7 +112,7 @@ MiSourceTextModel >> miSelectedItem [
 ]
 
 { #category : 'accessing' }
-MiSourceTextModel >> rendererModel [
+MiSourceTextModel >> renderer [
 
 	^renderer 
 ]

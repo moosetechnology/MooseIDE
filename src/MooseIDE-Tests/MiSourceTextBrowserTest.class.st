@@ -330,7 +330,7 @@ MiSourceTextBrowserTest >> testShowNoSourceCodeMessage [
 
 	browser receiveEntity: (FamixStClass named: 'TestClass').
 	self
-		assert: browser specModel rendererModel displayedText
+		assert: browser specModel renderer displayedText
 		equals: 'There is no source code to show for TestClass'
 ]
 

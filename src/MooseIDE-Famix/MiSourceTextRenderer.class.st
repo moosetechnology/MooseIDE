@@ -1,10 +1,10 @@
 "
 I compute what the source text browser displays for an entity: its source text, and the highlights to apply to it (keywords, identifiers of entities, comments, tags, errors). I am not a browser model.
 
-Purpose: get the source code of an entity (through its source anchor) and find where to apply formats (the highlights), then ask a renderer to display the text.
+Purpose: get the source code of an entity (through its source anchor) and find where to apply formats (the highlights), then ask my Spec renderer to display the text.
 
 Collaborators:
-- renderer: the UI renderer that displays the text, e.g. MiSourceTextSpecRenderer (in the browser) or MiSourceTextRoassalRenderer;
+- specRenderer: the MiSourceTextSpecRenderer that displays the text, in the source text browser or in the ""SourceText"" tab of the inspector;
 - MiSourceTextModel, which creates me, and the inspector, which uses me to show source code;
 - the entity and its children, which give the intervals to highlight.
 
@@ -13,20 +13,20 @@ Invariants:
 - the children of the entity are highlighted only if #shouldHighlightChildren is true.
 
 Main API:
-- #renderer:, #renderTextFor:, #displayedText, #highlights;
+- #specRenderer:, #renderTextFor:, #displayedText, #highlights;
 - #shouldHighlightChildren, #shouldHighlightChildren:;
 - #addHighlight:interval: and its variants (#addKeywordHighlight:, #addIdentifierHighlight:, ...).
 "
 Class {
-	#name : 'MiSourceTextHighlighter',
+	#name : 'MiSourceTextRenderer',
 	#superclass : 'Object',
 	#instVars : [
 		'displayedText',
 		'highlights',
 		'shouldHighlightChildren',
 		'entity',
-		'renderer',
-		'sourceAnchorAdapter'
+		'sourceAnchorAdapter',
+		'specRenderer'
 	],
 	#category : 'MooseIDE-Famix-SourceText',
 	#package : 'MooseIDE-Famix',
@@ -34,7 +34,7 @@ Class {
 }
 
 { #category : 'accessing' }
-MiSourceTextHighlighter class >> defaultConfiguration [
+MiSourceTextRenderer class >> defaultConfiguration [
 
 	^ MiSourceTextSettingsConfiguration new
 		  shouldHighlightChildren: self defaultShouldHighlightChildren;
@@ -42,13 +42,13 @@ MiSourceTextHighlighter class >> defaultConfiguration [
 ]
 
 { #category : 'as yet unclassified' }
-MiSourceTextHighlighter class >> defaultShouldHighlightChildren [
+MiSourceTextRenderer class >> defaultShouldHighlightChildren [
 
 	^ true
 ]
 
 { #category : 'highlights' }
-MiSourceTextHighlighter >> addCommentHighlight: aComment [
+MiSourceTextRenderer >> addCommentHighlight: aComment [
 
 	self
 		addHighlight: MiSourceTextCommentHighlight
@@ -56,7 +56,7 @@ MiSourceTextHighlighter >> addCommentHighlight: aComment [
 ]
 
 { #category : 'highlights' }
-MiSourceTextHighlighter >> addErrorHighlight: anInterval [
+MiSourceTextRenderer >> addErrorHighlight: anInterval [
 
 	self
 		addHighlight: MiSourceTextErrorHighlight
@@ -65,7 +65,7 @@ MiSourceTextHighlighter >> addErrorHighlight: anInterval [
 ]
 
 { #category : 'highlights' }
-MiSourceTextHighlighter >> addHighlight: highlightClass interval: anInterval [
+MiSourceTextRenderer >> addHighlight: highlightClass interval: anInterval [
 	
 	| highlight |
 
@@ -80,7 +80,7 @@ MiSourceTextHighlighter >> addHighlight: highlightClass interval: anInterval [
 ]
 
 { #category : 'highlights' }
-MiSourceTextHighlighter >> addIdentifierHighlight: anEntity [
+MiSourceTextRenderer >> addIdentifierHighlight: anEntity [
 
 	(self
 		addHighlight: MiSourceTextIdentifierHighlight 
@@ -89,7 +89,7 @@ MiSourceTextHighlighter >> addIdentifierHighlight: anEntity [
 ]
 
 { #category : 'highlights' }
-MiSourceTextHighlighter >> addKeywordHighlight: anInterval [
+MiSourceTextRenderer >> addKeywordHighlight: anInterval [
 
 	self
 		addHighlight: MiSourceTextKeywordHighlight 
@@ -97,7 +97,7 @@ MiSourceTextHighlighter >> addKeywordHighlight: anInterval [
 ]
 
 { #category : 'highlights' }
-MiSourceTextHighlighter >> clearHighlightsInComments [
+MiSourceTextRenderer >> clearHighlightsInComments [
 	"note: potential issue here as #clearNoncommentHighlightFrom:to: modifies the list of highlights
 	 However, it should remove only non-comment highlights, so in the end there is no harm done"
 	self highlights copy do: [ :highlight |
@@ -109,7 +109,7 @@ MiSourceTextHighlighter >> clearHighlightsInComments [
 ]
 
 { #category : 'highlights' }
-MiSourceTextHighlighter >> clearNoncommentHighlightFrom: startPos to: endPos [
+MiSourceTextRenderer >> clearNoncommentHighlightFrom: startPos to: endPos [
 
 	self highlights
 		removeAll: ((self highlightIncludedIn: startPos to: endPos)
@@ -117,7 +117,7 @@ MiSourceTextHighlighter >> clearNoncommentHighlightFrom: startPos to: endPos [
 ]
 
 { #category : 'highlights' }
-MiSourceTextHighlighter >> createEntitiesHighlightsFor: anEntity [
+MiSourceTextRenderer >> createEntitiesHighlightsFor: anEntity [
 	"note: checks if anEntity is a comment first
 	 if so: apply comment formatting, and leave to avoid adding any other one"
 
@@ -146,7 +146,7 @@ MiSourceTextHighlighter >> createEntitiesHighlightsFor: anEntity [
 ]
 
 { #category : 'highlights' }
-MiSourceTextHighlighter >> createHighlights [
+MiSourceTextRenderer >> createHighlights [
 
 	self resetHighlights.
 
@@ -162,7 +162,7 @@ MiSourceTextHighlighter >> createHighlights [
 ]
 
 { #category : 'highlights' }
-MiSourceTextHighlighter >> createKeywordHighlights [
+MiSourceTextRenderer >> createKeywordHighlights [
 	"search for all sourceLanguage keywords in the displayedText and highlight them
 	There are several guard conditions because this feature is work in progress and
 	not all language implement it"
@@ -177,7 +177,7 @@ MiSourceTextHighlighter >> createKeywordHighlights [
 ]
 
 { #category : 'highlights' }
-MiSourceTextHighlighter >> createKeywordHighlightsFor: aKeyWord [
+MiSourceTextRenderer >> createKeywordHighlightsFor: aKeyWord [
 	"Search for a keyword in the displayedText and creates a keyWordHighlight for it
 	 keywords should be whole words (after and before a word separator) or start the text or end it"
 
@@ -199,16 +199,16 @@ MiSourceTextHighlighter >> createKeywordHighlightsFor: aKeyWord [
 ]
 
 { #category : 'accessing' }
-MiSourceTextHighlighter >> displayedText [
+MiSourceTextRenderer >> displayedText [
 	^displayedText
 ]
 
 { #category : 'accessing' }
-MiSourceTextHighlighter >> entity: anEntity [
+MiSourceTextRenderer >> entity: anEntity [
 ]
 
 { #category : 'formatting' }
-MiSourceTextHighlighter >> entitySourceText [
+MiSourceTextRenderer >> entitySourceText [
 	^entity sourceText
 		ifEmpty: [
 			self noSourceCodeFor: entity.
@@ -220,7 +220,7 @@ MiSourceTextHighlighter >> entitySourceText [
 ]
 
 { #category : 'highlights' }
-MiSourceTextHighlighter >> highlightIncludedIn: startPos to: endPos [
+MiSourceTextRenderer >> highlightIncludedIn: startPos to: endPos [
 
 	^self highlights select: [ :hglght |
 		(hglght from >= startPos) and: [ hglght to <= endPos ]
@@ -228,12 +228,12 @@ MiSourceTextHighlighter >> highlightIncludedIn: startPos to: endPos [
 ]
 
 { #category : 'accessing' }
-MiSourceTextHighlighter >> highlights [
+MiSourceTextRenderer >> highlights [
 	^highlights
 ]
 
 { #category : 'initialization' }
-MiSourceTextHighlighter >> initialize [
+MiSourceTextRenderer >> initialize [
 	super initialize.
 
 	shouldHighlightChildren := true.
@@ -245,7 +245,7 @@ MiSourceTextHighlighter >> initialize [
 ]
 
 { #category : 'formatting' }
-MiSourceTextHighlighter >> noSourceCodeFor: anEntity [
+MiSourceTextRenderer >> noSourceCodeFor: anEntity [
 	displayedText := ('There is no source code to show for {1}'
 		format: { anEntity name }).
 
@@ -253,49 +253,49 @@ MiSourceTextHighlighter >> noSourceCodeFor: anEntity [
 ]
 
 { #category : 'highlights' }
-MiSourceTextHighlighter >> prepareSourceAnchorAdapter [
+MiSourceTextRenderer >> prepareSourceAnchorAdapter [
 
 	sourceAnchorAdapter := MiAbstractSourceTextAnchorAdapter adapterFor: entity.
 	sourceAnchorAdapter initializeDisplayedText: displayedText andEntity: entity.
 ]
 
 { #category : 'formatting' }
-MiSourceTextHighlighter >> renderTextFor: anEntity [
+MiSourceTextRenderer >> renderTextFor: anEntity [
 
 	entity := anEntity.
 
 	self entitySourceText
 		ifTrue: [ self createHighlights ].
 
-	renderer renderText
-]
-
-{ #category : 'accessing' }
-MiSourceTextHighlighter >> renderer: aUIRenderer [
-
-	renderer := aUIRenderer 
+	specRenderer renderText
 ]
 
 { #category : 'highlights' }
-MiSourceTextHighlighter >> resetHighlights [
+MiSourceTextRenderer >> resetHighlights [
 
 	highlights := OrderedCollection new
 ]
 
 { #category : 'accessing' }
-MiSourceTextHighlighter >> shouldHighlightChildren [
+MiSourceTextRenderer >> shouldHighlightChildren [
 
 	^shouldHighlightChildren
 ]
 
 { #category : 'accessing' }
-MiSourceTextHighlighter >> shouldHighlightChildren: aBoolean [
+MiSourceTextRenderer >> shouldHighlightChildren: aBoolean [
 
 	shouldHighlightChildren := aBoolean 
 ]
 
+{ #category : 'accessing' }
+MiSourceTextRenderer >> specRenderer: aSpecRenderer [
+
+	specRenderer := aSpecRenderer
+]
+
 { #category : 'highlights' }
-MiSourceTextHighlighter >> tagHighlight: aTag for: anEntity [
+MiSourceTextRenderer >> tagHighlight: aTag for: anEntity [
 
 	(self
 		addHighlight: MiSourceTextTagHighlight

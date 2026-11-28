@@ -1,8 +1,8 @@
 Class {
-	#name : 'MiSourceTextHighlighterTest',
+	#name : 'MiSourceTextRendererTest',
 	#superclass : 'TestCase',
 	#instVars : [
-		'rendererModel'
+		'renderer'
 	],
 	#category : 'MooseIDE-Tests-Browsers',
 	#package : 'MooseIDE-Tests',
@@ -10,20 +10,20 @@ Class {
 }
 
 { #category : 'running' }
-MiSourceTextHighlighterTest >> browserClass [
+MiSourceTextRendererTest >> browserClass [
 	^ MiSourceTextBrowser
 ]
 
 { #category : 'running' }
-MiSourceTextHighlighterTest >> setUp [
+MiSourceTextRendererTest >> setUp [
 	super setUp.
 
-	rendererModel := MiSourceTextHighlighter new.
-	rendererModel renderer: Mock new
+	renderer := MiSourceTextRenderer new.
+	renderer specRenderer: Mock new
 ]
 
 { #category : 'running' }
-MiSourceTextHighlighterTest >> stubImmediateAnchorText: aString [
+MiSourceTextRendererTest >> stubImmediateAnchorText: aString [
 	^FamixTest1SourceTextAnchor new
 		source: aString 
 		yourself.
@@ -31,12 +31,12 @@ MiSourceTextHighlighterTest >> stubImmediateAnchorText: aString [
 ]
 
 { #category : 'running' }
-MiSourceTextHighlighterTest >> stubIndexedAnchorText: aString [
+MiSourceTextRendererTest >> stubIndexedAnchorText: aString [
 	^self stubIndexedAnchorText: aString positions: 1@(aString size)
 ]
 
 { #category : 'running' }
-MiSourceTextHighlighterTest >> stubIndexedAnchorText: aString positions: startEndPos [
+MiSourceTextRendererTest >> stubIndexedAnchorText: aString positions: startEndPos [
 	^FamixStubIndexedFileAnchor new
 		source: aString ;
 		startPos: startEndPos x ;
@@ -46,7 +46,7 @@ MiSourceTextHighlighterTest >> stubIndexedAnchorText: aString positions: startEn
 ]
 
 { #category : 'tests - click' }
-MiSourceTextHighlighterTest >> testClickTargetOfAccessIsAttribute [
+MiSourceTextRendererTest >> testClickTargetOfAccessIsAttribute [
 
 	| attribute access |
 	attribute := FamixJavaAttribute new name: 'declaredMethod'.
@@ -56,7 +56,7 @@ MiSourceTextHighlighterTest >> testClickTargetOfAccessIsAttribute [
 ]
 
 { #category : 'tests - click' }
-MiSourceTextHighlighterTest >> testClickTargetOfEntityIsEntity [
+MiSourceTextRendererTest >> testClickTargetOfEntityIsEntity [
 
 	| method |
 	method := FamixJavaMethod new name: 'aMethod'.
@@ -65,7 +65,7 @@ MiSourceTextHighlighterTest >> testClickTargetOfEntityIsEntity [
 ]
 
 { #category : 'tests - click' }
-MiSourceTextHighlighterTest >> testClickTargetOfInvocationWithSeveralCandidatesIsGroupWithoutStubs [
+MiSourceTextRendererTest >> testClickTargetOfInvocationWithSeveralCandidatesIsGroupWithoutStubs [
 
 	| method1 method2 stub invocation target |
 	method1 := FamixJavaMethod new name: 'm'.
@@ -89,7 +89,7 @@ MiSourceTextHighlighterTest >> testClickTargetOfInvocationWithSeveralCandidatesI
 ]
 
 { #category : 'tests - highlighting' }
-MiSourceTextHighlighterTest >> testDoNotHighlightChildren [
+MiSourceTextRendererTest >> testDoNotHighlightChildren [
 	| entity |
 
 	entity := FamixStClass new
@@ -108,14 +108,14 @@ aClass >> aMethod()
 		parentType: entity ;
 		sourceAnchor: (self stubImmediateAnchorText: '	code of aMethod()' ).
 
-	rendererModel shouldHighlightChildren: false.
-	rendererModel renderTextFor: entity.
+	renderer shouldHighlightChildren: false.
+	renderer renderTextFor: entity.
 
-	self assert: rendererModel highlights size equals: 0
+	self assert: renderer highlights size equals: 0
 ]
 
 { #category : 'tests - highlighting' }
-MiSourceTextHighlighterTest >> testHighlightChildWithImmediateTextAnchor [
+MiSourceTextRendererTest >> testHighlightChildWithImmediateTextAnchor [
 	| entity |
 
 	entity := FamixStClass new
@@ -134,19 +134,19 @@ aClass >> aMethod()
 		parentType: entity ;
 		sourceAnchor: (self stubImmediateAnchorText: '	code of aMethod()' ).
 		
-	rendererModel renderTextFor: entity.
+	renderer renderTextFor: entity.
 
-	self assert: rendererModel highlights size equals: 2.
-	rendererModel highlights do: [ :highlight |
+	self assert: renderer highlights size equals: 2.
+	renderer highlights do: [ :highlight |
 		self assert: highlight class equals: MiSourceTextIdentifierHighlight.
 	].
 
-	self assertCollection: (rendererModel highlights collect: #from) hasSameElements: #(19 67)
+	self assertCollection: (renderer highlights collect: #from) hasSameElements: #(19 67)
 
 ]
 
 { #category : 'tests - highlighting' }
-MiSourceTextHighlighterTest >> testHighlightChildWithIndexedFileAnchor [
+MiSourceTextRendererTest >> testHighlightChildWithIndexedFileAnchor [
 	| entity |
 	entity := FamixJavaClass new
 		name: 'aClass' ;
@@ -159,19 +159,19 @@ MiSourceTextHighlighterTest >> testHighlightChildWithIndexedFileAnchor [
 		parentType: entity ;
 		sourceAnchor: (self stubIndexedAnchorText: #whatever positions: 18@36 ).
 		
-	rendererModel renderTextFor: entity.
+	renderer renderTextFor: entity.
 
-	self assert: rendererModel highlights size equals: 2.
-	rendererModel highlights do: [ :highlight |
+	self assert: renderer highlights size equals: 2.
+	renderer highlights do: [ :highlight |
 		self assert: highlight class equals: MiSourceTextIdentifierHighlight.
 	].
 
-	self assertCollection: (rendererModel highlights collect: #from) hasSameElements: #(9 27)
+	self assertCollection: (renderer highlights collect: #from) hasSameElements: #(9 27)
 
 ]
 
 { #category : 'tests - highlighting' }
-MiSourceTextHighlighterTest >> testHighlightChildWithNoAnchor [
+MiSourceTextRendererTest >> testHighlightChildWithNoAnchor [
 	"Although it uses FamixStClass and FamixStMethod, the code given in sourceAnchor is not
 	 formated as normal Pharo code.
 	 This is not a problem as long the entities' names are found in it"
@@ -188,17 +188,17 @@ MiSourceTextHighlighterTest >> testHighlightChildWithNoAnchor [
 		name: 'aMethod' ;
 		parentType: entity.
 
-	rendererModel renderTextFor: entity.
+	renderer renderTextFor: entity.
 
-	self assert: rendererModel highlights size equals: 2.
-	rendererModel highlights do: [ :highlight |
+	self assert: renderer highlights size equals: 2.
+	renderer highlights do: [ :highlight |
 		self assert: highlight class equals: MiSourceTextIdentifierHighlight
 	].
 
 ]
 
 { #category : 'tests - highlighting' }
-MiSourceTextHighlighterTest >> testHighlightJavaComment [
+MiSourceTextRendererTest >> testHighlightJavaComment [
 
 	| entity highlight |
 	entity := FamixJavaClass new
@@ -212,11 +212,11 @@ MiSourceTextHighlighterTest >> testHighlightJavaComment [
 		sourceAnchor:
 			(self stubIndexedAnchorText: #whatever positions: 19 @ 46).
 
-	rendererModel renderTextFor: entity.
+	renderer renderTextFor: entity.
 
-	self assert: rendererModel highlights size equals: 2.
+	self assert: renderer highlights size equals: 2.
 
-	highlight := rendererModel highlights
+	highlight := renderer highlights
 		detect: [ :hghlght | hghlght class = MiSourceTextCommentHighlight ]
 		ifNone: [ self fail: 'Should have one MiSourceTextCommentHighlight' ].
 
@@ -224,7 +224,7 @@ MiSourceTextHighlighterTest >> testHighlightJavaComment [
 ]
 
 { #category : 'tests - highlighting' }
-MiSourceTextHighlighterTest >> testHighlightJavaKeywords [
+MiSourceTextRendererTest >> testHighlightJavaKeywords [
 
 	| entity positions |
 	entity := FamixJavaClass new
@@ -233,13 +233,13 @@ MiSourceTextHighlighterTest >> testHighlightJavaKeywords [
 		sourceAnchor: (self stubIndexedAnchorText: 'public class aClass { }').
 	entity mooseModel sourceLanguage: FamixJavaSourceLanguage new.
 
-	rendererModel renderTextFor: entity.
+	renderer renderTextFor: entity.
 
-	self assert: rendererModel highlights size equals: 3.
+	self assert: renderer highlights size equals: 3.
 
-	self assert: (rendererModel highlights count: [ :hghlght | hghlght class = MiSourceTextKeywordHighlight ]) equals: 2.
+	self assert: (renderer highlights count: [ :hghlght | hghlght class = MiSourceTextKeywordHighlight ]) equals: 2.
 
-	positions := rendererModel highlights
+	positions := renderer highlights
 		select: [ :hghlght | hghlght class = MiSourceTextKeywordHighlight ]
 		thenCollect: [ :hghlght | hghlght from ].
 	
@@ -247,7 +247,7 @@ MiSourceTextHighlighterTest >> testHighlightJavaKeywords [
 ]
 
 { #category : 'tests - highlighting' }
-MiSourceTextHighlighterTest >> testHighlightNoAnchor [
+MiSourceTextRendererTest >> testHighlightNoAnchor [
 	| entity |
 	entity := FamixStClass new
 		name: 'aClass'.
@@ -255,14 +255,14 @@ MiSourceTextHighlighterTest >> testHighlightNoAnchor [
 		name: 'aMethod' ;
 		parentType: entity.
 		
-	rendererModel renderTextFor: entity.
+	renderer renderTextFor: entity.
 
-	self assert: rendererModel displayedText equals: 'There is no source code to show for aClass'.
-	self assert: rendererModel highlights anyOne class equals: MiSourceTextErrorHighlight
+	self assert: renderer displayedText equals: 'There is no source code to show for aClass'.
+	self assert: renderer highlights anyOne class equals: MiSourceTextErrorHighlight
 ]
 
 { #category : 'tests - highlighting' }
-MiSourceTextHighlighterTest >> testHighlightNoChild [
+MiSourceTextRendererTest >> testHighlightNoChild [
 	| entity |
 	entity := FamixStClass new
 		name: 'aClass' ;
@@ -271,16 +271,16 @@ MiSourceTextHighlighterTest >> testHighlightNoChild [
 	code of aMethod()
 }' ).
 		
-	rendererModel renderTextFor: entity.
+	renderer renderTextFor: entity.
 
-	self assert: rendererModel highlights size equals: 1.
-	self assert: rendererModel highlights anyOne class equals: MiSourceTextIdentifierHighlight.
-	self assert: rendererModel highlights anyOne from equals: 9.
-	self assert: rendererModel highlights anyOne to   equals: 14
+	self assert: renderer highlights size equals: 1.
+	self assert: renderer highlights anyOne class equals: MiSourceTextIdentifierHighlight.
+	self assert: renderer highlights anyOne from equals: 9.
+	self assert: renderer highlights anyOne to   equals: 14
 ]
 
 { #category : 'tests - highlighting' }
-MiSourceTextHighlighterTest >> testHighlightNoKeywordInComment [
+MiSourceTextRendererTest >> testHighlightNoKeywordInComment [
 
 	| entity |
 	entity := FamixJavaClass new
@@ -295,14 +295,14 @@ MiSourceTextHighlighterTest >> testHighlightNoKeywordInComment [
 		commentedEntity: entity;
 		sourceAnchor: (self stubIndexedAnchorText: #whatever positions: 19 @ 58).
 
-	rendererModel renderTextFor: entity.
+	renderer renderTextFor: entity.
 
-	self assert: rendererModel highlights size equals: 2.
-	self assert: (rendererModel highlights noneSatisfy: [ :hghlght | hghlght class = MiSourceTextKeywordHighlight ])
+	self assert: renderer highlights size equals: 2.
+	self assert: (renderer highlights noneSatisfy: [ :hghlght | hghlght class = MiSourceTextKeywordHighlight ])
 ]
 
 { #category : 'tests - highlighting' }
-MiSourceTextHighlighterTest >> testHighlightStComment [
+MiSourceTextRendererTest >> testHighlightStComment [
 
 	| entity highlight |
 	entity := FamixStClass new
@@ -314,11 +314,11 @@ MiSourceTextHighlighterTest >> testHighlightStComment [
 		sourceAnchor: (self stubIndexedAnchorText: 'this is a Pharo comment');
 		commentedEntity: entity.
 
-	rendererModel renderTextFor: entity.
+	renderer renderTextFor: entity.
 
-	self assert: rendererModel highlights size equals: 2.
+	self assert: renderer highlights size equals: 2.
 
-	highlight := rendererModel highlights
+	highlight := renderer highlights
 		detect: [ :hghlght | hghlght class = MiSourceTextCommentHighlight ]
 		ifNone: [ self fail: 'Should have one MiSourceTextCommentHighlight' ].
 
@@ -326,7 +326,7 @@ MiSourceTextHighlighterTest >> testHighlightStComment [
 ]
 
 { #category : 'tests - highlighting' }
-MiSourceTextHighlighterTest >> testHighlightStCommentForClass [
+MiSourceTextRendererTest >> testHighlightStCommentForClass [
 	"class comment appear before the class in Pharo"
 
 	| entity highlight |
@@ -339,11 +339,11 @@ code of aClass {
 		sourceAnchor: (self stubIndexedAnchorText: 'this is a Pharo class comment');
 		commentedEntity: entity.
 
-	rendererModel renderTextFor: entity.
+	renderer renderTextFor: entity.
 
-	self assert: rendererModel highlights size equals: 2.
+	self assert: renderer highlights size equals: 2.
 
-	highlight := rendererModel highlights
+	highlight := renderer highlights
 		detect: [ :hghlght | hghlght class = MiSourceTextCommentHighlight ]
 		ifNone: [ self fail: 'Should have one MiSourceTextCommentHighlight' ].
 
@@ -351,11 +351,11 @@ code of aClass {
 ]
 
 { #category : 'tests' }
-MiSourceTextHighlighterTest >> testShowNoSourceCodeMessage [
+MiSourceTextRendererTest >> testShowNoSourceCodeMessage [
 
-	rendererModel renderTextFor: (FamixStClass named: 'TestClass').
+	renderer renderTextFor: (FamixStClass named: 'TestClass').
 
 	self
-		assert: rendererModel displayedText
+		assert: renderer displayedText
 		equals: 'There is no source code to show for TestClass'.
 ]
