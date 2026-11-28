@@ -1,5 +1,5 @@
 Class {
-	#name : 'MiModelNavigationBrowserTest',
+	#name : 'MiModelNavigationInspectionTabTest',
 	#superclass : 'TestCase',
 	#instVars : [
 		'browser',
@@ -10,7 +10,7 @@ Class {
 }
 
 { #category : 'tests' }
-MiModelNavigationBrowserTest >> clickOnAllClasses [
+MiModelNavigationInspectionTabTest >> clickOnAllClasses [
 
 	| navigationTreeTable |
 	navigationTreeTable := browser presenterAt: #navigation.
@@ -18,7 +18,7 @@ MiModelNavigationBrowserTest >> clickOnAllClasses [
 ]
 
 { #category : 'running' }
-MiModelNavigationBrowserTest >> setUp [
+MiModelNavigationInspectionTabTest >> setUp [
 
 	super setUp.
 
@@ -27,11 +27,11 @@ MiModelNavigationBrowserTest >> setUp [
 		                  newClassNamed: #C2;
 		                  yourself.
 
-	browser := MiMetaModelNavigationBrowser on: inspectedModel
+	browser := MiModelNavigationInspectionTab on: inspectedModel
 ]
 
 { #category : 'running' }
-MiModelNavigationBrowserTest >> tearDown [
+MiModelNavigationInspectionTabTest >> tearDown [
 
 	browser withWindowDo: [ :window | window close ].
 
@@ -39,7 +39,7 @@ MiModelNavigationBrowserTest >> tearDown [
 ]
 
 { #category : 'tests' }
-MiModelNavigationBrowserTest >> testClickingOpensMooseGroup [
+MiModelNavigationInspectionTabTest >> testClickingOpensMooseGroup [
 
 	self clickOnAllClasses.
 	

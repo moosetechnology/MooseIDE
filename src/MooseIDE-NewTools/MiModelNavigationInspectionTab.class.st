@@ -13,15 +13,15 @@ Collaborators:
 Invariants:
 - my items are flat: an entry has no children (#childrenFor: answers an empty collection);
 - the inspected object is a MooseModel.
-Note that, despite my name, I am an inspector tab, not a MooseIDE browser: I do not inherit from MiAbstractBrowser, do not follow buses and have no model.
+- I am an inspector tab, not a MooseIDE browser: I do not inherit from MiAbstractBrowser, do not follow buses and have no model.
 
 Main API:
-- creation: `MiMetaModelNavigationBrowser on: aMooseModel` (done by the inspector);
+- creation: `MiModelNavigationInspectionTab on: aMooseModel` (done by the inspector);
 - #selectedObject answers the group of the selected entry;
 - #whenActivatedDo: (from SpTActivable) is notified when an entry is activated.
 "
 Class {
-	#name : 'MiMetaModelNavigationBrowser',
+	#name : 'MiModelNavigationInspectionTab',
 	#superclass : 'MiNavigationInspectionTab',
 	#category : 'MooseIDE-NewTools-Inspector tabs',
 	#package : 'MooseIDE-NewTools',
@@ -29,13 +29,13 @@ Class {
 }
 
 { #category : 'private - display' }
-MiMetaModelNavigationBrowser >> childrenFor: anEntity [
+MiModelNavigationInspectionTab >> childrenFor: anEntity [
 
 	^ {  }
 ]
 
 { #category : 'initialization' }
-MiMetaModelNavigationBrowser >> initializeNavigationTreeTable [
+MiModelNavigationInspectionTab >> initializeNavigationTreeTable [
 
 	| sizeColumn |
 	super initializeNavigationTreeTable.
@@ -53,7 +53,7 @@ MiMetaModelNavigationBrowser >> initializeNavigationTreeTable [
 ]
 
 { #category : 'private - display' }
-MiMetaModelNavigationBrowser >> printEntry: anAssociation [
+MiModelNavigationInspectionTab >> printEntry: anAssociation [
 
 	^ anAssociation value size > 1
 		  ifTrue: [ anAssociation key asEnglishPlural ]

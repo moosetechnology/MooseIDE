@@ -4,7 +4,7 @@ Extension { #name : 'MooseModel' }
 MooseModel >> miInspectionNavigation: aBuilder [
 
 	<inspectorPresentationOrder: -100 title: 'Navigation'>
-	^ aBuilder instantiate: MiMetaModelNavigationBrowser on: self
+	^ aBuilder instantiate: MiModelNavigationInspectionTab on: self
 ]
 
 { #category : '*MooseIDE-NewTools' }
