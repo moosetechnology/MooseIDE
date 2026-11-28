@@ -10,7 +10,7 @@ The user must:
 Accepted entities: A list of methods/functions (behavioural entities)
 "
 Class {
-	#name : 'MiDeadBrowser',
+	#name : 'MiDeadCodeBrowser',
 	#superclass : 'MiAbstractBrowser',
 	#instVars : [
 		'lstMethod',
@@ -24,63 +24,63 @@ Class {
 }
 
 { #category : 'accessing' }
-MiDeadBrowser class >> defaultPreferredExtent [
+MiDeadCodeBrowser class >> defaultPreferredExtent [
 
 	^ 900 @ 700
 ]
 
 { #category : 'world menu' }
-MiDeadBrowser class >> menuCommandOn: aBuilder [
+MiDeadCodeBrowser class >> menuCommandOn: aBuilder [
 
 	<worldMenu>
 	^ self buildMenuItemIn: aBuilder
 ]
 
 { #category : 'world menu' }
-MiDeadBrowser class >> menuIconName [
+MiDeadCodeBrowser class >> menuIconName [
 
 	^ #mooseDeadCode 
 ]
 
 { #category : 'world menu' }
-MiDeadBrowser class >> menuItem [
+MiDeadCodeBrowser class >> menuItem [
 
 	^#mooseCancel
 ]
 
 { #category : 'world menu' }
-MiDeadBrowser class >> menuPriority [
+MiDeadCodeBrowser class >> menuPriority [
 
 	^ self menuMetaToolsPriority + 1
 ]
 
 { #category : 'world menu' }
-MiDeadBrowser class >> newModel [
+MiDeadCodeBrowser class >> newModel [
 
-	^MiDeadCodeBrowserModel new
+	^MiDeadCodeModel new
 	 "MiDeadCodeBrowserModelWithCallGraph new"
 ]
 
 { #category : 'world menu' }
-MiDeadBrowser class >> open [
+MiDeadCodeBrowser class >> open [
 	<script>
 	^ super open
 ]
 
 { #category : 'world menu' }
-MiDeadBrowser class >> title [
+MiDeadCodeBrowser class >> title [
 	^'Dead code browser'
 ]
 
 { #category : 'testing' }
-MiDeadBrowser >> canFollowEntity: anObject [
+MiDeadCodeBrowser >> canFollowEntity: anObject [
 
 	^anObject isCollection and:
 	[ anObject anySatisfy: [ :entity | entity usesFamixTrait: FamixTWithInvocations ] ]
 ]
 
 { #category : 'layout' }
-MiDeadBrowser >> candidateEntiesColumnLayout [
+MiDeadCodeBrowser >> candidateEntiesColumnLayout [
 
 	^SpBoxLayout newTopToBottom
 		add: lblAllMethods expand: false;
@@ -89,20 +89,20 @@ MiDeadBrowser >> candidateEntiesColumnLayout [
 ]
 
 { #category : 'accessing' }
-MiDeadBrowser >> candidateEntities: aCollection [
+MiDeadCodeBrowser >> candidateEntities: aCollection [
 
 	lstMethod items: aCollection.
 	lblAllMethods label: aCollection size asString , ' entities'
 ]
 
 { #category : 'heuristic column' }
-MiDeadBrowser >> chosenRules [
+MiDeadCodeBrowser >> chosenRules [
 
 	^specModel chosenRules
 ]
 
 { #category : 'layout' }
-MiDeadBrowser >> defaultLayout [
+MiDeadCodeBrowser >> defaultLayout [
 
 	^SpPanedLayout newLeftToRight 
 		add: self candidateEntiesColumnLayout;
@@ -115,14 +115,14 @@ MiDeadBrowser >> defaultLayout [
 ]
 
 { #category : 'actions' }
-MiDeadBrowser >> followEntity: anEntity [
+MiDeadCodeBrowser >> followEntity: anEntity [
 
 	super followEntity: anEntity anyOne mooseModel.
 	specModel followEntity: anEntity
 ]
 
 { #category : 'initialization' }
-MiDeadBrowser >> initializePresenters [
+MiDeadCodeBrowser >> initializePresenters [
 
 	lstMethod := self newList
 		display: #name ;
@@ -131,43 +131,43 @@ MiDeadBrowser >> initializePresenters [
 	lblAllMethods := self newLabel
 		label: '0 entities'.
 
-	ruleColumn := self instantiate: MiDeadBrowserRuleColumn.
-	resultColumn := self instantiate: MiDeadBrowserResultColumn.
+	ruleColumn := self instantiate: MiDeadCodeBrowserRuleColumn.
+	resultColumn := self instantiate: MiDeadCodeBrowserResultColumn.
 ]
 
 { #category : 'accessing' }
-MiDeadBrowser >> miSelectedItem [
+MiDeadCodeBrowser >> miSelectedItem [
 
 	^specModel miSelectedItem 
 ]
 
 { #category : 'actions' }
-MiDeadBrowser >> refactoringDone [
+MiDeadCodeBrowser >> refactoringDone [
 
 	resultColumn refactorDone
 ]
 
 { #category : 'accessing' }
-MiDeadBrowser >> ruleColumn [
+MiDeadCodeBrowser >> ruleColumn [
 
 	^ruleColumn 
 ]
 
 { #category : 'TOREMOVE' }
-MiDeadBrowser >> toolbarHeight [
+MiDeadCodeBrowser >> toolbarHeight [
 
 	^self class toolbarHeight
 ]
 
 { #category : 'actions' }
-MiDeadBrowser >> updateChosenRules [
+MiDeadCodeBrowser >> updateChosenRules [
 
 	ruleColumn chosenRuleItems: specModel chosenRules.
 	resultColumn updateChosenRules
 ]
 
 { #category : 'actions' }
-MiDeadBrowser >> updateDeadEntities [
+MiDeadCodeBrowser >> updateDeadEntities [
 
 	resultColumn update
 ]

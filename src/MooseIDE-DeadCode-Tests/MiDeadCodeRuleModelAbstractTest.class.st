@@ -38,6 +38,6 @@ MiDeadCodeRuleModelAbstractTest >> setUp [
 
 	super setUp.
 
-	model := MiDeadCodeBrowserModel new.
+	model := MiDeadCodeModel new.
 	model browser: Mock new
 ]

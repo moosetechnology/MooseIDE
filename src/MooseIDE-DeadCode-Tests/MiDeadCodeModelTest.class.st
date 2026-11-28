@@ -1,5 +1,5 @@
 Class {
-	#name : 'MiDeadCodeBrowserModelTest',
+	#name : 'MiDeadCodeModelTest',
 	#superclass : 'MiDeadCodeRuleModelAbstractTest',
 	#instVars : [
 		'browser'
@@ -9,22 +9,22 @@ Class {
 }
 
 { #category : 'running' }
-MiDeadCodeBrowserModelTest >> modelDeleteLines: aBoolean [
+MiDeadCodeModelTest >> modelDeleteLines: aBoolean [
 
 	model instVarNamed: #deleteLines put: aBoolean 
 ]
 
 { #category : 'running' }
-MiDeadCodeBrowserModelTest >> setUp [
+MiDeadCodeModelTest >> setUp [
 	super setUp.
 
-	model := MiDeadCodeBrowserModel new.
+	model := MiDeadCodeModel new.
 	model browser: Mock new.
 
 ]
 
 { #category : 'tests' }
-MiDeadCodeBrowserModelTest >> testClearResultListWhenReceivingEntities [
+MiDeadCodeModelTest >> testClearResultListWhenReceivingEntities [
 
 	model deadEntities addAll: { FamixStMethod new . FamixStMethod new }.
 	model followEntity: { FamixStMethod new }.
@@ -33,14 +33,14 @@ MiDeadCodeBrowserModelTest >> testClearResultListWhenReceivingEntities [
 ]
 
 { #category : 'tests' }
-MiDeadCodeBrowserModelTest >> testGatherRulesList [
+MiDeadCodeModelTest >> testGatherRulesList [
 	"Expected number must be updated according to number of non abstract rule classes"
 
 	self assert: model availableRules size equals: 13
 ]
 
 { #category : 'tests' }
-MiDeadCodeBrowserModelTest >> testIsNewDead [
+MiDeadCodeModelTest >> testIsNewDead [
 
 	| entity1 entity2 entity3 |
 	entity1 := self pharoMethod: 'firstLevel' inClass: 'SomeClass'.
@@ -61,7 +61,7 @@ MiDeadCodeBrowserModelTest >> testIsNewDead [
 ]
 
 { #category : 'tests' }
-MiDeadCodeBrowserModelTest >> testOneRoundRecursion [
+MiDeadCodeModelTest >> testOneRoundRecursion [
 
 	| entity1 entity2 entity3 |
 	entity1 := self pharoMethod: 'firstLevel' inClass: 'SomeClass'.
@@ -83,7 +83,7 @@ MiDeadCodeBrowserModelTest >> testOneRoundRecursion [
 ]
 
 { #category : 'tests' }
-MiDeadCodeBrowserModelTest >> testRecursionRoundInvokedByDead [
+MiDeadCodeModelTest >> testRecursionRoundInvokedByDead [
 
 	| entity1 entity2 |
 	entity1 := self pharoMethod: 'invoking' inClass: 'SomeClass'.
@@ -100,7 +100,7 @@ MiDeadCodeBrowserModelTest >> testRecursionRoundInvokedByDead [
 ]
 
 { #category : 'tests' }
-MiDeadCodeBrowserModelTest >> testRecursionRoundInvokedByDeadRecursively [
+MiDeadCodeModelTest >> testRecursionRoundInvokedByDeadRecursively [
 
 	| entity1 entity2 entity3 |
 	entity1 := self pharoMethod: 'firstLevel' inClass: 'SomeClass'.
@@ -121,7 +121,7 @@ MiDeadCodeBrowserModelTest >> testRecursionRoundInvokedByDeadRecursively [
 ]
 
 { #category : 'tests' }
-MiDeadCodeBrowserModelTest >> testRecursionRoundInvokedByNotDead [
+MiDeadCodeModelTest >> testRecursionRoundInvokedByNotDead [
 
 	| entity1 entity2 |
 	entity1 := self pharoMethod: 'invoking' inClass: 'SomeClass'.
@@ -138,7 +138,7 @@ MiDeadCodeBrowserModelTest >> testRecursionRoundInvokedByNotDead [
 ]
 
 { #category : 'tests' }
-MiDeadCodeBrowserModelTest >> testRecursionRoundNotAddingOutsideFollwedEntities [
+MiDeadCodeModelTest >> testRecursionRoundNotAddingOutsideFollwedEntities [
 
 	| entity1 entity2 entity3 |
 	entity1 := self pharoMethod: 'firstLevel' inClass: 'SomeClass'.
@@ -159,7 +159,7 @@ MiDeadCodeBrowserModelTest >> testRecursionRoundNotAddingOutsideFollwedEntities 
 ]
 
 { #category : 'tests' }
-MiDeadCodeBrowserModelTest >> testRecursionRoundProtectedByHeursitic [
+MiDeadCodeModelTest >> testRecursionRoundProtectedByHeursitic [
 
 	| entity1 entity2 |
 	entity1 := self pharoMethod: 'invoking' inClass: 'SomeClass'.
@@ -177,7 +177,7 @@ MiDeadCodeBrowserModelTest >> testRecursionRoundProtectedByHeursitic [
 ]
 
 { #category : 'tests' }
-MiDeadCodeBrowserModelTest >> testRefactorCommentsCode [
+MiDeadCodeModelTest >> testRefactorCommentsCode [
 	"Refactoring works on files and uses sourceAnchor-s
 	 Therefore we have to create all this"
 
@@ -215,7 +215,7 @@ abc
 ]
 
 { #category : 'tests' }
-MiDeadCodeBrowserModelTest >> testRefactorDeleteCode [
+MiDeadCodeModelTest >> testRefactorDeleteCode [
 	"Refactoring works on files and uses sourceAnchor-s
 	 Therefore we have to create all this"
 
@@ -250,7 +250,7 @@ abc
 ]
 
 { #category : 'tests' }
-MiDeadCodeBrowserModelTest >> testRunDeadNotRefuted [
+MiDeadCodeModelTest >> testRunDeadNotRefuted [
 
 	model initializeRules.
 	model chooseRules: { MiDeadTestNamingConventionRule new }.
@@ -263,7 +263,7 @@ MiDeadCodeBrowserModelTest >> testRunDeadNotRefuted [
 ]
 
 { #category : 'tests' }
-MiDeadCodeBrowserModelTest >> testRunNoDead [
+MiDeadCodeModelTest >> testRunNoDead [
 
 	model followEntity: { self pharoInvokedMethod: 'someFunctionality' }.
 
@@ -273,7 +273,7 @@ MiDeadCodeBrowserModelTest >> testRunNoDead [
 ]
 
 { #category : 'tests' }
-MiDeadCodeBrowserModelTest >> testRunOneDead [
+MiDeadCodeModelTest >> testRunOneDead [
 
 	model followEntity: { FamixStMethod new }.
 
@@ -283,7 +283,7 @@ MiDeadCodeBrowserModelTest >> testRunOneDead [
 ]
 
 { #category : 'tests' }
-MiDeadCodeBrowserModelTest >> testRunRefutedDead [
+MiDeadCodeModelTest >> testRunRefutedDead [
 	"entity is not invoked, but it should be considered a test method"
 
 	model chooseRules: { MiDeadTestNamingConventionRule new }.
@@ -296,7 +296,7 @@ MiDeadCodeBrowserModelTest >> testRunRefutedDead [
 ]
 
 { #category : 'tests' }
-MiDeadCodeBrowserModelTest >> testSortRules [
+MiDeadCodeModelTest >> testSortRules [
 
 	model chooseRules: {
 		MiDeadJavaImplementsAbstractRule new .

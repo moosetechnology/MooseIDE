@@ -1,5 +1,5 @@
 Class {
-	#name : 'MiDeadBrowserRuleColumn',
+	#name : 'MiDeadCodeBrowserRuleColumn',
 	#superclass : 'SpPresenter',
 	#instVars : [
 		'lstChosenRules',
@@ -13,7 +13,7 @@ Class {
 }
 
 { #category : 'private' }
-MiDeadBrowserRuleColumn >> childrenInOfferedRuleTree: item [
+MiDeadCodeBrowserRuleColumn >> childrenInOfferedRuleTree: item [
 
 	^item isAssociation
 		ifTrue: [ item value ]
@@ -21,14 +21,14 @@ MiDeadBrowserRuleColumn >> childrenInOfferedRuleTree: item [
 ]
 
 { #category : 'private' }
-MiDeadBrowserRuleColumn >> chosenRuleItems: aCollection [
+MiDeadCodeBrowserRuleColumn >> chosenRuleItems: aCollection [
 
 	lstChosenRules items: (aCollection
 		collect: [:rule | MiDeadRulePresenter withRule: rule])
 ]
 
 { #category : 'as yet unclassified' }
-MiDeadBrowserRuleColumn >> chosenRulesSelected [
+MiDeadCodeBrowserRuleColumn >> chosenRulesSelected [
 
 	^lstChosenRules selectedItems
 		collect: #rule
@@ -36,7 +36,7 @@ MiDeadBrowserRuleColumn >> chosenRulesSelected [
 ]
 
 { #category : 'initialization' }
-MiDeadBrowserRuleColumn >> connectPresenters [
+MiDeadCodeBrowserRuleColumn >> connectPresenters [
 
 	btnChooseRules action: [
 		self specModel chooseRules: self offeredRulesSelected.
@@ -51,7 +51,7 @@ MiDeadBrowserRuleColumn >> connectPresenters [
 ]
 
 { #category : 'layout' }
-MiDeadBrowserRuleColumn >> defaultLayout [
+MiDeadCodeBrowserRuleColumn >> defaultLayout [
 
 	^SpBoxLayout newTopToBottom
 		add: 'Available heuristics' expand: false ;
@@ -67,7 +67,7 @@ MiDeadBrowserRuleColumn >> defaultLayout [
 ]
 
 { #category : 'initialization' }
-MiDeadBrowserRuleColumn >> initializeChosenRuleList [
+MiDeadCodeBrowserRuleColumn >> initializeChosenRuleList [
 
 	lstChosenRules := self newList
 		beMultipleSelection ;
@@ -77,7 +77,7 @@ MiDeadBrowserRuleColumn >> initializeChosenRuleList [
 ]
 
 { #category : 'initialization' }
-MiDeadBrowserRuleColumn >> initializeOfferedRuleTree [
+MiDeadCodeBrowserRuleColumn >> initializeOfferedRuleTree [
 
 	lstOfferedRules := self newTreeListView
 		beMultipleSelection ;
@@ -89,7 +89,7 @@ MiDeadBrowserRuleColumn >> initializeOfferedRuleTree [
 ]
 
 { #category : 'initialization' }
-MiDeadBrowserRuleColumn >> initializePresenters [
+MiDeadCodeBrowserRuleColumn >> initializePresenters [
 
 	self initializeOfferedRuleTree.
 	self initializeChosenRuleList.
@@ -105,14 +105,14 @@ MiDeadBrowserRuleColumn >> initializePresenters [
 ]
 
 { #category : 'private' }
-MiDeadBrowserRuleColumn >> itemsForChosenRuleList [
+MiDeadCodeBrowserRuleColumn >> itemsForChosenRuleList [
 
 	^self specModel chosenRules
 			collect: [:heuristic | MiDeadRulePresenter withRule: heuristic]
 ]
 
 { #category : 'private' }
-MiDeadBrowserRuleColumn >> itemsForOfferedRuleTree [
+MiDeadCodeBrowserRuleColumn >> itemsForOfferedRuleTree [
 	"returns a list of items for the tree of rules.
 	 An item is either an association (group->rules) or a single rule"
 
@@ -125,7 +125,7 @@ MiDeadBrowserRuleColumn >> itemsForOfferedRuleTree [
 ]
 
 { #category : 'private' }
-MiDeadBrowserRuleColumn >> offeredRulesSelected [
+MiDeadCodeBrowserRuleColumn >> offeredRulesSelected [
 
 	^lstOfferedRules selectedItems
 		flatCollectAsSet: [  :item |
@@ -135,20 +135,20 @@ MiDeadBrowserRuleColumn >> offeredRulesSelected [
 ]
 
 { #category : 'actions' }
-MiDeadBrowserRuleColumn >> resetSelection [
+MiDeadCodeBrowserRuleColumn >> resetSelection [
 
 	lstOfferedRules unselectAll.
 	lstChosenRules unselectAll 
 ]
 
 { #category : 'accessing' }
-MiDeadBrowserRuleColumn >> specModel [ 
+MiDeadCodeBrowserRuleColumn >> specModel [ 
 
 	^owner specModel
 ]
 
 { #category : 'TOREMOVE' }
-MiDeadBrowserRuleColumn >> toolbarHeight [
+MiDeadCodeBrowserRuleColumn >> toolbarHeight [
 
 	^self class toolbarHeight
 ]

@@ -34,7 +34,7 @@ MiDeadCodeBrowserTest >> browserChosenRulesTreePresenter [
 { #category : 'running' }
 MiDeadCodeBrowserTest >> browserClass [
 
-	^MiDeadBrowser
+	^MiDeadCodeBrowser
 ]
 
 { #category : 'accessing - attributes' }

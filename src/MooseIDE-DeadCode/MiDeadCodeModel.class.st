@@ -4,7 +4,7 @@ The spec model for the MiDeadCodeBrowser
 Responsible for handling all interactions as well as computing the dead entities
 "
 Class {
-	#name : 'MiDeadCodeBrowserModel',
+	#name : 'MiDeadCodeModel',
 	#superclass : 'MiAbstractModel',
 	#instVars : [
 		'deadEntities',
@@ -20,13 +20,13 @@ Class {
 }
 
 { #category : 'accessing' }
-MiDeadCodeBrowserModel >> addDeadEntity: anEntity [
+MiDeadCodeModel >> addDeadEntity: anEntity [
 
 	deadEntities add: anEntity
 ]
 
 { #category : 'actions' }
-MiDeadCodeBrowserModel >> applyChosenRules: entity [
+MiDeadCodeModel >> applyChosenRules: entity [
 	"search for a heuristic that could deal with the entity"
 
 	chosenRules do: [ :heuristic |
@@ -36,7 +36,7 @@ MiDeadCodeBrowserModel >> applyChosenRules: entity [
 ]
 
 { #category : 'accessing' }
-MiDeadCodeBrowserModel >> availableRules [
+MiDeadCodeModel >> availableRules [
 
 	^availableRules ifNil: [
 		availableRules := MiDeadAbstractRule withAllSubclasses
@@ -46,7 +46,7 @@ MiDeadCodeBrowserModel >> availableRules [
 ]
 
 { #category : 'actions' }
-MiDeadCodeBrowserModel >> chooseRules: heuristicCollection [
+MiDeadCodeModel >> chooseRules: heuristicCollection [
 	"add all of heuristicCollection to the internal list of chosenHeuristics"
 
 	| configuredRules |
@@ -60,19 +60,19 @@ MiDeadCodeBrowserModel >> chooseRules: heuristicCollection [
 ]
 
 { #category : 'accessing' }
-MiDeadCodeBrowserModel >> chosenRules [
+MiDeadCodeModel >> chosenRules [
 
 	^chosenRules 
 ]
 
 { #category : 'accessing - private tests' }
-MiDeadCodeBrowserModel >> clearChosenRules [
+MiDeadCodeModel >> clearChosenRules [
 
 	chosenRules removeAll
 ]
 
 { #category : 'actions' }
-MiDeadCodeBrowserModel >> clearDeads [
+MiDeadCodeModel >> clearDeads [
 
 	deadEntities removeAll.
 
@@ -82,7 +82,7 @@ MiDeadCodeBrowserModel >> clearDeads [
 ]
 
 { #category : 'settings management' }
-MiDeadCodeBrowserModel >> currentConfiguration [
+MiDeadCodeModel >> currentConfiguration [
 
 	^ MiDeadCodeSettingsConfiguration new
 		  deleteLines: deleteLines ;
@@ -90,13 +90,13 @@ MiDeadCodeBrowserModel >> currentConfiguration [
 ]
 
 { #category : 'accessing' }
-MiDeadCodeBrowserModel >> deadEntities [
+MiDeadCodeModel >> deadEntities [
 
 	^deadEntities 
 ]
 
 { #category : 'settings management' }
-MiDeadCodeBrowserModel >> defaultConfiguration [
+MiDeadCodeModel >> defaultConfiguration [
 
 	^ MiDeadCodeSettingsConfiguration new
 		deleteLines: false ;
@@ -104,13 +104,13 @@ MiDeadCodeBrowserModel >> defaultConfiguration [
 ]
 
 { #category : 'accessing' }
-MiDeadCodeBrowserModel >> entities [
+MiDeadCodeModel >> entities [
 
 	^candidateEntities
 ]
 
 { #category : 'actions' }
-MiDeadCodeBrowserModel >> followEntity: aCollection [
+MiDeadCodeModel >> followEntity: aCollection [
 
 	candidateEntities := aCollection.
 	browser candidateEntities: aCollection.
@@ -119,13 +119,13 @@ MiDeadCodeBrowserModel >> followEntity: aCollection [
 ]
 
 { #category : 'testing' }
-MiDeadCodeBrowserModel >> hasSettings [
+MiDeadCodeModel >> hasSettings [
 
 	^ true
 ]
 
 { #category : 'initialization' }
-MiDeadCodeBrowserModel >> initialize [ 
+MiDeadCodeModel >> initialize [ 
 
 	super initialize.
 
@@ -135,7 +135,7 @@ MiDeadCodeBrowserModel >> initialize [
 ]
 
 { #category : 'initialization' }
-MiDeadCodeBrowserModel >> initializeRules [
+MiDeadCodeModel >> initializeRules [
 
 	chosenRules := OrderedCollection new:
 		                    self availableRules size.
@@ -145,13 +145,13 @@ MiDeadCodeBrowserModel >> initializeRules [
 ]
 
 { #category : 'initialization' }
-MiDeadCodeBrowserModel >> initializeSettings [
+MiDeadCodeModel >> initializeSettings [
 
 	deleteLines := false
 ]
 
 { #category : 'actions' }
-MiDeadCodeBrowserModel >> isNewDead: anEntity [
+MiDeadCodeModel >> isNewDead: anEntity [
 	"is a newDead if
 	 - not already dead
 	 - not saved by refutting heuristics
@@ -169,19 +169,19 @@ MiDeadCodeBrowserModel >> isNewDead: anEntity [
 ]
 
 { #category : 'accessing' }
-MiDeadCodeBrowserModel >> miSelectedItem [
+MiDeadCodeModel >> miSelectedItem [
 
 	^selectedDeadEntities ifEmpty: [ deadEntities ] 
 ]
 
 { #category : 'accessing' }
-MiDeadCodeBrowserModel >> miSelectedItems: aCollection [
+MiDeadCodeModel >> miSelectedItems: aCollection [
 
 	selectedDeadEntities := aCollection 
 ]
 
 { #category : 'actions' }
-MiDeadCodeBrowserModel >> oneRoundRecursion [
+MiDeadCodeModel >> oneRoundRecursion [
 
 	| addedDeads |
 	addedDeads := false.
@@ -199,7 +199,7 @@ MiDeadCodeBrowserModel >> oneRoundRecursion [
 ]
 
 { #category : 'actions' }
-MiDeadCodeBrowserModel >> refactorCode [
+MiDeadCodeModel >> refactorCode [
 
 	| editor |
 	editor := MiBulkEditor new.
@@ -212,7 +212,7 @@ MiDeadCodeBrowserModel >> refactorCode [
 ]
 
 { #category : 'actions' }
-MiDeadCodeBrowserModel >> rule: rule handle: entity [
+MiDeadCodeModel >> rule: rule handle: entity [
 	"returns whether a decision was reached or not + register a dead entity
 	 A decision is reached for _refuting_ rules if the entity is not dead
 	   and then there is nothing to do (but we do not need to check other rules)
@@ -230,7 +230,7 @@ MiDeadCodeBrowserModel >> rule: rule handle: entity [
 ]
 
 { #category : 'actions' }
-MiDeadCodeBrowserModel >> rulesSortBlock [
+MiDeadCodeModel >> rulesSortBlock [
 	"sorts refuting heuristics before asserting ones.
 	 inside these two categories, sort on their names"
 
@@ -242,7 +242,7 @@ MiDeadCodeBrowserModel >> rulesSortBlock [
 ]
 
 { #category : 'actions' }
-MiDeadCodeBrowserModel >> runComputation [
+MiDeadCodeModel >> runComputation [
 	"First compute all dead entities according to the chosen rules
 	 Then compute dead entities only used by already dead entities
 	 In the end restrict the result to be within the initial list of candidate (followed) entities"
@@ -265,13 +265,13 @@ MiDeadCodeBrowserModel >> runComputation [
 ]
 
 { #category : 'settings management' }
-MiDeadCodeBrowserModel >> settings [
+MiDeadCodeModel >> settings [
 	"no settings"
 
 ]
 
 { #category : 'actions' }
-MiDeadCodeBrowserModel >> unchooseRules: rules [
+MiDeadCodeModel >> unchooseRules: rules [
 	"remove all #rules from the internal list of chosenRules"
 
 	chosenRules removeAll: rules.
@@ -279,7 +279,7 @@ MiDeadCodeBrowserModel >> unchooseRules: rules [
 ]
 
 { #category : 'settings management' }
-MiDeadCodeBrowserModel >> updateFromConfiguration: aConfiguration [
+MiDeadCodeModel >> updateFromConfiguration: aConfiguration [
 
 	deleteLines := aConfiguration deleteLines
 ]

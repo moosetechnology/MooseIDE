@@ -2,7 +2,7 @@
 A class to implement the right column (results) of the DeadCodeBrowser
 "
 Class {
-	#name : 'MiDeadBrowserResultColumn',
+	#name : 'MiDeadCodeBrowserResultColumn',
 	#superclass : 'SpPresenter',
 	#instVars : [
 		'lstDeadMethods',
@@ -17,7 +17,7 @@ Class {
 }
 
 { #category : 'initialization' }
-MiDeadBrowserResultColumn >> connectPresenters [
+MiDeadCodeBrowserResultColumn >> connectPresenters [
 
 	lstDeadMethods
 		whenModelChangedDo: [ :new :old :evt | lstDeadMethods unselectAll ] ;
@@ -31,7 +31,7 @@ MiDeadBrowserResultColumn >> connectPresenters [
 ]
 
 { #category : 'layout' }
-MiDeadBrowserResultColumn >> defaultLayout [
+MiDeadCodeBrowserResultColumn >> defaultLayout [
 
 	^SpBoxLayout newTopToBottom
 		add: (SpBoxLayout newLeftToRight
@@ -46,7 +46,7 @@ MiDeadBrowserResultColumn >> defaultLayout [
 ]
 
 { #category : 'initialization' }
-MiDeadBrowserResultColumn >> initializePresenters [
+MiDeadCodeBrowserResultColumn >> initializePresenters [
 
 	lstDeadMethods := self newList
 		beMultipleSelection ;
@@ -69,7 +69,7 @@ MiDeadBrowserResultColumn >> initializePresenters [
 ]
 
 { #category : 'actions' }
-MiDeadBrowserResultColumn >> refactorDone [
+MiDeadCodeBrowserResultColumn >> refactorDone [
 
 	lblDeadMethods label: (lblDeadMethods label , ' -- removed from code').
 
@@ -78,19 +78,19 @@ MiDeadBrowserResultColumn >> refactorDone [
 ]
 
 { #category : 'accessing' }
-MiDeadBrowserResultColumn >> specModel [ 
+MiDeadCodeBrowserResultColumn >> specModel [ 
 
 	^owner specModel
 ]
 
 { #category : 'TOREMOVE' }
-MiDeadBrowserResultColumn >> toolbarHeight [
+MiDeadCodeBrowserResultColumn >> toolbarHeight [
 
 	^self class toolbarHeight
 ]
 
 { #category : 'actions' }
-MiDeadBrowserResultColumn >> update [
+MiDeadCodeBrowserResultColumn >> update [
 
 	| deads |
 	deads := self specModel deadEntities.
@@ -102,7 +102,7 @@ MiDeadBrowserResultColumn >> update [
 ]
 
 { #category : 'actions' }
-MiDeadBrowserResultColumn >> updateChosenRules [
+MiDeadCodeBrowserResultColumn >> updateChosenRules [
 
 	btnRun enabled: (self specModel chosenRules isNotEmpty)
 ]
