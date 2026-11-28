@@ -63,6 +63,12 @@ MiPlaygroundBrowser class >> menuLabel [
 ]
 
 { #category : 'instance creation' }
+MiPlaygroundBrowser class >> newModel [
+
+	^ MiPlaygroundModel new
+]
+
+{ #category : 'instance creation' }
 MiPlaygroundBrowser class >> open [
 
 	<script>
@@ -128,9 +134,26 @@ MiPlaygroundBrowser >> defaultLayout [
 		  yourself
 ]
 
+{ #category : 'private' }
+MiPlaygroundBrowser >> entitiesFrom: anObject [
+	"The playground accepts anything: answer anObject as a collection of entities (a String is a single entity)"
+
+	anObject ifNil: [ ^ #(  ) ].
+	^ (anObject isCollection and: [ anObject isString not ])
+		  ifTrue: [ anObject ]
+		  ifFalse: [ { anObject } ]
+]
+
+{ #category : 'actions' }
+MiPlaygroundBrowser >> evaluateFirstPage [
+
+	^ playground firstPage evaluate
+]
+
 { #category : 'actions' }
 MiPlaygroundBrowser >> followEntity: anEntity [
 
+	specModel entities: (self entitiesFrom: anEntity).
 	playground firstPage interactionModel addBinding: (WorkspaceVariable
 			 key: self class receivedEntityBindingName
 			 value: anEntity)
@@ -149,16 +172,16 @@ MiPlaygroundBrowser >> initializePresenters [
 	playground := self instantiate: MiPlayground
 ]
 
-{ #category : 'inspecting' }
+{ #category : 'actions' }
 MiPlaygroundBrowser >> miInspect [
 
-	MiInspectorBrowser inspect: playground firstPage evaluate
+	MiInspectorBrowser inspect: self evaluateFirstPage
 ]
 
 { #category : 'accessing' }
 MiPlaygroundBrowser >> miSelectedItem [
 
-	^ playground firstPage evaluate
+	^ specModel miSelectedItem
 ]
 
 { #category : 'actions' }
