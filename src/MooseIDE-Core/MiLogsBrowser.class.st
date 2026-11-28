@@ -6,17 +6,18 @@ Highlight: none.
 Propagate: the selection of the page shown.
 
 Collaborators:
-- mainPresenter: a notebook with one MiBusLogBrowser per bus;
+- MiLogsModel, my model, which answers the entities and the selection of the page shown;
+- mainPresenter: a notebook with one MiBusLogBrowser per bus (#selectedBusLogBrowser answers the one shown);
 - the buses of the application, followed with #followBuses: (sorted by name).
 
 Invariants:
-- I have no model: each page shows the logger of its bus;
+- my model has no state: each page has its own MiBusLogModel;
 - I do not follow entities myself (#canFollowEntity: answers false), do not tag entities and have no settings.
 
 Main API:
-- class side: #open;
+- class side: #open, #newModel;
 - #followBus:, #followBuses:;
-- #miSelectedItem, #getSelectedPage, #updateToolbars.
+- #miSelectedItem, #selectedBusLogBrowser, #getSelectedPage, #updateToolbars.
 "
 Class {
 	#name : 'MiLogsBrowser',
@@ -47,6 +48,12 @@ MiLogsBrowser class >> menuItem [
 MiLogsBrowser class >> menuPriority [
 
 	^ self menuMetaToolsPriority + 1
+]
+
+{ #category : 'instance creation' }
+MiLogsBrowser class >> newModel [
+
+	^ MiLogsModel new
 ]
 
 { #category : 'instance creation' }
@@ -148,8 +155,14 @@ MiLogsBrowser >> initializeWindow: aMiWindowPresenter [
 { #category : 'accessing' }
 MiLogsBrowser >> miSelectedItem [
 
-	^ mainPresenter selectedPage ifNotNil: [ :page | 
-		  page activePresenter miSelectedItem ]
+	^ specModel miSelectedItem
+]
+
+{ #category : 'accessing' }
+MiLogsBrowser >> selectedBusLogBrowser [
+	"The MiBusLogBrowser of the selected page, if any"
+
+	^ mainPresenter selectedPage ifNotNil: [ :page | page activePresenter ]
 ]
 
 { #category : 'initialization' }

@@ -7,15 +7,16 @@ Propagate: the entities of the selected logs (collections are flattened).
 My local toolbar allows to clear the logs, propagate the selected logs again, or remove them; the context menu also allows to inspect them.
 
 Collaborators:
-- the bus I follow and its logger (#logger), which holds the logs;
+- MiBusLogModel, my model, gives access to the logs of the bus (kept by its logger) and keeps the selected logs;
+- the bus I follow; when I follow it (#followBus:), I give its logger to my model;
 - MiLogsBrowser, which creates one of me per bus with the class-side #forBus:application:.
 
 Invariants:
-- I have no model: the logs are kept by the bus logger;
+- my model gets the logger before I receive the most recent entity of the bus, so the list can be filled;
 - I do not tag entities, have no settings and cannot edit buses.
 
 Main API:
-- class side: #forBus:application:, #openForBus:application:;
+- class side: #forBus:application:, #openForBus:application:, #newModel;
 - #followEntity: refreshes the list; #miSelectedItem;
 - #clearLogs, #removeSelectedLog, #updateList.
 "
@@ -42,7 +43,7 @@ MiBusLogBrowser class >> buildItemInMenu: aMenuGroupPresenter action: aBlok [
 { #category : 'instance creation' }
 MiBusLogBrowser class >> forBus: aBus application: anApplication [
 
-	^ (self newApplication: anApplication)
+	^ (self newApplication: anApplication model: self newModel)
 		  followBus: aBus;
 		  yourself
 ]
@@ -64,6 +65,12 @@ MiBusLogBrowser class >> menuCommandGroupFor: presenter [
 		  register: (MiInspectCommand forSpecContext: presenter);
 		  register: (self propagateCommandFor: presenter);
 		  register: (MiLoggerRemoveLogCommand forSpecContext: presenter)
+]
+
+{ #category : 'instance creation' }
+MiBusLogBrowser class >> newModel [
+
+	^ MiBusLogModel new
 ]
 
 { #category : 'instance creation' }
@@ -124,8 +131,16 @@ MiBusLogBrowser >> canTagEntities [
 { #category : 'actions' }
 MiBusLogBrowser >> clearLogs [
 
-	self logger clean.
+	specModel clearLogs.
 	self updateList
+]
+
+{ #category : 'buses' }
+MiBusLogBrowser >> followBus: aBus [
+	"The model needs the logger before super, which receives the most recent entity of the bus"
+
+	specModel logger: aBus logger.
+	super followBus: aBus
 ]
 
 { #category : 'actions' }
@@ -159,8 +174,10 @@ MiBusLogBrowser >> initializePresenters [
 	list
 		display: [ :log | log entity mooseName ];
 		contextMenu: [ self menuCommandGroup asMenuPresenter ];
-		whenSelectionChangedDo: [ :log | self updateToolbars ]	;
-		selectionMode: (SpMultipleSelectionMode on: list)
+		selectionMode: (SpMultipleSelectionMode on: list);
+		whenSelectionChangedDo: [
+			specModel selectedLogs: list selectedItems.
+			self updateToolbars ]
 ]
 
 { #category : 'commandGroups' }
@@ -174,7 +191,7 @@ MiBusLogBrowser >> localToolbarCommandGroup [
 { #category : 'accessing' }
 MiBusLogBrowser >> logger [
 
-	^ self buses anyOne logger
+	^ specModel logger
 ]
 
 { #category : 'commandGroups' }
@@ -186,23 +203,13 @@ MiBusLogBrowser >> menuCommandGroup [
 { #category : 'accessing' }
 MiBusLogBrowser >> miSelectedItem [
 
-	| flattened |
-	flattened := OrderedCollection new.
-
-	list selectedItems ifNotNil: [ :logs |
-		logs do: [ :aLog |
-			aLog entity isCollection
-				ifTrue: [ flattened addAll: aLog entity ] 
-				ifFalse: [ flattened add: aLog entity ]
-		]
-	].
-
-	^ flattened 
+	^ specModel miSelectedItem
 ]
 
 { #category : 'actions' }
 MiBusLogBrowser >> removeSelectedLog [
-	self logger removeLog: (list selectedItems).
+
+	specModel removeSelectedLogs.
 	self updateList
 ]
 
@@ -210,13 +217,11 @@ MiBusLogBrowser >> removeSelectedLog [
 MiBusLogBrowser >> updateList [
 
 	| logs |
-	
-	logs := self logger logs.
+	logs := specModel logs.
 
 	list items: logs.
-	
-	logs
-		ifEmpty: [ self updateToolbars ]
+
+	logs ifEmpty: [ self updateToolbars ]
 ]
 
 { #category : 'updating' }
