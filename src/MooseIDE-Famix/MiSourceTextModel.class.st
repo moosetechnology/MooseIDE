@@ -1,9 +1,21 @@
 "
-I am a model for the SourceTextBrowser
+I am the model of MiSourceTextBrowser.
 
-I take care of getting the source code for an entity and ""formatting"" it (actually finding where to apply formats: the highlights)
+Purpose: keep the displayed entity and the entity selected in its source text, and delegate the computation of the text and its highlights to my renderer model.
 
-I also keep the displayedEntity and the selectedEntity (in the source code) if any
+Collaborators:
+- browser: MiSourceTextBrowser;
+- renderer: an MiSourceTextRendererModel, which gets the source code of the entity and computes the highlights;
+- the settings: whether to highlight the children of the displayed entity.
+
+Invariants:
+- displaying an entity (#displayedEntity:) also makes it the selected entity;
+- #entities answers the selected entity in a collection (empty when there is none), and #miSelectedItem answers the same.
+
+Main API:
+- #displayedEntity:, #selectedEntity, #selectedEntity:, #event:selectedEntity: (control+click inspects);
+- #entities, #miSelectedItem, #rendererModel;
+- settings: #hasSettings, #shouldHighlightChildren:.
 "
 Class {
 	#name : 'MiSourceTextModel',

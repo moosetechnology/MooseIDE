@@ -1,16 +1,27 @@
 "
-The model behing the Duplication Browser
+I am the model of the duplication browser (MiDuplicationBrowser).
 
-Instance variables:
-- #entities among which to search for code clones
-- #replicas -- list of clones found
+Purpose: keep the entities among which to search for code clones, find the replicas with a duplication detector, organize the replicated fragments in a hierarchy, and keep the selected entities and fragments.
 
 The class model of clones is:
-
 Entity -* Replica *- ReplicatedFragment
+A Replica is a clone in a file; it has a source anchor (file name, start line, end line).
+A ReplicatedFragment has at least 2 replicas.
 
-A Replica is a clone in a file, it has a sourceanchor (fileName, startLine, endLine)
-A ReplicatedFragment must have at least 2 Replica-s
+Collaborators:
+- browser: MiDuplicationBrowser;
+- the duplication detector (#newDetector), configured by the settings: minimum number of lines, of characters and of replicas, sources cleaner, maximum shown replicas.
+
+Invariants:
+- #entities: sorts the entities by name and adapts the configuration to them;
+- #miSelectedItem answers the selected entities or, if none, all the entities.
+
+Main API:
+- #entities, #entities:, #miSelectedItem, #selectEntities:;
+- #highlightEntities: asks the browser to select the duplicated fragments of the given entities;
+- #findReplicas, #allReplicatedFragments, #rootFragments, #childrenFragments:, #fragmentsSelection:;
+- #numberOfEntities, #numberOfFragments, ...;
+- settings: #hasSettings, #currentConfiguration, #updateFromConfiguration:.
 "
 Class {
 	#name : 'MiDuplicationModel',

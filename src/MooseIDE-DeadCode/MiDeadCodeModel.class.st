@@ -1,7 +1,24 @@
 "
-The spec model for the MiDeadCodeBrowser
+I am the model of MiDeadCodeBrowser.
 
-Responsible for handling all interactions as well as computing the dead entities
+Purpose: keep the candidate entities, the available and chosen rules (heuristics), and compute the dead entities among the candidates. I also remove or comment out the dead code in the source files.
+
+Collaborators:
+- browser: MiDeadCodeBrowser, which I ask to update its lists;
+- the rules, subclasses of MiDeadAbstractRule, applied to each candidate entity;
+- MiBulkEditor, which removes or comments the lines of the dead entities (#refactorCode, according to the setting deleteLines);
+- the settings (MiDeadCodeSettingsConfiguration).
+
+Invariants:
+- #runComputation applies the chosen rules, then the recursion (entities only called by dead entities are dead), and keeps only dead entities that are candidates;
+- receiving new entities clears the dead entities;
+- #entities answers the candidate entities; #miSelectedItem answers the selected dead entities or, if none, all the dead entities.
+
+Main API:
+- #followEntity:, #entities, #miSelectedItem, #miSelectedItems:;
+- #availableRules, #chooseRules:, #unchooseRules:, #clearChosenRules;
+- #runComputation, #deadEntities, #refactorCode;
+- settings: #hasSettings, #currentConfiguration, #updateFromConfiguration:.
 "
 Class {
 	#name : 'MiDeadCodeModel',

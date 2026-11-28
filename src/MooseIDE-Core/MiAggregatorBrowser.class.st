@@ -1,11 +1,22 @@
 "
-A small tool to conveniently gather a set of entities
+A small tool to gather a set of entities. Propagate entities to it from any other tool and it accumulates them. You can propagate several sets of entities; when you are done, you can propagate all of them together.
 
-Accepted entities: A collection of entities
+Accepted entities: a Moose object, or a collection of them. They are added to the entities already gathered.
+Highlight: none.
+Propagate: the selected entities or, if none, all the gathered entities.
+The ""Remove"" button removes the selected entities, ""Clear"" removes all of them.
 
-Just propagate entities to it from any other tool and it will accumulate them
-You can propagate several set of entities
-when you are done, you can now propagate all of them together
+Collaborators:
+- MiAggregatorModel, my model, keeps the gathered entities and the selected ones, and calls back #updateEntityList: when they change;
+- lstEntities, the list of the gathered entities, and statusBar, which shows how many there are.
+
+Invariants:
+- a single received entity is wrapped in a collection before being given to the model.
+
+Main API:
+- class side: #open, #newModel;
+- #followEntity:, #canFollowEntity:, #miSelectedItem;
+- #updateEntityList:, #updateStatusBar: called by the model.
 "
 Class {
 	#name : 'MiAggregatorBrowser',

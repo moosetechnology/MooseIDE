@@ -1,27 +1,37 @@
 "
-This browser shows dependencies between ""container entities"" (e.g. methods) and ""used entities"" (e.g. attributes) and it allows to mark entities with tags.
-Use settings to configure it.
-In order to navigate across the visualization.
+This browser shows the dependencies between ""container entities"" (e.g. methods) and ""used entities"" (e.g. attributes), and allows to mark entities with tags. Use the settings to configure it.
 
-Accepted entities: a MooseGroup.
+Accepted entities: a collection of entities (but not a Moose model), the container entities.
+Highlight: the received entities, in the map.
+Propagate: the entities selected in the map or, if none, the container entities.
 
 Controls:
-
 * Mouse over to highlight common inner boxes
 * Mouse click to keep the highlight
-* right click over a box, to use the menu
-* right click over the view to use the general menu
-* command+click to use the last tag.
-
+* Right click over a box, to use the menu
+* Right click over the view to use the general menu
+* Command+click to use the last tag
 * Mouse left to drag
-* Arrrow keys to move the visualization around
-* Scrolls bars to change the view's position
+* Arrow keys to move the visualization around
+* Scroll bars to change the view position
 * M to collapse or expand the window
 * I to zoom in
 * O to zoom out
-* Moouse Wheel to zoom in/out
-* S to search entities by their name (several search can be applied)
+* Mouse wheel to zoom in/out
+* S to search entities by their name (several searches can be applied)
 * R to clear all searches
+
+Collaborators:
+- MiCoUsageMapModel, my model, keeps the container entities, builds the boxes of the map and handles tagging;
+- MiCoUsageMapVisualization (class-side #mapClass) draws the map. It is registered in the application as consumer of FamixTag and FamixTagAssociation, and producer of FamixTagAssociation, so that tag changes made elsewhere update the map.
+
+Invariants:
+- unlike other visualization browsers, the visualization is created on the model (#initializePresenters);
+- received entities are passed to the model with #followEntity:, which then asks me to run the visualization.
+
+Main API:
+- class side: #open, #newModel, #mapClass;
+- #followEntity:, #canFollowEntity:, #refresh, #update.
 "
 Class {
 	#name : 'MiCoUsageMapBrowser',

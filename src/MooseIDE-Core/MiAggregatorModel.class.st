@@ -1,5 +1,20 @@
 "
-The model for the `MiAccumulatorBrowser`
+I am the model of MiAggregatorBrowser.
+
+Purpose: accumulate the entities received by the browser, and keep the ones selected in its list.
+
+Collaborators:
+- browser: MiAggregatorBrowser, which I ask to refresh its list (#updateEntityList:) when new entities arrive.
+
+Invariants:
+- entities are kept in a Set, so an entity received twice appears once; #entities answers them as an Array, because Spec lists cannot use Sets;
+- #miSelectedItem answers the selected entities (synonym of #selectedEntities).
+
+Main API:
+- #newEntities: add entities;
+- #entities, #selectedEntities, #selectedEntities:, #miSelectedItem;
+- #removeSelectedEntities, #clearEntities;
+- #numberOfEntities, #numberOfSelectedEntities.
 "
 Class {
 	#name : 'MiAggregatorModel',

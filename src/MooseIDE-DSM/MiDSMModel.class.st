@@ -1,5 +1,24 @@
 "
-A model for the MiDSMBrowser, contains the entities to display, computes the dependencies and the colors to show the cells of the DSM matrix
+I am the model of MiDSMBrowser.
+
+Purpose: keep the entities displayed in the DSM, compute the dependency matrix between them, the order of the rows and columns, and the colors of the cells (dependency, cycle, diagonal), and keep the entities selected in the matrix.
+
+Collaborators:
+- browser: MiDSMBrowser, which I ask to draw the matrix (#buildDSM);
+- graph: the dependency graph and its strongly connected components (cycles);
+- the settings: whether to show self-dependencies.
+
+Invariants:
+- #followEntity: builds a square matrix (same entities on both axes); #withX:withY: builds a matrix with different entities on each axis;
+- I accept only collections whose entities all use TEntityMetaLevelDependency;
+- #entities answers the entities of the dependencies; #miSelectedItem answers the selected entities.
+
+Main API:
+- #canFollowEntity:, #followEntity:, #withX:withY:;
+- #entities, #miSelectedItem, #selectedEntities:;
+- #orderedNodesX, #orderedNodesY, #colorForTuple:, #displayValueForTuple:;
+- #userActionOn:, #openDetailedDSMOn:;
+- settings: #hasSettings, #currentConfiguration, #updateFromConfiguration:.
 "
 Class {
 	#name : 'MiDSMModel',

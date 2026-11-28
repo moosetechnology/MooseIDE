@@ -1,13 +1,28 @@
 "
-Computes dead methods/functions from an initial list of methods/functions
-There are several heurisitcs to find out what are dead entities
-The user must:
-- first select some heuristics to apply
-- then do a ""first run"" (apply the chosen heurisitcs to the list of entities
-- this gives a firs tlist of dead entities
-- this list can be expanded by running a ""recursion"": any entity only called by a dead entity is also dead
+Computes dead methods/functions from an initial list of methods/functions. There are several heuristics (rules) to find out what the dead entities are.
 
-Accepted entities: A list of methods/functions (behavioural entities)
+The user must:
+- first select some rules to apply;
+- then do a ""first run"" (apply the chosen rules to the list of entities); this gives a first list of dead entities;
+- this list is expanded by a ""recursion"": any entity only called by dead entities is also dead.
+The dead code can then be removed or commented out in the source files.
+
+Accepted entities: a collection of entities, some of which have invocations (behavioral entities: methods, functions).
+Highlight: none.
+Propagate: the selected dead entities or, if none, all the dead entities.
+
+Collaborators:
+- MiDeadCodeModel, my model, keeps the candidate entities, the chosen rules and the dead entities, and runs the computation;
+- lstMethod, the list of candidate entities;
+- ruleColumn (MiDeadCodeBrowserRuleColumn) to choose the rules, and resultColumn (MiDeadCodeBrowserResultColumn) to show the dead entities.
+
+Invariants:
+- the window title shows the Moose model of the received entities.
+
+Main API:
+- class side: #open, #newModel;
+- #followEntity:, #canFollowEntity:, #miSelectedItem;
+- #candidateEntities:, #updateChosenRules, #updateDeadEntities, #refactoringDone: called by the model.
 "
 Class {
 	#name : 'MiDeadCodeBrowser',

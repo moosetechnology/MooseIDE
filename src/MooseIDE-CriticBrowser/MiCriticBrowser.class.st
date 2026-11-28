@@ -1,12 +1,23 @@
 "
-I am a MiBrowser used to create rules to apply on the entities of a model. If the entities return true when they are interrogated by the rules (represented through a boolean query), then a violation is created, linking the violating entity and the violated rule.
-Allows to export and import the created rules.
+I am a MooseIDE browser used to create rules to apply on the entities of a model. If an entity answers true when it is interrogated by a rule (represented by a boolean query), then a violation is created, linking the violating entity and the violated rule. The rules can be exported and imported.
 
-- Accepted entities: a MooseObject
+Accepted entities: a Moose object (one entity or a group), the entities to check.
+Highlight: none.
+Propagate: the violations of the selected rule, or of all the rules when none is selected; if there are none, the entities selected in the list of entities.
 
-- Highlight: None
+Collaborators:
+- MiCriticModel, my model, keeps the entities, the tree of rules (rule components in contexts) and the violations, and runs the rules;
+- entitiesList, the list of received entities; the rules tree and rulesResult, the violations of the selected rule;
+- statusLabel, updated while the rules run.
 
-- Propagate: Violations (by rule or on the whole inputed set of rules)
+Invariants:
+- receiving entities resets the results of the rules.
+
+Main API:
+- class side: #open, #newModel;
+- #followEntity:, #canFollowEntity:, #miSelectedItem;
+- #runAllRules, #runSelectedCondition, #deleteSelectedRule;
+- #exportRules, #importRules (and #exportRulesToStream:, #importRulesFromStream:).
 "
 Class {
 	#name : 'MiCriticBrowser',

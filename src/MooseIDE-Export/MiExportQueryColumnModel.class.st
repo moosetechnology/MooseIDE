@@ -1,3 +1,15 @@
+"
+I am a column of the entities exporter (MiExportBrowser) whose value is computed by a query: a one-argument block or a symbol, evaluated on each entity.
+
+Purpose: allow default columns (Name, Type) and custom columns written by the user.
+
+Collaborators:
+- MiExportModel, which creates the default columns and the custom ones (#addColumnForQuery:withName:, removed with #removeColumnForQueryNamed:).
+
+Invariants: the query understands #value: with an entity as argument.
+
+Main API: #query, #query:, #name:, #printValueFor: (inherited).
+"
 Class {
 	#name : 'MiExportQueryColumnModel',
 	#superclass : 'MiExportAbstractColumnModel',

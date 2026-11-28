@@ -1,6 +1,16 @@
 "
-I am a model for MiInspectorBrowser.
-I store the object to inspect.
+I am the model of MiInspectorBrowser.
+
+Purpose: keep the object inspected by the browser.
+
+Collaborators:
+- browser: MiInspectorBrowser, which sets the entity it receives, and which knows the object inspected in its last page.
+
+Invariants:
+- #entities answers the inspected entity in a collection (empty when there is none);
+- #miSelectedItem asks the browser, as the selection is kept by the inspector itself.
+
+Main API: #entity, #entity:, #entities, #miSelectedItem.
 "
 Class {
 	#name : 'MiInspectorModel',

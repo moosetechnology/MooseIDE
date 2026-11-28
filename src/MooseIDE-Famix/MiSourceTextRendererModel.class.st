@@ -1,9 +1,21 @@
 "
-I am a model for the SourceTextBrowser
+I compute what the source text browser displays for an entity: its source text, and the highlights to apply to it (keywords, identifiers of entities, comments, tags, errors). I am not a browser model.
 
-I take care of getting the source code for an entity and ""formatting"" it (actually finding where to apply formats: the highlights)
+Purpose: get the source code of an entity (through its source anchor) and find where to apply formats (the highlights), then ask a renderer to display the text.
 
-I also keep the displayedEntity and the selectedEntity (in the source code) if any
+Collaborators:
+- renderer: the UI renderer that displays the text, e.g. MiSourceTextSpecRenderer (in the browser) or MiSourceTextRoassalRenderer;
+- MiSourceTextModel, which creates me, and the inspector, which uses me to show source code;
+- the entity and its children, which give the intervals to highlight.
+
+Invariants:
+- #renderTextFor: sets the entity; highlights are computed only when the entity has a source text, otherwise a ""no source code"" text is displayed;
+- the children of the entity are highlighted only if #shouldHighlightChildren is true.
+
+Main API:
+- #renderer:, #renderTextFor:, #displayedText, #highlights;
+- #shouldHighlightChildren, #shouldHighlightChildren:;
+- #addHighlight:interval: and its variants (#addKeywordHighlight:, #addIdentifierHighlight:, ...).
 "
 Class {
 	#name : 'MiSourceTextRendererModel',

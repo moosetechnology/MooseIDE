@@ -1,37 +1,39 @@
 "
-I am superclass for all browsers in Midas.
-I provide a toolBar with:
-	- Radio buttons to choose a reception mode: Follow, Freeze and Highlight.
-	- Buttons to inspect and propagate the current selection.
-	- A help button that shows the class comment for each browser. 
+I am the superclass of all MooseIDE browsers. I connect a browser to the buses of the MooseIDE application: the browser receives entities from the buses it follows and propagates its selected entities to them.
 
-Concrete browsers should use my instance variable #model (MVC model, not Moose model).
-It is created by the default #open method on class side. 
-The model should inherit from MiAbstractModel and override:
+My toolbar offers:
+- radio buttons to choose the receiving mode: Follow, Freeze or Highlight;
+- buttons to inspect and propagate the current selection, and to tag the selected entities;
+- a help button that shows the class comment of the browser (its first paragraph is also the help of the menu item).
+
+Collaborators:
+- the model (MVC sense, not Moose model), a subclass of MiAbstractModel, in slot specModel. The class-side #newModel creates it, and #setModelBeforeInitialization: attaches it and tells it its browser;
+- MiBus: the buses I follow (#followBus:, #unfollowBus:). #receiveEntity: dispatches a received entity according to the receiving mode (MiFollowMode, MiFreezeMode, MiHighlightMode);
+- MiApplication: knows all the opened browsers and buses.
+
+Invariants:
+- by convention, the model of MiXyzBrowser is MiXyzModel; it keeps the displayed entities (#entities) and the selected ones (#miSelectedItem);
+- I am abstract; a concrete browser must at least implement #canFollowEntity: and #followEntity:.
+
+Main API, to override in concrete browsers:
 Instance side:
-	- #canFollowEntity: | which entities the browser can receive
-	- #followEntity | what to do with the received entity in Follow mode
-	- #highlightEntity | what to do with the received entity in Highlight mode
-	- #miSelectedItem | entity (or entities) to propagate
-Class side:	
-	- #title | The browser window title
-	- #menuCommandOn: | To be integrated into Midas Browsers menu
-Spec2 methods: 
-	#initializePresenters, #defaultLayout, ...
+- #canFollowEntity: which entities the browser accepts;
+- #followEntity: what to do with a received entity in Follow mode (super updates the window title);
+- #canHighlight and #highlightEntity: the Highlight mode behavior;
+- #miSelectedItem: the entity (or entities) to propagate, usually asked to the model;
+- #canTagEntities, #canPropagate, #hasSettings: options of the toolbar.
+Class side:
+- #newModel: the model of the browser;
+- #title: the window title;
+- #menuCommandOn: to appear in the Moose browsers menu;
+- #open, #openOnEntities: to open a browser.
+Spec methods: #initializePresenters, #defaultLayout, ...
 
-Please comment your browser as follow: 
-*************************************************
-A few lines describing the browser purpose.
-
-- Follow:
-Entities accepted and associated behavior.
-
-- Highlight:
-Highlight behavior.
-
-- Propagate:
-Propagated entities.
-*************************************************
+Comment concrete browsers as follows: a first paragraph describing the browser purpose (shown as help of the menu item), then:
+- Accepted entities: entities accepted and associated behavior;
+- Highlight: highlight behavior;
+- Propagate: propagated entities;
+then Collaborators, Invariants and Main API.
 "
 Class {
 	#name : 'MiAbstractBrowser',

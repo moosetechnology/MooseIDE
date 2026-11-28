@@ -1,27 +1,37 @@
 "
-Shows UML of the received entities.
+Shows a UML class diagram of the received entities.
 
-- Accepted entities: a TypeGroup or entities using TType.
-- Highlight: Entities if present
-- Propagate: The selected entity if there is one.
+Accepted entities: a TypeGroup, or entities using FamixTType.
+Highlight: the received entities, if present.
+Propagate: the entities selected in the diagram or, if none, all the displayed types.
 
 Controls:
-
 * Mouse over to highlight common inner boxes
 * Mouse click to keep the highlight
-* right click over a box, to use the menu
-* right click over the view to use the general menu
-* command+click to use the last tag.
-
+* Right click over a box, to use the menu
+* Right click over the view to use the general menu
+* Command+click to use the last tag
 * Mouse left to drag
-* Arrrow keys to move the visualization around
-* Scrolls bars to change the view's position
+* Arrow keys to move the visualization around
+* Scroll bars to change the view position
 * M to collapse or expand the window
 * I to zoom in
 * O to zoom out
-* Moouse Wheel to zoom in/out
-* S to search entities by their name (several search can be applied)
+* Mouse wheel to zoom in/out
+* S to search entities by their name (several searches can be applied)
 * R to clear all searches
+
+Collaborators:
+- MiUMLModel, my model, keeps the types, the selected one, and whether to show attributes and methods;
+- MiUMLVisualization (class-side #mapClass) draws the diagram.
+
+Invariants:
+- receiving entities clears the selection;
+- I do not tag entities.
+
+Main API:
+- class side: #open, #newModel, #mapClass;
+- #followEntity:, #canFollowEntity:, #highlightEntity:, #selected:.
 "
 Class {
 	#name : 'MiUMLBrowser',

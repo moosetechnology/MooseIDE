@@ -1,3 +1,25 @@
+"
+Meta description in a metamodel. I show the metamodel of the received entity: the classes of the metamodel, the properties and relations of the selected class, its comment, and a map of all the classes of the metamodel.
+
+Accepted entities: a Moose object; its metamodel is shown and its own metaclass (metadescription) is selected.
+Highlight: none.
+Propagate: the selected class of the metamodel.
+
+Collaborators:
+- MiMetaModel, my model, keeps the selected metamodel class;
+- entities, the tree of the metamodel classes (roots are the classes directly under Moose.Entity);
+- propertiesRelationsTable and propertiesPropertiesTable, the relations and properties of the selected class;
+- commentNoteBook, with the comment of the selected class and the code of its getter and setter;
+- map, the map of all the metamodel classes.
+
+Invariants:
+- selecting a class (#selected:) updates the model, the comment, the properties and the toolbar;
+- the class-side #helpMessage (help of the menu item) answers a fixed text, the first sentence of this comment.
+
+Main API:
+- class side: #open, #newModel;
+- #followEntity:, #canFollowEntity:, #miSelectedItem, #selected:.
+"
 Class {
 	#name : 'MiMetaBrowser',
 	#superclass : 'MiAbstractBrowser',

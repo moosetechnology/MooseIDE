@@ -1,5 +1,22 @@
 "
-A model for the CoUsageMap browser
+I am the model of MiCoUsageMapBrowser.
+
+Purpose: keep the container entities received by the browser and the entity selected in the map, build the boxes of the map (container boxes, with inner boxes for the used entities), compute their sizes and colors, and handle the tags put on the entities.
+
+Collaborators:
+- browser: MiCoUsageMapBrowser, which I ask to run the visualization (#runVisualization) when entities are received;
+- settings (#settings, #openSettings), which define the children queries, sorting and coloring of the boxes;
+- FamixTag: #setTag:onInnerBox:, #removeTagOn: and #quickTaggingOn: tag the entities of the map.
+
+Invariants:
+- #followEntity: replaces the container entities and recomputes all the boxes;
+- #entities answers the container entities; #miSelectedItem answers the selected entity (one entity, not a collection).
+
+Main API:
+- #followEntity:, #entities, #miSelectedItem, #selectedEntity:;
+- #containerBoxes, #innerBoxes, #getBoxFor:;
+- #setTag:onInnerBox:, #removeTagOn:, #quickTaggingOn:, #changeTagsDuring:;
+- #refreshVisualization, #openSettings.
 "
 Class {
 	#name : 'MiCoUsageMapModel',

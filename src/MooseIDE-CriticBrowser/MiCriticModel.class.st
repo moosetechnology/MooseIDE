@@ -1,5 +1,22 @@
 "
-Model used by the MooseIDE Critic Browser.
+I am the model of MiCriticBrowser.
+
+Purpose: keep the entities to check, the rules (rule components organized in a tree of contexts, from a root context), and the violations found by running the rules on the entities.
+
+Collaborators:
+- browser: MiCriticBrowser, whose status label I update while running the rules;
+- rootContext and ruleComponents: the tree of rules (contexts and conditions);
+- the violations, each linking a violating entity to the violated rule.
+
+Invariants:
+- #setEntities: wraps a single entity in a MooseGroup and resets the results;
+- #miSelectedItem answers the violating entities of the selected rule, or of all the rules when none is selected.
+
+Main API:
+- #setEntities:, #entities, #miSelectedItem;
+- #addChildToRootContext:, #addChild:toContext:, #removeChild:fromContext:, #deleteRuleComponent:;
+- #run, #runCondition:, #resetResults;
+- #getAllViolations, #violationsOf:, #selectedRule, #selectedRule:.
 "
 Class {
 	#name : 'MiCriticModel',

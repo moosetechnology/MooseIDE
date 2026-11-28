@@ -1,3 +1,24 @@
+"
+I am the model of MiTagBrowser.
+
+Purpose: keep the entities received by the tag browser, their Moose model, the current tag and category, and the dynamic tags; create, edit and delete tags and categories, and tag or untag entities.
+
+Collaborators:
+- browser: MiTagBrowser, which I ask to refresh its pages when the entities change;
+- the Moose model, which holds the tags (FamixTag) and categories (FamixTagCategory);
+- the dynamic tags, defined by a query.
+
+Invariants:
+- the Moose model is taken from the received entities when not set explicitly;
+- #entities answers an empty collection until entities are received;
+- #miSelectedItem answers the entities tagged with the current tag (empty when there is none).
+
+Main API:
+- #entities, #entities:, #mooseModel, #mooseModel:, #miSelectedItem;
+- #currentTag, #currentTag:, #currentCategory, #currentCategory:, #allTags, #allCategories;
+- #createTag:description:color:category:, #createDynamicTag:description:color:category:query:, #editCurrentTag:description:color:category:, #deleteCurrentTag, #deleteCurrentCategory;
+- #setTagTo:, #untagEntity:, #entitiesTaggedWithCurrentTag.
+"
 Class {
 	#name : 'MiTagModel',
 	#superclass : 'MiAbstractModel',

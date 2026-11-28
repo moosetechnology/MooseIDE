@@ -1,12 +1,27 @@
 "
 I am the Moose browser that replaces the Pharo playground.
 
-Accepted entities: Anything.
+Accepted entities: anything.
+Highlight: none.
+Propagate: the result of evaluating the code of the playground (the selected text, or the current line).
 
 Bindings:
-- #receivedEntity: The latest received entity.
-- A binding for each model in MooseModel root (with 1st letter lowercase).
-See Bindings button.
+- #receivedEntity: the latest received entity;
+- a binding for each model in the Moose root (with its first letter in lowercase).
+See the Bindings button.
+
+Collaborators:
+- MiPlaygroundModel, my model, keeps the received entities and answers the selected item;
+- playground, an MiPlayground (subclass of StPlaygroundPresenter), whose first page holds the code and its bindings.
+
+Invariants:
+- I am registered as the #workspace tool of the image (class-side #register, done in #initialize), so I replace the Pharo playground;
+- I have no browser toolbar (class-side #shouldBuildToolbar answers false), do not tag entities and have no settings.
+
+Main API:
+- class side: #open, #newModel, #register;
+- #followEntity:, #canFollowEntity:, #miSelectedItem;
+- #evaluateFirstPage, #miInspect.
 "
 Class {
 	#name : 'MiPlaygroundBrowser',

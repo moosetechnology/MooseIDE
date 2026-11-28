@@ -1,8 +1,23 @@
 "
-I am a MooseIDE browser that allows to create custom queries that applies to a MooseModel. I have a `Mi
-queryBuilderPresenter` instance variable that contains a list with all the queries that you want to apply to the Moose model.
+I am a MooseIDE browser that allows to create custom queries that apply to a Moose model. Queries are organized in a tree: each query works on the result of its parent; the root query works on the received entities.
 
-Accepted entities: a MooseGroup with some named entities.
+Accepted entities: a Moose object containing queryable entities; the others are rejected (with a message).
+Highlight: none.
+Propagate: the entities selected in the result of the selected query or, if none, the whole result.
+
+Collaborators:
+- MiQueriesModel, my model, keeps the received entities, the root query and the selected query;
+- queriesListPresenter (MiQueriesListPresenter), the tree of queries, created on my model;
+- queryResultTreePresenter, the result of the selected query; queryCodePresenter, the code of the selected query; queryNotebookPresenter, which holds them.
+
+Invariants:
+- receiving entities resets the root query on them and selects it;
+- I do not tag entities yet.
+
+Main API:
+- class side: #open, #newModel;
+- #followEntity:, #canFollowEntity:, #miSelectedItem;
+- #selectQuery:, #selectedQuery, #rootQuery, #clearQueries, #updateSelectedQuery.
 "
 Class {
 	#name : 'MiQueriesBrowser',

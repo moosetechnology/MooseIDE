@@ -1,3 +1,24 @@
+"
+I am the abstract model of MiLayerVisualizationBrowser. Each of my subclasses describes the layers of one kind of system.
+
+Purpose: from the Moose model, compute the layers of the visualization (client layers, server layers, a shared layer and a ""purgatory"" layer for what fits nowhere), the elements in them (packages, types), and the dependencies between them.
+
+Collaborators:
+- browser: MiLayerVisualizationBrowser, which I ask to run the visualization;
+- the class-side #queriesHolder of each subclass: a queries holder (MiAbstractQueriesHolder) that tells whether the subclass applies to a Moose model (#canBeAppliedOnModel:) and provides the queries used to build the layers;
+- the incoming and outgoing caches of dependencies between classes.
+
+Invariants:
+- subclasses must implement the class-side #queriesHolder; #findModelApplicableTo: answers the first subclass that applies, or nil;
+- #entities answers nil: the visualization shows layers built from the Moose model, not received entities;
+- #miSelectedItem is not implemented yet (it is still the subclassResponsibility of MiAbstractModel).
+
+Main API:
+- class side: #findModelApplicableTo:, #queriesHolder;
+- #followEntity:, #mooseModel, #mooseModel:;
+- #clientLayers, #serverLayers, #sharedLayer, #purgatoryLayer;
+- #createLinksIn:, #classDependenciesFor:, #classDependantsFor:.
+"
 Class {
 	#name : 'MiLayerVisualizationModel',
 	#superclass : 'MiAbstractModel',

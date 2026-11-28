@@ -1,22 +1,35 @@
 "
-I am a browser that displays a heat map.
-Accepted entities: any MooseEntity.
+I am a browser that displays a heat map: the children of the received entities, colored from a start color to an end color according to a value computed for each of them (by a color block, set in the settings).
+
+Accepted entities: any collection of Moose entities.
+Highlight: the received entities, in the map.
+Propagate: the entities selected in the map or, if none, all the displayed entities.
 
 Controls:
-
 * Mouse over to highlight common inner boxes
 * Mouse click to keep the highlight
-* right click over a box, to use the menu
-* right click over the view to use the general menu
+* Right click over a box, to use the menu
+* Right click over the view to use the general menu
 * Mouse left to drag
 * Arrow keys to move the visualization around
-* Scroll bars to change the view's position
+* Scroll bars to change the view position
 * M to collapse or expand the window
 * I to zoom in
 * O to zoom out
-* Mouse Wheel to zoom in/out
+* Mouse wheel to zoom in/out
 * S to search entities by their name (several searches can be applied)
 * R to clear all searches
+
+Collaborators:
+- MiHeatMapModel, my model, keeps the entities, the children query, the colors and the color block;
+- MiHeatMapVisualization (class-side #mapClass) draws the map.
+
+Invariants:
+- unlike the distribution map, there is no confirmation before receiving many entities, or entities of different kinds: coloring is linear, and the color block is evaluated on each entity independently.
+
+Main API:
+- class side: #open, #newModel, #mapClass;
+- #followEntity:, #canFollowEntity:, #runVisualization.
 "
 Class {
 	#name : 'MiHeatMapBrowser',

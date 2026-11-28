@@ -1,3 +1,22 @@
+"
+I am the model of MiButterflyMapBrowser.
+
+Purpose: keep the central entity of the butterfly map, and compute the entities around it with queries: clients on the left (#leftEntitiesFor:), providers on the right (#rightEntitiesFor:), and children (#childrenFor:).
+
+Collaborators:
+- browser: MiButterflyMapBrowser;
+- the settings, which define the clients, providers and children queries.
+
+Invariants:
+- #entities answers the central entity in a collection (empty when there is none); it does not include the entities shown around it;
+- #miSelectedItem answers the same as #entities.
+
+Main API:
+- #currentEntity, #currentEntity:;
+- #leftEntitiesFor:, #rightEntitiesFor:, #childrenFor:;
+- #entities, #miSelectedItem;
+- settings: #hasSettings, #currentConfiguration, #updateFromConfiguration:.
+"
 Class {
 	#name : 'MiButterflyMapModel',
 	#superclass : 'MiAbstractModel',

@@ -1,10 +1,23 @@
 "
-A tool to manage tags
+A tool to manage tags. Allows to create new tags, give them a name, put them in categories, give them a color, and of course add or remove entities carrying a tag. Tags can be static (entities are tagged explicitly) or dynamic (entities are tagged by a query).
 
-Allows to create new tag, give them name, put them in a hierarchy of tags, give them a color, and of course add or remove entities carrying a tag.
+Accepted entities: a Moose object (one entity or a group); they can then be tagged.
+Highlight: none.
+Propagate: the entities tagged with the current tag.
 
-Accepted entities: a MooseObject.
+Collaborators:
+- MiTagModel, my model, keeps the received entities, the Moose model, the current tag and category, and creates, edits and deletes tags;
+- tagManagementPage (MiTagManagementPage), the list of tags and categories;
+- the description page: MiTagExtentPage for a static tag, MiTagIntentPage for a dynamic tag.
 
+Invariants:
+- tagging is done in the browser itself, not through the toolbar (#canTagEntities answers false);
+- if the received entities have no Moose model, a message is shown.
+
+Main API:
+- class side: #open, #newModel, #mostRecentModel;
+- #followEntity:, #canFollowEntity:, #miSelectedItem;
+- #createTag, #editCurrentTag, #setTagTo:, #refreshTagList, #refreshDescriptionPage.
 "
 Class {
 	#name : 'MiTagBrowser',

@@ -1,7 +1,22 @@
 "
-I am a bus log browser. I display logs of all buses, each one in a notebook.
+I am a bus log browser. I display the logs of all the buses, each one in a page of a notebook.
 
-Accepted entities: Does not apply.
+Accepted entities: does not apply. The pages, which are MiBusLogBrowser instances, receive the entities of their bus.
+Highlight: none.
+Propagate: the selection of the page shown.
+
+Collaborators:
+- mainPresenter: a notebook with one MiBusLogBrowser per bus;
+- the buses of the application, followed with #followBuses: (sorted by name).
+
+Invariants:
+- I have no model: each page shows the logger of its bus;
+- I do not follow entities myself (#canFollowEntity: answers false), do not tag entities and have no settings.
+
+Main API:
+- class side: #open;
+- #followBus:, #followBuses:;
+- #miSelectedItem, #getSelectedPage, #updateToolbars.
 "
 Class {
 	#name : 'MiLogsBrowser',

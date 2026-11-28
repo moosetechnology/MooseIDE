@@ -1,8 +1,23 @@
 "
-Generates a statistical report on key features of a `MooseModel`
-The report is generated in markdown and can be edited manually before being exported
+Generates a statistical report on key features of a MooseModel: packages, classes and methods, with lists of special cases (large classes, long methods, data classes, ...). The report is generated in Microdown and can be edited manually before being exported.
 
-Accepted entities: Any `MooseEntity` in a `MooseModel`
+Accepted entities: any Moose entity in a Moose model (or the Moose model itself).
+Highlight: none.
+Propagate: nothing (#canPropagate answers false).
+Two tabs show the report: its preview and its Microdown text. The toolbar allows to refresh the report, save the raw report, and export it to HTML or PDF.
+
+Collaborators:
+- MiModelReportModel, my model, generates the report;
+- tabPreview and tabMicrodown, the two views of the report.
+
+Invariants:
+- I do not tag entities;
+- the thresholds of the report are settings of the model.
+
+Main API:
+- class side: #open, #newModel;
+- #followEntity:, #canFollowEntity:;
+- #generatedReport:, #rawReport, #saveRawReport, #exportReportToHTML, #exportReportToPDF.
 "
 Class {
 	#name : 'MiModelReportBrowser',

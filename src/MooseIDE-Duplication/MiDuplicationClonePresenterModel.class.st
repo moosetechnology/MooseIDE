@@ -1,3 +1,21 @@
+"
+I am the model of MiDuplicationBrowserClonePresenter, the part of the duplication browser that shows the replicas (clones) of the selected duplicated fragments. I am not a browser model.
+
+Purpose: from the selected replicas, build the hierarchy of the entities containing them (parents and children), compress it so that only interesting levels are visible, and tell the presenter which replica to show for a selected entity.
+
+Collaborators:
+- browser: the MiDuplicationBrowserClonePresenter that creates me (in its #initialize), which I ask to show the roots, format the text of a replica, or clear its content;
+- the replicas (each with a source anchor) and their entities.
+
+Invariants:
+- #showReplicas: rebuilds the whole hierarchy;
+- the leaves of the hierarchy are the entities of the replicas.
+
+Main API:
+- #browser:, #showReplicas:, #roots;
+- #visibleChildrenOf:, #visibleParentOf:, #isLeaf:, #displayStringOf:;
+- #showContentForEntity:, #replicaFor:.
+"
 Class {
 	#name : 'MiDuplicationClonePresenterModel',
 	#superclass : 'Object',

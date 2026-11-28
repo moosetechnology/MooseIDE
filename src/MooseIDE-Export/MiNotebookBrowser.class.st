@@ -1,23 +1,34 @@
 "
-I am a moose notebook browser.
-Accepted entities: any moose entity that knows its moose model.
+I am a Moose notebook browser.
 
-There are two kind of cells:
- - Microdown cells.
- - Code cells.
+Accepted entities: any Moose entity that knows its Moose model.
+Highlight: none.
+Propagate: the Moose model.
 
-You can switch a microdown cell to a code cell by clicking to its label (left). Same for the other way.
+There are two kinds of cells:
+- Microdown cells;
+- Code cells.
+You can switch a Microdown cell to a code cell by clicking on its label (left), and the other way around.
+In Microdown cells, you can write raw Microdown.
+In code cells, you can script and write on a stream.
+Code cells share an execution context: you can define variables in a code cell and use them in the following code cells.
+Some globals are available in all code cells:
+- mooseModel: the Moose model you can query and access;
+- stream: the stream you can write on;
+- printer: a printer with utility methods to print on the stream, see the notebook printers, e.g. MiMooseNotebookPrinter.
+When the notebook is executed, all cells print their content on the stream, so the order of the cells is important.
 
-In microdown cells, you can write raw microdown.
+Collaborators:
+- MiNotebookModel, my model, keeps the Moose model;
+- notebook, an INNotebookPresenter, the notebook itself, in which I bind mooseModel.
 
-In code cells you can script and write on a stream.
-Code cells share an excution context, you can define variables in a code block and use it in following code cells.
-Some globals are avalaible in all code cells:
- - mooseModel. The moose model you can query and acess.
- - stream. The stream you can write on.
- - printer. A printer with utility methods to print on the stream, see MiAbstractReportPrinter class.
+Invariants:
+- until an entity is received, the mooseModel binding holds a placeholder value (42);
+- each reception rebinds mooseModel to the Moose model of the received entity.
 
-When the notebook is executed, all cells are responsible to print there content in the stream. The order of cells is therfore important.
+Main API:
+- class side: #open, #newModel;
+- #followEntity:, #canFollowEntity:, #miSelectedItem.
 "
 Class {
 	#name : 'MiNotebookBrowser',

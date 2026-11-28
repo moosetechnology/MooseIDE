@@ -1,12 +1,23 @@
 "
-Shows the source text of an entity if it has one.
-Provides some highlighting for the code (work in progress).
+Shows the source text of an entity, if it has one, with some highlighting of the code (keywords, entities, comments, tags).
 
-- Accepted entities: a MooseEntity that uses FamixTSourceEntity.
-- Highlight: Nothing to do.
-- Propagate: <TODO>
+Accepted entities: a Moose entity that uses FamixTSourceEntity.
+Highlight: none.
+Propagate: the entity selected in the source text (by clicking on it), or the displayed entity.
+Control+click on an entity in the source text inspects it. The toolbar allows to open the source in an external editor.
 
-<TODO> Improvement: tabs for several entities (receiving a MooseGroup)
+Collaborators:
+- MiSourceTextModel, my model, keeps the displayed and selected entities, and its renderer model computes the text and its highlights;
+- textRenderer, an MiSourceTextSpecRenderer, which displays the text;
+- toolBarExternalEditor, an MiSourceTextToolBar, to choose and open an external editor.
+
+Invariants:
+- one entity at a time: a new reception replaces the displayed entity.
+
+Main API:
+- class side: #open, #newModel;
+- #followEntity:, #canFollowEntity:, #miSelectedItem;
+- #editExternally:, #externalEditor.
 "
 Class {
 	#name : 'MiSourceTextBrowser',

@@ -1,24 +1,37 @@
 "
-I am a browser that displays a distribution map.
-Accepted entities: any MooseEntity.
+I am a browser that displays a distribution map: how a property (shown by colors, using tags) is distributed over the children of the received entities.
+
+Accepted entities: a collection of Moose entities, preferably all of the same kind. An empty collection is accepted (entities can be propagated later). A confirmation is asked before receiving entities of different kinds, or too many entities, as the algorithm is in O(n^2).
+Highlight: the received entities, in the map.
+Propagate: the entities selected in the map or, if none, all the displayed entities.
 
 Controls:
-
 * Mouse over to highlight common inner boxes
 * Mouse click to keep the highlight
-* right click over a box, to use the menu
-* right click over the view to use the general menu
-* command+click to use the last tag.
-
+* Right click over a box, to use the menu
+* Right click over the view to use the general menu
+* Command+click to use the last tag
 * Mouse left to drag
-* Arrrow keys to move the visualization around
-* Scrolls bars to change the view's position
+* Arrow keys to move the visualization around
+* Scroll bars to change the view position
 * M to collapse or expand the window
 * I to zoom in
 * O to zoom out
-* Moouse Wheel to zoom in/out
-* S to search entities by their name (several search can be applied)
+* Mouse wheel to zoom in/out
+* S to search entities by their name (several searches can be applied)
 * R to clear all searches
+
+Collaborators:
+- MiDistributionMapModel, my model, keeps the entities, the children query and the tags used to color the children;
+- MiDistributionMapVisualization (class-side #mapClass) draws the map.
+
+Invariants:
+- receiving entities reinitializes the settings of the model and redraws the map.
+
+Main API:
+- class side: #open, #newModel, #mapClass;
+- #followEntity:, #canFollowEntity:, #runVisualization;
+- #addDynamicTags:, #availableQueries.
 "
 Class {
 	#name : 'MiDistributionMapBrowser',

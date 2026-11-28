@@ -1,12 +1,21 @@
 "
-Root folder explorer.
-Allows to explore the root folder of a model (left panel) and shows the entities contained in each file (right panel).
+Root folder explorer. Allows to explore the root folder of a model (left panel) and shows the entities contained in each file (right panel).
 
-- Accepted entities: a MooseModel that has a root folder
-- Highlight: <TODO>
-  Entities if present and visible.
-  Could highlight the file owning a received entity.
-- Propagate: <TODO>
+Accepted entities: a Moose model that has a root folder, existing on disk.
+Highlight: none (it could highlight the file owning a received entity).
+Propagate: the Moose model. Selecting an entity in the right panel propagates it immediately (the browser freezes meanwhile, to not receive it back).
+
+Collaborators:
+- MiFilesModel, my model, keeps the Moose model and the selected file;
+- tree, the tree of files and folders, and treeEntity, the tree of the entities of the selected file.
+
+Invariants:
+- I do not tag entities.
+
+Main API:
+- class side: #open, #newModel;
+- #followEntity:, #canFollowEntity:, #miSelectedItem;
+- #selectFileReference:, #refresh.
 "
 Class {
 	#name : 'MiFilesBrowser',

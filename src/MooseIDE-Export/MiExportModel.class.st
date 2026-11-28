@@ -1,25 +1,33 @@
 "
-## Scripting usages
+I am the model of the entities exporter (MiExportBrowser).
 
-```st
+Purpose: keep the entities to export, a comment for each of them, and the columns of the export; write them as a CSV file.
+
+Collaborators:
+- browser: MiExportBrowser;
+- the columns: MiExportPropertyColumnModel and MiExportQueryColumnModel; by default, two query columns, Name and Type;
+- NeoCSVWriter, used by #writeCSVOn:.
+
+Invariants:
+- #entities answers the entities list;
+- #miSelectedItem is not implemented yet (it is still the subclassResponsibility of MiAbstractModel); the browser propagates the entities of its table.
+
+Main API:
+- #entitiesList, #entitiesList:, #entities, #clearEntities;
+- #columns, #addColumnForProperty:, #removeColumnForProperty:, #addColumnForQuery:withName:, #removeColumnForQueryNamed:, #clearColumns;
+- #comment:with:, #commentOf:;
+- #writeCSVOn:.
+
+Scripting usage:
 mooseModel := MooseModel root at: 1.
-
 exportBrowser := MiExportBrowser new.
 exportBrowserModel := MiExportModel new.
-
 exportBrowser model: exportBrowserModel.
-
 exportBrowser open.
 exportBrowser followEntity: mooseModel.
-
-exportBrowserModel addColumnForQuery: 
-	[ :entity | 'hello world' ]
-	withName: #HelloWorld.
-
+exportBrowserModel addColumnForQuery: [ :entity | 'hello world' ] withName: #HelloWorld.
 exportBrowser updateTable.
-
 exportBrowserModel removeColumnForQueryNamed: #HelloWorld.
-```
 "
 Class {
 	#name : 'MiExportModel',

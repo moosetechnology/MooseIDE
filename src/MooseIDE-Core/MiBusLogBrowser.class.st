@@ -1,7 +1,23 @@
 "
-I am a browser displaying logs for a specific bus. I am used by the overview browser as a browser and by the logs browser as a presenter in a notebook.
+I display the log of one bus: the entities propagated on it. I am used by the logs browser (MiLogsBrowser), as a page of its notebook, and can also be opened on my own.
 
-Accepted entities: Does not apply.
+Accepted entities: does not apply. When the bus receives an entity, I refresh my list.
+Highlight: none.
+Propagate: the entities of the selected logs (collections are flattened).
+My local toolbar allows to clear the logs, propagate the selected logs again, or remove them; the context menu also allows to inspect them.
+
+Collaborators:
+- the bus I follow and its logger (#logger), which holds the logs;
+- MiLogsBrowser, which creates one of me per bus with the class-side #forBus:application:.
+
+Invariants:
+- I have no model: the logs are kept by the bus logger;
+- I do not tag entities, have no settings and cannot edit buses.
+
+Main API:
+- class side: #forBus:application:, #openForBus:application:;
+- #followEntity: refreshes the list; #miSelectedItem;
+- #clearLogs, #removeSelectedLog, #updateList.
 "
 Class {
 	#name : 'MiBusLogBrowser',

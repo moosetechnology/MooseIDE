@@ -1,6 +1,22 @@
 "
-An abstract model class for all MooseIDE browsers
-IT knows its browser and have some default behavior implemented (e.g. to manage settings)
+I am the abstract superclass of the models (in the MVC sense, not Moose models) of MooseIDE browsers.
+
+Purpose: a model keeps the state of its browser: the entities it displays, the entities selected in it, and the settings of the browser. I also provide the tagging of the selected entities and access to the current Moose model.
+
+Collaborators:
+- browser: the MiAbstractBrowser I belong to. It sets itself with #browser:, which also initializes my settings;
+- MiAbstractSettingsConfiguration subclasses describe the settings of a model (#defaultConfiguration, #currentConfiguration), edited in a settings window (#openSettings);
+- FamixTag: #tagSelectedEntities and #tagEntity:with: put the selected tag (#selectedTag) on entities.
+
+Invariants:
+- subclasses must implement #entities (the displayed entities) and #miSelectedItem (the selected entities, propagated by the browser);
+- a model with settings answers true to #hasSettings and implements #initializeSettings, #defaultConfiguration, #currentConfiguration, #updateFromConfiguration: and #settingsPresenterExtent.
+
+Main API:
+- #browser:, #entities, #miSelectedItem;
+- #hasSettings, #openSettings;
+- #selectedTag, #selectedTag:, #tagSelectedEntities, #tagList;
+- #currentMooseModel, #currentApplication.
 "
 Class {
 	#name : 'MiAbstractModel',

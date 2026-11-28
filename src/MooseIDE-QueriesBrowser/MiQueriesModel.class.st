@@ -1,3 +1,21 @@
+"
+I am the model of MiQueriesBrowser.
+
+Purpose: keep the root query (working on the received entities), the selected query, and the entities selected in its result.
+
+Collaborators:
+- browser: MiQueriesBrowser;
+- the queries (FQ queries): a tree whose root takes the received entities as input (#resetRootQueryForEntities:).
+
+Invariants:
+- the root query is named after the Moose model of the received entities (""No entities"" if there are none);
+- #miSelectedItem answers the selected entities (#selectEntities:) or, if none, the result of the selected query.
+
+Main API:
+- #resetRootQueryForEntities:, #rootQuery, #selectedQuery, #selectedQuery:, #selectedQueryResult;
+- #removeQuery:, #removeChild:fromParent:, #clearQueries, #queriesOfType:;
+- #entities, #entities:, #selectEntities:, #resetEntities, #miSelectedItem.
+"
 Class {
 	#name : 'MiQueriesModel',
 	#superclass : 'MiAbstractModel',

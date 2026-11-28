@@ -1,28 +1,21 @@
 "
-Please comment me using the following template inspired by Class Responsibility Collaborator (CRC) design:
+I am the model of MiModelsBrowser.
 
-For the Class part:  State a one line summary. For example, ""I represent a paragraph of text"".
+Purpose: keep the list of Moose models shown in the browser (the models of the Moose root, #availableMooseModels), the selected model, and the settings of model import.
 
-For the Responsibility part: Three sentences about my main responsibilities - what I do, what I know.
+Collaborators:
+- browser: MiModelsBrowser, whose toolbar is updated when the selection changes;
+- MooseModel root, the installed models;
+- the settings: filter stubs, create a cache, and automatic import of dropped files (defaults on my class side).
 
-For the Collaborators Part: State my main collaborators and one line about how I interact with them. 
+Invariants:
+- #entities answers the list of models;
+- #miSelectedItem is not implemented yet (it is still the subclassResponsibility of MiAbstractModel); the browser propagates #selected.
 
-Public API and Key Messages
-
-- message one   
-- message two 
-- (for bonus points) how to create instances.
-
-   One simple example is simply gorgeous.
- 
-Internal Representation and Key Implementation Points.
-
-    Instance Variables
-	model:		<Object>
-	selected:		<Object>
-
-
-    Implementation Points
+Main API:
+- #entities, #entities:, #updateMooseModelsList, #availableMooseModels;
+- #selected, #selected:, #selectedModel, #currentMooseModel;
+- settings: #hasSettings, #modelImportIsAutomatic, #shouldCreateCache.
 "
 Class {
 	#name : 'MiModelsModel',

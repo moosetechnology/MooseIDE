@@ -1,12 +1,23 @@
 "
-Prepares the export of entities as CSV file.
-Allows the addition of a comment for each entity.
+Prepares the export of entities as a CSV file. Allows to choose the columns to export, to add custom columns, and to add a comment for each entity.
 
-- Accepted entities: a MooseObject
+Accepted entities: anything; it is converted to a MooseGroup.
+Highlight: none.
+Propagate: all the entities of the table.
+The toolbar allows to choose the property columns, create a custom column (a query), show the comments column, clear the entities and export them to a CSV file.
 
-- Highlight: TODO
+Collaborators:
+- MiExportModel, my model, keeps the entities, their comments and the columns, and writes the CSV file;
+- entitiesTable, the table of entities, one column per column of the model;
+- MiExportBrowserNewColumnPresenter, to create a custom column.
 
-- Propagate: All entities
+Invariants:
+- receiving entities clears the columns, then adds a column for each property common to all the entities.
+
+Main API:
+- class side: #open, #newModel;
+- #followEntity:, #canFollowEntity:, #miSelectedItem;
+- #updateTable, #exportEntitiesToCSV, #toggleCommentsColumn, #clearEntities.
 "
 Class {
 	#name : 'MiExportBrowser',

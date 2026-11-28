@@ -1,12 +1,22 @@
 "
-** Moose IDE entrypoint **
-Shows installed models and allows model installation.
+** MooseIDE entry point ** Shows the installed models and allows to install (import) new models. A model file can also be dropped on the browser to import it.
 
-- Accepted entities: Does not apply.
-- Highlight: <TODO> Could highlight the model containing the received entity.
-- Propagate: The selected model.
+Accepted entities: does not apply.
+Highlight: none (it could highlight the model containing the received entity).
+Propagate: the selected model.
 
-<TODO> Add features available in MoosePanel.
+Collaborators:
+- MiModelsModel, my model, keeps the list of models and the selected one, and the import settings;
+- modelsTable, the list of the Moose models, filterable;
+- the import dialog (#importFromFileUI).
+
+Invariants:
+- I do not follow entities (#canFollowEntity: answers false) and do not tag entities: I manipulate models, not entities.
+
+Main API:
+- class side: #open, #newModel;
+- #miSelectedItem, #miSelectedItemToPropagate;
+- #updateList, #importFromFileUI, #handleDropFile:.
 "
 Class {
 	#name : 'MiModelsBrowser',
