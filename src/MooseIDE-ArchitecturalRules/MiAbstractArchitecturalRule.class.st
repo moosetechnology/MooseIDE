@@ -57,6 +57,13 @@ MiAbstractArchitecturalRule >> isMooseIDEClass: aClass [
 	^ aClass isMeta not and: [ aClass package name beginsWith: 'MooseIDE-' ]
 ]
 
+{ #category : 'testing' }
+MiAbstractArchitecturalRule >> isTool: aClass [
+	"A tool is a browser or a model (see #isBrowser: and #isModel:)"
+
+	^ (self isBrowser: aClass) or: [ self isModel: aClass ]
+]
+
 { #category : 'accessing' }
 MiAbstractArchitecturalRule >> modelNameFor: aBrowserClass [
 	"By convention, the model of MiXyzBrowser is MiXyzModel"
