@@ -9,9 +9,10 @@ Collaborators:
 Invariants:
 - my browser slot is not set (the browser does not call #browser:);
 - the queries slot is not used;
-- #entities and #miSelectedItem are not implemented yet (they are still the subclassResponsibility of MiAbstractModel).
+- #entities answers the Moose model (itself a collection of entities), nil until the browser receives an entity;
+- #miSelectedItem is not implemented yet (it is still the subclassResponsibility of MiAbstractModel).
 
-Main API: #mooseModel, #mooseModel:.
+Main API: #mooseModel, #mooseModel:, #entities.
 "
 Class {
 	#name : 'MiQueriesDashboardModel',
@@ -24,6 +25,13 @@ Class {
 	#package : 'MooseIDE-QueriesDashboard',
 	#tag : 'Browser'
 }
+
+{ #category : 'accessing' }
+MiQueriesDashboardModel >> entities [
+	"The Moose model of the dashboard, which is itself a collection of entities"
+
+	^ mooseModel
+]
 
 { #category : 'accessing' }
 MiQueriesDashboardModel >> mooseModel [
