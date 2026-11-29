@@ -1,9 +1,11 @@
 "
-I check that every concrete MooseIDE model implements #entities (the entities displayed by its browser) and #miSelectedItem (the entities selected in it), which MiAbstractModel declares as subclassResponsibility.
+I am the abstract superclass of the rules checking that every concrete MooseIDE model implements a selector that MiAbstractModel declares as subclassResponsibility.
 
-Collaborators: MiAbstractModel; definitions inherited from MiAbstractArchitecturalRule.
-Invariants: abstract models and models with subclasses are exempt; only models inside the MiAbstractModel hierarchy are checked (the others are reported by MiModelInheritanceRule).
-Main API: #basicCheck:, #missingSelectorsIn: (named in the critique hint).
+Collaborators: MiAbstractModel; definitions inherited from MiAbstractArchitecturalRule; my subclasses MiModelKeepsDisplayedEntitiesRule (rule 5, #entities) and MiModelKeepsSelectedEntitiesRule (rule 6, #miSelectedItem).
+
+Invariants: I am abstract (class-side #isAbstract), so Renraku does not run me; abstract models and models with subclasses are exempt; only models inside the MiAbstractModel hierarchy are checked (the others are reported by MiModelInheritanceRule).
+
+Main API: subclasses implement #requiredSelector, and class-side #ruleName, #rationale, #uniqueIdentifierName; #basicCheck:, #isMissingIn:.
 "
 Class {
 	#name : 'MiModelKeepsEntitiesRule',
@@ -12,46 +14,32 @@ Class {
 	#package : 'MooseIDE-ArchitecturalRules'
 }
 
-{ #category : 'accessing' }
-MiModelKeepsEntitiesRule class >> rationale [
-	^ 'A concrete MooseIDE model must answer the entities displayed by its browser (#entities) and the entities selected in it (#miSelectedItem). MiAbstractModel declares both as subclassResponsibility.'
-]
+{ #category : 'testing' }
+MiModelKeepsEntitiesRule class >> isAbstract [
 
-{ #category : 'accessing' }
-MiModelKeepsEntitiesRule class >> ruleName [
-	^ 'MooseIDE model does not keep its displayed or selected entities'
-]
-
-{ #category : 'manifest' }
-MiModelKeepsEntitiesRule class >> uniqueIdentifierName [
-	^ 'MiModelKeepsEntitiesRule'
+	^ self == MiModelKeepsEntitiesRule
 ]
 
 { #category : 'running' }
 MiModelKeepsEntitiesRule >> basicCheck: aClass [
+
 	^ (self isModel: aClass) and: [
 		  aClass isAbstract not and: [
 			  aClass subclasses isEmpty and: [
 				  (aClass inheritsFrom: MiAbstractModel) and: [
-					  (self missingSelectorsIn: aClass) isNotEmpty ] ] ] ]
+					  self isMissingIn: aClass ] ] ] ]
 ]
 
-{ #category : 'helpers' }
-MiModelKeepsEntitiesRule >> critiqueFor: aClass [
-	^ (super critiqueFor: aClass)
-		  tinyHint: 'missing: ' , ((self missingSelectorsIn: aClass) joinUsing: ', ');
-		  yourself
-]
+{ #category : 'testing' }
+MiModelKeepsEntitiesRule >> isMissingIn: aClass [
+	"aClass still inherits the required selector as subclassResponsibility from MiAbstractModel"
 
-{ #category : 'accessing' }
-MiModelKeepsEntitiesRule >> missingSelectorsIn: aClass [
-	"The required selectors that aClass still inherits as subclassResponsibility from MiAbstractModel"
-
-	^ self requiredSelectors select: [ :selector |
-		  (aClass lookupSelector: selector) methodClass == MiAbstractModel ]
+	^ (aClass lookupSelector: self requiredSelector) methodClass == MiAbstractModel
 ]
 
 { #category : 'accessing' }
-MiModelKeepsEntitiesRule >> requiredSelectors [
-	^ #( #entities #miSelectedItem )
+MiModelKeepsEntitiesRule >> requiredSelector [
+	"The selector, declared as subclassResponsibility in MiAbstractModel, that concrete models must implement"
+
+	^ self subclassResponsibility
 ]
