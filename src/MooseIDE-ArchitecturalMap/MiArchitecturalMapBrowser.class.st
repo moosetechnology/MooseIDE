@@ -31,7 +31,7 @@ Invariants:
 
 Main API:
 - class side: #open, #newModel, #mapClass;
-- #followEntity:, #canFollowEntity:, #runVisualization;
+- #followEntities:, #canFollowEntity:, #runVisualization;
 - #selectRelatedTo:.
 "
 Class {
@@ -125,9 +125,9 @@ MiArchitecturalMapBrowser >> doWithTimeout: aBlock [
 ]
 
 { #category : 'actions' }
-MiArchitecturalMapBrowser >> followEntity: anEntity [
+MiArchitecturalMapBrowser >> followEntities: anEntity [
 
-	super followEntity: anEntity.
+	super followEntities: anEntity.
 	specModel entities: anEntity asMooseGroup.
 	self runVisualization
 ]

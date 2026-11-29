@@ -16,7 +16,7 @@ Invariants:
 
 Main API:
 - class side: #open, #newModel, #mostRecentModel;
-- #followEntity:, #canFollowEntity:, #miSelectedItem;
+- #followEntities:, #canFollowEntity:, #miSelectedItem;
 - #createTag, #editCurrentTag, #setTagTo:, #refreshTagList, #refreshDescriptionPage.
 "
 Class {
@@ -161,16 +161,6 @@ MiTagBrowser >> editTag: aTag [
 		fillFormWithTag: aTag ;
 		open ;
 		yourself
-]
-
-{ #category : 'actions' }
-MiTagBrowser >> followEntity: anEntity [
-
-	super followEntity: anEntity.
-	specModel entities: anEntity asMooseGroup.
-	specModel mooseModel
-		ifNil: [ self showNoMooseModel ].
-	tagManagementPage refresh
 ]
 
 { #category : 'refreshing' }

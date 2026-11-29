@@ -16,7 +16,7 @@ Invariants:
 
 Main API:
 - class side: #open, #newModel;
-- #followEntity:, #canFollowEntity:, #miSelectedItem;
+- #followEntities:, #canFollowEntity:, #miSelectedItem;
 - #editExternally:, #externalEditor.
 "
 Class {
@@ -83,9 +83,14 @@ MiSourceTextBrowser class >> title [
 ]
 
 { #category : 'testing' }
-MiSourceTextBrowser >> canFollowEntity: anObject [
+MiSourceTextBrowser >> canFollowEntity: someEntities [
+	"I show one entity: anyOne of the received collection"
 
-	^ anObject usesFamixTrait: FamixTSourceEntity
+	^ someEntities isMooseObject and: [
+		  someEntities isMooseModel not and: [
+			  someEntities asMooseGroup
+				  ifEmpty: [ false ]
+				  ifNotEmpty: [ :group | [ :entity | entity usesFamixTrait: FamixTSourceEntity ] value: group anyOne ] ] ]
 ]
 
 { #category : 'ports' }
@@ -123,11 +128,9 @@ MiSourceTextBrowser >> externalEditor: anObject [
 ]
 
 { #category : 'actions' }
-MiSourceTextBrowser >> followEntity: anEntity [
+MiSourceTextBrowser >> followEntities: aCollection [
 
-	super followEntity: anEntity.
-	specModel displayedEntity: anEntity.
-
+	super followEntities: aCollection.
 	toolBarExternalEditor newEntity
 ]
 

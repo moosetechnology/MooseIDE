@@ -15,7 +15,7 @@ Invariants:
 - #entities answers the candidate entities; #miSelectedItem answers the selected dead entities or, if none, all the dead entities.
 
 Main API:
-- #followEntity:, #entities, #miSelectedItem, #miSelectedItems:;
+- #entities: (the candidate entities), #entities, #miSelectedItem, #miSelectedItems:;
 - #availableRules, #chooseRules:, #unchooseRules:, #clearChosenRules;
 - #runComputation, #deadEntities, #refactorCode;
 - settings: #hasSettings, #currentConfiguration, #updateFromConfiguration:.
@@ -25,7 +25,6 @@ Class {
 	#superclass : 'MiAbstractModel',
 	#instVars : [
 		'deadEntities',
-		'candidateEntities',
 		'selectedDeadEntities',
 		'chosenRules',
 		'availableRules',
@@ -121,15 +120,10 @@ MiDeadCodeModel >> defaultConfiguration [
 ]
 
 { #category : 'accessing' }
-MiDeadCodeModel >> entities [
+MiDeadCodeModel >> entities: aCollection [
+	"The received entities are the candidates to be dead"
 
-	^candidateEntities
-]
-
-{ #category : 'actions' }
-MiDeadCodeModel >> followEntity: aCollection [
-
-	candidateEntities := aCollection.
+	super entities: aCollection.
 	browser candidateEntities: aCollection.
 	browser updateChosenRules.
 	self clearDeads
@@ -274,7 +268,7 @@ MiDeadCodeModel >> runComputation [
 		whileTrue.
 
 	"Third step, filter to candidate entities"
-	deadEntities := deadEntities intersection: candidateEntities.
+	deadEntities := deadEntities intersection: self entities.
 
 	browser updateDeadEntities.
 	browser updateToolbar.

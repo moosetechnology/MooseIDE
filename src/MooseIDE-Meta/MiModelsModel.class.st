@@ -21,7 +21,6 @@ Class {
 	#name : 'MiModelsModel',
 	#superclass : 'MiAbstractModel',
 	#instVars : [
-		'mooseModelsList',
 		'selected',
 		'shouldFilterStubs',
 		'shouldCreateCache',
@@ -94,18 +93,6 @@ MiModelsModel >> defaultConfiguration [
 	^ self class defaultConfiguration
 ]
 
-{ #category : 'accessing - tests' }
-MiModelsModel >> entities [
-
-	^ mooseModelsList
-]
-
-{ #category : 'accessing - tests' }
-MiModelsModel >> entities: aList [
-
-	mooseModelsList := aList
-]
-
 { #category : 'testing' }
 MiModelsModel >> hasSettings [
 
@@ -116,7 +103,7 @@ MiModelsModel >> hasSettings [
 MiModelsModel >> initialize [
 
 	super initialize.
-	mooseModelsList := self availableMooseModels
+	entities := self availableMooseModels
 ]
 
 { #category : 'initialization' }
@@ -179,6 +166,6 @@ MiModelsModel >> updateFromConfiguration: aConfiguration [
 { #category : 'updating' }
 MiModelsModel >> updateMooseModelsList [
 
-	mooseModelsList := self availableMooseModels.
-	browser listOfMooseModels: mooseModelsList
+	entities := self availableMooseModels.
+	browser listOfMooseModels: entities
 ]

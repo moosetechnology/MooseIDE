@@ -8,8 +8,8 @@ Collaborators:
 - the settings, which define the clients, providers and children queries.
 
 Invariants:
-- #entities answers the central entity in a collection (empty when there is none); it does not include the entities shown around it;
-- #miSelectedItem answers the same as #entities.
+- #entities answers the received entities; the map is centered on one of them (#currentEntity), which navigation in the map can change;
+- #miSelectedItem answers the central entity in a collection (empty when there is none).
 
 Main API:
 - #currentEntity, #currentEntity:;
@@ -71,11 +71,11 @@ MiButterflyMapModel >> defaultConfiguration [
 ]
 
 { #category : 'accessing' }
-MiButterflyMapModel >> entities [
-	"should probably return all entities displayed and not only the central one"
-	^self currentEntity
-		ifNil: [ #() ]
-		ifNotNil: [ :entity | { entity } ]
+MiButterflyMapModel >> entities: aCollection [
+	"The map is centered on one of the received entities"
+
+	super entities: aCollection.
+	self currentEntity: aCollection anyOne
 ]
 
 { #category : 'testing' }
@@ -101,7 +101,9 @@ MiButterflyMapModel >> leftEntitiesFor: anEntity [
 { #category : 'accessing' }
 MiButterflyMapModel >> miSelectedItem [
 
-	^ self entities
+	^ self currentEntity
+		  ifNil: [ #(  ) ]
+		  ifNotNil: [ :entity | { entity } ]
 ]
 
 { #category : 'computing' }

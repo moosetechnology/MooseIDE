@@ -7,7 +7,7 @@ Collaborators:
 - browser: MiInspectorBrowser, which sets the entity it receives, and which knows the object inspected in its last page.
 
 Invariants:
-- #entities answers the inspected entity in a collection (empty when there is none);
+- #entities answers the received entities; #entity is the inspected object: the entity of a one-element collection, the collection otherwise (a Moose model as itself);
 - #miSelectedItem asks the browser, as the selection is kept by the inspector itself.
 
 Main API: #entity, #entity:, #entities, #miSelectedItem.
@@ -24,11 +24,13 @@ Class {
 }
 
 { #category : 'accessing' }
-MiInspectorModel >> entities [
+MiInspectorModel >> entities: aCollection [
+	"Inspects the received entity when there is only one, the collection otherwise (a Moose model is inspected as itself)"
 
-	^entity
-		ifNil: [ #() ]
-		ifNotNil: [ { entity} ]
+	super entities: aCollection.
+	entity := (aCollection isMooseModel not and: [ aCollection size = 1 ])
+		          ifTrue: [ aCollection anyOne ]
+		          ifFalse: [ aCollection ]
 ]
 
 { #category : 'accessing' }

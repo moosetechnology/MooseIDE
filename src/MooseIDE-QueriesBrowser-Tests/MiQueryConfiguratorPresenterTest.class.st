@@ -56,7 +56,7 @@ MiQueryConfiguratorPresenterTest >> queryClass [
 MiQueryConfiguratorPresenterTest >> resetPresenterWithEntities: aMooseGroup [
 
 	| superPresenter |
-	browser followEntity: aMooseGroup.
+	browser followEntities: aMooseGroup.
 
 	"Add a query presenter"
 	queriesListPresenter addNewFirstLevelQuery.

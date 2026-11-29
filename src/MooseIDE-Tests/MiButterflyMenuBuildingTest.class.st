@@ -56,7 +56,7 @@ MiButterflyMenuBuildingTest >> setUp [
 
 	super setUp.
 
-	browser followEntity: (model entityNamed: 'Central').
+	browser followEntities: { (model entityNamed: 'Central') }.
 	self rebuildVisualization.
 
 	centralShape := canvas shapeFromModel: builder centralNode.

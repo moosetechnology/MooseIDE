@@ -30,7 +30,7 @@ Invariants:
 
 Main API:
 - class side: #open, #newModel, #mapClass;
-- #followEntity:, #canFollowEntity:, #runVisualization;
+- #followEntities:, #canFollowEntity:, #runVisualization;
 - #addDynamicTags:, #availableQueries.
 "
 Class {
@@ -154,12 +154,10 @@ MiDistributionMapBrowser >> canvas [
 ]
 
 { #category : 'actions' }
-MiDistributionMapBrowser >> followEntity: anEntity [
+MiDistributionMapBrowser >> followEntities: aCollection [
 
-	super followEntity: anEntity.
-	specModel
-		entities: anEntity asMooseGroup;
-		initializeSettings.
+	super followEntities: aCollection.
+	specModel initializeSettings.
 	self runVisualization
 ]
 

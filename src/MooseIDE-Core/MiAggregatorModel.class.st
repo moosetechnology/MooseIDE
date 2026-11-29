@@ -11,7 +11,7 @@ Invariants:
 - #miSelectedItem answers the selected entities (synonym of #selectedEntities).
 
 Main API:
-- #newEntities: add entities;
+- #entities: adds the received entities to the aggregated ones (not a plain setter);
 - #entities, #selectedEntities, #selectedEntities:, #miSelectedItem;
 - #removeSelectedEntities, #clearEntities;
 - #numberOfEntities, #numberOfSelectedEntities.
@@ -20,7 +20,6 @@ Class {
 	#name : 'MiAggregatorModel',
 	#superclass : 'MiAbstractModel',
 	#instVars : [
-		'entities',
 		'selectedEntities'
 	],
 	#category : 'MooseIDE-Core-Logger',
@@ -45,6 +44,14 @@ MiAggregatorModel >> entities [
 	^entities asArray
 ]
 
+{ #category : 'accessing' }
+MiAggregatorModel >> entities: aCollection [
+	"Received entities are added to the ones already aggregated (not a plain setter)"
+
+	entities addAll: aCollection.
+	browser updateEntityList: self entities
+]
+
 { #category : 'initialization' }
 MiAggregatorModel >> initialize [
 
@@ -60,14 +67,6 @@ MiAggregatorModel >> miSelectedItem [
 	"overriden, synonym of #selectedEntities"
 
 	^self selectedEntities
-]
-
-{ #category : 'instance creation' }
-MiAggregatorModel >> newEntities: aCollection [
-
-	entities addAll: aCollection.
-
-	browser updateEntityList: self entities
 ]
 
 { #category : 'api' }

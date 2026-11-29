@@ -151,14 +151,6 @@ MiModelsBrowser >> defaultLayout [
 ]
 
 { #category : 'actions' }
-MiModelsBrowser >> followEntity: anEntity [
-
-	"Nothing to do"
-
-	
-]
-
-{ #category : 'actions' }
 MiModelsBrowser >> handleDropFile: aFileReference [
 
 	self specModel modelImportIsAutomatic

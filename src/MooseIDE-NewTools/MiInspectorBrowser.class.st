@@ -14,7 +14,7 @@ Invariants:
 
 Main API:
 - class side: #open, #inspect:, #inspect:forBuses:, #newModel;
-- #followEntity:, #canFollowEntity:, #miSelectedItem, #miInspector.
+- #followEntities:, #canFollowEntity:, #miSelectedItem, #miInspector.
 "
 Class {
 	#name : 'MiInspectorBrowser',
@@ -106,11 +106,9 @@ MiInspectorBrowser >> canFollowEntity: anEntity [
 ]
 
 { #category : 'actions' }
-MiInspectorBrowser >> followEntity: anEntity [
+MiInspectorBrowser >> followEntities: aCollection [
 
-	super followEntity: anEntity.
-	anEntity ifNil: [ ^ self ].
-	self specModel entity: anEntity.
+	super followEntities: aCollection.
 	mainPresenter model: self specModel entity.
 	self withWindowDo: [ :window | window title: self windowTitle ].
 	self updateToolbar

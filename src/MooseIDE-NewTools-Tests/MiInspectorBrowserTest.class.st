@@ -10,9 +10,14 @@ Class {
 
 { #category : 'tests - actions' }
 MiInspectorBrowserTest >> assertFollowActionFor: aMooseObject [
+	"The browser receives a collection: it inspects the entity of a one-element collection (but a Moose model as itself)"
 
-	self assert: browser miInspector model equals: aMooseObject
-	
+	| expected |
+	expected := (aMooseObject isCollection and: [
+		             aMooseObject isMooseModel not and: [ aMooseObject size = 1 ] ])
+		            ifTrue: [ aMooseObject anyOne ]
+		            ifFalse: [ aMooseObject ].
+	self assert: browser miInspector model equals: expected
 ]
 
 { #category : 'running' }
@@ -30,7 +35,7 @@ MiInspectorBrowserTest >> inspectorNavigationTab [
 { #category : 'tests' }
 MiInspectorBrowserTest >> testCanPropagateMooseEntity [
 
-	browser followEntity: MooseEntity new.
+	browser followEntities: { MooseEntity new }.
 
 	self assert: browser canPropagate.
 	self assert: (browser toolbarButton: 'Propagate') isEnabled
@@ -40,7 +45,7 @@ MiInspectorBrowserTest >> testCanPropagateMooseEntity [
 { #category : 'tests' }
 MiInspectorBrowserTest >> testCanPropagateMooseGroup [
 
-	browser followEntity: self mooseObjects asMooseGroup.
+	browser followEntities: self mooseObjects asMooseGroup.
 
 	self assert: browser canPropagate.
 	self assert: (browser toolbarButton: 'Propagate') isEnabled
@@ -109,7 +114,7 @@ MiInspectorBrowserTest >> testNavigationTabIsSorted [
 	entity addComment: FamixStComment new.
 	entity typeContainer: FamixStPackage new.
 
-	browser followEntity: entity.
+	browser followEntities: { entity }.
 
 	self inspectorNavigationTab inspect
 ]
@@ -125,7 +130,7 @@ MiInspectorBrowserTest >> testOutgoingInvocation [
 		sender: method1;
 		candidates: { method2 }.
 
-	browser followEntity: method1.
+	browser followEntities: { method1 }.
 	inspectorTab := self inspectorNavigationTab.
 
 	self shouldnt: [inspectorTab selectItem: inspectorTab roots second]  raise: Error
@@ -138,7 +143,7 @@ MiInspectorBrowserTest >> testSelectedTagSetAndGet [
 	tag := model tagNamed: 'aTag'.
 	entity := FamixRepTestClass new name: 'aClass' ; mooseModel: model ; yourself.
 
-	browser followEntity: entity.
+	browser followEntities: { entity }.
 	browser selectedTag: tag.
 	self assert: browser selectedTag equals: tag
 ]

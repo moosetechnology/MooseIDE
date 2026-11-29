@@ -13,12 +13,12 @@ Collaborators:
 
 Invariants:
 - by convention, the model of MiXyzBrowser is MiXyzModel; it keeps the displayed entities (#entities) and the selected ones (#miSelectedItem);
-- I am abstract; a concrete browser must at least implement #canFollowEntity: and #followEntity:.
+- I am abstract; a concrete browser must at least implement #canFollowEntity:; its #followEntities: overrides call super first;
 
 Main API, to override in concrete browsers:
 Instance side:
 - #canFollowEntity: which entities the browser accepts;
-- #followEntity: what to do with a received entity in Follow mode (super updates the window title);
+- #followEntities: what to do with the collection of entities received in Follow mode (here: update the window title and pass them to the model with #entities:);
 - #canHighlight and #highlightEntity: the Highlight mode behavior;
 - #miSelectedItem: the entity (or entities) to propagate, usually asked to the model;
 - #canTagEntities, #canPropagate, #hasSettings: options of the toolbar.
@@ -481,6 +481,14 @@ MiAbstractBrowser >> defaultLayout [
 		  yourself
 ]
 
+{ #category : 'actions' }
+MiAbstractBrowser >> entitiesFrom: anObject [
+	"The collection of entities for anObject received from a bus: a collection as a Moose group (a Moose group or a Moose model is unchanged), anything else in a one-element group"
+
+	anObject isString ifTrue: [ ^ { anObject } asMooseGroup ].
+	^ anObject asMooseGroup
+]
+
 { #category : 'buses' }
 MiAbstractBrowser >> followBus: aBus [
 
@@ -496,11 +504,19 @@ MiAbstractBrowser >> followBus: aBus [
 ]
 
 { #category : 'actions' }
+MiAbstractBrowser >> followEntities: aCollection [
+	"Receives a collection of entities from the buses (see MiFollowMode) and passes it to my model as a Moose group (see #entitiesFrom:). Subclasses override me to update their display, calling super first"
+
+	self withWindowDo: [ :window |
+		window title: (self windowTitleFor: aCollection) ].
+	specModel entities: (self entitiesFrom: aCollection)
+]
+
+{ #category : 'deprecated' }
 MiAbstractBrowser >> followEntity: anEntity [
 
-	anEntity ifNotNil: [
-			self withWindowDo: [ :window |
-				window title: (self windowTitleFor: anEntity) ] ]
+	self deprecated: 'Use #followEntities:, which receives a collection of entities'.
+	self followEntities: anEntity
 ]
 
 { #category : 'actions' }
@@ -718,6 +734,16 @@ MiAbstractBrowser >> tagSelectedEntities [
 	self specModel ifNotNil: [ :model | model tagSelectedEntities ]
 ]
 
+{ #category : 'private' }
+MiAbstractBrowser >> titleObjectFor: someEntities [
+
+	(someEntities isCollection and: [ someEntities isString not ]) ifFalse: [ ^ someEntities ].
+	(someEntities isMooseObject and: [ someEntities isMooseModel ]) ifTrue: [ ^ someEntities ].
+	^ someEntities size = 1
+		  ifTrue: [ someEntities anyOne ]
+		  ifFalse: [ someEntities ]
+]
+
 { #category : 'toolbar' }
 MiAbstractBrowser >> toolbarCommandGroup [
 
@@ -802,13 +828,14 @@ MiAbstractBrowser >> windowTitle [
 ]
 
 { #category : 'accessing' }
-MiAbstractBrowser >> windowTitleFor: anEntity [
+MiAbstractBrowser >> windowTitleFor: someEntities [
+	"Shows the entity when someEntities holds only one (a Moose model is shown as itself)"
 
 	^ String streamContents: [ :stream |
 			  stream
 				  << self class title;
 				  << ' on '.
-			  anEntity displayStringOn: stream ]
+			  (self titleObjectFor: someEntities) displayStringOn: stream ]
 ]
 
 { #category : 'initialization' }

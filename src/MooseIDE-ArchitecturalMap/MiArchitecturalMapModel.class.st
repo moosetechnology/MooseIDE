@@ -21,7 +21,6 @@ Class {
 	#name : 'MiArchitecturalMapModel',
 	#superclass : 'MiAbstractModel',
 	#instVars : [
-		'entities',
 		'virtualEntities',
 		'roots',
 		'associationTypes',
@@ -300,15 +299,9 @@ MiArchitecturalMapModel >> doubleClickActOn: aShape [
 ]
 
 { #category : 'accessing' }
-MiArchitecturalMapModel >> entities [
-
-	^ entities
-]
-
-{ #category : 'accessing' }
 MiArchitecturalMapModel >> entities: aCollection [
 
-	entities := aCollection.
+	super entities: aCollection.
 	self recomputeRootNodes.
 	self recomputeDefaultSettings
 ]

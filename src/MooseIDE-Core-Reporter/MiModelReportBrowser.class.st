@@ -16,7 +16,7 @@ Invariants:
 
 Main API:
 - class side: #open, #newModel;
-- #followEntity:, #canFollowEntity:;
+- #followEntities:, #canFollowEntity:;
 - #generatedReport:, #rawReport, #saveRawReport, #exportReportToHTML, #exportReportToPDF.
 "
 Class {
@@ -118,13 +118,6 @@ MiModelReportBrowser >> exportReportToHTML [
 MiModelReportBrowser >> exportReportToPDF [
 
 	specModel exportReportToPDF: self rawReport
-]
-
-{ #category : 'actions' }
-MiModelReportBrowser >> followEntity: anEntity [
-
-	super followEntity: anEntity.
-	specModel followEntity: anEntity
 ]
 
 { #category : 'actions' }

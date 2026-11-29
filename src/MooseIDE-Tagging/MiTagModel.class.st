@@ -26,7 +26,6 @@ Class {
 		'currentTag',
 		'currentCategory',
 		'mooseModel',
-		'entities',
 		'dynamicTags'
 	],
 	#category : 'MooseIDE-Tagging-Model',
@@ -219,15 +218,9 @@ MiTagModel >> editCurrentTag: name description: description color: color categor
 ]
 
 { #category : 'accessing' }
-MiTagModel >> entities [
+MiTagModel >> entities: aCollection [
 
-	^ entities ifNil: [ {  } ]
-]
-
-{ #category : 'accessing' }
-MiTagModel >> entities: anObject [
-
-	entities := anObject.
+	super entities: aCollection.
 	self mooseModel
 		ifNil: [ browser showNoMooseModel ]
 		ifNotNil: [ browser refreshDescriptionPage ].

@@ -20,7 +20,7 @@ Invariants:
 
 Main API:
 - class side: #open, #newModel, #register;
-- #followEntity:, #canFollowEntity:, #miSelectedItem;
+- #followEntities:, #canFollowEntity:, #miSelectedItem;
 - #evaluateFirstPage, #miInspect.
 "
 Class {
@@ -149,16 +149,6 @@ MiPlaygroundBrowser >> defaultLayout [
 		  yourself
 ]
 
-{ #category : 'private' }
-MiPlaygroundBrowser >> entitiesFrom: anObject [
-	"The playground accepts anything: answer anObject as a collection of entities (a String is a single entity)"
-
-	anObject ifNil: [ ^ #(  ) ].
-	^ (anObject isCollection and: [ anObject isString not ])
-		  ifTrue: [ anObject ]
-		  ifFalse: [ { anObject } ]
-]
-
 { #category : 'actions' }
 MiPlaygroundBrowser >> evaluateFirstPage [
 
@@ -166,12 +156,12 @@ MiPlaygroundBrowser >> evaluateFirstPage [
 ]
 
 { #category : 'actions' }
-MiPlaygroundBrowser >> followEntity: anEntity [
+MiPlaygroundBrowser >> followEntities: aCollection [
 
-	specModel entities: (self entitiesFrom: anEntity).
+	super followEntities: aCollection.
 	playground firstPage interactionModel addBinding: (WorkspaceVariable
 			 key: self class receivedEntityBindingName
-			 value: anEntity)
+			 value: aCollection)
 ]
 
 { #category : 'testing' }

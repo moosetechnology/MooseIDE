@@ -19,7 +19,6 @@ Class {
 	#name : 'MiUMLModel',
 	#superclass : 'MiAbstractModel',
 	#instVars : [
-		'entities',
 		'selected',
 		'showAttributes',
 		'showMethods'
@@ -66,15 +65,9 @@ MiUMLModel >> defaultConfiguration [
 ]
 
 { #category : 'accessing' }
-MiUMLModel >> entities [
+MiUMLModel >> entities: aCollection [
 
-	^ entities
-]
-
-{ #category : 'accessing' }
-MiUMLModel >> entities: anObject [
-
-	entities := anObject
+	super entities: aCollection asMooseSpecializedGroup
 ]
 
 { #category : 'testing' }
@@ -86,6 +79,7 @@ MiUMLModel >> hasSettings [
 { #category : 'initialization' }
 MiUMLModel >> initialize [
 
+	super initialize.
 	showAttributes := true.
 	showMethods := false
 ]

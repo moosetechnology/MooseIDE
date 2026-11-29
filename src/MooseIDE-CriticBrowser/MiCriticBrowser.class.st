@@ -15,7 +15,7 @@ Invariants:
 
 Main API:
 - class side: #open, #newModel;
-- #followEntity:, #canFollowEntity:, #miSelectedItem;
+- #followEntities:, #canFollowEntity:, #miSelectedItem;
 - #runAllRules, #runSelectedCondition, #deleteSelectedRule;
 - #exportRules, #importRules (and #exportRulesToStream:, #importRulesFromStream:).
 "
@@ -214,10 +214,9 @@ MiCriticBrowser >> exportRulesToStream: aStream [
 ]
 
 { #category : 'actions' }
-MiCriticBrowser >> followEntity: anEntity [
+MiCriticBrowser >> followEntities: aCollection [
 
-	super followEntity: anEntity.
-	self specModel setEntities: anEntity.
+	super followEntities: aCollection.
 	self updateEntitiesList: specModel entities.
 	self updateRulesList.
 	self updateResultList: {  }

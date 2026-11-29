@@ -14,7 +14,7 @@ Invariants:
 
 Main API:
 - class side: #open, #newModel, #mapClass;
-- #followEntity:, #canFollowEntity:, #runVisualization.
+- #followEntities:, #canFollowEntity:, #runVisualization.
 "
 Class {
 	#name : 'MiClassBlueprintBrowser',
@@ -74,16 +74,20 @@ MiClassBlueprintBrowser class >> title [
 ]
 
 { #category : 'testing' }
-MiClassBlueprintBrowser >> canFollowEntity: anObject [
+MiClassBlueprintBrowser >> canFollowEntity: someEntities [
+	"I show one entity: anyOne of the received collection"
 
-	^ anObject usesFamixTrait: FamixTType
+	^ someEntities isMooseObject and: [
+		  someEntities isMooseModel not and: [
+			  someEntities asMooseGroup
+				  ifEmpty: [ false ]
+				  ifNotEmpty: [ :group | [ :entity | entity usesFamixTrait: FamixTType ] value: group anyOne ] ] ]
 ]
 
 { #category : 'actions' }
-MiClassBlueprintBrowser >> followEntity: anEntity [
+MiClassBlueprintBrowser >> followEntities: aCollection [
 
-	super followEntity: anEntity.
-	specModel currentType: anEntity.
+	super followEntities: aCollection.
 	self runVisualization
 ]
 

@@ -17,7 +17,7 @@ Invariants:
 
 Main API:
 - class side: #forBus:application:, #openForBus:application:, #newModel;
-- #followEntity: refreshes the list; #miSelectedItem;
+- #followEntities: refreshes the list; #miSelectedItem;
 - #clearLogs, #removeSelectedLog, #updateList.
 "
 Class {
@@ -144,8 +144,10 @@ MiBusLogBrowser >> followBus: aBus [
 ]
 
 { #category : 'actions' }
-MiBusLogBrowser >> followEntity: anEntity [
+MiBusLogBrowser >> followEntities: aCollection [
+	"My model computes its entities from the logs of the bus"
 
+	super followEntities: aCollection.
 	self updateList
 ]
 
@@ -237,4 +239,11 @@ MiBusLogBrowser >> updateToolbars [
 	self updateLocalToolbar.
 
 	self withWindowDo: [ :window | window presenter updateToolbar ]
+]
+
+{ #category : 'accessing' }
+MiBusLogBrowser >> windowTitleFor: someEntities [
+	"My title does not depend on the received entities"
+
+	^ self windowTitle
 ]

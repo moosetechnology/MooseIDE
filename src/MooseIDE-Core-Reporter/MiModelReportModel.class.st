@@ -9,11 +9,11 @@ Collaborators:
 - Microdown, to build (#reportDOM, #document) and export the report.
 
 Invariants:
-- #followEntity: keeps the Moose model of the received entity and regenerates the report;
-- #entities answers the Moose model (not a collection of entities); #miSelectedItem answers an empty collection.
+- #entities: keeps the Moose model of the received entities and regenerates the report;
+- #entities answers the received entities, from which #mooseModel is taken; #miSelectedItem answers an empty collection.
 
 Main API:
-- #followEntity:, #updateReport, #document;
+- #entities:, #updateReport, #document;
 - #exportReportToHTML:, #exportReportToPDF:, #saveRawReport:;
 - settings: #hasSettings, #currentConfiguration, #updateFromConfiguration:.
 "
@@ -144,8 +144,13 @@ MiModelReportModel >> document [
 ]
 
 { #category : 'accessing' }
-MiModelReportModel >> entities [
-	^mooseModel
+MiModelReportModel >> entities: aCollection [
+
+	super entities: aCollection.
+	mooseModel := aCollection isMooseModel
+		              ifTrue: [ aCollection ]
+		              ifFalse: [ aCollection mooseModel ].
+	self updateReport
 ]
 
 { #category : 'api - export' }
@@ -170,13 +175,6 @@ MiModelReportModel >> floatAsString: aFloat [
 
 	^(aFloat asFloat round: 1) asString
 
-]
-
-{ #category : 'accessing' }
-MiModelReportModel >> followEntity: aMooseEntity [
-
-	mooseModel := (aMooseEntity isMooseModel ifTrue: [ aMooseEntity ] ifFalse: [ aMooseEntity mooseModel ]).
-	self updateReport
 ]
 
 { #category : 'private - formatting' }

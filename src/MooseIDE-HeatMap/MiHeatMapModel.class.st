@@ -20,7 +20,6 @@ Class {
 	#name : 'MiHeatMapModel',
 	#superclass : 'MiAbstractModel',
 	#instVars : [
-		'entities',
 		'childrenQuery',
 		'startColor',
 		'endColor',
@@ -108,18 +107,6 @@ MiHeatMapModel >> defaultConfiguration [
 MiHeatMapModel >> endColor [
 
 	^ endColor
-]
-
-{ #category : 'accessing' }
-MiHeatMapModel >> entities [
-
-	^ entities
-]
-
-{ #category : 'accessing' }
-MiHeatMapModel >> entities: anObject [
-
-	entities := anObject
 ]
 
 { #category : 'testing' }

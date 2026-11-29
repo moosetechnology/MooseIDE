@@ -10,7 +10,7 @@ Collaborators:
 
 Invariants:
 - displaying an entity (#displayedEntity:) also makes it the selected entity;
-- #entities answers the selected entity in a collection (empty when there is none), and #miSelectedItem answers the same.
+- #entities answers the received entities, the source of one of them is shown; #miSelectedItem answers the selected entity in a collection (empty when there is none).
 
 Main API:
 - #displayedEntity:, #selectedEntity, #selectedEntity:, #event:selectedEntity: (control+click inspects);
@@ -67,9 +67,11 @@ MiSourceTextModel >> displayedEntity: anEntity [
 ]
 
 { #category : 'accessing' }
-MiSourceTextModel >> entities [
+MiSourceTextModel >> entities: aCollection [
+	"Shows the source of one of the received entities"
 
-	^ entity ifNil: [ #(  ) ] ifNotNil: [ { entity } ]
+	super entities: aCollection.
+	self displayedEntity: aCollection anyOne
 ]
 
 { #category : 'accessing' }
@@ -108,7 +110,9 @@ MiSourceTextModel >> initializeSettings [
 { #category : 'accessing' }
 MiSourceTextModel >> miSelectedItem [
 
-	^self entities
+	^ entity
+		  ifNil: [ #(  ) ]
+		  ifNotNil: [ { entity } ]
 ]
 
 { #category : 'accessing' }

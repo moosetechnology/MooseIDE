@@ -7,7 +7,7 @@ Collaborators:
 - browser: MiMetaBrowser, which sets the selected class (#selected:).
 
 Invariants:
-- the entities slot is not set by the browser, so #entities usually answers nil;
+- #entities answers the received entities; the browser shows the metamodel of one of them;
 - #miSelectedItem is not implemented yet (it is still the subclassResponsibility of MiAbstractModel); the browser propagates #selected.
 
 Main API: #selected, #selected:, #entities, #entities:.
@@ -16,25 +16,12 @@ Class {
 	#name : 'MiMetaModel',
 	#superclass : 'MiAbstractModel',
 	#instVars : [
-		'selected',
-		'entities'
+		'selected'
 	],
 	#category : 'MooseIDE-Meta-MetaBrowser',
 	#package : 'MooseIDE-Meta',
 	#tag : 'MetaBrowser'
 }
-
-{ #category : 'accessing' }
-MiMetaModel >> entities [
-
-	^ entities
-]
-
-{ #category : 'accessing' }
-MiMetaModel >> entities: anObject [
-
-	entities := anObject
-]
 
 { #category : 'accessing' }
 MiMetaModel >> selected [

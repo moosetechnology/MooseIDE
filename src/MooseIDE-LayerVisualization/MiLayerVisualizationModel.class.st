@@ -10,12 +10,12 @@ Collaborators:
 
 Invariants:
 - subclasses must implement the class-side #queriesHolder; #findModelApplicableTo: answers the first subclass that applies, or nil;
-- #entities answers nil: the visualization shows layers built from the Moose model, not received entities;
+- #entities answers the received entities; the visualization shows layers built from their Moose model;
 - #miSelectedItem is not implemented yet (it is still the subclassResponsibility of MiAbstractModel).
 
 Main API:
 - class side: #findModelApplicableTo:, #queriesHolder;
-- #followEntity:, #mooseModel, #mooseModel:;
+- #entities: (keeps the Moose model of the received entities), #mooseModel, #mooseModel:;
 - #clientLayers, #serverLayers, #sharedLayer, #purgatoryLayer;
 - #createLinksIn:, #classDependenciesFor:, #classDependantsFor:.
 "
@@ -148,9 +148,12 @@ MiLayerVisualizationModel >> createTypeElementsFor: aCollectionOfMooseEntities [
 ]
 
 { #category : 'accessing' }
-MiLayerVisualizationModel >> entities [
+MiLayerVisualizationModel >> entities: aCollection [
 
-	^ nil
+	super entities: aCollection.
+	self mooseModel: (aCollection isMooseModel
+			 ifTrue: [ aCollection ]
+			 ifFalse: [ aCollection mooseModel ])
 ]
 
 { #category : 'building' }
@@ -159,16 +162,6 @@ MiLayerVisualizationModel >> entitiesOf: aLayer [
 	^ aLayer size > 100
 		  ifTrue: [ self commonPackagesFor: aLayer ]
 		  ifFalse: [ self createTypeElementsFor: aLayer ]
-]
-
-{ #category : 'actions' }
-MiLayerVisualizationModel >> followEntity: anEntity [
-
-	self mooseModel: (anEntity isMooseModel
-		              ifTrue: [ anEntity ]
-		              ifFalse: [ anEntity mooseModel ]).
-	
-	browser runVisualization.
 ]
 
 { #category : 'accessing' }

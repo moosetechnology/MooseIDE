@@ -21,7 +21,7 @@ Invariants:
 
 Main API:
 - class side: #open, #newModel;
-- #followEntity:, #canFollowEntity:, #miSelectedItem;
+- #followEntities:, #canFollowEntity:, #miSelectedItem;
 - #candidateEntities:, #updateChosenRules, #updateDeadEntities, #refactoringDone: called by the model.
 "
 Class {
@@ -129,13 +129,6 @@ MiDeadCodeBrowser >> defaultLayout [
 		yourself
 ]
 
-{ #category : 'actions' }
-MiDeadCodeBrowser >> followEntity: anEntity [
-
-	super followEntity: anEntity anyOne mooseModel.
-	specModel followEntity: anEntity
-]
-
 { #category : 'initialization' }
 MiDeadCodeBrowser >> initializePresenters [
 
@@ -185,4 +178,13 @@ MiDeadCodeBrowser >> updateChosenRules [
 MiDeadCodeBrowser >> updateDeadEntities [
 
 	resultColumn update
+]
+
+{ #category : 'accessing' }
+MiDeadCodeBrowser >> windowTitleFor: someEntities [
+	"The title names the Moose model of the candidate entities"
+
+	^ super windowTitleFor: (someEntities
+			   ifEmpty: [ someEntities ]
+			   ifNotEmpty: [ someEntities anyOne mooseModel ])
 ]

@@ -16,7 +16,7 @@ Invariants:
 
 Main API:
 - class side: #open;
-- #followEntity:, #canFollowEntity:, #runVisualization.
+- #followEntities:, #canFollowEntity:, #runVisualization.
 "
 Class {
 	#name : 'MiLayerVisualizationBrowser',
@@ -74,21 +74,20 @@ MiLayerVisualizationBrowser >> defaultLayout [
 ]
 
 { #category : 'actions' }
-MiLayerVisualizationBrowser >> followEntity: anEntity [
+MiLayerVisualizationBrowser >> followEntities: aCollection [
+	"My model class depends on the Moose model of the received entities, so it is chosen before super passes them to it"
 
 	| mooseModel modelClass |
-	super followEntity: anEntity.
-	mooseModel := anEntity isMooseModel
-		              ifTrue: [ anEntity ]
-		              ifFalse: [ anEntity mooseModel ].
-
-	modelClass := MiLayerVisualizationModel findModelApplicableTo:
-		              mooseModel.
+	mooseModel := aCollection isMooseModel
+		              ifTrue: [ aCollection ]
+		              ifFalse: [ aCollection mooseModel ].
+	modelClass := MiLayerVisualizationModel findModelApplicableTo: mooseModel.
 	modelClass ifNil: [ ^ self ].
 	specModel := modelClass new
 		             browser: self;
 		             yourself.
-	specModel followEntity: anEntity
+	super followEntities: aCollection.
+	self runVisualization
 ]
 
 { #category : 'testing' }

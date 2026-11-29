@@ -9,11 +9,11 @@ Collaborators:
 - FamixTag: #setTag:onInnerBox:, #removeTagOn: and #quickTaggingOn: tag the entities of the map.
 
 Invariants:
-- #followEntity: replaces the container entities and recomputes all the boxes;
+- #entities: replaces the container entities (#containerEntities answers #entities) and recomputes all the boxes;
 - #entities answers the container entities; #miSelectedItem answers the selected entity (one entity, not a collection).
 
 Main API:
-- #followEntity:, #entities, #miSelectedItem, #selectedEntity:;
+- #entities:, #entities, #miSelectedItem, #selectedEntity:;
 - #containerBoxes, #innerBoxes, #getBoxFor:;
 - #setTag:onInnerBox:, #removeTagOn:, #quickTaggingOn:, #changeTagsDuring:;
 - #refreshVisualization, #openSettings.
@@ -23,7 +23,6 @@ Class {
 	#superclass : 'MiAbstractModel',
 	#instVars : [
 		'settingsWindow',
-		'containerEntities',
 		'selectedEntity',
 		'innerBoxes',
 		'containerBoxes',
@@ -94,23 +93,15 @@ MiCoUsageMapModel >> containerBoxes [
 
 { #category : 'accessing' }
 MiCoUsageMapModel >> containerEntities [
-	^ containerEntities
+
+	^ self entities
 ]
 
 { #category : 'accessing' }
-MiCoUsageMapModel >> containerEntities: aCollection [
-	containerEntities := aCollection
-]
+MiCoUsageMapModel >> entities: aCollection [
+	"The received entities are the containers of the map"
 
-{ #category : 'accessing' }
-MiCoUsageMapModel >> entities [
-	^containerEntities
-]
-
-{ #category : 'actions' }
-MiCoUsageMapModel >> followEntity: aCollection [
-
-	self containerEntities: aCollection.
+	super entities: aCollection.
 	self initializeValues.
 	browser runVisualization
 ]

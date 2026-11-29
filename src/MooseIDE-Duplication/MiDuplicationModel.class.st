@@ -29,7 +29,6 @@ Class {
 	#instVars : [
 		'selectedEntities',
 		'replicatedFragmentsHierarchy',
-		'entities',
 		'maximumShownReplicas',
 		'repConfiguration'
 	],
@@ -150,15 +149,9 @@ MiDuplicationModel >> directParentOf: aFragment in: aFragmentCollection [
 ]
 
 { #category : 'accessing' }
-MiDuplicationModel >> entities [
-
-	^ entities
-]
-
-{ #category : 'accessing' }
 MiDuplicationModel >> entities: aCollection [
 
-	entities := aCollection sorted: #name ascending.
+	super entities: (aCollection sorted: #name ascending).
 	self setConfigurationForEntities
 ]
 

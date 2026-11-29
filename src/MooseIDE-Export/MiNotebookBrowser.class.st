@@ -28,7 +28,7 @@ Invariants:
 
 Main API:
 - class side: #open, #newModel;
-- #followEntity:, #canFollowEntity:, #miSelectedItem.
+- #followEntities:, #canFollowEntity:, #miSelectedItem.
 "
 Class {
 	#name : 'MiNotebookBrowser',
@@ -102,11 +102,10 @@ MiNotebookBrowser >> defaultLayout [
 ]
 
 { #category : 'actions' }
-MiNotebookBrowser >> followEntity: anEntity [
+MiNotebookBrowser >> followEntities: aCollection [
 
-	super followEntity: anEntity.
-	specModel mooseModel: anEntity mooseModel.
-	notebook addBinding: (WorkspaceVariable key: #mooseModel value: anEntity mooseModel)
+	super followEntities: aCollection.
+	notebook addBinding: (WorkspaceVariable key: #mooseModel value: specModel mooseModel)
 ]
 
 { #category : 'initialization' }
@@ -119,5 +118,5 @@ MiNotebookBrowser >> initializePresenters [
 { #category : 'accessing' }
 MiNotebookBrowser >> miSelectedItem [
 
-	^ specModel entities
+	^ specModel miSelectedItem
 ]

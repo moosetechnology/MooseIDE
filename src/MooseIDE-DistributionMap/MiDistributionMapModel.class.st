@@ -21,7 +21,6 @@ Class {
 	#name : 'MiDistributionMapModel',
 	#superclass : 'MiAbstractModel',
 	#instVars : [
-		'entities',
 		'baseColor',
 		'childrenQuery',
 		'tags'
@@ -126,18 +125,6 @@ MiDistributionMapModel >> defaultConfiguration [
 ]
 
 { #category : 'accessing' }
-MiDistributionMapModel >> entities [
-
-	^ entities
-]
-
-{ #category : 'accessing' }
-MiDistributionMapModel >> entities: anObject [
-
-	entities := anObject
-]
-
-{ #category : 'accessing' }
 MiDistributionMapModel >> fetchChildrenQueries [
 
 	^(browser application itemsFor: FQAbstractQuery)
@@ -149,8 +136,8 @@ MiDistributionMapModel >> fetchTags [
 	"If we ask the application, then we need the tag browser opened. So we asume a browser is opened on the entities of only one model and we ask the tags in the models of a random moose entity of the browser."
 
 	entities isEmptyOrNil ifFalse: [
-			^ entities anyOne mooseModel allTags asOrderedCollection sorted:
-				  #name ascending ].
+		entities anyOne mooseModel ifNotNil: [ :mooseModel |
+			^ mooseModel allTags asOrderedCollection sorted: #name ascending ] ].
 
 	^ #(  )
 ]

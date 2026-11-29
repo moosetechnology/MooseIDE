@@ -29,7 +29,7 @@ Invariants:
 
 Main API:
 - class side: #open, #newModel, #openWithX:withY:;
-- #followEntity:, #canFollowEntity:, #miSelectedItem;
+- #followEntities:, #canFollowEntity:, #miSelectedItem;
 - #buildDSM, #showSCC:, #withX:withY:.
 "
 Class {
@@ -122,13 +122,6 @@ MiDSMBrowser >> canTagEntities [
 MiDSMBrowser >> diagram [
 
 	^ mainPresenter
-]
-
-{ #category : 'actions' }
-MiDSMBrowser >> followEntity: anEntity [
-
-	super followEntity: anEntity.
-	specModel followEntity: anEntity
 ]
 
 { #category : 'initialization' }

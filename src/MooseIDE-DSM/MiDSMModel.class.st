@@ -9,12 +9,12 @@ Collaborators:
 - the settings: whether to show self-dependencies.
 
 Invariants:
-- #followEntity: builds a square matrix (same entities on both axes); #withX:withY: builds a matrix with different entities on each axis;
+- #entities: builds a square matrix (same entities on both axes); #withX:withY: builds a matrix with different entities on each axis;
 - I accept only collections whose entities all use TEntityMetaLevelDependency;
-- #entities answers the entities of the dependencies; #miSelectedItem answers the selected entities.
+- #entities answers the received entities (the union of both axes after #withX:withY:); #miSelectedItem answers the selected entities.
 
 Main API:
-- #canFollowEntity:, #followEntity:, #withX:withY:;
+- #canFollowEntity:, #entities:, #withX:withY:;
 - #entities, #miSelectedItem, #selectedEntities:;
 - #orderedNodesX, #orderedNodesY, #colorForTuple:, #displayValueForTuple:;
 - #userActionOn:, #openDetailedDSMOn:;
@@ -128,21 +128,14 @@ MiDSMModel >> displayValueForTuple: tuple [
 ]
 
 { #category : 'accessing' }
-MiDSMModel >> entities [
-
-	^dependencies entities
-]
-
-{ #category : 'actions' }
-MiDSMModel >> followEntity: aCollection [
-	"initializing the DSM from a collection of entities received on the data bus (see also #withX:withY:)
+MiDSMModel >> entities: aCollection [
+	"Initializing the DSM from a collection of entities received on the data bus (see also #withX:withY:).
 	 In this case, this is a square matrix of dependency"
 
+	super entities: aCollection.
 	self computeMatrixWithX: aCollection withY: aCollection.
-
 	orderedNodesX := self orderNodes: aCollection.
 	orderedNodesY := orderedNodesX.
-
 	browser buildDSM
 ]
 
@@ -390,6 +383,7 @@ MiDSMModel >> withX: entitiesX withY: entitiesY [
 
 	"self computeMatrix: allEntities."
 
+	entities := entitiesX union: entitiesY.
 	self computeMatrixWithX: entitiesX withY: entitiesY.
 
 	orderedNodesX := self orderNodes: entitiesX.

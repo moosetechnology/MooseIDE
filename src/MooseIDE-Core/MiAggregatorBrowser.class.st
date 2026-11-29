@@ -15,7 +15,7 @@ Invariants:
 
 Main API:
 - class side: #open, #newModel;
-- #followEntity:, #canFollowEntity:, #miSelectedItem;
+- #followEntities:, #canFollowEntity:, #miSelectedItem;
 - #updateEntityList:, #updateStatusBar: called by the model.
 "
 Class {
@@ -98,15 +98,6 @@ MiAggregatorBrowser >> entityDescription: entity [
 			<< entity mooseName ;
 			<< ')'
 	]
-]
-
-{ #category : 'actions' }
-MiAggregatorBrowser >> followEntity: anObject [
-
-	anObject isCollection
-		ifTrue: [ specModel newEntities: anObject ]
-		ifFalse: [ specModel newEntities: { anObject } ]
-
 ]
 
 { #category : 'initialization' }

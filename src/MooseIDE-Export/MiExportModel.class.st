@@ -13,7 +13,7 @@ Invariants:
 - #miSelectedItem is not implemented yet (it is still the subclassResponsibility of MiAbstractModel); the browser propagates the entities of its table.
 
 Main API:
-- #entitiesList, #entitiesList:, #entities, #clearEntities;
+- #entities:, #entities (#entitiesList and #entitiesList: are their aliases), #clearEntities;
 - #columns, #addColumnForProperty:, #removeColumnForProperty:, #addColumnForQuery:withName:, #removeColumnForQueryNamed:, #clearColumns;
 - #comment:with:, #commentOf:;
 - #writeCSVOn:.
@@ -24,7 +24,7 @@ exportBrowser := MiExportBrowser new.
 exportBrowserModel := MiExportModel new.
 exportBrowser model: exportBrowserModel.
 exportBrowser open.
-exportBrowser followEntity: mooseModel.
+exportBrowser followEntities: mooseModel.
 exportBrowserModel addColumnForQuery: [ :entity | 'hello world' ] withName: #HelloWorld.
 exportBrowser updateTable.
 exportBrowserModel removeColumnForQueryNamed: #HelloWorld.
@@ -33,7 +33,6 @@ Class {
 	#name : 'MiExportModel',
 	#superclass : 'MiAbstractModel',
 	#instVars : [
-		'entitiesList',
 		'commentDictionary',
 		'columns'
 	],
@@ -127,21 +126,22 @@ MiExportModel >> defaultColumns [
 ]
 
 { #category : 'accessing' }
-MiExportModel >> entities [
-	^self entitiesList 
+MiExportModel >> entities: aCollection [
+
+	super entities: aCollection asMooseGroup.
+	self listEntityChanged
 ]
 
 { #category : 'accessing' }
 MiExportModel >> entitiesList [
 
-	^ entitiesList
+	^ self entities
 ]
 
 { #category : 'accessing' }
-MiExportModel >> entitiesList: anObject [
+MiExportModel >> entitiesList: aCollection [
 
-	entitiesList := anObject.
-	self listEntityChanged
+	self entities: aCollection
 ]
 
 { #category : 'initialization' }
@@ -149,8 +149,7 @@ MiExportModel >> initialize [
 
 	super initialize.
 	commentDictionary := Dictionary new.
-	columns := self defaultColumns.
-	entitiesList := OrderedCollection new
+	columns := self defaultColumns
 ]
 
 { #category : 'events' }

@@ -38,7 +38,7 @@ MiHeatMapBrowserTest >> testDefaultBlockGivesUniformColor [
 	FamixStMethod new parentType: clazz.
 	FamixStMethod new parentType: clazz.
 
-	browser followEntity: clazz.
+	browser followEntities: { clazz }.
 
 	self
 		assert: (self innerNodes collectAsSet: #color) size
@@ -66,7 +66,7 @@ MiHeatMapBrowserTest >> testGradientCorrectnessAtMinAndMax [
 	config colorBlockSource: '[ :entity | entity name size ]'.
 	browser specModel updateFromConfiguration: config.
 
-	browser followEntity: clazz.
+	browser followEntities: { clazz }.
 
 	low := self innerNodes detect: [ :n | n rawModel = lowMethod ].
 	high := self innerNodes detect: [ :n | n rawModel = highMethod ].
@@ -79,7 +79,7 @@ MiHeatMapBrowserTest >> testGradientCorrectnessAtMinAndMax [
 MiHeatMapBrowserTest >> testInvalidBlockTextDoesNotCrashOrDestroyPreviousBlock [
 
 	| oldBlock oldSource |
-	browser followEntity: FamixStModel new entities.
+	browser followEntities: FamixStModel new entities.
 	oldBlock := browser specModel colorBlock.
 	oldSource := browser specModel colorBlockSource.
 
@@ -99,7 +99,7 @@ MiHeatMapBrowserTest >> testSettingsAction [
 MiHeatMapBrowserTest >> testSettingsRoundTrip [
 
 	| config |
-	browser followEntity: FamixStModel new entities.
+	browser followEntities: FamixStModel new entities.
 
 	config := browser specModel currentConfiguration.
 	config

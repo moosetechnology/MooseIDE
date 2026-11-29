@@ -31,7 +31,7 @@ Invariants:
 
 Main API:
 - class side: #open, #newModel, #mapClass;
-- #followEntity:, #canFollowEntity:, #highlightEntity:, #selected:.
+- #followEntities:, #canFollowEntity:, #highlightEntity:, #selected:.
 "
 Class {
 	#name : 'MiUMLBrowser',
@@ -112,12 +112,10 @@ MiUMLBrowser >> canTagEntities [
 ]
 
 { #category : 'actions' }
-MiUMLBrowser >> followEntity: anEntity [
+MiUMLBrowser >> followEntities: aCollection [
 
-	super followEntity: anEntity.
-	specModel
-		entities: anEntity asMooseSpecializedGroup;
-		unselectAll.
+	super followEntities: aCollection.
+	specModel unselectAll.
 	mainPresenter
 		rootEntities: specModel entities;
 		run

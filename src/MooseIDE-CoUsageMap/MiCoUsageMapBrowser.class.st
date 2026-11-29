@@ -27,11 +27,11 @@ Collaborators:
 
 Invariants:
 - unlike other visualization browsers, the visualization is created on the model (#initializePresenters);
-- received entities are passed to the model with #followEntity:, which then asks me to run the visualization.
+- received entities are passed to the model by super (#entities:), which then asks me to run the visualization.
 
 Main API:
 - class side: #open, #newModel, #mapClass;
-- #followEntity:, #canFollowEntity:, #refresh, #update.
+- #followEntities:, #canFollowEntity:, #refresh, #update.
 "
 Class {
 	#name : 'MiCoUsageMapBrowser',
@@ -103,13 +103,6 @@ MiCoUsageMapBrowser >> browserClosed [
 MiCoUsageMapBrowser >> canFollowEntity: anEntity [
 
 	^ anEntity isCollection and: [ anEntity isMooseModel not ]
-]
-
-{ #category : 'actions' }
-MiCoUsageMapBrowser >> followEntity: anEntity [
-
-	super followEntity: anEntity.
-	self specModel followEntity: anEntity
 ]
 
 { #category : 'testing' }

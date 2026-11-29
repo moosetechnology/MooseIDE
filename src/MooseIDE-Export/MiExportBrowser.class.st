@@ -16,7 +16,7 @@ Invariants:
 
 Main API:
 - class side: #open, #newModel;
-- #followEntity:, #canFollowEntity:, #miSelectedItem;
+- #followEntities:, #canFollowEntity:, #miSelectedItem;
 - #updateTable, #exportEntitiesToCSV, #toggleCommentsColumn, #clearEntities.
 "
 Class {
@@ -240,9 +240,10 @@ Click to show in folder'
 ]
 
 { #category : 'actions' }
-MiExportBrowser >> followEntity: anEntity [
+MiExportBrowser >> followEntities: aCollection [
 
-	self updateEntitiesListWith: anEntity asMooseGroup.
+	super followEntities: aCollection.
+	self updateEntitiesListWith: specModel entities.
 	self updateEntitiesCountLabel
 ]
 
@@ -358,7 +359,6 @@ MiExportBrowser >> updateEntitiesListWith: aMooseGroup [
 	self specModel clearColumns.
 	(self commonPropertiesIn: aMooseGroup) do: [ :property |
 		self specModel addColumnForProperty: property ].
-	self specModel entitiesList: aMooseGroup.
 
 	self updateTable
 ]

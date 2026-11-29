@@ -16,7 +16,7 @@ Invariants:
 
 Main API:
 - class side: #open, #newModel;
-- #followEntity:, #canFollowEntity:, #miSelectedItem;
+- #followEntities:, #canFollowEntity:, #miSelectedItem;
 - #selectQuery:, #selectedQuery, #rootQuery, #clearQueries, #updateSelectedQuery.
 "
 Class {
@@ -124,26 +124,17 @@ MiQueriesBrowser >> enableProgressNotification [
 ]
 
 { #category : 'actions' }
-MiQueriesBrowser >> followEntity: anEntity [
+MiQueriesBrowser >> followEntities: aCollection [
 
-	| busMooseEntities allEntities |
-	super followEntity: anEntity.
-	"Create a group in case that only one entity was received from the bus"
-	allEntities := anEntity asMooseGroup.
-	busMooseEntities := allEntities select: #isQueryable.
-
-	busMooseEntities size < allEntities size ifTrue: [
-			self inform: (String streamContents: [ :s |
-						 s
-							 << 'Queries browser:';
-							 cr;
-							 << (allEntities size - busMooseEntities size) asString;
-							 << ' rejected entities.' ]) ].
-
-	"Create the new root query"
-	specModel resetRootQueryForEntities: busMooseEntities.
+	super followEntities: aCollection.
+	specModel entities size < aCollection size ifTrue: [
+		self inform: (String streamContents: [ :s |
+				 s
+					 << 'Queries browser:';
+					 cr;
+					 << (aCollection size - specModel entities size) asString;
+					 << ' rejected entities.' ]) ].
 	self updateSelectedQuery.
-
 	"Update the all the sub presenters with this new query"
 	queriesListPresenter followNewEntity
 ]
@@ -208,7 +199,7 @@ MiQueriesBrowser >> initializeResultTreePresenter [
 	queryResultTreePresenter updateForEntities:
 		specModel selectedQueryResult.
 	queryResultTreePresenter whenSelectedEntityChangedDo: [
-		:selectedEntity | specModel entities: selectedEntity ]
+		:selectedEntity | specModel selectedEntities: selectedEntity ]
 ]
 
 { #category : 'brokerage' }

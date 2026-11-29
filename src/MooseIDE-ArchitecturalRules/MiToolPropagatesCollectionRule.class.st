@@ -1,5 +1,5 @@
 "
-I check the propagation half of architectural rule 8: all tools must be able to propagate a collection of entities on the buses. The #miSelectedItem and #miSelectedItemToPropagate methods of browsers and models must answer a collection; tools expecting a single entity use #anyOne on it.
+I check architectural rule 9: all tools must propagate a collection of entities on the buses. The #miSelectedItem and #miSelectedItemToPropagate methods of browsers and models must answer a collection; tools expecting a single entity use #anyOne on it.
 
 Collaborators: MiAbstractArchitecturalRule (definitions of browsers and models, #isTool:, #modelNameFor:); Renraku, which gives me each method (class-side #checksMethod).
 
@@ -39,7 +39,7 @@ MiToolPropagatesCollectionRule class >> checksMethod [
 
 { #category : 'accessing' }
 MiToolPropagatesCollectionRule class >> rationale [
-	^ 'Rule 8: tools always propagate a collection of entities on the buses. #miSelectedItem and #miSelectedItemToPropagate must answer a collection (tools expecting one entity use #anyOne on it). This is a static approximation: a return value that is not recognizably a collection is reported.'
+	^ 'Rule 9: tools always propagate a collection of entities on the buses. #miSelectedItem and #miSelectedItemToPropagate must answer a collection (tools expecting one entity use #anyOne on it). This is a static approximation: a return value that is not recognizably a collection is reported.'
 ]
 
 { #category : 'accessing' }
@@ -86,9 +86,9 @@ MiToolPropagatesCollectionRule >> checkedSelectors [
 
 { #category : 'accessing' }
 MiToolPropagatesCollectionRule >> collectionArgumentNameParts [
-	"Parts of an argument name telling that it is a collection"
+	"Parts of an argument name telling that it is a collection (a Moose model is itself a collection of entities)"
 
-	^ #( 'ollection' 'Group' 'Entities' 'List' 'Array' 'Set' )
+	^ #( 'ollection' 'Group' 'Entities' 'List' 'Array' 'Set' 'MooseModel' )
 ]
 
 { #category : 'accessing' }

@@ -43,7 +43,7 @@ MiSourceTextBrowserTest >> testFollowEntityPassesOnToToolbar [
 
 	browser toolBarExternalEditor: toolbar.
 	
-	browser followEntity: (FamixStClass named: 'TestClass').
+	browser followEntities: { (FamixStClass named: 'TestClass') }.
 	self assert: wasCalled
 ]
 
@@ -73,7 +73,7 @@ aClass >> aMethod()
 		parentType: entity ;
 		sourceAnchor: (self stubImmediateAnchorText: '	code of aMethod()' ).
 		
-	browser followEntity: entity.
+	browser followEntities: { entity }.
 
 	displayedText := self textRenderer formatedText.
 	self deny: displayedText unembellished.
@@ -97,7 +97,7 @@ MiSourceTextBrowserTest >> testHighlightChildWithIndexedFileAnchor [
 		parentType: entity ;
 		sourceAnchor: (self stubIndexedAnchorText: #whatever positions: 18@36 ).
 		
-	browser followEntity: entity.
+	browser followEntities: { entity }.
 
 	displayedText := self textRenderer formatedText.
 	self deny: displayedText unembellished.
@@ -122,7 +122,7 @@ MiSourceTextBrowserTest >> testHighlightChildWithNoAnchor [
 		name: 'aMethod' ;
 		parentType: entity.
 		
-	browser followEntity: entity.
+	browser followEntities: { entity }.
 
 	displayedText := self textRenderer formatedText.
 	self deny: displayedText unembellished.
@@ -146,7 +146,7 @@ MiSourceTextBrowserTest >> testHighlightJavaComment [
 		sourceAnchor:
 			(self stubIndexedAnchorText: #whatever positions: 19 @ 46).
 
-	browser followEntity: entity.
+	browser followEntities: { entity }.
 
 	displayedText := self textRenderer formatedText.
 	self deny: displayedText unembellished.
@@ -168,7 +168,7 @@ MiSourceTextBrowserTest >> testHighlightJavaKeywords [
 		sourceAnchor: (self stubIndexedAnchorText: 'public class aClass { }').
 	entity mooseModel sourceLanguage: FamixJavaSourceLanguage new.
 
-	browser followEntity: entity.
+	browser followEntities: { entity }.
 
 	displayedText := self textRenderer formatedText.
 
@@ -191,7 +191,7 @@ MiSourceTextBrowserTest >> testHighlightNoAnchor [
 		name: 'aMethod' ;
 		parentType: entity.
 		
-	browser followEntity: entity.
+	browser followEntities: { entity }.
 
 	displayedText := self textRenderer formatedText.
 	self assert: displayedText equals: 'There is no source code to show for aClass'.
@@ -209,7 +209,7 @@ MiSourceTextBrowserTest >> testHighlightNoChild [
 	code of aMethod()
 }' ).
 		
-	browser followEntity: entity.
+	browser followEntities: { entity }.
 
 	displayedText := self textRenderer formatedText.
 	self deny: displayedText unembellished.
@@ -234,7 +234,7 @@ MiSourceTextBrowserTest >> testHighlightNoKeywordInComment [
 		commentedEntity: entity;
 		sourceAnchor: (self stubIndexedAnchorText: #whatever positions: 24 @ 63).
 
-	browser followEntity: entity.
+	browser followEntities: { entity }.
 
 	displayedText := self textRenderer formatedText.
 
@@ -261,7 +261,7 @@ MiSourceTextBrowserTest >> testHighlightStComment [
 		sourceAnchor: (self stubIndexedAnchorText: 'this is a Pharo comment');
 		commentedEntity: entity.
 
-	browser followEntity: entity.
+	browser followEntities: { entity }.
 
 	displayedText := self textRenderer formatedText.
 	self deny: displayedText unembellished.
@@ -285,7 +285,7 @@ code of aClass {
 		sourceAnchor: (self stubIndexedAnchorText: 'this is a Pharo class comment');
 		commentedEntity: entity.
 
-	browser followEntity: entity.
+	browser followEntities: { entity }.
 
 	displayedText := self textRenderer formatedText.
 	self deny: displayedText unembellished.
@@ -302,7 +302,7 @@ MiSourceTextBrowserTest >> testMiSelectedItem [
 	self assert: browser miSelectedItem isNil.
 
 	entityToSelect := FamixStClass named: 'TestClass'.
-	browser followEntity: entityToSelect.
+	browser followEntities: { entityToSelect }.
 
 	self assert: browser miSelectedItem equals: entityToSelect
 ]
@@ -314,7 +314,7 @@ MiSourceTextBrowserTest >> testSelectedTagSetAndGet [
 	tag := model tagNamed: 'aTag'.
 	entity := FamixRepTestClass new name: 'aClass' ; mooseModel: model ; yourself.
 
-	browser followEntity: entity.
+	browser followEntities: { entity }.
 	browser selectedTag: tag.
 	self assert: browser selectedTag equals: tag
 ]
@@ -347,11 +347,11 @@ MiSourceTextBrowserTest >> testToolbarAutoTransmit [
 	toolbar externalEditor: editor.
 
 	toolbar autoTransmit: false.
-	browser followEntity: entity.
+	browser followEntities: { entity }.
 	self assert: received equals: #nothing.
 
 	toolbar autoTransmit: true.
-	browser followEntity: entity.
+	browser followEntities: { entity }.
 
 	self assert: received equals: entity.
 ]

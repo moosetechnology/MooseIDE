@@ -20,7 +20,7 @@ Invariants:
 
 Main API:
 - class side: #open, #newModel;
-- #followEntity:, #canFollowEntity:, #miSelectedItem, #highlightEntities:;
+- #followEntities:, #canFollowEntity:, #miSelectedItem, #highlightEntities:;
 - #showEntities, #showReplicatedFragments:, #showSelectedClones:, #updateStatusBar.
 "
 Class {
@@ -111,10 +111,9 @@ MiDuplicationBrowser >> canHighlight [
 ]
 
 { #category : 'actions' }
-MiDuplicationBrowser >> followEntity: anEntity [
+MiDuplicationBrowser >> followEntities: aCollection [
 
-	super followEntity: anEntity.
-	specModel entities: anEntity.
+	super followEntities: aCollection.
 	self showEntities
 ]
 

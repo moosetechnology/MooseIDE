@@ -109,14 +109,6 @@ MiLogsBrowser >> followBuses: aCollectionOfBus [
 		:aBus | self followBus: aBus ]
 ]
 
-{ #category : 'actions' }
-MiLogsBrowser >> followEntity: anEntity [
-
-	"Subpresenters are MiBrowsers. They are responsible for entities reception"
-
-	
-]
-
 { #category : 'accessing - private tests' }
 MiLogsBrowser >> getSelectedPage [
 

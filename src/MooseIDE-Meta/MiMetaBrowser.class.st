@@ -18,7 +18,7 @@ Invariants:
 
 Main API:
 - class side: #open, #newModel;
-- #followEntity:, #canFollowEntity:, #miSelectedItem, #selected:.
+- #followEntities:, #canFollowEntity:, #miSelectedItem, #selected:.
 "
 Class {
 	#name : 'MiMetaBrowser',
@@ -109,13 +109,18 @@ MiMetaBrowser >> canFollowEntity: anObject [
 	^ anObject isMooseObject
 ]
 
-{ #category : 'initialization' }
-MiMetaBrowser >> followEntity: anEntity [
+{ #category : 'actions' }
+MiMetaBrowser >> followEntities: aCollection [
 
-	entities roots: (anEntity metamodel classes select: [ :class | class superclass fullName = 'Moose.Entity' ]).
-	self selected: anEntity metadescription.
+	| entity |
+	super followEntities: aCollection.
+	aCollection ifEmpty: [ ^ self ].
+	entity := aCollection anyOne.
+	entities roots: (entity metamodel classes select: [ :class |
+			 class superclass fullName = 'Moose.Entity' ]).
+	self selected: entity metadescription.
 	map
-		rootEntities: anEntity metamodel classes;
+		rootEntities: entity metamodel classes;
 		run
 ]
 

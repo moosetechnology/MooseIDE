@@ -9,11 +9,12 @@ Collaborators:
 - FamixTag: #tagSelectedEntities and #tagEntity:with: put the selected tag (#selectedTag) on entities.
 
 Invariants:
-- subclasses must implement #entities (the displayed entities) and #miSelectedItem (the selected entities, propagated by the browser);
+- #entities (an instance variable, always a collection, initially an empty MooseGroup) holds the entities received by the browser: MiAbstractBrowser>>#followEntities: sets it with #entities:. Subclasses override #entities: to compute what they show, calling super;
+- subclasses must implement #miSelectedItem (the selected entities, propagated by the browser);
 - a model with settings answers true to #hasSettings and implements #initializeSettings, #defaultConfiguration, #currentConfiguration, #updateFromConfiguration: and #settingsPresenterExtent.
 
 Main API:
-- #browser:, #entities, #miSelectedItem;
+- #browser:, #entities, #entities:, #miSelectedItem;
 - #hasSettings, #openSettings;
 - #selectedTag, #selectedTag:, #tagSelectedEntities, #tagList;
 - #currentMooseModel, #currentApplication.
@@ -23,7 +24,8 @@ Class {
 	#superclass : 'Object',
 	#instVars : [
 		'browser',
-		'selectedTag'
+		'selectedTag',
+		'entities'
 	],
 	#category : 'MooseIDE-Core-Browser',
 	#package : 'MooseIDE-Core',
@@ -88,13 +90,29 @@ MiAbstractModel >> doubleClickAction [
 
 { #category : 'accessing' }
 MiAbstractModel >> entities [
-	self subclassResponsibility 
+	"The entities displayed by my browser, always a collection (see #entities:)"
+
+	^ entities
+]
+
+{ #category : 'accessing' }
+MiAbstractModel >> entities: aCollection [
+	"Set by MiAbstractBrowser>>#followEntities: with the entities received from the buses. Subclasses override it to compute what they show from them, calling super"
+
+	entities := aCollection
 ]
 
 { #category : 'testing' }
 MiAbstractModel >> hasSettings [
 
 	^ false
+]
+
+{ #category : 'initialization' }
+MiAbstractModel >> initialize [
+
+	super initialize.
+	entities := MooseGroup new
 ]
 
 { #category : 'initialization' }

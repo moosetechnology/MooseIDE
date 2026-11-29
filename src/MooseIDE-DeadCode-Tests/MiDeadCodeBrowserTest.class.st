@@ -95,7 +95,7 @@ MiDeadCodeBrowserTest >> populateBrowser: mooseModel [
 		sender: (mooseModel entityNamed: 'aMethod') ;
 		candidates: { mooseModel entityNamed: 'anotherMethod' }.
 
-	browser followEntity: mooseModel allMethods.
+	browser followEntities: mooseModel allMethods.
 
 ]
 

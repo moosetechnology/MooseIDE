@@ -19,7 +19,6 @@ Class {
 	#name : 'MiSystemComplexityModel',
 	#superclass : 'MiAbstractModel',
 	#instVars : [
-		'entities',
 		'startColor',
 		'endColor',
 		'heightMetric',
@@ -183,15 +182,10 @@ MiSystemComplexityModel >> endColor [
 ]
 
 { #category : 'accessing' }
-MiSystemComplexityModel >> entities [
+MiSystemComplexityModel >> entities: aCollection [
+	"Only the classes are kept"
 
-	^ entities
-]
-
-{ #category : 'accessing' }
-MiSystemComplexityModel >> entities: aMooseGroup [
-
-	entities := aMooseGroup
+	super entities: (aCollection select: [ :entity | entity isClass ]) asMooseGroup
 ]
 
 { #category : 'testing' }

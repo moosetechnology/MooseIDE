@@ -29,7 +29,7 @@ Invariants:
 
 Main API:
 - class side: #open, #newModel, #mapClass;
-- #followEntity:, #canFollowEntity:, #runVisualization.
+- #followEntities:, #canFollowEntity:, #runVisualization.
 "
 Class {
 	#name : 'MiHeatMapBrowser',
@@ -115,10 +115,9 @@ MiHeatMapBrowser >> canvas [
 ]
 
 { #category : 'actions' }
-MiHeatMapBrowser >> followEntity: anEntity [
+MiHeatMapBrowser >> followEntities: aCollection [
 
-	super followEntity: anEntity.
-	specModel entities: anEntity asMooseGroup.
+	super followEntities: aCollection.
 	self runVisualization
 ]
 

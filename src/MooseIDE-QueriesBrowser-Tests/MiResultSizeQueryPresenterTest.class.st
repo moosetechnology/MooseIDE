@@ -60,7 +60,7 @@ MiResultSizeQueryPresenterTest >> queryClass [
 MiResultSizeQueryPresenterTest >> resetPresenterWithEntities: aMooseGroup [
 
 	| builder superPresenter |
-	browser followEntity: aMooseGroup.
+	browser followEntities: aMooseGroup.
 	queriesListPresenter
 		addNewFirstLevelQuery;
 		addNewFirstLevelQuery.

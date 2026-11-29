@@ -40,7 +40,7 @@ MiSystemComplexityMenuBuildingTest >> setUp [
 
 	super setUp.
 
-	browser followEntity: model allModelClasses.
+	browser followEntities: model allModelClasses.
 	self rebuildVisualization.
 
 	leafShape := self shapeForEntityNamed: 'BaseClass'.

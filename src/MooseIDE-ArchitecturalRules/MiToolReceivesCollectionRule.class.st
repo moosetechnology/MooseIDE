@@ -1,12 +1,12 @@
 "
-I check the reception half of architectural rule 8: all tools must be able to receive a collection of entities from the buses. The #canFollowEntity: method of a browser (or of the model it delegates to) must accept a collection; tools expecting a single entity use #anyOne on it.
+I check architectural rule 8: all tools must be able to receive a collection of entities from the buses. The #canFollowEntity: method of a browser (or of the model it delegates to) must accept a collection; tools expecting a single entity use #anyOne on it.
 
 Collaborators: MiAbstractArchitecturalRule (definitions of browsers and models, #isTool:); Renraku, which gives me each method (class-side #checksMethod).
 
 Invariants:
 - I am a static approximation, looking only at the messages sent to the argument of #canFollowEntity:. I report it when the argument receives a test that a collection does not satisfy (#singleEntitySelectors, e.g. #usesFamixTrait:, #isMooseEntity), or no message that a collection understands as such (#collectionAwareSelectors, e.g. #isCollection, #isMooseObject);
 - not reported: methods answering only literal booleans (a tool that accepts everything or nothing), methods passing the argument to another #canFollowEntity:, and subclassResponsibility;
-- I do not check #followEntity: itself; a run-time test will be needed for an exact check.
+- I do not check #followEntities: itself; a run-time test will be needed for an exact check.
 
 Main API: #basicCheck:, #shouldCheckMethod:, #selectorsSentTo:in:.
 "

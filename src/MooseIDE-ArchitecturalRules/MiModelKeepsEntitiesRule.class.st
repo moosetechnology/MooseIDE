@@ -1,11 +1,11 @@
 "
-I am the abstract superclass of the rules checking that every concrete MooseIDE model implements a selector that MiAbstractModel declares as subclassResponsibility.
+I am the abstract superclass of the rules checking how every concrete MooseIDE model implements a selector of MiAbstractModel (#requiredSelector): by default, that it implements it when MiAbstractModel declares it as subclassResponsibility (rule 6); MiModelKeepsDisplayedEntitiesRule (rule 5) checks instead that #entities is not overridden.
 
 Collaborators: MiAbstractModel; definitions inherited from MiAbstractArchitecturalRule; my subclasses MiModelKeepsDisplayedEntitiesRule (rule 5, #entities) and MiModelKeepsSelectedEntitiesRule (rule 6, #miSelectedItem).
 
 Invariants: I am abstract (class-side #isAbstract), so Renraku does not run me; abstract models and models with subclasses are exempt; only models inside the MiAbstractModel hierarchy are checked (the others are reported by MiModelInheritanceRule).
 
-Main API: subclasses implement #requiredSelector, and class-side #ruleName, #rationale, #uniqueIdentifierName; #basicCheck:, #isMissingIn:.
+Main API: subclasses implement #requiredSelector, and class-side #ruleName, #rationale, #uniqueIdentifierName; #basicCheck:, #isCheckedModel:, #isMissingIn:.
 "
 Class {
 	#name : 'MiModelKeepsEntitiesRule',
@@ -23,11 +23,17 @@ MiModelKeepsEntitiesRule class >> isAbstract [
 { #category : 'running' }
 MiModelKeepsEntitiesRule >> basicCheck: aClass [
 
+	^ (self isCheckedModel: aClass) and: [ self isMissingIn: aClass ]
+]
+
+{ #category : 'testing' }
+MiModelKeepsEntitiesRule >> isCheckedModel: aClass [
+	"A concrete model of the MiAbstractModel hierarchy (abstract models and models with subclasses are exempt)"
+
 	^ (self isModel: aClass) and: [
 		  aClass isAbstract not and: [
 			  aClass subclasses isEmpty and: [
-				  (aClass inheritsFrom: MiAbstractModel) and: [
-					  self isMissingIn: aClass ] ] ] ]
+				  aClass inheritsFrom: MiAbstractModel ] ] ]
 ]
 
 { #category : 'testing' }

@@ -25,7 +25,7 @@ MiDistributionMapBrowserTest >> testSelectedTagSetAndGet [
 	tag := model tagNamed: 'aTag'.
 	entity := FamixRepTestClass new name: 'aClass' ; mooseModel: model ; yourself.
 
-	browser followEntity: entity.
+	browser followEntities: { entity }.
 	browser selectedTag: tag.
 	self assert: browser selectedTag equals: tag
 ]

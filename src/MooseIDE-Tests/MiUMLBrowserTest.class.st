@@ -25,10 +25,10 @@ MiUMLBrowserTest >> testCanTagEntities [
 { #category : 'tests' }
 MiUMLBrowserTest >> testMiSelectedItem [
 
-	self assert: browser miSelectedItem isNil.
+	self assert: browser miSelectedItem isEmpty.
 
 	entityToSelect := FamixStClass named: 'TestClass'.
-	browser followEntity: entityToSelect.
+	browser followEntities: { entityToSelect }.
 
 	self assert: browser miSelectedItem size equals: 1.
 	self assert: browser miSelectedItem anyOne equals: entityToSelect
@@ -44,7 +44,7 @@ MiUMLBrowserTest >> testMiSelectedItemWithSelection [
 
 	map := self browserVisualization.
 	
-	browser followEntity: { entity1 . entity2 . entity3 }.
+	browser followEntities: { entity1 . entity2 . entity3 }.
 	map canvas selectedShapes: { map shapeFromEntity: entity1 . map shapeFromEntity: entity3 }.
 	
 	self assertCollection: browser miSelectedItem hasSameElements:   { entity1 . entity3 }.

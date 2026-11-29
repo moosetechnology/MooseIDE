@@ -9,11 +9,11 @@ Collaborators:
 - the violations, each linking a violating entity to the violated rule.
 
 Invariants:
-- #setEntities: wraps a single entity in a MooseGroup and resets the results;
+- #entities: converts the received entities into a MooseGroup and resets the results;
 - #miSelectedItem answers the violating entities of the selected rule, or of all the rules when none is selected.
 
 Main API:
-- #setEntities:, #entities, #miSelectedItem;
+- #entities:, #entities, #miSelectedItem;
 - #addChildToRootContext:, #addChild:toContext:, #removeChild:fromContext:, #deleteRuleComponent:;
 - #run, #runCondition:, #resetResults;
 - #getAllViolations, #violationsOf:, #selectedRule, #selectedRule:.
@@ -22,7 +22,6 @@ Class {
 	#name : 'MiCriticModel',
 	#superclass : 'MiAbstractModel',
 	#instVars : [
-		'entities',
 		'rootContext',
 		'ruleComponents',
 		'violations',
@@ -90,9 +89,10 @@ MiCriticModel >> deleteRuleComponent: aRuleComponent [
 ]
 
 { #category : 'accessing' }
-MiCriticModel >> entities [
+MiCriticModel >> entities: aCollection [
 
-	^ entities
+	super entities: aCollection asMooseGroup.
+	self resetResults
 ]
 
 { #category : 'accessing' }
@@ -201,15 +201,6 @@ MiCriticModel >> selectedRule [
 MiCriticModel >> selectedRule: anObject [
 
 	selectedRule := anObject
-]
-
-{ #category : 'accessing' }
-MiCriticModel >> setEntities: aMooseObject [
-
-	entities := aMooseObject isCollection
-		            ifTrue: [ aMooseObject ]
-		            ifFalse: [ { aMooseObject } asMooseGroup ].
-	self resetResults
 ]
 
 { #category : 'accessing' }

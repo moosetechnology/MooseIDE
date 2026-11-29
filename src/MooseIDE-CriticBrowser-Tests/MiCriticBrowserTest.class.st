@@ -153,7 +153,7 @@ MiCriticBrowserTest >> testChildrenFor [
 		isStub: true.
 	rootContext addChild: stubRule.
 	browser specModel
-		setEntities: entity;
+		entities: entity;
 		run.
 
 	browser updateResultList: browser specModel getAllViolations.
@@ -289,7 +289,7 @@ MiCriticBrowserTest >> testMiSelectedItem [
 	"propagating the entity for the model to receive it"
 	rootContext addChild: stubRule.
 	browser specModel
-		setEntities: {
+		entities: {
 				entity.
 				entityStub } asMooseGroup;
 		run.
@@ -346,7 +346,7 @@ MiCriticBrowserTest >> testMoveContext [
 { #category : 'tests' }
 MiCriticBrowserTest >> testRunButtonAction [
 
-	browser specModel setEntities: { stubEntity } asMooseGroup.
+	browser specModel entities: { stubEntity } asMooseGroup.
 	rootContext addChild: stubRule.
 
 	"runButtonAction without fork and updates"
@@ -363,7 +363,7 @@ MiCriticBrowserTest >> testSelectedRules [
 	methodsContext := FamixCBContext
 		                  named: 'Methods'
 		                  on: '[ :col | col allMethods ]'.
-	browser specModel setEntities: {
+	browser specModel entities: {
 			stubEntity.
 			basicEntity.
 			classEntity } asMooseGroup.
@@ -409,7 +409,7 @@ MiCriticBrowserTest >> testSelectedTagSetAndGet [
 	tag := model tagNamed: 'aTag'.
 	entity := FamixRepTestClass new name: 'aClass' ; mooseModel: model ; yourself.
 
-	browser followEntity: entity.
+	browser followEntities: { entity }.
 	browser selectedTag: tag.
 	self assert: browser selectedTag equals: tag
 ]
@@ -417,7 +417,7 @@ MiCriticBrowserTest >> testSelectedTagSetAndGet [
 { #category : 'tests' }
 MiCriticBrowserTest >> testUnselectPrintsCompleteOutput [
 
-	browser specModel setEntities: {
+	browser specModel entities: {
 			stubEntity.
 			basicEntity } asMooseGroup.
 	rootContext
@@ -434,7 +434,7 @@ MiCriticBrowserTest >> testUnselectPrintsCompleteOutput [
 { #category : 'tests' }
 MiCriticBrowserTest >> testUpdateEntitiesList [
 
-	browser specModel setEntities: stubEntity.
+	browser specModel entities: stubEntity.
 	browser updateEntitiesList: browser specModel entities.
 	self
 		assert: self browserEntitiesListTree roots flatten size

@@ -9,7 +9,7 @@ Collaborators:
 Invariants:
 - my browser slot is not set (the browser does not call #browser:);
 - the queries slot is not used;
-- #entities answers the Moose model (itself a collection of entities), nil until the browser receives an entity;
+- #entities answers the received entities, from which #mooseModel is taken;
 - #miSelectedItem is not implemented yet (it is still the subclassResponsibility of MiAbstractModel).
 
 Main API: #mooseModel, #mooseModel:, #entities.
@@ -27,10 +27,12 @@ Class {
 }
 
 { #category : 'accessing' }
-MiQueriesDashboardModel >> entities [
-	"The Moose model of the dashboard, which is itself a collection of entities"
+MiQueriesDashboardModel >> entities: aCollection [
 
-	^ mooseModel
+	super entities: aCollection.
+	mooseModel := aCollection isMooseModel
+		              ifTrue: [ aCollection ]
+		              ifFalse: [ aCollection mooseModel ]
 ]
 
 { #category : 'accessing' }

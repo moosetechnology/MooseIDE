@@ -22,7 +22,7 @@ MiCoUsageMapBrowserTest >> populateBrowser: anotherMooseModel [
 
 	anotherMooseModel newMethodNamed: 'method'.
 
-	browser followEntity: anotherMooseModel allModelMethods.
+	browser followEntities: anotherMooseModel allModelMethods.
 
 ]
 
@@ -39,7 +39,7 @@ MiCoUsageMapBrowserTest >> setUp [
 
 	mooseModel := MiCoUsageTestFamixFixture new.
 
-	browser followEntity: mooseModel allMethods.
+	browser followEntities: mooseModel allMethods.
 
 ]
 
@@ -106,7 +106,7 @@ MiCoUsageMapBrowserTest >> testSelectedTagSetAndGet [
 		           mooseModel: model;
 		           yourself.
 
-	browser followEntity: {
+	browser followEntities: {
 			entity.
 			entity2 }.
 	browser selectedTag: tag.

@@ -75,7 +75,7 @@ MiDuplicationBrowserTest >> populateBrowser: mooseModel [
 
 	mooseModel add: (FamixStClass new name: 'AClass').
 	mooseModel add: (FamixStClass new name: 'AnotherClass').
-	browser followEntity: mooseModel entities.
+	browser followEntities: mooseModel entities.
 
 ]
 
@@ -202,7 +202,7 @@ MiDuplicationBrowserTest >> testFollowEntity [
 
 	self assertEmpty: browser specModel entities.
 
-	browser followEntity: {
+	browser followEntities: {
 			(self method: 'method1').
 			(self method: 'method2') }.
 
@@ -318,7 +318,7 @@ MiDuplicationBrowserTest >> testSelectedTagSetAndGet [
 		           mooseModel: model;
 		           yourself.
 
-	browser followEntity: {
+	browser followEntities: {
 			entity.
 			entity2 }.
 	browser selectedTag: tag.
@@ -337,7 +337,7 @@ MiDuplicationBrowserTest >> testShowEntities [
 	self assertEmpty: browser lstEntities items.
 
 	browser stub.
-	browser followEntity: {
+	browser followEntities: {
 			(self method: 'method1').
 			(self method: 'method2') }.
 
@@ -381,7 +381,7 @@ MiDuplicationBrowserTest >> testUpdateStatusBar [
 		equals:
 		'Searched entities: 0 | Number of clones: 0 | Entities with clones: 0 | Selected entities: 0 | Selected clones: 0'.
 
-	browser followEntity: {
+	browser followEntities: {
 			(self method: 'method1').
 			(self method: 'method2') }.
 	self

@@ -32,7 +32,7 @@ MiTagExtentPageTest >> setUp [
 	(entities first: 3)
 		do: [ :e | browser specModel tagEntityNotYourself: e ].
 
-	browser followEntity: entities asMooseGroup
+	browser followEntities: entities asMooseGroup
 ]
 
 { #category : 'tests' }
@@ -58,7 +58,7 @@ MiTagExtentPageTest >> testRefreshTaggedEntitiesList [
 	|entity|
 
 	entity := browser specModel entities first.
-	browser followEntity: entity.
+	browser followEntities: { entity }.
 	
 	self assert: (browser descriptionPage) selectedItems size equals: 3.
 

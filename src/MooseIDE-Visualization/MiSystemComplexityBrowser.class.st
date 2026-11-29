@@ -31,7 +31,7 @@ Invariants:
 
 Main API:
 - class side: #open, #newModel, #mapClass;
-- #followEntity:, #canFollowEntity:, #runVisualization.
+- #followEntities:, #canFollowEntity:, #runVisualization.
 "
 Class {
 	#name : 'MiSystemComplexityBrowser',
@@ -110,26 +110,19 @@ MiSystemComplexityBrowser >> canTagEntities [
 ]
 
 { #category : 'actions' }
-MiSystemComplexityBrowser >> followEntity: aMooseGroup [
+MiSystemComplexityBrowser >> followEntities: aCollection [
 
-	| newGroup |
-	super followEntity: aMooseGroup.
-	newGroup := (aMooseGroup select: [ :e | e isClass ]) asMooseGroup.
-
-	newGroup ifEmpty: [
-			self inform: 'System Complexity:
-All received entities were rejected'.
-			^ self ].
-
-	newGroup size < aMooseGroup size ifTrue: [
-			self inform: (String streamContents: [ :s |
-						 s
-							 << 'SystemComplexity:';
-							 cr;
-							 << (aMooseGroup size - newGroup size) asString;
-							 << ' rejected entities.' ]) ].
-
-	specModel entities: newGroup.
+	super followEntities: aCollection.
+	specModel entities ifEmpty: [
+		self inform: 'System Complexity:All received entities were rejected'.
+		^ self ].
+	specModel entities size < aCollection size ifTrue: [
+		self inform: (String streamContents: [ :s |
+				 s
+					 << 'SystemComplexity:';
+					 cr;
+					 << (aCollection size - specModel entities size) asString;
+					 << ' rejected entities.' ]) ].
 	self runVisualization
 ]
 

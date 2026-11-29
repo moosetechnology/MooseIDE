@@ -27,7 +27,7 @@ MiDeadCodeModelTest >> setUp [
 MiDeadCodeModelTest >> testClearResultListWhenReceivingEntities [
 
 	model deadEntities addAll: { FamixStMethod new . FamixStMethod new }.
-	model followEntity: { FamixStMethod new }.
+	model entities: { FamixStMethod new }.
 	
 	self assert: model deadEntities size equals: 0
 ]
@@ -91,7 +91,7 @@ MiDeadCodeModelTest >> testRecursionRoundInvokedByDead [
 	FamixStInvocation new
 		sender: entity1 ;
 		candidates: { entity2 }.
-	model followEntity: { entity1 . entity2 }.
+	model entities: { entity1 . entity2 }.
 	model deadEntities add: entity1.
 
 	self assert: model deadEntities size equals: 1.
@@ -109,7 +109,7 @@ MiDeadCodeModelTest >> testRecursionRoundInvokedByDeadRecursively [
 	FamixStInvocation new
 		sender: entity1 ;
 		candidates: { entity2 }.
-	model followEntity: { entity1 . entity2 . entity3 }.
+	model entities: { entity1 . entity2 . entity3 }.
 	FamixStInvocation new
 		sender: entity2 ;
 		candidates: { entity3 }.
@@ -129,7 +129,7 @@ MiDeadCodeModelTest >> testRecursionRoundInvokedByNotDead [
 	FamixStInvocation new
 		sender: entity2 ;
 		candidates: { entity2 }.
-	model followEntity: { entity1 . entity2 }.
+	model entities: { entity1 . entity2 }.
 	model deadEntities add: entity1.
 
 	self assert: model deadEntities size equals: 1.
@@ -147,7 +147,7 @@ MiDeadCodeModelTest >> testRecursionRoundNotAddingOutsideFollwedEntities [
 	FamixStInvocation new
 		sender: entity1 ;
 		candidates: { entity2 }.
-	model followEntity: { entity1 . entity2 }.
+	model entities: { entity1 . entity2 }.
 	FamixStInvocation new
 		sender: entity2 ;
 		candidates: { entity3 }.
@@ -167,7 +167,7 @@ MiDeadCodeModelTest >> testRecursionRoundProtectedByHeursitic [
 	FamixStInvocation new
 		sender: entity1 ;
 		candidates: { entity2 }.
-	model followEntity: { entity1 . entity2 }.
+	model entities: { entity1 . entity2 }.
 	model deadEntities add: entity1.
 	model chooseRules: { MiDeadTestNamingConventionRule new }.
 
@@ -255,7 +255,7 @@ MiDeadCodeModelTest >> testRunDeadNotRefuted [
 	model initializeRules.
 	model chooseRules: { MiDeadTestNamingConventionRule new }.
 
-	model followEntity: { self pharoMethod: 'whateverFunctionality' inClass: 'IsAClassTest' }.
+	model entities: { self pharoMethod: 'whateverFunctionality' inClass: 'IsAClassTest' }.
 
 	self assert: model deadEntities size equals: 0.
 	model runComputation.
@@ -265,7 +265,7 @@ MiDeadCodeModelTest >> testRunDeadNotRefuted [
 { #category : 'tests' }
 MiDeadCodeModelTest >> testRunNoDead [
 
-	model followEntity: { self pharoInvokedMethod: 'someFunctionality' }.
+	model entities: { self pharoInvokedMethod: 'someFunctionality' }.
 
 	self assert: model deadEntities size equals: 0.
 	model runComputation.
@@ -275,7 +275,7 @@ MiDeadCodeModelTest >> testRunNoDead [
 { #category : 'tests' }
 MiDeadCodeModelTest >> testRunOneDead [
 
-	model followEntity: { FamixStMethod new }.
+	model entities: { FamixStMethod new }.
 
 	self assert: model deadEntities size equals: 0.
 	model runComputation.
@@ -288,7 +288,7 @@ MiDeadCodeModelTest >> testRunRefutedDead [
 
 	model chooseRules: { MiDeadTestNamingConventionRule new }.
 
-	model followEntity: { self pharoMethod: 'testWhateverFunctionality' inClass: 'IsAClassTest' }.
+	model entities: { self pharoMethod: 'testWhateverFunctionality' inClass: 'IsAClassTest' }.
 
 	self assert: model deadEntities size equals: 0.
 	model runComputation.

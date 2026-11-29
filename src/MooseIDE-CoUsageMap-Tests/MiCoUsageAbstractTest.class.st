@@ -39,7 +39,7 @@ MiCoUsageAbstractTest >> setUp [
 	mooseModel := MiCoUsageTestFamixFixture new.
 
 	browser := self browserClass openForTests: application.
-	browser followEntity: mooseModel allMethods.
+	browser followEntities: mooseModel allMethods.
 
 	visualization := browser mapVisualization.
 	builder := visualization mapBuilder
