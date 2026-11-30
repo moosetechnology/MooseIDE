@@ -39,7 +39,7 @@ MiToolPropagatesCollectionRule class >> checksMethod [
 
 { #category : 'accessing' }
 MiToolPropagatesCollectionRule class >> rationale [
-	^ 'Rule 9: tools always propagate a collection of entities on the buses. #miSelectedItem and #miSelectedItemToPropagate must answer a collection (tools expecting one entity use #anyOne on it). This is a static approximation: a return value that is not recognizably a collection is reported.'
+	^ 'Tools always propagate a collection of entities on the buses. #miSelectedItem and #miSelectedItemToPropagate must answer a collection (tools expecting one entity use #anyOne on it). This is a static approximation: a return value that is not recognizably a collection is reported.'
 ]
 
 { #category : 'accessing' }

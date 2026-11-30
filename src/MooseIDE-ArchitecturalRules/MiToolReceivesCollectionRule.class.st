@@ -29,7 +29,7 @@ MiToolReceivesCollectionRule class >> checksMethod [
 
 { #category : 'accessing' }
 MiToolReceivesCollectionRule class >> rationale [
-	^ 'Rule 8: tools always receive a collection of entities from the buses. #canFollowEntity: must accept a collection; tools expecting one entity use #anyOne on it. This is a static approximation: a #canFollowEntity: that tests its argument as a single entity is reported.'
+	^ 'Tools always receive a collection of entities from the buses. #canFollowEntity: must accept a collection; tools expecting one entity use #anyOne on it. This is a static approximation: a #canFollowEntity: that tests its argument as a single entity is reported.'
 ]
 
 { #category : 'accessing' }

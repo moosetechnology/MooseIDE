@@ -24,7 +24,7 @@ MiBrowserPassesEntitiesToModelRule class >> checksMethod [
 
 { #category : 'accessing' }
 MiBrowserPassesEntitiesToModelRule class >> rationale [
-	^ 'Rule 4: MiAbstractBrowser>>#followEntities: passes the received entities to the model (#entities:). A browser overriding #followEntities: must call super, so that its model always receives them.'
+	^ 'MiAbstractBrowser>>#followEntities: passes the received entities to the model (#entities:). A browser overriding #followEntities: must call super, so that its model always receives them.'
 ]
 
 { #category : 'accessing' }
