@@ -153,10 +153,11 @@ MiAggregatorBrowser >> miSelectedItem [
 
 { #category : 'utilities' }
 MiAggregatorBrowser >> updateEntityList: entities [
+	"The list gets a copy, so that it is not changed behind its back when entities are added or removed"
 
-	lstEntities items: entities.
+	lstEntities items: entities copy.
 
-	self updateStatusBar 
+	self updateStatusBar
 ]
 
 { #category : 'utilities' }
