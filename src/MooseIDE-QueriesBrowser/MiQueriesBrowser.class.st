@@ -98,9 +98,10 @@ MiQueriesBrowser >> browserClosed [
 ]
 
 { #category : 'testing' }
-MiQueriesBrowser >> canFollowEntity: anObject [
+MiQueriesBrowser >> canFollowEntity: aCollection [
 
-	^ anObject isMooseObject and: [ anObject asMooseGroup anySatisfy: #isQueryable ]
+	^ (self isCollectionOfMooseObjects: aCollection) and: [
+		  aCollection anySatisfy: [ :each | each isQueryable ] ]
 ]
 
 { #category : 'testing' }
@@ -196,10 +197,12 @@ MiQueriesBrowser >> initializeResultTreePresenter [
 
 	queryResultTreePresenter := self newMooseGroupsTreeTable.
 
-	queryResultTreePresenter updateForEntities:
-		specModel selectedQueryResult.
-	queryResultTreePresenter whenSelectedEntityChangedDo: [
-		:selectedEntity | specModel selectedEntities: selectedEntity ]
+	queryResultTreePresenter updateForEntities: specModel selectedQueryResult.
+	queryResultTreePresenter whenSelectedEntityChangedDo: [ :selected |
+			specModel selectedEntities: (selected ifNil: [ #(  ) ] ifNotNil: [
+						 selected isCollection
+							 ifTrue: [ selected ]
+							 ifFalse: [ { selected } ] ]) ]
 ]
 
 { #category : 'brokerage' }

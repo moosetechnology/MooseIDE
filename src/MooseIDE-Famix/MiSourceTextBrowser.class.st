@@ -86,11 +86,10 @@ MiSourceTextBrowser class >> title [
 MiSourceTextBrowser >> canFollowEntity: someEntities [
 	"I show one entity: anyOne of the received collection"
 
-	^ someEntities isMooseObject and: [
-		  someEntities isMooseModel not and: [
-			  someEntities asMooseGroup
-				  ifEmpty: [ false ]
-				  ifNotEmpty: [ :group | [ :entity | entity usesFamixTrait: FamixTSourceEntity ] value: group anyOne ] ] ]
+	^ (self isCollectionOfMooseObjects: someEntities) and: [
+		  (someEntities isMooseObject and: [ someEntities isMooseModel ]) not and: [
+			  someEntities isNotEmpty and: [
+				  someEntities anyOne usesFamixTrait: FamixTSourceEntity ] ] ]
 ]
 
 { #category : 'ports' }
@@ -145,7 +144,7 @@ MiSourceTextBrowser >> initializePresenters [
 { #category : 'accessing' }
 MiSourceTextBrowser >> miSelectedItem [
 
-	^ specModel selectedEntity
+	^ specModel miSelectedItem
 ]
 
 { #category : 'showing' }

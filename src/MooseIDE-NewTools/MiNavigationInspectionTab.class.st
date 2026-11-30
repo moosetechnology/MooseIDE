@@ -163,7 +163,8 @@ MiNavigationInspectionTab >> inspectedObject: anObject [
 { #category : 'private - display' }
 MiNavigationInspectionTab >> itemsFor: anObject [
 
-	anObject isMooseModel ifTrue: [ ^ anObject miMetaNavigationItems ].
+	(anObject isMooseObject and: [ anObject isMooseModel ]) ifTrue: [
+		^ anObject miMetaNavigationItems ].
 	^ anObject miMetaNavigationItems sort:
 		  [ :entry | self printEntry: entry ] ascending
 ]

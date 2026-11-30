@@ -154,11 +154,11 @@ MiArchitecturalMapModel >> associationTypes [
 { #category : 'available' }
 MiArchitecturalMapModel >> availableAssociationTypes [
 
+	| queryable |
 	entities ifNil: [ ^ OrderedCollection new ].
 
-	^ ((entities select: #isQueryable) asMooseGroup allEntityTypes
-		   flatCollectAsSet: [ :class |
-		   class allIncomingAssociationTypesIn: entities metamodel ])
+	queryable := (entities select: #isQueryable) asMooseGroup.
+	^ (queryable allEntityTypes flatCollectAsSet: [ :class | class allIncomingAssociationTypesIn: queryable metamodel ])
 		  asOrderedCollection
 ]
 

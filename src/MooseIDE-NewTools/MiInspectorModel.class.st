@@ -28,7 +28,7 @@ MiInspectorModel >> entities: aCollection [
 	"Inspects the received entity when there is only one, the collection otherwise (a Moose model is inspected as itself)"
 
 	super entities: aCollection.
-	entity := (aCollection isMooseModel not and: [ aCollection size = 1 ])
+	entity := ((aCollection isMooseObject and: [ aCollection isMooseModel ]) not and: [ aCollection size = 1 ])
 		          ifTrue: [ aCollection anyOne ]
 		          ifFalse: [ aCollection ]
 ]

@@ -101,11 +101,9 @@ MiButterflyMapBrowser class >> title [
 MiButterflyMapBrowser >> canFollowEntity: someEntities [
 	"I show one entity: anyOne of the received collection"
 
-	^ someEntities isMooseObject and: [
-		  someEntities isMooseModel not and: [
-			  someEntities asMooseGroup
-				  ifEmpty: [ false ]
-				  ifNotEmpty: [ :group | [ :entity | entity isMooseEntity ] value: group anyOne ] ] ]
+	^ (self isCollectionOfMooseObjects: someEntities) and: [
+		  (someEntities isMooseObject and: [ someEntities isMooseModel ]) not and: [
+			  someEntities isNotEmpty and: [ someEntities anyOne isMooseEntity ] ] ]
 ]
 
 { #category : 'brokerage' }

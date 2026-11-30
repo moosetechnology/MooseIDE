@@ -45,5 +45,5 @@ MiClassBlueprintModel >> entities: aCollection [
 { #category : 'accessing' }
 MiClassBlueprintModel >> miSelectedItem [
 
-	^ currentType
+	^ currentType ifNil: [ #(  ) ] ifNotNil: [ :type | { type } ]
 ]

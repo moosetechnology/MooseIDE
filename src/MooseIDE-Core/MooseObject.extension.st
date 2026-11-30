@@ -20,12 +20,14 @@ MooseObject >> miInspect [
 
 { #category : '*MooseIDE-Core' }
 MooseObject >> miPropagate [
+	"Propagates me on the default bus, as a collection of entities"
 
-	MiApplication current miPropagate: self
+	MiApplication current miPropagate: { self }
 ]
 
 { #category : '*MooseIDE-Core' }
 MooseObject >> miPropagateOn: buses [
+	"Propagates me on buses, as a collection of entities"
 
-	MiApplication current miPropagate: self on: buses
+	MiApplication current miPropagate: { self } on: buses
 ]

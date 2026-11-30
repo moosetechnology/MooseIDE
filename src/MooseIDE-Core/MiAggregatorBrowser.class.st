@@ -81,9 +81,9 @@ MiAggregatorBrowser >> btnRemove [
 ]
 
 { #category : 'testing' }
-MiAggregatorBrowser >> canFollowEntity: anObject [
+MiAggregatorBrowser >> canFollowEntity: aCollection [
 
-	^anObject isMooseObject
+	^ self isCollectionOfMooseObjects: aCollection
 ]
 
 { #category : 'utilities' }

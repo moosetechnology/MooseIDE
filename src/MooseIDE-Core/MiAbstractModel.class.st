@@ -33,6 +33,15 @@ Class {
 }
 
 { #category : 'accessing' }
+MiAbstractModel class >> mooseModelOf: aCollection [
+	"The Moose model of a collection of received entities: the collection itself when it is a Moose model, nil when it is empty"
+
+	(aCollection isMooseObject and: [ aCollection isMooseModel ]) ifTrue: [ ^ aCollection ].
+	aCollection ifEmpty: [ ^ nil ].
+	^ aCollection anyOne mooseModel
+]
+
+{ #category : 'accessing' }
 MiAbstractModel >> browser [
 
 	^ browser
@@ -125,6 +134,13 @@ MiAbstractModel >> initializeSettings [
 MiAbstractModel >> miSelectedItem [
 
 	self subclassResponsibility
+]
+
+{ #category : 'accessing' }
+MiAbstractModel >> mooseModelOf: aCollection [
+	"See the class side"
+
+	^ self class mooseModelOf: aCollection
 ]
 
 { #category : 'settings management' }

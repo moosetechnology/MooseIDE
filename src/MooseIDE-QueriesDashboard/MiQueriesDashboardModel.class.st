@@ -30,9 +30,7 @@ Class {
 MiQueriesDashboardModel >> entities: aCollection [
 
 	super entities: aCollection.
-	mooseModel := aCollection isMooseModel
-		              ifTrue: [ aCollection ]
-		              ifFalse: [ aCollection mooseModel ]
+	mooseModel := self mooseModelOf: aCollection
 ]
 
 { #category : 'accessing' }

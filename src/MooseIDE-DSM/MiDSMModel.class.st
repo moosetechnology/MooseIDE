@@ -315,9 +315,9 @@ MiDSMModel >> sccTuplesForTuple: tuple [
 ]
 
 { #category : 'accessing' }
-MiDSMModel >> selectedEntities: anObject [
+MiDSMModel >> selectedEntities: aCollection [
 
-	selectedEntities := anObject.
+	selectedEntities := aCollection.
 
 	browser updateToolbar
 ]

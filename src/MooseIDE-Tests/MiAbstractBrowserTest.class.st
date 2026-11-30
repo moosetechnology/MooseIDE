@@ -52,8 +52,9 @@ MiAbstractBrowserTest >> bus [
 
 { #category : 'running' }
 MiAbstractBrowserTest >> defaultEntityToSelect [
+	"The buses carry collections of entities"
 
-	^ FamixStModel new newClassNamed: 'TestClass'
+	^ { FamixStModel new newClassNamed: 'TestClass' }
 ]
 
 { #category : 'running' }
@@ -67,9 +68,10 @@ MiAbstractBrowserTest >> miToolbarFreezeCommand [
 
 { #category : 'running' }
 MiAbstractBrowserTest >> mooseObjects [
+	"Collections of entities, as carried by the buses"
 
-	^ { 
-		  MooseEntity new.
+	^ {
+		  { MooseEntity new }.
 		  MooseGroup new.
 		  (MooseModel with: MooseEntity new) entities asMooseGroup.
 		  MooseModel new.
@@ -184,7 +186,7 @@ MiAbstractBrowserTest >> testCanOpenOnEmptyMooseModel [
 MiAbstractBrowserTest >> testCanOpenOnMooseEntity [
 
 	| newBrowser |
-	self application miPropagate: MooseEntity new.
+	self application miPropagate: { MooseEntity new }.
 	self
 		shouldnt: [
 				newBrowser := self browserClass openForTests: self application.
@@ -318,15 +320,15 @@ MiAbstractBrowserTest >> testFollowBusSetsDefaultBus [
 { #category : 'tests - buses' }
 MiAbstractBrowserTest >> testFollowBusTriggersSelectEntity [
 
-	| propagatedEntity |
-	propagatedEntity := MooseEntity new.
+	| propagatedEntities |
+	propagatedEntities := { MooseEntity new }.
 
 	browser stub.
 
-	self application miPropagate: propagatedEntity.
+	self application miPropagate: propagatedEntities.
 
 	browser followBus: self bus.
-	browser should receive receiveEntity: propagatedEntity
+	browser should receive receiveEntity: propagatedEntities
 ]
 
 { #category : 'tests - actions' }
@@ -387,28 +389,19 @@ MiAbstractBrowserTest >> testPropagateToOtherBrowser [
 	MiExportBrowser for example"
 
 	self receiveEntityToSelect.
-	
+
 	browser canPropagate ifFalse: [ self skip ].
 
 	browser propagateToOtherBrowser: MiExportBrowser.
-	
+
 	otherBrowser := browser application browsers
-		detect: [ :br | br class = MiExportBrowser ]
-		ifNone: [ nil ].
+		                detect: [ :br | br class = MiExportBrowser ]
+		                ifNone: [ nil ].
 
 	self assert: otherBrowser isNotNil.
-	
-	browser miSelectedItemToPropagate isCollection 
-		ifTrue: [
-			self
-				assertCollection: otherBrowser miSelectedItem
-				hasSameElements: browser miSelectedItemToPropagate
-		]
-		ifFalse: [
-			self assert: otherBrowser miSelectedItem size equals: 1.
-			self assert: otherBrowser miSelectedItem anyOne equals: browser miSelectedItemToPropagate
-		]
-
+	self
+		assertCollection: otherBrowser miSelectedItem
+		hasSameElements: browser miSelectedItemToPropagate
 ]
 
 { #category : 'tests - tags' }

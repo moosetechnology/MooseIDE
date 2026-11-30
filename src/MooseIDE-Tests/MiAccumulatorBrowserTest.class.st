@@ -23,7 +23,7 @@ MiAccumulatorBrowserTest >> mooseObjects [
 MiAccumulatorBrowserTest >> testCanOpenOnMooseEntity [
 
 	| newBrowser |
-	self application miPropagate: (self anEntity: 'a').
+	self application miPropagate: { self anEntity: 'a' }.
 	self
 		shouldnt: [
 				newBrowser := self browserClass openForTests: self application.
@@ -62,7 +62,7 @@ MiAccumulatorBrowserTest >> testClearEntities [
 MiAccumulatorBrowserTest >> testFollowBusTriggersSelectEntity [
 
 	| propagatedEntity |
-	propagatedEntity := self anEntity: 'a'.
+	propagatedEntity := { self anEntity: 'a' }.
 
 	browser stub.
 

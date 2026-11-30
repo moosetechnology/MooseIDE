@@ -226,7 +226,8 @@ MiCoUsageMapModel >> largestTag: groupsByTag in: containerBox [
 
 { #category : 'accessing' }
 MiCoUsageMapModel >> miSelectedItem [
-	^selectedEntity
+
+	^ selectedEntity ifNil: [ #(  ) ] ifNotNil: [ :entity | { entity } ]
 ]
 
 { #category : 'instance creation' }

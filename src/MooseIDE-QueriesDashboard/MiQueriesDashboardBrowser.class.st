@@ -76,9 +76,9 @@ MiQueriesDashboardBrowser class >> title [
 ]
 
 { #category : 'testing' }
-MiQueriesDashboardBrowser >> canFollowEntity: anObject [
+MiQueriesDashboardBrowser >> canFollowEntity: aCollection [
 
-	^ anObject isMooseObject
+	^ self isCollectionOfMooseObjects: aCollection
 ]
 
 { #category : 'actions' }
@@ -131,12 +131,6 @@ MiQueriesDashboardBrowser >> initializePresenters [
 		                  addStyle: 'titleLabel';
 		                  yourself.
 	self initializeLayout
-]
-
-{ #category : 'initialization' }
-MiQueriesDashboardBrowser >> miSelectedItem [
-
-	^ nil
 ]
 
 { #category : 'accessing' }

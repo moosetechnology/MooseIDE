@@ -33,14 +33,14 @@ Class {
 MiNotebookModel >> entities: aCollection [
 
 	super entities: aCollection.
-	mooseModel := aCollection mooseModel
+	mooseModel := self mooseModelOf: aCollection
 ]
 
 { #category : 'accessing' }
 MiNotebookModel >> miSelectedItem [
 	"The Moose model of the notebook, itself a collection of entities"
 
-	^ mooseModel
+	^ mooseModel ifNil: [ #(  ) ]
 ]
 
 { #category : 'actions' }

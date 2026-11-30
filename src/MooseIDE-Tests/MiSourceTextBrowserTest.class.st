@@ -298,13 +298,13 @@ code of aClass {
 { #category : 'tests' }
 MiSourceTextBrowserTest >> testMiSelectedItem [
 
-	| entityToSelect |
-	self assert: browser miSelectedItem isNil.
+	| entity |
+	self assertEmpty: browser miSelectedItem.
 
-	entityToSelect := FamixStClass named: 'TestClass'.
-	browser followEntities: { entityToSelect }.
+	entity := FamixStClass named: 'TestClass'.
+	browser followEntities: { entity }.
 
-	self assert: browser miSelectedItem equals: entityToSelect
+	self assert: browser miSelectedItem asArray equals: { entity }
 ]
 
 { #category : 'tests - tags' }
@@ -328,7 +328,7 @@ MiSourceTextBrowserTest >> testSettingsAction [
 { #category : 'tests' }
 MiSourceTextBrowserTest >> testShowNoSourceCodeMessage [
 
-	browser receiveEntity: (FamixStClass named: 'TestClass').
+	browser receiveEntity: { FamixStClass named: 'TestClass' }.
 	self
 		assert: browser specModel renderer displayedText
 		equals: 'There is no source code to show for TestClass'

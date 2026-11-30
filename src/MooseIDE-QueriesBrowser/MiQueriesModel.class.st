@@ -9,12 +9,13 @@ Collaborators:
 
 Invariants:
 - the root query is named after the Moose model of the received entities (""No entities"" if there are none);
-- #miSelectedItem answers the selected entities (#selectEntities:) or, if none, the result of the selected query.
+- the selected entities are always a collection, empty when nothing is selected in the result tree;
+- #miSelectedItem answers the selected entities (#selectedEntities:) or, if none, the result of the selected query.
 
 Main API:
 - #resetRootQueryForEntities:, #rootQuery, #selectedQuery, #selectedQuery:, #selectedQueryResult;
 - #removeQuery:, #removeChild:fromParent:, #clearQueries, #queriesOfType:;
-- #entities, #entities:, #selectEntities:, #resetEntities, #miSelectedItem.
+- #entities, #entities:, #selectedEntities:, #resetEntities, #miSelectedItem.
 "
 Class {
 	#name : 'MiQueriesModel',
@@ -51,14 +52,15 @@ MiQueriesModel >> initialize [
 
 	super initialize.
 	rootQuery := FQRootQuery new.
-	selectedQuery := rootQuery
+	selectedQuery := rootQuery.
+	selectedEntities := #(  )
 ]
 
 { #category : 'accessing' }
 MiQueriesModel >> miSelectedItem [
+	"The entities selected in the result tree, or else the whole result of the selected query"
 
-	selectedEntities ifNotNil: [ ^ selectedEntities ].
-	^ self selectedQueryResult
+	^ selectedEntities ifEmpty: [ self selectedQueryResult ]
 ]
 
 { #category : 'brokerage' }
@@ -87,7 +89,7 @@ MiQueriesModel >> removeQuery: aQuery [
 { #category : 'initialization' }
 MiQueriesModel >> resetEntities [
 
-	selectedEntities := nil
+	selectedEntities := #(  )
 ]
 
 { #category : 'initialization' }
@@ -106,13 +108,6 @@ MiQueriesModel >> resetRootQueryForEntities: receivedEntities [
 MiQueriesModel >> rootQuery [
 
 	^ rootQuery
-]
-
-{ #category : 'accessing' }
-MiQueriesModel >> selectEntities: aMooseObject [
-
-	aMooseObject isMooseEntity ifTrue: [ selectedEntities := aMooseObject ].
-	aMooseObject isEmpty ifFalse: [ selectedEntities := aMooseObject ]
 ]
 
 { #category : 'accessing' }

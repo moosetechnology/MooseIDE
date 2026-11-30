@@ -151,9 +151,7 @@ MiLayerVisualizationModel >> createTypeElementsFor: aCollectionOfMooseEntities [
 MiLayerVisualizationModel >> entities: aCollection [
 
 	super entities: aCollection.
-	self mooseModel: (aCollection isMooseModel
-			 ifTrue: [ aCollection ]
-			 ifFalse: [ aCollection mooseModel ])
+	self mooseModel: (self mooseModelOf: aCollection)
 ]
 
 { #category : 'building' }

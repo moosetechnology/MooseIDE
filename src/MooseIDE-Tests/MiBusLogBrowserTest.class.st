@@ -66,5 +66,5 @@ MiBusLogBrowserTest >> testOpenOnLatestEntity [
 	newBrowser := self browserClass openForTests: self application.
 	newBrowser getDisplayedList clickAtIndex: 1.
 
-	self assertCollection: newBrowser miSelectedItem hasSameElements: {  entityToSelect } 
+	self assertCollection: newBrowser miSelectedItem hasSameElements: entityToSelect
 ]

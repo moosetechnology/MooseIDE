@@ -25,7 +25,7 @@ MiModelsBrowserTest >> browserModelsTable [
 { #category : 'running' }
 MiModelsBrowserTest >> defaultEntityToSelect [
 
-	^ super defaultEntityToSelect mooseModel
+	^ super defaultEntityToSelect anyOne mooseModel
 ]
 
 { #category : 'running' }
@@ -104,7 +104,7 @@ MiModelsBrowserTest >> testDisplayImportModelDialogTitle [
 MiModelsBrowserTest >> testFilterStubsSettingsWithStub [
 
 	| newModel |
-	self assert: browser miSelectedItemToPropagate isNil.
+	self assertEmpty: browser miSelectedItemToPropagate.
 
 	newModel := self newModel: 'aModel'.
 	(newModel newClassNamed: 'Class1') isStub: true.
@@ -122,7 +122,7 @@ MiModelsBrowserTest >> testFilterStubsSettingsWithoutStub [
 
 	| newModel |
 
-	self assert: browser miSelectedItemToPropagate isNil.
+	self assertEmpty: browser miSelectedItemToPropagate.
 
 	newModel := self newModel: 'aModel'.
 	(newModel newClassNamed: 'Class1') isStub: true.
@@ -197,13 +197,12 @@ MiModelsBrowserTest >> testMiInspectCommandWithoutStubFilter [
 MiModelsBrowserTest >> testMiSelectedItem [
 
 	| newModel |
-
-	self assert: browser miSelectedItem isNil.
+	self assertEmpty: browser miSelectedItem.
 
 	newModel := self newModel: 'aModel'.
 	browser updateForNewModel: newModel.
 
-	self deny: browser miSelectedItem isNil
+	self assert: browser miSelectedItem identicalTo: newModel
 ]
 
 { #category : 'tests' }

@@ -451,12 +451,9 @@ MiAbstractBrowser >> canHighlight [
 
 { #category : 'testing' }
 MiAbstractBrowser >> canPropagate [
+	"Ideally we should use miSelectedItemToPropagate but this would make the models browser really slow since it would copy the whole model and reject the stubs each time I am called. So we do not care about checking the stubs here by calling #miSelectedItem."
 
-	| entity |
-	"Ideally we should use miSelectedItemToPropagate but this would make the models browser really slow since it would copy the whole model and reject the stubs each time I'm called. So we do not care about checking the stubs here by calling #miSelectedItem.."
-	entity := self miSelectedItem.
-	^ (entity isCollection and: [ entity isNotEmpty ]) or: [
-		  entity isMooseObject and: [ entity isCollection not ] ]
+	^ self miSelectedItem isNotEmpty
 ]
 
 { #category : 'testing' }
@@ -481,14 +478,6 @@ MiAbstractBrowser >> defaultLayout [
 		  yourself
 ]
 
-{ #category : 'actions' }
-MiAbstractBrowser >> entitiesFrom: anObject [
-	"The collection of entities for anObject received from a bus: a collection as a Moose group (a Moose group or a Moose model is unchanged), anything else in a one-element group"
-
-	anObject isString ifTrue: [ ^ { anObject } asMooseGroup ].
-	^ anObject asMooseGroup
-]
-
 { #category : 'buses' }
 MiAbstractBrowser >> followBus: aBus [
 
@@ -505,11 +494,10 @@ MiAbstractBrowser >> followBus: aBus [
 
 { #category : 'actions' }
 MiAbstractBrowser >> followEntities: aCollection [
-	"Receives a collection of entities from the buses (see MiFollowMode) and passes it to my model as a Moose group (see #entitiesFrom:). Subclasses override me to update their display, calling super first"
+	"Receives a collection of entities from the buses (see MiFollowMode) and passes it to my model. Subclasses override me to update their display, calling super first"
 
-	self withWindowDo: [ :window |
-		window title: (self windowTitleFor: aCollection) ].
-	specModel entities: (self entitiesFrom: aCollection)
+	self withWindowDo: [ :window | window title: (self windowTitleFor: aCollection) ].
+	specModel entities: aCollection
 ]
 
 { #category : 'deprecated' }
@@ -576,14 +564,25 @@ MiAbstractBrowser >> initializeWindow: aMiWindowPresenter [
 ]
 
 { #category : 'testing' }
+MiAbstractBrowser >> isCollectionOfMooseObjects: aCollection [
+	"Whether aCollection received from the buses holds Moose objects. A Moose group or model does, without looking at each element"
+
+	aCollection isMooseObject ifTrue: [ ^ aCollection isCollection ].
+	^ aCollection isCollection and: [
+		  aCollection isString not and: [
+			  aCollection allSatisfy: [ :each | each isMooseObject ] ] ]
+]
+
+{ #category : 'testing' }
 MiAbstractBrowser >> isMiBrowser [
 	^ true
 ]
 
 { #category : 'accessing' }
 MiAbstractBrowser >> miSelectedItem [
+	"The entities selected in the browser, to be propagated. Always a collection, empty when there is nothing to propagate"
 
-	^ (MiNoSelectedElementToPropagateException browser: self) signal
+	^ #(  )
 ]
 
 { #category : 'accessing' }
@@ -618,18 +617,20 @@ MiAbstractBrowser >> openSettings [
 	^ specModel openSettings
 ]
 
+{ #category : 'accessing' }
+MiAbstractBrowser >> propagatableEntitiesIn: anObject [
+	"anObject as a collection of entities to propagate, for browsers showing any object (inspector, playground): itself when it is a collection of Moose objects, wrapped when it is a single Moose object, empty otherwise"
+
+	(anObject isMooseObject and: [ anObject isCollection not ]) ifTrue: [ ^ { anObject } ].
+	(anObject isCollection and: [ anObject isString not and: [ anObject allSatisfy: [ :each | each isMooseObject ] ] ]) ifTrue: [
+		^ anObject ].
+	^ #(  )
+]
+
 { #category : 'actions' }
 MiAbstractBrowser >> propagateToOtherBrowser: browserClass [
 
-	| selectedItem |
-	selectedItem := [ self miSelectedItemToPropagate ]
-		on: MiNoSelectedElementToPropagateException
-		do: [ :exception |
-			exception signal.
-			^ self ].
-
-	browserClass openOnEntities: selectedItem
-
+	browserClass openOnEntities: self miSelectedItemToPropagate
 ]
 
 { #category : 'private - accessing' }

@@ -228,8 +228,9 @@ MiModelsBrowser >> listOfMooseModels: aList [
 
 { #category : 'accessing' }
 MiModelsBrowser >> miSelectedItem [
+	"The selected Moose model, itself a collection of entities"
 
-	^ specModel selected
+	^ specModel selected ifNil: [ #(  ) ]
 ]
 
 { #category : 'accessing' }

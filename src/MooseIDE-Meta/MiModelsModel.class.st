@@ -127,19 +127,19 @@ MiModelsModel >> selected [
 ]
 
 { #category : 'accessing' }
-MiModelsModel >> selected: anObject [
-	selected := anObject.
+MiModelsModel >> selected: aMooseModel [
+
+	selected := aMooseModel.
 	browser updateToolbar
 ]
 
 { #category : 'accessing' }
 MiModelsModel >> selectedModel [
+	"The selected Moose model, without its stubs when they are filtered. Empty when no model is selected"
 
-	^ shouldFilterStubs
-		  ifTrue: [
-				  self selected ifNotNil: [ :selectedModel |
-					  (selectedModel reject: [ :each | each isStub ]) asMooseGroup ] ]
-		  ifFalse: [ self selected ]
+	self selected ifNil: [ ^ #(  ) ].
+	shouldFilterStubs ifFalse: [ ^ self selected ].
+	^ (self selected reject: [ :each | each isStub ]) asMooseGroup
 ]
 
 { #category : 'settings management' }

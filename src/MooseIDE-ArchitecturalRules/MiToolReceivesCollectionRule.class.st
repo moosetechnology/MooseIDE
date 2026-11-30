@@ -76,12 +76,19 @@ MiToolReceivesCollectionRule >> collectionAwareSelectors [
 
 { #category : 'private' }
 MiToolReceivesCollectionRule >> delegates: aMethod argument: argName [
-	"The argument is passed to another #canFollowEntity:"
+	"The argument is passed to a message checking it (#delegatingSelectors)"
 
 	^ aMethod ast allChildren anySatisfy: [ :node |
 		  node isMessage and: [
-			  node selector = #canFollowEntity: and: [
+			  (self delegatingSelectors includes: node selector) and: [
 				  node arguments first isVariable and: [ node arguments first name = argName ] ] ] ]
+]
+
+{ #category : 'accessing' }
+MiToolReceivesCollectionRule >> delegatingSelectors [
+	"Messages taking the received collection as argument and checking it: another #canFollowEntity:, or the test of MiAbstractBrowser that it holds Moose objects"
+
+	^ #( #canFollowEntity: #isCollectionOfMooseObjects: )
 ]
 
 { #category : 'private' }

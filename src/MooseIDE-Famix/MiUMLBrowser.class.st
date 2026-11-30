@@ -99,10 +99,10 @@ MiUMLBrowser class >> title [
 ]
 
 { #category : 'testing' }
-MiUMLBrowser >> canFollowEntity: anObject [
+MiUMLBrowser >> canFollowEntity: aCollection [
 
-	^ anObject isMooseObject and: [ 
-		  anObject asMooseSpecializedGroup isKindOf: FamixTypeGroup ]
+	^ (self isCollectionOfMooseObjects: aCollection) and: [
+		  aCollection asMooseSpecializedGroup isKindOf: FamixTypeGroup ]
 ]
 
 { #category : 'testing' }

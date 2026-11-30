@@ -104,9 +104,9 @@ MiMetaBrowser class >> title [
 ]
 
 { #category : 'testing' }
-MiMetaBrowser >> canFollowEntity: anObject [
+MiMetaBrowser >> canFollowEntity: aCollection [
 
-	^ anObject isMooseObject
+	^ self isCollectionOfMooseObjects: aCollection
 ]
 
 { #category : 'actions' }
@@ -224,12 +224,6 @@ MiMetaBrowser >> initializeProperties [
 	properties
 		addPageTitle: 'Relations' provider: [ propertiesRelationsTable ];
 		addPageTitle: 'Properties' provider: [ propertiesPropertiesTable ]
-]
-
-{ #category : 'accessing' }
-MiMetaBrowser >> miSelectedItem [
-
-	^ specModel selected
 ]
 
 { #category : 'enumerating' }

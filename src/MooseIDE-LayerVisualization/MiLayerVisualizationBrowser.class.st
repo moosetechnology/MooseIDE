@@ -60,9 +60,9 @@ MiLayerVisualizationBrowser class >> title [
 ]
 
 { #category : 'testing' }
-MiLayerVisualizationBrowser >> canFollowEntity: anObject [
+MiLayerVisualizationBrowser >> canFollowEntity: aCollection [
 
-	^ anObject isMooseObject
+	^ self isCollectionOfMooseObjects: aCollection
 ]
 
 { #category : 'layout' }
@@ -77,11 +77,9 @@ MiLayerVisualizationBrowser >> defaultLayout [
 MiLayerVisualizationBrowser >> followEntities: aCollection [
 	"My model class depends on the Moose model of the received entities, so it is chosen before super passes them to it"
 
-	| mooseModel modelClass |
-	mooseModel := aCollection isMooseModel
-		              ifTrue: [ aCollection ]
-		              ifFalse: [ aCollection mooseModel ].
-	modelClass := MiLayerVisualizationModel findModelApplicableTo: mooseModel.
+	| modelClass |
+	modelClass := MiLayerVisualizationModel findModelApplicableTo:
+		              (MiAbstractModel mooseModelOf: aCollection).
 	modelClass ifNil: [ ^ self ].
 	specModel := modelClass new
 		             browser: self;
@@ -100,12 +98,6 @@ MiLayerVisualizationBrowser >> hasSettings [
 MiLayerVisualizationBrowser >> initializePresenters [
 
 	visualization := self instantiate: MiLayerVisualization
-]
-
-{ #category : 'accessing' }
-MiLayerVisualizationBrowser >> miSelectedItem [
-
-	^ nil
 ]
 
 { #category : 'actions' }
