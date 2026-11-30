@@ -1,3 +1,22 @@
+"
+I am the model of MiButterflyMapBrowser.
+
+Purpose: keep the central entity of the butterfly map, and compute the entities around it with queries: clients on the left (#leftEntitiesFor:), providers on the right (#rightEntitiesFor:), and children (#childrenFor:).
+
+Collaborators:
+- browser: MiButterflyMapBrowser;
+- the settings, which define the clients, providers and children queries.
+
+Invariants:
+- #entities answers the received entities; the map is centered on one of them (#currentEntity), which navigation in the map can change;
+- #miSelectedItem answers the central entity in a collection (empty when there is none).
+
+Main API:
+- #currentEntity, #currentEntity:;
+- #leftEntitiesFor:, #rightEntitiesFor:, #childrenFor:;
+- #entities, #miSelectedItem;
+- settings: #hasSettings, #currentConfiguration, #updateFromConfiguration:.
+"
 Class {
 	#name : 'MiButterflyMapModel',
 	#superclass : 'MiAbstractModel',
@@ -52,11 +71,11 @@ MiButterflyMapModel >> defaultConfiguration [
 ]
 
 { #category : 'accessing' }
-MiButterflyMapModel >> entities [
-	"should probably return all entities displayed and not only the central one"
-	^self currentEntity
-		ifNil: [ #() ]
-		ifNotNil: [ :entity | { entity } ]
+MiButterflyMapModel >> entities: aCollection [
+	"The map is centered on one of the received entities"
+
+	super entities: aCollection.
+	self currentEntity: aCollection anyOne
 ]
 
 { #category : 'testing' }
@@ -82,7 +101,9 @@ MiButterflyMapModel >> leftEntitiesFor: anEntity [
 { #category : 'accessing' }
 MiButterflyMapModel >> miSelectedItem [
 
-	^ self entities
+	^ self currentEntity
+		  ifNil: [ #(  ) ]
+		  ifNotNil: [ :entity | { entity } ]
 ]
 
 { #category : 'computing' }

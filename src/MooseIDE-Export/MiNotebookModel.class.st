@@ -1,21 +1,16 @@
 "
-I am the model of the report builder.
+I am the model of MiNotebookBrowser.
 
-I store a collection of cell models.
+Purpose: keep the Moose model of the notebook, on which the code cells work.
 
-You can instantiate me with a moose notebook file (.ston):
+Collaborators:
+- browser: MiNotebookBrowser, which sets the Moose model of the entity it receives.
 
-```
-builder := MiReportBuilder instantiateWith: '/path/to/notebook.ston' on: (MooseModel root at: 1).
-```
+Invariants:
+- #entities answers the received entities; #miSelectedItem answers their Moose model (itself a collection of entities);
+- only the mooseModel slot is used; the other slots (textEditedSource, needToUpdate, micDocument, cellList, context, generatedDocument) are not used by any method.
 
-Once a notebook is loaded, you can execute the notebook and export the reslut:
-
-```
-builder exportToTextAt: '/path/to/your/notebook.md' asFileReference
-```
-
-See export protocole (instance side) for more export methods.
+Main API: #mooseModel:, #entities, #miSelectedItem.
 "
 Class {
 	#name : 'MiNotebookModel',
@@ -35,15 +30,17 @@ Class {
 }
 
 { #category : 'accessing' }
-MiNotebookModel >> entities [
+MiNotebookModel >> entities: aCollection [
 
-	^ mooseModel
+	super entities: aCollection.
+	mooseModel := aCollection mooseModel
 ]
 
 { #category : 'accessing' }
 MiNotebookModel >> miSelectedItem [
+	"The Moose model of the notebook, itself a collection of entities"
 
-	^ self entities
+	^ mooseModel
 ]
 
 { #category : 'actions' }

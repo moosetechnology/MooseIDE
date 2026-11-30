@@ -35,7 +35,7 @@ MiArchitecturalMapBrowserTest >> testMiSelectedItemWithSelection [
 	| map |
 	map := browser visualization.
 	
-	browser followEntity: { entity1 . entity2 . entity3 }.
+	browser followEntities: { entity1 . entity2 . entity3 }.
 	map canvas selectedShapes: { map shapeFromEntity: entity1 . map shapeFromEntity: entity3 }.
 	
 	self assertCollection: browser miSelectedItem hasSameElements:   { entity1 . entity3 }.
@@ -48,7 +48,7 @@ MiArchitecturalMapBrowserTest >> testMiSelectedItemWithoutSelection [
 	| map |
 	map := browser visualization.
 	
-	browser followEntity: { entity1 . entity2 . entity3 }.
+	browser followEntities: { entity1 . entity2 . entity3 }.
 	
 	self assertCollection: browser miSelectedItem hasSameElements:   { entity1 . entity2 . entity3 }.
 	
@@ -58,7 +58,7 @@ MiArchitecturalMapBrowserTest >> testMiSelectedItemWithoutSelection [
 MiArchitecturalMapBrowserTest >> testSelectedTagSetAndGet [
 	| tag |
 	tag := entity1 mooseModel tagNamed: 'aTag'.
-	browser followEntity: { entity1 . entity2 . entity3 }.
+	browser followEntities: { entity1 . entity2 . entity3 }.
 	browser selectedTag: tag.
 
 	self assert: browser selectedTag equals: tag

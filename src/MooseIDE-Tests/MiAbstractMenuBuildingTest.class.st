@@ -3,7 +3,7 @@ Shared fixture/helper for tests that characterize a visualization builder's menu
 
 Deliberately subclasses MiAbstractApplicationTest, not MiAbstractBrowserTest: the latter carries ~30 generic browser-behaviour tests (bus following, window title, tagging, settings dialogs...) that are irrelevant here, and at least one (testSettingsAction) actively fails without an override. This class defines no test* methods itself, so subclasses inherit none of that.
 
-Subclasses override #browserClassToTest, then in their own #setUp (after calling super) populate `model` with a fixture, call `browser followEntity: ...`, send #rebuildVisualization, and extract whatever shapes they need from `canvas` as their own instance variables.
+Subclasses override #browserClassToTest, then in their own #setUp (after calling super) populate `model` with a fixture, call `browser followEntities: ...`, send #rebuildVisualization, and extract whatever shapes they need from `canvas` as their own instance variables.
 "
 Class {
 	#name : 'MiAbstractMenuBuildingTest',

@@ -19,7 +19,7 @@ MiExportBrowserTest >> testMiSelectedItem [
 	self assert: browser miSelectedItem isEmpty.
 
 	entityToSelect := FamixRepTestClass named: 'TestClass'.
-	browser followEntity: entityToSelect.
+	browser followEntities: { entityToSelect }.
 
 	self assert: browser miSelectedItem size equals: 1.
 	self assert: browser miSelectedItem anyOne equals: entityToSelect
@@ -61,7 +61,7 @@ MiExportBrowserTest >> testSelectedTagSetAndGet [
 	tag := model tagNamed: 'aTag'.
 	entity := FamixRepTestClass new name: 'aClass' ; mooseModel: model ; yourself.
 
-	browser followEntity: entity.
+	browser followEntities: { entity }.
 	browser selectedTag: tag.
 	self assert: browser selectedTag equals: tag
 ]

@@ -1,14 +1,26 @@
 "
-I am a model of a hierarchical map.
-I am responsible for:
-- holding a property list
-- holding elements to display on the hierarchical map.
+I am the model of MiArchitecturalMapBrowser.
+
+Purpose: hold the entities to display in the architectural map and compute what the map shows: the root nodes (the entities that are not children of another displayed entity), the children of each node (#childrenFor:, using a children query), the virtual entities, the tags and the associations to draw.
+
+Collaborators:
+- browser: MiArchitecturalMapBrowser;
+- the settings (MiAbstractSettingsConfiguration): children query, association types, tags, layout, double-click action, hiding of the received entities and of megamorphic invocations, weighted links, directories as root nodes. Their default values are on my class side.
+
+Invariants:
+- setting #entities: recomputes the root nodes and the default settings;
+- #miSelectedItem answers all the displayed entities.
+
+Main API:
+- #entities, #entities:, #miSelectedItem;
+- #rootNodes, #childrenFor:, #tags, #associationTypes;
+- #doubleClickActOn:, #selectRelatedTo:;
+- settings: #hasSettings, #currentConfiguration, #updateFromConfiguration:.
 "
 Class {
 	#name : 'MiArchitecturalMapModel',
 	#superclass : 'MiAbstractModel',
 	#instVars : [
-		'entities',
 		'virtualEntities',
 		'roots',
 		'associationTypes',
@@ -287,15 +299,9 @@ MiArchitecturalMapModel >> doubleClickActOn: aShape [
 ]
 
 { #category : 'accessing' }
-MiArchitecturalMapModel >> entities [
-
-	^ entities
-]
-
-{ #category : 'accessing' }
 MiArchitecturalMapModel >> entities: aCollection [
 
-	entities := aCollection.
+	super entities: aCollection.
 	self recomputeRootNodes.
 	self recomputeDefaultSettings
 ]

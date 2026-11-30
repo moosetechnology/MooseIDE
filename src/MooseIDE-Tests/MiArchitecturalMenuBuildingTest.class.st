@@ -47,7 +47,7 @@ MiArchitecturalMenuBuildingTest >> setUp [
 	tag := model tagNamed: 'aTag'.
 	browser specModel instVarNamed: 'tags' put: { tag }.
 
-	browser followEntity: model allModelClasses.
+	browser followEntities: model allModelClasses.
 	self rebuildVisualization.
 
 	plainShape := self shapeForEntityNamed: 'Entity1'.

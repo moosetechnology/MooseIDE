@@ -1,7 +1,23 @@
 "
-I am a bus log browser. I display logs of all buses, each one in a notebook.
+I am a bus log browser. I display the logs of all the buses, each one in a page of a notebook.
 
-Accepted entities: Does not apply.
+Accepted entities: does not apply. The pages, which are MiBusLogBrowser instances, receive the entities of their bus.
+Highlight: none.
+Propagate: the selection of the page shown.
+
+Collaborators:
+- MiLogsModel, my model, which answers the entities and the selection of the page shown;
+- mainPresenter: a notebook with one MiBusLogBrowser per bus (#selectedBusLogBrowser answers the one shown);
+- the buses of the application, followed with #followBuses: (sorted by name).
+
+Invariants:
+- my model has no state: each page has its own MiBusLogModel;
+- I do not follow entities myself (#canFollowEntity: answers false), do not tag entities and have no settings.
+
+Main API:
+- class side: #open, #newModel;
+- #followBus:, #followBuses:;
+- #miSelectedItem, #selectedBusLogBrowser, #getSelectedPage, #updateToolbars.
 "
 Class {
 	#name : 'MiLogsBrowser',
@@ -32,6 +48,12 @@ MiLogsBrowser class >> menuItem [
 MiLogsBrowser class >> menuPriority [
 
 	^ self menuMetaToolsPriority + 1
+]
+
+{ #category : 'instance creation' }
+MiLogsBrowser class >> newModel [
+
+	^ MiLogsModel new
 ]
 
 { #category : 'instance creation' }
@@ -87,14 +109,6 @@ MiLogsBrowser >> followBuses: aCollectionOfBus [
 		:aBus | self followBus: aBus ]
 ]
 
-{ #category : 'actions' }
-MiLogsBrowser >> followEntity: anEntity [
-
-	"Subpresenters are MiBrowsers. They are responsible for entities reception"
-
-	
-]
-
 { #category : 'accessing - private tests' }
 MiLogsBrowser >> getSelectedPage [
 
@@ -133,8 +147,14 @@ MiLogsBrowser >> initializeWindow: aMiWindowPresenter [
 { #category : 'accessing' }
 MiLogsBrowser >> miSelectedItem [
 
-	^ mainPresenter selectedPage ifNotNil: [ :page | 
-		  page activePresenter miSelectedItem ]
+	^ specModel miSelectedItem
+]
+
+{ #category : 'accessing' }
+MiLogsBrowser >> selectedBusLogBrowser [
+	"The MiBusLogBrowser of the selected page, if any"
+
+	^ mainPresenter selectedPage ifNotNil: [ :page | page activePresenter ]
 ]
 
 { #category : 'initialization' }

@@ -1,37 +1,39 @@
 "
-I am superclass for all browsers in Midas.
-I provide a toolBar with:
-	- Radio buttons to choose a reception mode: Follow, Freeze and Highlight.
-	- Buttons to inspect and propagate the current selection.
-	- A help button that shows the class comment for each browser. 
+I am the superclass of all MooseIDE browsers. I connect a browser to the buses of the MooseIDE application: the browser receives entities from the buses it follows and propagates its selected entities to them.
 
-Concrete browsers should use my instance variable #model (MVC model, not Moose model).
-It is created by the default #open method on class side. 
-The model should inherit from MiAbstractModel and override:
+My toolbar offers:
+- radio buttons to choose the receiving mode: Follow, Freeze or Highlight;
+- buttons to inspect and propagate the current selection, and to tag the selected entities;
+- a help button that shows the class comment of the browser (its first paragraph is also the help of the menu item).
+
+Collaborators:
+- the model (MVC sense, not Moose model), a subclass of MiAbstractModel, in slot specModel. The class-side #newModel creates it, and #setModelBeforeInitialization: attaches it and tells it its browser;
+- MiBus: the buses I follow (#followBus:, #unfollowBus:). #receiveEntity: dispatches a received entity according to the receiving mode (MiFollowMode, MiFreezeMode, MiHighlightMode);
+- MiApplication: knows all the opened browsers and buses.
+
+Invariants:
+- by convention, the model of MiXyzBrowser is MiXyzModel; it keeps the displayed entities (#entities) and the selected ones (#miSelectedItem);
+- I am abstract; a concrete browser must at least implement #canFollowEntity:; its #followEntities: overrides call super first;
+
+Main API, to override in concrete browsers:
 Instance side:
-	- #canFollowEntity: | which entities the browser can receive
-	- #followEntity | what to do with the received entity in Follow mode
-	- #highlightEntity | what to do with the received entity in Highlight mode
-	- #miSelectedItem | entity (or entities) to propagate
-Class side:	
-	- #title | The browser window title
-	- #menuCommandOn: | To be integrated into Midas Browsers menu
-Spec2 methods: 
-	#initializePresenters, #defaultLayout, ...
+- #canFollowEntity: which entities the browser accepts;
+- #followEntities: what to do with the collection of entities received in Follow mode (here: update the window title and pass them to the model with #entities:);
+- #canHighlight and #highlightEntity: the Highlight mode behavior;
+- #miSelectedItem: the entity (or entities) to propagate, usually asked to the model;
+- #canTagEntities, #canPropagate, #hasSettings: options of the toolbar.
+Class side:
+- #newModel: the model of the browser;
+- #title: the window title;
+- #menuCommandOn: to appear in the Moose browsers menu;
+- #open, #openOnEntities: to open a browser.
+Spec methods: #initializePresenters, #defaultLayout, ...
 
-Please comment your browser as follow: 
-*************************************************
-A few lines describing the browser purpose.
-
-- Follow:
-Entities accepted and associated behavior.
-
-- Highlight:
-Highlight behavior.
-
-- Propagate:
-Propagated entities.
-*************************************************
+Comment concrete browsers as follows: a first paragraph describing the browser purpose (shown as help of the menu item), then:
+- Accepted entities: entities accepted and associated behavior;
+- Highlight: highlight behavior;
+- Propagate: propagated entities;
+then Collaborators, Invariants and Main API.
 "
 Class {
 	#name : 'MiAbstractBrowser',
@@ -479,6 +481,14 @@ MiAbstractBrowser >> defaultLayout [
 		  yourself
 ]
 
+{ #category : 'actions' }
+MiAbstractBrowser >> entitiesFrom: anObject [
+	"The collection of entities for anObject received from a bus: a collection as a Moose group (a Moose group or a Moose model is unchanged), anything else in a one-element group"
+
+	anObject isString ifTrue: [ ^ { anObject } asMooseGroup ].
+	^ anObject asMooseGroup
+]
+
 { #category : 'buses' }
 MiAbstractBrowser >> followBus: aBus [
 
@@ -494,11 +504,19 @@ MiAbstractBrowser >> followBus: aBus [
 ]
 
 { #category : 'actions' }
+MiAbstractBrowser >> followEntities: aCollection [
+	"Receives a collection of entities from the buses (see MiFollowMode) and passes it to my model as a Moose group (see #entitiesFrom:). Subclasses override me to update their display, calling super first"
+
+	self withWindowDo: [ :window |
+		window title: (self windowTitleFor: aCollection) ].
+	specModel entities: (self entitiesFrom: aCollection)
+]
+
+{ #category : 'deprecated' }
 MiAbstractBrowser >> followEntity: anEntity [
 
-	anEntity ifNotNil: [
-			self withWindowDo: [ :window |
-				window title: (self windowTitleFor: anEntity) ] ]
+	self deprecated: 'Use #followEntities:, which receives a collection of entities'.
+	self followEntities: anEntity
 ]
 
 { #category : 'actions' }
@@ -716,6 +734,16 @@ MiAbstractBrowser >> tagSelectedEntities [
 	self specModel ifNotNil: [ :model | model tagSelectedEntities ]
 ]
 
+{ #category : 'private' }
+MiAbstractBrowser >> titleObjectFor: someEntities [
+
+	(someEntities isCollection and: [ someEntities isString not ]) ifFalse: [ ^ someEntities ].
+	(someEntities isMooseObject and: [ someEntities isMooseModel ]) ifTrue: [ ^ someEntities ].
+	^ someEntities size = 1
+		  ifTrue: [ someEntities anyOne ]
+		  ifFalse: [ someEntities ]
+]
+
 { #category : 'toolbar' }
 MiAbstractBrowser >> toolbarCommandGroup [
 
@@ -800,13 +828,14 @@ MiAbstractBrowser >> windowTitle [
 ]
 
 { #category : 'accessing' }
-MiAbstractBrowser >> windowTitleFor: anEntity [
+MiAbstractBrowser >> windowTitleFor: someEntities [
+	"Shows the entity when someEntities holds only one (a Moose model is shown as itself)"
 
 	^ String streamContents: [ :stream |
 			  stream
 				  << self class title;
 				  << ' on '.
-			  anEntity displayStringOn: stream ]
+			  (self titleObjectFor: someEntities) displayStringOn: stream ]
 ]
 
 { #category : 'initialization' }

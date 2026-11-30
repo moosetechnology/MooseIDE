@@ -1,7 +1,21 @@
 "
-The spec model for the `MiModelReport`
+I am the model of MiModelReportBrowser.
 
-Responsible for actually generating the report
+Purpose: generate the report on a Moose model, as a Microdown document: sections on packages, classes and methods, statistics, and lists of special cases according to thresholds (large class, long class, data class, long method, complex method, excessive API).
+
+Collaborators:
+- browser: MiModelReportBrowser, to which I give the generated report;
+- the settings: the thresholds, whose defaults are on my class side;
+- Microdown, to build (#reportDOM, #document) and export the report.
+
+Invariants:
+- #entities: keeps the Moose model of the received entities and regenerates the report;
+- #entities answers the received entities, from which #mooseModel is taken; #miSelectedItem answers an empty collection.
+
+Main API:
+- #entities:, #updateReport, #document;
+- #exportReportToHTML:, #exportReportToPDF:, #saveRawReport:;
+- settings: #hasSettings, #currentConfiguration, #updateFromConfiguration:.
 "
 Class {
 	#name : 'MiModelReportModel',
@@ -130,8 +144,13 @@ MiModelReportModel >> document [
 ]
 
 { #category : 'accessing' }
-MiModelReportModel >> entities [
-	^mooseModel
+MiModelReportModel >> entities: aCollection [
+
+	super entities: aCollection.
+	mooseModel := aCollection isMooseModel
+		              ifTrue: [ aCollection ]
+		              ifFalse: [ aCollection mooseModel ].
+	self updateReport
 ]
 
 { #category : 'api - export' }
@@ -156,13 +175,6 @@ MiModelReportModel >> floatAsString: aFloat [
 
 	^(aFloat asFloat round: 1) asString
 
-]
-
-{ #category : 'accessing' }
-MiModelReportModel >> followEntity: aMooseEntity [
-
-	mooseModel := (aMooseEntity isMooseModel ifTrue: [ aMooseEntity ] ifFalse: [ aMooseEntity mooseModel ]).
-	self updateReport
 ]
 
 { #category : 'private - formatting' }

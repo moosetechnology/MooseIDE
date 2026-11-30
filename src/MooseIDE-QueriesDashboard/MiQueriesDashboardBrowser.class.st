@@ -1,8 +1,23 @@
 "
-I present queries associated with a model.
-Accepted entities: any moose object, the moose model is accessed from it.
+I present the queries associated with a model.
 
-It looks for queries that could be applied on the model using subclasses of MiAbstractQueriesHolder.
+Accepted entities: any Moose object; the Moose model is accessed from it.
+It looks for queries that could be applied on the model, using the subclasses of MiAbstractQueriesHolder: the first one that applies to the model provides its methods with the <query> pragma.
+Highlight: none.
+Propagate: nothing (#miSelectedItem answers nil).
+
+Collaborators:
+- MiQueriesDashboardModel, my model, keeps the Moose model;
+- MiAbstractQueriesHolder subclasses, which provide the queries;
+- queryPresenters, one presenter per query.
+
+Invariants:
+- my #setModelBeforeInitialization: does not tell the model its browser, so the browser of the model is not set.
+
+Main API:
+- class side: #open, #newModel;
+- #followEntities:, #canFollowEntity:;
+- #getQueries, #updatePresenters.
 "
 Class {
 	#name : 'MiQueriesDashboardBrowser',
@@ -67,12 +82,9 @@ MiQueriesDashboardBrowser >> canFollowEntity: anObject [
 ]
 
 { #category : 'actions' }
-MiQueriesDashboardBrowser >> followEntity: anEntity [
+MiQueriesDashboardBrowser >> followEntities: aCollection [
 
-	super followEntity: anEntity.
-	specModel mooseModel: (anEntity isMooseModel
-			 ifTrue: [ anEntity ]
-			 ifFalse: [ anEntity mooseModel ]).
+	super followEntities: aCollection.
 	self updatePresenters
 ]
 

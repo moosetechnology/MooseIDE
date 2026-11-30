@@ -1,8 +1,20 @@
 "
-I am a custom MooseIDE inspector. I have as a sub-presenter an instance of `MiInspectorPresenter` which is at the same time a subclass of `StInspector`. I am just like Pharo's inspector just that I am connected to the `MiApplication` bus.
-I have implemented the methods: `followAction` and `miSelectedItem` in order to listen and propagate entries to the bus.
+I am the MooseIDE inspector. I am just like the Pharo inspector, but connected to the buses of the MooseIDE application.
 
-Accepted entities: a MooseEntity
+Accepted entities: anything (all objects can be inspected); the received entity is inspected.
+Highlight: none.
+Propagate: the object inspected in the last page of the inspector.
+
+Collaborators:
+- MiInspectorModel, my model, keeps the inspected entity;
+- mainPresenter, an MiInspector (subclass of StInspectorPresenter), the inspector itself.
+
+Invariants:
+- receiving nil changes nothing.
+
+Main API:
+- class side: #open, #inspect:, #inspect:forBuses:, #newModel;
+- #followEntities:, #canFollowEntity:, #miSelectedItem, #miInspector.
 "
 Class {
 	#name : 'MiInspectorBrowser',
@@ -94,11 +106,9 @@ MiInspectorBrowser >> canFollowEntity: anEntity [
 ]
 
 { #category : 'actions' }
-MiInspectorBrowser >> followEntity: anEntity [
+MiInspectorBrowser >> followEntities: aCollection [
 
-	super followEntity: anEntity.
-	anEntity ifNil: [ ^ self ].
-	self specModel entity: anEntity.
+	super followEntities: aCollection.
 	mainPresenter model: self specModel entity.
 	self withWindowDo: [ :window | window title: self windowTitle ].
 	self updateToolbar

@@ -1,24 +1,37 @@
 "
-I am a browser showing a System Complexity visualization on classes.
-Accepted entities: a MooseGroup.
+I am a browser showing a System Complexity visualization on classes: each class is a box whose width, height and color show three metrics, in their inheritance hierarchy.
+
+Accepted entities: a Moose group; only its classes are kept, the others are rejected (with a message).
+Highlight: the received entities, in the visualization.
+Propagate: the entities selected in the visualization or, if none, all the displayed classes.
 
 Controls:
-
 * Mouse over to highlight common inner boxes
 * Mouse click to keep the highlight
-* right click over a box, to use the menu
-* right click over the view to use the general menu
-* command+click to use the last tag.
-
+* Right click over a box, to use the menu
+* Right click over the view to use the general menu
+* Command+click to use the last tag
 * Mouse left to drag
-* Arrrow keys to move the visualization around
-* Scrolls bars to change the view's position
+* Arrow keys to move the visualization around
+* Scroll bars to change the view position
 * M to collapse or expand the window
 * I to zoom in
 * O to zoom out
-* Moouse Wheel to zoom in/out
-* S to search entities by their name (several search can be applied)
+* Mouse wheel to zoom in/out
+* S to search entities by their name (several searches can be applied)
 * R to clear all searches
+
+Collaborators:
+- MiSystemComplexityModel, my model, keeps the classes and the metrics;
+- MiSystemComplexityVisualization (class-side #mapClass) draws the visualization.
+
+Invariants:
+- I do not tag entities yet;
+- #buildVisualization is deprecated, use #runVisualization.
+
+Main API:
+- class side: #open, #newModel, #mapClass;
+- #followEntities:, #canFollowEntity:, #runVisualization.
 "
 Class {
 	#name : 'MiSystemComplexityBrowser',
@@ -97,26 +110,19 @@ MiSystemComplexityBrowser >> canTagEntities [
 ]
 
 { #category : 'actions' }
-MiSystemComplexityBrowser >> followEntity: aMooseGroup [
+MiSystemComplexityBrowser >> followEntities: aCollection [
 
-	| newGroup |
-	super followEntity: aMooseGroup.
-	newGroup := (aMooseGroup select: [ :e | e isClass ]) asMooseGroup.
-
-	newGroup ifEmpty: [
-			self inform: 'System Complexity:
-All received entities were rejected'.
-			^ self ].
-
-	newGroup size < aMooseGroup size ifTrue: [
-			self inform: (String streamContents: [ :s |
-						 s
-							 << 'SystemComplexity:';
-							 cr;
-							 << (aMooseGroup size - newGroup size) asString;
-							 << ' rejected entities.' ]) ].
-
-	specModel entities: newGroup.
+	super followEntities: aCollection.
+	specModel entities ifEmpty: [
+		self inform: 'System Complexity:All received entities were rejected'.
+		^ self ].
+	specModel entities size < aCollection size ifTrue: [
+		self inform: (String streamContents: [ :s |
+				 s
+					 << 'SystemComplexity:';
+					 cr;
+					 << (aCollection size - specModel entities size) asString;
+					 << ' rejected entities.' ]) ].
 	self runVisualization
 ]
 

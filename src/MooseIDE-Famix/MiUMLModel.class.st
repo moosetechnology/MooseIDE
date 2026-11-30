@@ -1,8 +1,24 @@
+"
+I am the model of MiUMLBrowser.
+
+Purpose: keep the types shown in the UML diagram, the selected one, and whether to show their attributes and methods.
+
+Collaborators:
+- browser: MiUMLBrowser;
+- the settings: show attributes, show methods (defaults on my class side).
+
+Invariants:
+- #miSelectedItem is not implemented yet (it is still the subclassResponsibility of MiAbstractModel); the browser propagates the selection of the diagram or the displayed types.
+
+Main API:
+- #entities, #entities:, #selected, #selected:, #unselectAll;
+- #showAttributes, #showAttributes:, #showMethods, #showMethods:;
+- settings: #hasSettings, #currentConfiguration, #updateFromConfiguration:.
+"
 Class {
 	#name : 'MiUMLModel',
 	#superclass : 'MiAbstractModel',
 	#instVars : [
-		'entities',
 		'selected',
 		'showAttributes',
 		'showMethods'
@@ -49,15 +65,9 @@ MiUMLModel >> defaultConfiguration [
 ]
 
 { #category : 'accessing' }
-MiUMLModel >> entities [
+MiUMLModel >> entities: aCollection [
 
-	^ entities
-]
-
-{ #category : 'accessing' }
-MiUMLModel >> entities: anObject [
-
-	entities := anObject
+	super entities: aCollection asMooseSpecializedGroup
 ]
 
 { #category : 'testing' }
@@ -69,6 +79,7 @@ MiUMLModel >> hasSettings [
 { #category : 'initialization' }
 MiUMLModel >> initialize [
 
+	super initialize.
 	showAttributes := true.
 	showMethods := false
 ]

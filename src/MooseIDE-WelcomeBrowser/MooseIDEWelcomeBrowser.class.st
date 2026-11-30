@@ -122,7 +122,7 @@ CoUsage map browser:
 ```' format: ({
 			   MiModelsBrowser.
 			   MiInspectorBrowser.
-			   MiOverviewBrowser.
+			   MiOverviewPresenter.
 			   MiQueriesBrowser.
 			   MiTagBrowser.
 			   MiArchitecturalMapBrowser.

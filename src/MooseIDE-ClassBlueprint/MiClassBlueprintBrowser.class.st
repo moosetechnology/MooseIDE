@@ -1,8 +1,20 @@
 "
-I am a visualization that displays the structure of a class.
-Accepted entities: a famix class.
+I am a visualization that displays the structure of a class: its attributes and methods, and the dead artifacts within the class.
 
-This visualization is used to understand a class structure and presents dead artifacts within a class.
+Accepted entities: a type (an entity using FamixTType).
+Highlight: the received entities, in the blueprint.
+Propagate: the entities selected in the blueprint or, if none, the displayed class.
+
+Collaborators:
+- MiClassBlueprintModel, my model, keeps the displayed type;
+- MiClassBlueprintVisualization (class-side #mapClass) draws the blueprint.
+
+Invariants:
+- one class at a time: a new reception replaces the displayed type and redraws the blueprint.
+
+Main API:
+- class side: #open, #newModel, #mapClass;
+- #followEntities:, #canFollowEntity:, #runVisualization.
 "
 Class {
 	#name : 'MiClassBlueprintBrowser',
@@ -62,16 +74,20 @@ MiClassBlueprintBrowser class >> title [
 ]
 
 { #category : 'testing' }
-MiClassBlueprintBrowser >> canFollowEntity: anObject [
+MiClassBlueprintBrowser >> canFollowEntity: someEntities [
+	"I show one entity: anyOne of the received collection"
 
-	^ anObject usesFamixTrait: FamixTType
+	^ someEntities isMooseObject and: [
+		  someEntities isMooseModel not and: [
+			  someEntities asMooseGroup
+				  ifEmpty: [ false ]
+				  ifNotEmpty: [ :group | [ :entity | entity usesFamixTrait: FamixTType ] value: group anyOne ] ] ]
 ]
 
 { #category : 'actions' }
-MiClassBlueprintBrowser >> followEntity: anEntity [
+MiClassBlueprintBrowser >> followEntities: aCollection [
 
-	super followEntity: anEntity.
-	specModel currentType: anEntity.
+	super followEntities: aCollection.
 	self runVisualization
 ]
 

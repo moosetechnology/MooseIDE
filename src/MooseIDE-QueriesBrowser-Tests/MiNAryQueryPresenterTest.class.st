@@ -23,7 +23,7 @@ MiNAryQueryPresenterTest >> classToTest [
 MiNAryQueryPresenterTest >> configureInnerQueries [
 
 	| query1 query2 query3 |
-	browser followEntity: helper classesAndMethods.
+	browser followEntities: helper classesAndMethods.
 	query1 := FQStringQuery defaultForParent: browser rootQuery.
 	query1
 		property: #name;
@@ -83,7 +83,7 @@ MiNAryQueryPresenterTest >> queryClass [
 MiNAryQueryPresenterTest >> resetPresenterWithEntities: aMooseGroup [
 
 	queriesListPresenter reinitializeQueryPresenters.
-	browser followEntity: aMooseGroup.
+	browser followEntities: aMooseGroup.
 
 	self configureInnerQueries.
 

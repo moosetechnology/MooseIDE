@@ -52,7 +52,7 @@ MiTagBrowserTest >> setUp [
 
 	super setUp.
 
-	browser followEntity: entityToSelect.
+	browser followEntities: entityToSelect.
 	detailsPage := browser descriptionPage
 ]
 

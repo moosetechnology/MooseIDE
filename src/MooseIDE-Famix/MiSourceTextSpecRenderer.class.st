@@ -1,10 +1,10 @@
 "
 A renderer of highlighted source text using `SpTextPresenter`.
-It can `MiSourceTextSpecRenderer >> #renderTextFor: anEntity` by applying the highlights of its `#model`
+It can `MiSourceTextSpecRenderer >> #renderTextFor: anEntity` by applying the highlights of its `#renderer`
 Highlighting relies on Famix: to get the SourceLanguage keywords and to get the position of Famix entities.
 Some parts of the text are clickable and will trigger `MiSourceTextSpecRenderer >> #activateTransmissionWithValue:` (because the renderer uses `SpTActivable`)
 
-A renderer has a `MiSourceTextBrowserModel` and a parent browser which can be a `MiSourceTextBrowser` or an Inspector.
+A Spec renderer has a `MiSourceTextRenderer` (which computes the text and its highlights) and a parent browser which can be a `MiSourceTextBrowser` or an Inspector.
 
 "
 Class {
@@ -14,8 +14,8 @@ Class {
 	#classTraits : 'SpTActivable classTrait',
 	#instVars : [
 		'#formatedText',
-		'#rendererModel',
-		'#selectedItem => ObservableSlot'
+		'#selectedItem => ObservableSlot',
+		'#renderer'
 	],
 	#category : 'MooseIDE-Famix-SourceText',
 	#package : 'MooseIDE-Famix',
@@ -131,7 +131,7 @@ MiSourceTextSpecRenderer >> errorMarkers [
 { #category : 'actions' }
 MiSourceTextSpecRenderer >> event: anEvent selectedEntity: anEntity [
 
-	rendererModel event: anEvent selectedEntity: anEntity.
+	renderer event: anEvent selectedEntity: anEntity.
 	self inform: 'Selected entity: ' , anEntity asString
 ]
 
@@ -164,9 +164,9 @@ MiSourceTextSpecRenderer >> keywordMarkers [
 { #category : 'rendering' }
 MiSourceTextSpecRenderer >> renderText [
 
-	formatedText := rendererModel displayedText asText.
+	formatedText := renderer displayedText asText.
 
-	rendererModel highlights do: [ :hlght |
+	renderer highlights do: [ :hlght |
 			hlght hasInterval
 				ifTrue: [ hlght applyTo: self ] ].
 
@@ -177,26 +177,26 @@ MiSourceTextSpecRenderer >> renderText [
 { #category : 'rendering' }
 MiSourceTextSpecRenderer >> renderTextFor: anEntity [
 
-	rendererModel renderTextFor: anEntity
+	renderer renderTextFor: anEntity
 ]
 
 { #category : 'accessing' }
-MiSourceTextSpecRenderer >> rendererModel [
+MiSourceTextSpecRenderer >> renderer [
 
-	^ rendererModel
+	^ renderer
 ]
 
 { #category : 'accessing' }
-MiSourceTextSpecRenderer >> rendererModel: anObject [
+MiSourceTextSpecRenderer >> renderer: anObject [
 
-	rendererModel := anObject.
-	anObject renderer: self
+	renderer := anObject.
+	anObject specRenderer: self
 ]
 
 { #category : 'initialization' }
 MiSourceTextSpecRenderer >> setModelBeforeInitialization: aModel [
 
-	self rendererModel: aModel
+	self renderer: aModel
 ]
 
 { #category : 'accessing - markers' }

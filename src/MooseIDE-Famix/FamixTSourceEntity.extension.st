@@ -5,13 +5,13 @@ FamixTSourceEntity >> inspectionSource: aBuilder [
 
 	<inspectorPresentationOrder: 3 title: 'SourceText'>
 
-	| rendererModel rendererView |
-	rendererModel := MiSourceTextRendererModel new.
+	| renderer rendererView |
+	renderer := MiSourceTextRenderer new.
 
-	rendererView := aBuilder instantiate: MiSourceTextSpecRenderer on: rendererModel.
+	rendererView := aBuilder instantiate: MiSourceTextSpecRenderer on: renderer.
 
-	rendererModel renderTextFor: self.
-	^rendererView 
+	renderer renderTextFor: self.
+	^ rendererView
 ]
 
 { #category : '*MooseIDE-Famix' }

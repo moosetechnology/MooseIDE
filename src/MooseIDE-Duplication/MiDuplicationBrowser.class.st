@@ -1,13 +1,27 @@
 "
 A MooseIDE browser to present code clones.
 
-Accepted entities: A collection of entities with a source anchor.
-
+Accepted entities: a non-empty collection of entities with a source anchor.
 Use:
 1. Propagate entities to this tool
-2. Press 'Run' button
-3. the tool will show a list of duplicated code chunks
-4. select a duplicated code chunk to see the ducplicated sources (the duplication is greyed in the source code)
+2. Press the ""Run"" button
+3. The tool shows a list of duplicated code fragments
+4. Select a duplicated code fragment to see the duplicated sources (the duplication is greyed in the source code)
+Highlight: the Highlight mode is offered (#canHighlight answers true) but does nothing yet, as #highlightEntity: is not overridden. #highlightEntities: selects the duplicated fragments of the given entities.
+Propagate: the selected entities or, if none, all the entities.
+
+Collaborators:
+- MiDuplicationModel, my model, keeps the entities, finds the replicas and keeps the selected entities;
+- lstEntities, the list of entities, and lstReplicatedFragments, the duplicated fragments;
+- clonePresenter (MiDuplicationBrowserClonePresenter), which shows the sources of the replicas of the selected fragment.
+
+Invariants:
+- running the search resets the displayed replicas.
+
+Main API:
+- class side: #open, #newModel;
+- #followEntities:, #canFollowEntity:, #miSelectedItem, #highlightEntities:;
+- #showEntities, #showReplicatedFragments:, #showSelectedClones:, #updateStatusBar.
 "
 Class {
 	#name : 'MiDuplicationBrowser',
@@ -59,7 +73,7 @@ MiDuplicationBrowser class >> menuPriority [
 { #category : 'instance creation' }
 MiDuplicationBrowser class >> newModel [
 
-	^ MiDuplicationBrowserModel new
+	^ MiDuplicationModel new
 ]
 
 { #category : 'instance creation' }
@@ -97,10 +111,9 @@ MiDuplicationBrowser >> canHighlight [
 ]
 
 { #category : 'actions' }
-MiDuplicationBrowser >> followEntity: anEntity [
+MiDuplicationBrowser >> followEntities: aCollection [
 
-	super followEntity: anEntity.
-	specModel entities: anEntity.
+	super followEntities: aCollection.
 	self showEntities
 ]
 

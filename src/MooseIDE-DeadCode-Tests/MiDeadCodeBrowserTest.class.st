@@ -34,7 +34,7 @@ MiDeadCodeBrowserTest >> browserChosenRulesTreePresenter [
 { #category : 'running' }
 MiDeadCodeBrowserTest >> browserClass [
 
-	^MiDeadBrowser
+	^MiDeadCodeBrowser
 ]
 
 { #category : 'accessing - attributes' }
@@ -95,7 +95,7 @@ MiDeadCodeBrowserTest >> populateBrowser: mooseModel [
 		sender: (mooseModel entityNamed: 'aMethod') ;
 		candidates: { mooseModel entityNamed: 'anotherMethod' }.
 
-	browser followEntity: mooseModel allMethods.
+	browser followEntities: mooseModel allMethods.
 
 ]
 

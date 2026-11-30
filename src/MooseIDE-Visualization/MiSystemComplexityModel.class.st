@@ -1,8 +1,24 @@
+"
+I am the model of MiSystemComplexityBrowser.
+
+Purpose: keep the classes shown in the system complexity visualization, and the metrics used for the width, height and color of their boxes, with their thresholds and colors.
+
+Collaborators:
+- browser: MiSystemComplexityBrowser;
+- the settings: height, width and color metrics, their thresholds, start and end colors, displayed name (defaults on my class side).
+
+Invariants:
+- #miSelectedItem answers all the entities.
+
+Main API:
+- #entities, #entities:, #miSelectedItem;
+- #heightMetric, #widthMetric, #colorMetric, #availableMetrics, #availableMetricsForEntities;
+- settings: #hasSettings, #currentConfiguration, #updateFromConfiguration:.
+"
 Class {
 	#name : 'MiSystemComplexityModel',
 	#superclass : 'MiAbstractModel',
 	#instVars : [
-		'entities',
 		'startColor',
 		'endColor',
 		'heightMetric',
@@ -166,15 +182,10 @@ MiSystemComplexityModel >> endColor [
 ]
 
 { #category : 'accessing' }
-MiSystemComplexityModel >> entities [
+MiSystemComplexityModel >> entities: aCollection [
+	"Only the classes are kept"
 
-	^ entities
-]
-
-{ #category : 'accessing' }
-MiSystemComplexityModel >> entities: aMooseGroup [
-
-	entities := aMooseGroup
+	super entities: (aCollection select: [ :entity | entity isClass ]) asMooseGroup
 ]
 
 { #category : 'testing' }

@@ -28,7 +28,7 @@ MiQueriesModelTest >> setUp [
 	browser := MiQueriesBrowser
 		           newApplication: application
 		           model: specModel.
-	browser followEntity: FQTestsHelper new classesAndMethods
+	browser followEntities: FQTestsHelper new classesAndMethods
 ]
 
 { #category : 'running' }

@@ -1,8 +1,25 @@
+"
+I am the model of MiHeatMapBrowser.
+
+Purpose: keep the entities to display and what the heat map needs to show them: the children query, the start and end colors, and the color block, which computes the value used to color each child.
+
+Collaborators:
+- browser: MiHeatMapBrowser;
+- the settings (MiHeatMapSettingsConfiguration): children query, start and end colors, and the source of the color block.
+
+Invariants:
+- the color block is a one-argument block (by default [ :entity | 1 ]); it is compiled from its source only when the settings are accepted, and an invalid source keeps the previous block;
+- #miSelectedItem is not implemented yet (it is still the subclassResponsibility of MiAbstractModel); the browser propagates the selection of the map or the displayed entities.
+
+Main API:
+- #entities, #entities:, #childrenFor:;
+- #colorBlock, #colorBlockSource, #updateColorBlockFrom:, #startColor, #endColor;
+- settings: #hasSettings, #currentConfiguration, #updateFromConfiguration:.
+"
 Class {
 	#name : 'MiHeatMapModel',
 	#superclass : 'MiAbstractModel',
 	#instVars : [
-		'entities',
 		'childrenQuery',
 		'startColor',
 		'endColor',
@@ -90,18 +107,6 @@ MiHeatMapModel >> defaultConfiguration [
 MiHeatMapModel >> endColor [
 
 	^ endColor
-]
-
-{ #category : 'accessing' }
-MiHeatMapModel >> entities [
-
-	^ entities
-]
-
-{ #category : 'accessing' }
-MiHeatMapModel >> entities: anObject [
-
-	entities := anObject
 ]
 
 { #category : 'testing' }

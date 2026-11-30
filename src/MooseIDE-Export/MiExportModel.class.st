@@ -1,31 +1,38 @@
 "
-## Scripting usages
+I am the model of the entities exporter (MiExportBrowser).
 
-```st
+Purpose: keep the entities to export, a comment for each of them, and the columns of the export; write them as a CSV file.
+
+Collaborators:
+- browser: MiExportBrowser;
+- the columns: MiExportPropertyColumn and MiExportQueryColumn; by default, two query columns, Name and Type;
+- NeoCSVWriter, used by #writeCSVOn:.
+
+Invariants:
+- #entities answers the entities list;
+- #miSelectedItem is not implemented yet (it is still the subclassResponsibility of MiAbstractModel); the browser propagates the entities of its table.
+
+Main API:
+- #entities:, #entities (#entitiesList and #entitiesList: are their aliases), #clearEntities;
+- #columns, #addColumnForProperty:, #removeColumnForProperty:, #addColumnForQuery:withName:, #removeColumnForQueryNamed:, #clearColumns;
+- #comment:with:, #commentOf:;
+- #writeCSVOn:.
+
+Scripting usage:
 mooseModel := MooseModel root at: 1.
-
 exportBrowser := MiExportBrowser new.
 exportBrowserModel := MiExportModel new.
-
 exportBrowser model: exportBrowserModel.
-
 exportBrowser open.
-exportBrowser followEntity: mooseModel.
-
-exportBrowserModel addColumnForQuery: 
-	[ :entity | 'hello world' ]
-	withName: #HelloWorld.
-
+exportBrowser followEntities: mooseModel.
+exportBrowserModel addColumnForQuery: [ :entity | 'hello world' ] withName: #HelloWorld.
 exportBrowser updateTable.
-
 exportBrowserModel removeColumnForQueryNamed: #HelloWorld.
-```
 "
 Class {
 	#name : 'MiExportModel',
 	#superclass : 'MiAbstractModel',
 	#instVars : [
-		'entitiesList',
 		'commentDictionary',
 		'columns'
 	],
@@ -39,14 +46,14 @@ MiExportModel >> addColumnForProperty: aFM3Property [
 
 	self columnAdded:
 		(columns add:
-			 (MiExportPropertyColumnModel forProperty: aFM3Property))
+			 (MiExportPropertyColumn forProperty: aFM3Property))
 ]
 
 { #category : 'api - column script' }
 MiExportModel >> addColumnForQuery: aBlock withName: queryName [
 
 	| newColumn |
-	newColumn := columns add: (MiExportQueryColumnModel new
+	newColumn := columns add: (MiExportQueryColumn new
 			              query: aBlock;
 			              name: queryName;
 			              yourself).
@@ -108,32 +115,33 @@ MiExportModel >> commentOf: anEntity [
 MiExportModel >> defaultColumns [
 
 	^ OrderedCollection
-		  with: (MiExportQueryColumnModel new
+		  with: (MiExportQueryColumn new
 				   query: #displayString;
 				   name: #Name;
 				   yourself)
-		  with: (MiExportQueryColumnModel new
+		  with: (MiExportQueryColumn new
 				   query: [ :entity | entity metadescription name ];
 				   name: #Type;
 				   yourself)
 ]
 
 { #category : 'accessing' }
-MiExportModel >> entities [
-	^self entitiesList 
+MiExportModel >> entities: aCollection [
+
+	super entities: aCollection asMooseGroup.
+	self listEntityChanged
 ]
 
 { #category : 'accessing' }
 MiExportModel >> entitiesList [
 
-	^ entitiesList
+	^ self entities
 ]
 
 { #category : 'accessing' }
-MiExportModel >> entitiesList: anObject [
+MiExportModel >> entitiesList: aCollection [
 
-	entitiesList := anObject.
-	self listEntityChanged
+	self entities: aCollection
 ]
 
 { #category : 'initialization' }
@@ -141,8 +149,7 @@ MiExportModel >> initialize [
 
 	super initialize.
 	commentDictionary := Dictionary new.
-	columns := self defaultColumns.
-	entitiesList := OrderedCollection new
+	columns := self defaultColumns
 ]
 
 { #category : 'events' }
@@ -155,7 +162,7 @@ MiExportModel >> listEntityChanged [
 MiExportModel >> removeColumnForProperty: aFM3Property [
 
 	(columns removeAllSuchThat: [ :column | 
-		 (column isKindOf: MiExportPropertyColumnModel) and: [ 
+		 (column isKindOf: MiExportPropertyColumn) and: [ 
 			 column property = aFM3Property ] ]) do: [ :removed | 
 		self columnRemoved: removed ]
 ]
@@ -164,7 +171,7 @@ MiExportModel >> removeColumnForProperty: aFM3Property [
 MiExportModel >> removeColumnForQueryNamed: queryName [
 
 	(columns removeAllSuchThat: [ :column | 
-		 (column isKindOf: MiExportQueryColumnModel) and: [ 
+		 (column isKindOf: MiExportQueryColumn) and: [ 
 			 column name = queryName ] ]) do: [ :removed | 
 		self columnRemoved: removed ]
 ]

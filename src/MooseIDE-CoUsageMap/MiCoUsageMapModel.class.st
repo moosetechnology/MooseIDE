@@ -1,12 +1,28 @@
 "
-A model for the CoUsageMap browser
+I am the model of MiCoUsageMapBrowser.
+
+Purpose: keep the container entities received by the browser and the entity selected in the map, build the boxes of the map (container boxes, with inner boxes for the used entities), compute their sizes and colors, and handle the tags put on the entities.
+
+Collaborators:
+- browser: MiCoUsageMapBrowser, which I ask to run the visualization (#runVisualization) when entities are received;
+- settings (#settings, #openSettings), which define the children queries, sorting and coloring of the boxes;
+- FamixTag: #setTag:onInnerBox:, #removeTagOn: and #quickTaggingOn: tag the entities of the map.
+
+Invariants:
+- #entities: replaces the container entities (#containerEntities answers #entities) and recomputes all the boxes;
+- #entities answers the container entities; #miSelectedItem answers the selected entity (one entity, not a collection).
+
+Main API:
+- #entities:, #entities, #miSelectedItem, #selectedEntity:;
+- #containerBoxes, #innerBoxes, #getBoxFor:;
+- #setTag:onInnerBox:, #removeTagOn:, #quickTaggingOn:, #changeTagsDuring:;
+- #refreshVisualization, #openSettings.
 "
 Class {
 	#name : 'MiCoUsageMapModel',
 	#superclass : 'MiAbstractModel',
 	#instVars : [
 		'settingsWindow',
-		'containerEntities',
 		'selectedEntity',
 		'innerBoxes',
 		'containerBoxes',
@@ -77,23 +93,15 @@ MiCoUsageMapModel >> containerBoxes [
 
 { #category : 'accessing' }
 MiCoUsageMapModel >> containerEntities [
-	^ containerEntities
+
+	^ self entities
 ]
 
 { #category : 'accessing' }
-MiCoUsageMapModel >> containerEntities: aCollection [
-	containerEntities := aCollection
-]
+MiCoUsageMapModel >> entities: aCollection [
+	"The received entities are the containers of the map"
 
-{ #category : 'accessing' }
-MiCoUsageMapModel >> entities [
-	^containerEntities
-]
-
-{ #category : 'actions' }
-MiCoUsageMapModel >> followEntity: aCollection [
-
-	self containerEntities: aCollection.
+	super entities: aCollection.
 	self initializeValues.
 	browser runVisualization
 ]

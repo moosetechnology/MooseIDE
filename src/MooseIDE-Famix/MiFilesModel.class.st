@@ -1,3 +1,17 @@
+"
+I am the model of MiFilesBrowser.
+
+Purpose: keep the Moose model explored by the files browser, and the file (or folder) selected in it.
+
+Collaborators:
+- browser: MiFilesBrowser, which sets the Moose model when it receives one, and the file reference when a file is selected.
+
+Invariants:
+- #entities answers the received Moose model (itself a collection of entities), whose files the browser displays;
+- #miSelectedItem is not implemented yet (it is still the subclassResponsibility of MiAbstractModel); the browser propagates the Moose model.
+
+Main API: #mooseModel, #mooseModel:, #fileReference, #fileReference:, #entities.
+"
 Class {
 	#name : 'MiFilesModel',
 	#superclass : 'MiAbstractModel',
@@ -11,8 +25,11 @@ Class {
 }
 
 { #category : 'accessing' }
-MiFilesModel >> entities [
-	^#()
+MiFilesModel >> entities: aMooseModel [
+	"A Moose model is itself a collection of entities"
+
+	super entities: aMooseModel.
+	mooseModel := aMooseModel
 ]
 
 { #category : 'accessing' }

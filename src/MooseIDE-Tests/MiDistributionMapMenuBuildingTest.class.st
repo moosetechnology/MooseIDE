@@ -35,7 +35,7 @@ MiDistributionMapMenuBuildingTest >> setUp [
 
 	super setUp.
 
-	browser followEntity: model allModelClasses.
+	browser followEntities: model allModelClasses.
 	self rebuildVisualization.
 
 	nodeShape := self shapeForEntityNamed: 'ClassA'

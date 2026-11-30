@@ -1,10 +1,28 @@
+"
+I am the model of MiQueriesBrowser.
+
+Purpose: keep the root query (working on the received entities), the selected query, and the entities selected in its result.
+
+Collaborators:
+- browser: MiQueriesBrowser;
+- the queries (FQ queries): a tree whose root takes the received entities as input (#resetRootQueryForEntities:).
+
+Invariants:
+- the root query is named after the Moose model of the received entities (""No entities"" if there are none);
+- #miSelectedItem answers the selected entities (#selectEntities:) or, if none, the result of the selected query.
+
+Main API:
+- #resetRootQueryForEntities:, #rootQuery, #selectedQuery, #selectedQuery:, #selectedQueryResult;
+- #removeQuery:, #removeChild:fromParent:, #clearQueries, #queriesOfType:;
+- #entities, #entities:, #selectEntities:, #resetEntities, #miSelectedItem.
+"
 Class {
 	#name : 'MiQueriesModel',
 	#superclass : 'MiAbstractModel',
 	#instVars : [
-		'entities',
 		'rootQuery',
-		'selectedQuery'
+		'selectedQuery',
+		'selectedEntities'
 	],
 	#category : 'MooseIDE-QueriesBrowser-Model',
 	#package : 'MooseIDE-QueriesBrowser',
@@ -19,20 +37,19 @@ MiQueriesModel >> clearQueries [
 ]
 
 { #category : 'accessing' }
-MiQueriesModel >> entities [
+MiQueriesModel >> entities: aCollection [
+	"Only the queryable entities are kept; they are the input of the root query"
 
-	^ entities ifNil: [ #(  ) ]
-]
-
-{ #category : 'accessing' }
-MiQueriesModel >> entities: anObject [
-
-	entities := anObject
+	| queryable |
+	queryable := aCollection asMooseGroup select: #isQueryable.
+	super entities: queryable.
+	self resetRootQueryForEntities: queryable
 ]
 
 { #category : 'initialization' }
 MiQueriesModel >> initialize [
 
+	super initialize.
 	rootQuery := FQRootQuery new.
 	selectedQuery := rootQuery
 ]
@@ -40,7 +57,7 @@ MiQueriesModel >> initialize [
 { #category : 'accessing' }
 MiQueriesModel >> miSelectedItem [
 
-	entities ifNotNil: [ ^ entities ].
+	selectedEntities ifNotNil: [ ^ selectedEntities ].
 	^ self selectedQueryResult
 ]
 
@@ -70,7 +87,7 @@ MiQueriesModel >> removeQuery: aQuery [
 { #category : 'initialization' }
 MiQueriesModel >> resetEntities [
 
-	entities := nil
+	selectedEntities := nil
 ]
 
 { #category : 'initialization' }
@@ -94,8 +111,21 @@ MiQueriesModel >> rootQuery [
 { #category : 'accessing' }
 MiQueriesModel >> selectEntities: aMooseObject [
 
-	aMooseObject isMooseEntity ifTrue: [ entities := aMooseObject ].
-	aMooseObject isEmpty ifFalse: [ entities := aMooseObject ]
+	aMooseObject isMooseEntity ifTrue: [ selectedEntities := aMooseObject ].
+	aMooseObject isEmpty ifFalse: [ selectedEntities := aMooseObject ]
+]
+
+{ #category : 'accessing' }
+MiQueriesModel >> selectedEntities [
+
+	^ selectedEntities
+]
+
+{ #category : 'accessing' }
+MiQueriesModel >> selectedEntities: aCollection [
+	"The entities selected in the result tree of the browser"
+
+	selectedEntities := aCollection
 ]
 
 { #category : 'accessing' }

@@ -1,11 +1,26 @@
 "
-I am the model of the distribution map. I am responsible for tag managment, data storage and element sorting.
+I am the model of the distribution map (MiDistributionMapBrowser).
+
+Purpose: keep the entities to display, compute their children (with a children query), find the tag of each child (which gives its color), and sort the entities.
+
+Collaborators:
+- browser: MiDistributionMapBrowser;
+- the tags: the tags of the Moose model of the entities, and dynamic tags (by default ""is stub"" and ""is dead"", see the class side); #tagFor: answers a MiNullDynamicTag when no tag applies;
+- the settings: children query, tags, base color.
+
+Invariants:
+- #miSelectedItem is not implemented yet (it is still the subclassResponsibility of MiAbstractModel); the browser propagates the selection of the map or the displayed entities.
+
+Main API:
+- #entities, #entities:;
+- #childrenFor:, #tagFor:, #colorFor:, #orderOuterNodes:;
+- #tooManyEntities;
+- settings: #hasSettings, #currentConfiguration, #updateFromConfiguration:.
 "
 Class {
 	#name : 'MiDistributionMapModel',
 	#superclass : 'MiAbstractModel',
 	#instVars : [
-		'entities',
 		'baseColor',
 		'childrenQuery',
 		'tags'
@@ -110,18 +125,6 @@ MiDistributionMapModel >> defaultConfiguration [
 ]
 
 { #category : 'accessing' }
-MiDistributionMapModel >> entities [
-
-	^ entities
-]
-
-{ #category : 'accessing' }
-MiDistributionMapModel >> entities: anObject [
-
-	entities := anObject
-]
-
-{ #category : 'accessing' }
 MiDistributionMapModel >> fetchChildrenQueries [
 
 	^(browser application itemsFor: FQAbstractQuery)
@@ -133,8 +136,8 @@ MiDistributionMapModel >> fetchTags [
 	"If we ask the application, then we need the tag browser opened. So we asume a browser is opened on the entities of only one model and we ask the tags in the models of a random moose entity of the browser."
 
 	entities isEmptyOrNil ifFalse: [
-			^ entities anyOne mooseModel allTags asOrderedCollection sorted:
-				  #name ascending ].
+		entities anyOne mooseModel ifNotNil: [ :mooseModel |
+			^ mooseModel allTags asOrderedCollection sorted: #name ascending ] ].
 
 	^ #(  )
 ]

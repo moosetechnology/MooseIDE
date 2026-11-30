@@ -22,7 +22,7 @@ MiNotebookBrowserTest >> testFollowEntity [
 	entity stub mooseModel willReturn: model.
 	self assert: browser mooseModel isNil.
 
-	browser followEntity: entity.
+	browser followEntities: { entity }.
 
 	self assert: browser miSelectedItem mockName equals: 'mooseModel'
 ]
@@ -34,7 +34,7 @@ MiNotebookBrowserTest >> testSelectedTagSetAndGet [
 	tag := model tagNamed: 'aTag'.
 	entity := FamixRepTestClass new name: 'aClass' ; mooseModel: model ; yourself.
 
-	browser followEntity: entity.
+	browser followEntities: { entity }.
 	browser selectedTag: tag.
 	self assert: browser selectedTag equals: tag
 ]

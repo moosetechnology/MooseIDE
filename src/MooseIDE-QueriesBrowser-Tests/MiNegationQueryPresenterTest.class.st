@@ -52,7 +52,7 @@ MiNegationQueryPresenterTest >> queryClass [
 MiNegationQueryPresenterTest >> resetPresenterWithEntities: aMooseGroup [
 
 	| superPresenter |
-	browser followEntity: aMooseGroup.
+	browser followEntities: aMooseGroup.
 	queriesListPresenter
 		addNewFirstLevelQuery;
 		addNewFirstLevelQuery;

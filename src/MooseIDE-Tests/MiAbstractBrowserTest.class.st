@@ -84,7 +84,7 @@ MiAbstractBrowserTest >> populateBrowser: mooseModel [
 	 This method assumes a single entity is required. It should be overriden when this is not the case"
 
 	mooseModel add: (FamixStClass new name: 'AClass').
-	browser followEntity: mooseModel entities anyOne.
+	browser followEntities: { mooseModel entities anyOne }.
 
 ]
 

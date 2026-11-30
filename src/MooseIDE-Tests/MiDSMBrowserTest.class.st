@@ -72,7 +72,7 @@ MiDSMBrowserTest >> testCellListTupleDependencies [
 	"detailed DSM title should show the original entities"
 
 	| tuple |
-	browser followEntity: {  class1 . class2 }.
+	browser followEntities: {  class1 . class2 }.
 
 	tuple := (self shapeAtRow: class1 column: class2) model.
 
@@ -114,7 +114,7 @@ MiDSMBrowserTest >> testDoesNotOpenEmptyDetailedDSM [
 	 We checks that #userActionOn: was called and #openDetailedDSMOn: was not"
 
 	| originalModel mockModel userAction detailedDSM |
-	browser followEntity: {
+	browser followEntities: {
 			class2.
 			class3 }.
 
@@ -183,7 +183,7 @@ MiDSMBrowserTest >> testDoubleClickCallsUserAction [
 	 with the right tuple when double clicking on a square"
 	| mockModel detailedDSM  |
 
-	browser followEntity: {  class1 . class2 }.
+	browser followEntities: {  class1 . class2 }.
 
 	mockModel := Mock named: 'DSM-spec-model'.
 	(mockModel stub userActionOn: Any) will: [ :arg | detailedDSM := arg ].
@@ -211,7 +211,7 @@ MiDSMBrowserTest >> testOpenDetailedDSM [
 		sender: methA;
 		candidates: { methB }.
 
-	browser followEntity: {
+	browser followEntities: {
 			parametricClass.
 			otherClass }.
 
@@ -373,7 +373,7 @@ MiDSMBrowserTest >> testShowSelfDependenciesDoNotHideDiagonalWeight [
 { #category : 'tests' }
 MiDSMBrowserTest >> testTitleOfDSM [
 
-	browser followEntity: {  class1 . class2 }.
+	browser followEntities: {  class1 . class2 }.
 
 	browser withWindowDo: [ : window |
 		self assert: (window title beginsWith: 'Dependency Structural Matrix ').
@@ -387,7 +387,7 @@ MiDSMBrowserTest >> testTitleOfDetailedDSM [
 	"detailed DSM title should show the original entities"
 
 	| detailedDSM |
-	browser followEntity: {
+	browser followEntities: {
 			class1.
 			class2 }.
 

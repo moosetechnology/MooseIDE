@@ -1,24 +1,38 @@
 "
-I am a browser that displays an architectural map.
-Accepted entities: a MooseObject.
+I am a browser that displays an architectural map: the received entities as nested boxes (their children inside them), with the associations between them.
+
+Accepted entities: a Moose object (one entity or a group).
+Highlight: the received entities, in the map.
+Propagate: the entities selected in the map or, if none, all the displayed entities.
 
 Controls:
-
 * Mouse over to highlight common inner boxes
 * Mouse click to keep the highlight
-* right click over a box, to use the menu
-* right click over the view to use the general menu
-* command+click to use the last tag.
-
+* Right click over a box, to use the menu
+* Right click over the view to use the general menu
+* Command+click to use the last tag
 * Mouse left to drag
-* Arrrow keys to move the visualization around
-* Scrolls bars to change the view's position
+* Arrow keys to move the visualization around
+* Scroll bars to change the view position
 * M to collapse or expand the window
 * I to zoom in
 * O to zoom out
-* Moouse Wheel to zoom in/out
-* S to search entities by their name (several search can be applied)
+* Mouse wheel to zoom in/out
+* S to search entities by their name (several searches can be applied)
 * R to clear all searches
+
+Collaborators:
+- MiArchitecturalMapModel, my model, keeps the entities and computes the root nodes, children, tags and associations to show;
+- MiArchitecturalMapVisualization (class-side #mapClass) draws the map.
+
+Invariants:
+- a received entity is turned into a MooseGroup before being given to the model;
+- every reception redraws the map.
+
+Main API:
+- class side: #open, #newModel, #mapClass;
+- #followEntities:, #canFollowEntity:, #runVisualization;
+- #selectRelatedTo:.
 "
 Class {
 	#name : 'MiArchitecturalMapBrowser',
@@ -111,9 +125,9 @@ MiArchitecturalMapBrowser >> doWithTimeout: aBlock [
 ]
 
 { #category : 'actions' }
-MiArchitecturalMapBrowser >> followEntity: anEntity [
+MiArchitecturalMapBrowser >> followEntities: anEntity [
 
-	super followEntity: anEntity.
+	super followEntities: anEntity.
 	specModel entities: anEntity asMooseGroup.
 	self runVisualization
 ]

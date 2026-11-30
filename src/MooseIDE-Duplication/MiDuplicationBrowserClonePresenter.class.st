@@ -5,7 +5,7 @@ Class {
 		'contentView',
 		'treeView',
 		'text',
-		'model'
+		'cloneHierarchy'
 	],
 	#category : 'MooseIDE-Duplication-Browser',
 	#package : 'MooseIDE-Duplication',
@@ -45,7 +45,7 @@ MiDuplicationBrowserClonePresenter >> clearHierarchy [
 MiDuplicationBrowserClonePresenter >> connectPresenters [
 
 	treeView whenSelectionChangedDo: [
-		model showContentForEntity: treeView selectedItem
+		cloneHierarchy showContentForEntity: treeView selectedItem
 	]
 ]
 
@@ -89,8 +89,8 @@ MiDuplicationBrowserClonePresenter >> initialize [
 
 	super initialize.
 
-	model := MiDuplicationClonePresenterModel new.
-	model browser: self
+	cloneHierarchy := MiDuplicationCloneHierarchy new.
+	cloneHierarchy browser: self
 ]
 
 { #category : 'initialization' }
@@ -101,8 +101,8 @@ MiDuplicationBrowserClonePresenter >> initializePresenters [
 	treeView := self newTreeListView
 		beSingleSelection ;
 		setup: [ :aPresenter | aPresenter newLabel ] ;
-		bind: [ :aPresenter :anEntity | aPresenter label: (model displayStringOf: anEntity) ] ;
-		children: [ :node | model visibleChildrenOf: node ] ;
+		bind: [ :aPresenter :anEntity | aPresenter label: (cloneHierarchy displayStringOf: anEntity) ] ;
+		children: [ :node | cloneHierarchy visibleChildrenOf: node ] ;
 		roots: #() ;
 		yourself.
 	contentView := self newText.
@@ -156,6 +156,6 @@ MiDuplicationBrowserClonePresenter >> scrollToReplica: replica [
 { #category : 'api' }
 MiDuplicationBrowserClonePresenter >> showReplicas: replicas [
 
-	model showReplicas: replicas
+	cloneHierarchy showReplicas: replicas
 
 ]
