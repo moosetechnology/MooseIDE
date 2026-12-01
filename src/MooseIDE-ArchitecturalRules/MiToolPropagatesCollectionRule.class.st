@@ -39,7 +39,7 @@ MiToolPropagatesCollectionRule class >> checksMethod [
 
 { #category : 'accessing' }
 MiToolPropagatesCollectionRule class >> rationale [
-	^ 'Rule 9: tools always propagate a collection of entities on the buses. #miSelectedItem and #miSelectedItemToPropagate must answer a collection (tools expecting one entity use #anyOne on it). This is a static approximation: a return value that is not recognizably a collection is reported.'
+	^ 'Tools always propagate a collection of entities on the buses. #miSelectedItem and #miSelectedItemToPropagate must answer a collection (tools expecting one entity use #anyOne on it). This is a static approximation: a return value that is not recognizably a collection is reported.'
 ]
 
 { #category : 'accessing' }
@@ -100,11 +100,11 @@ MiToolPropagatesCollectionRule >> collectionClasses [
 
 { #category : 'accessing' }
 MiToolPropagatesCollectionRule >> collectionSelectors [
-	"Messages known to answer a collection (a Moose model is itself a collection of entities)"
+	"Messages known to answer a collection (a Moose model is itself a collection of entities). #result is the result of a FAMIX query; #propagatableEntitiesIn: is the MiAbstractBrowser helper for browsers showing any object; #mooseModelOf: answers the Moose model of received entities"
 
 	^ #( #collect: #select: #reject: #flatCollect: #collect:thenSelect: #select:thenCollect: #collect:thenReject: #reject:thenCollect: #copyWith: #copyWithout: #sorted #sorted: #specialize #intersection: #union: #difference: #asMooseGroup #asMooseSpecializedGroup #asArray #asOrderedCollection #asSet #asCollection
 	#items #selectedItems #entitiesTaggedWith:
-	#mooseModel
+	#mooseModel #mooseModelOf: #result #propagatableEntitiesIn:
 	#miSelectedItem #miSelectedItemToPropagate #entities )
 		  copyWith: #,
 ]
@@ -138,8 +138,6 @@ MiToolPropagatesCollectionRule >> isCollectionCreation: aNode [
 MiToolPropagatesCollectionRule >> isCollectionMessage: aNode in: aMethod [
 
 	(self collectionSelectors includes: aNode selector) ifTrue: [ ^ true ].
-	"signaling an exception: nothing is propagated"
-	aNode selector = #signal ifTrue: [ ^ true ].
 	(self isCollectionCreation: aNode) ifTrue: [ ^ true ].
 	(self isConditional: aNode) ifTrue: [ ^ self isCollectionConditional: aNode in: aMethod ].
 	"a message to self or to the model of the browser: look at the method it runs"

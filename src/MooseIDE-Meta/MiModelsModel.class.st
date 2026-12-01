@@ -10,11 +10,12 @@ Collaborators:
 
 Invariants:
 - #entities answers the list of models;
-- #miSelectedItem is not implemented yet (it is still the subclassResponsibility of MiAbstractModel); the browser propagates #selected.
+- #selected is the Moose model selected in the list (itself a collection of entities), or nil when none;
+- #miSelectedItem always answers a collection: the selected Moose model, or empty when none is selected.
 
 Main API:
 - #entities, #entities:, #updateMooseModelsList, #availableMooseModels;
-- #selected, #selected:, #selectedModel, #currentMooseModel;
+- #selected, #selected:, #selectedModel, #currentMooseModel, #miSelectedItem;
 - settings: #hasSettings, #modelImportIsAutomatic, #shouldCreateCache.
 "
 Class {
@@ -114,6 +115,13 @@ MiModelsModel >> initializeSettings [
 	modelImportIsAutomatic := self class defaultModelImportIsAutomatic
 ]
 
+{ #category : 'accessing' }
+MiModelsModel >> miSelectedItem [
+	"The selected Moose model, itself a collection of entities; empty when none is selected"
+
+	^ selected ifNil: [ #(  ) ]
+]
+
 { #category : 'settings' }
 MiModelsModel >> modelImportIsAutomatic [
 
@@ -127,19 +135,19 @@ MiModelsModel >> selected [
 ]
 
 { #category : 'accessing' }
-MiModelsModel >> selected: anObject [
-	selected := anObject.
+MiModelsModel >> selected: aMooseModel [
+
+	selected := aMooseModel.
 	browser updateToolbar
 ]
 
 { #category : 'accessing' }
 MiModelsModel >> selectedModel [
+	"The selected Moose model, without its stubs when they are filtered. Empty when no model is selected"
 
-	^ shouldFilterStubs
-		  ifTrue: [
-				  self selected ifNotNil: [ :selectedModel |
-					  (selectedModel reject: [ :each | each isStub ]) asMooseGroup ] ]
-		  ifFalse: [ self selected ]
+	self selected ifNil: [ ^ #(  ) ].
+	shouldFilterStubs ifFalse: [ ^ self selected ].
+	^ (self selected reject: [ :each | each isStub ]) asMooseGroup
 ]
 
 { #category : 'settings management' }

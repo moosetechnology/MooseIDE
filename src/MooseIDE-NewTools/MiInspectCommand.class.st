@@ -41,9 +41,5 @@ MiInspectCommand >> canBeExecuted [
 { #category : 'executing' }
 MiInspectCommand >> execute [
 
-	[ self context miInspect ]
-		on: MiNoSelectedElementToPropagateException
-		do: [ :exception | 
-			exception signal.
-			^ self ]
+	self context miInspect
 ]

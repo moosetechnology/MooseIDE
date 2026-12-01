@@ -19,7 +19,7 @@ Class {
 
 { #category : 'accessing' }
 MiPlaygroundModel >> miSelectedItem [
-	"In a playground, the selection is the result of evaluating the code of the first page"
+	"In a playground, the selection is the result of evaluating the code of the first page, when it is made of Moose entities"
 
-	^ browser evaluateFirstPage
+	^ browser propagatableEntitiesIn: browser evaluateFirstPage
 ]

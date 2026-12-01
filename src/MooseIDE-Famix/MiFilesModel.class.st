@@ -8,9 +8,9 @@ Collaborators:
 
 Invariants:
 - #entities answers the received Moose model (itself a collection of entities), whose files the browser displays;
-- #miSelectedItem is not implemented yet (it is still the subclassResponsibility of MiAbstractModel); the browser propagates the Moose model.
+- #miSelectedItem answers #entities, always a collection (empty before any entity is received).
 
-Main API: #mooseModel, #mooseModel:, #fileReference, #fileReference:, #entities.
+Main API: #mooseModel, #mooseModel:, #fileReference, #fileReference:, #entities, #miSelectedItem.
 "
 Class {
 	#name : 'MiFilesModel',
@@ -40,6 +40,13 @@ MiFilesModel >> fileReference [
 { #category : 'accessing' }
 MiFilesModel >> fileReference: anObject [
 	fileReference := anObject
+]
+
+{ #category : 'accessing' }
+MiFilesModel >> miSelectedItem [
+	"The Moose model of the files, itself a collection of entities (empty before any is received)"
+
+	^ entities
 ]
 
 { #category : 'accessing' }

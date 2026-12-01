@@ -9,11 +9,11 @@ Collaborators:
 - NeoCSVWriter, used by #writeCSVOn:.
 
 Invariants:
-- #entities answers the entities list;
-- #miSelectedItem is not implemented yet (it is still the subclassResponsibility of MiAbstractModel); the browser propagates the entities of its table.
+- #entities answers the entities list, which the browser table shows;
+- #miSelectedItem answers the entities list.
 
 Main API:
-- #entities:, #entities (#entitiesList and #entitiesList: are their aliases), #clearEntities;
+- #entities:, #entities (#entitiesList and #entitiesList: are their aliases), #clearEntities, #miSelectedItem;
 - #columns, #addColumnForProperty:, #removeColumnForProperty:, #addColumnForQuery:withName:, #removeColumnForQueryNamed:, #clearColumns;
 - #comment:with:, #commentOf:;
 - #writeCSVOn:.
@@ -156,6 +156,13 @@ MiExportModel >> initialize [
 MiExportModel >> listEntityChanged [
 
 	self browser ifNotNil: [ :b | b listEntityChanged ]
+]
+
+{ #category : 'accessing' }
+MiExportModel >> miSelectedItem [
+	"The entities shown in the table of the browser"
+
+	^ self entitiesList
 ]
 
 { #category : 'api - column property' }

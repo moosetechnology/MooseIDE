@@ -100,9 +100,11 @@ MiCoUsageMapBrowser >> browserClosed [
 ]
 
 { #category : 'testing' }
-MiCoUsageMapBrowser >> canFollowEntity: anEntity [
+MiCoUsageMapBrowser >> canFollowEntity: aCollection [
+	"The received entities are the containers of the map; a whole Moose model is not followed"
 
-	^ anEntity isCollection and: [ anEntity isMooseModel not ]
+	^ (self isCollectionOfMooseObjects: aCollection) and: [
+		  (aCollection isMooseObject and: [ aCollection isMooseModel ]) not ]
 ]
 
 { #category : 'testing' }

@@ -1,18 +1,19 @@
 "
 I am the model of MiHeatMapBrowser.
 
-Purpose: keep the entities to display and what the heat map needs to show them: the children query, the start and end colors, and the color block, which computes the value used to color each child.
+Purpose: keep the entities to display, the entities selected in the map, and what the heat map needs to show them: the children query, the start and end colors, and the color block, which computes the value used to color each child.
 
 Collaborators:
-- browser: MiHeatMapBrowser;
+- browser: MiHeatMapBrowser, which tells me the entities selected in the canvas (#selectedEntities:);
 - the settings (MiHeatMapSettingsConfiguration): children query, start and end colors, and the source of the color block.
 
 Invariants:
 - the color block is a one-argument block (by default [ :entity | 1 ]); it is compiled from its source only when the settings are accepted, and an invalid source keeps the previous block;
-- #miSelectedItem is not implemented yet (it is still the subclassResponsibility of MiAbstractModel); the browser propagates the selection of the map or the displayed entities.
+- #selectedEntities (inherited) is always a collection (empty by default);
+- #miSelectedItem answers #selectedEntities, or #entities when it is empty.
 
 Main API:
-- #entities, #entities:, #childrenFor:;
+- #entities, #entities:, #selectedEntities:, #miSelectedItem, #childrenFor:;
 - #colorBlock, #colorBlockSource, #updateColorBlockFrom:, #startColor, #endColor;
 - settings: #hasSettings, #currentConfiguration, #updateFromConfiguration:.
 "
@@ -125,6 +126,13 @@ MiHeatMapModel >> initializeSettings [
 	colorBlock := self
 		              compile: colorBlockSource
 		              ifError: [ [ :entity | 1 ] ]
+]
+
+{ #category : 'accessing' }
+MiHeatMapModel >> miSelectedItem [
+	"The entities selected in the map, or all the displayed entities when none is selected"
+
+	^ selectedEntities ifEmpty: [ entities ]
 ]
 
 { #category : 'settings management' }

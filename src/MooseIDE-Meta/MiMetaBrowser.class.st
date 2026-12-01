@@ -104,9 +104,9 @@ MiMetaBrowser class >> title [
 ]
 
 { #category : 'testing' }
-MiMetaBrowser >> canFollowEntity: anObject [
+MiMetaBrowser >> canFollowEntity: aCollection [
 
-	^ anObject isMooseObject
+	^ self isCollectionOfMooseObjects: aCollection
 ]
 
 { #category : 'actions' }
@@ -226,16 +226,10 @@ MiMetaBrowser >> initializeProperties [
 		addPageTitle: 'Properties' provider: [ propertiesPropertiesTable ]
 ]
 
-{ #category : 'accessing' }
-MiMetaBrowser >> miSelectedItem [
-
-	^ specModel selected
-]
-
 { #category : 'enumerating' }
 MiMetaBrowser >> selected: anEntity [
 
-	specModel selected: anEntity.
+	specModel selectedEntities: { anEntity }.
 	self updateCommentOf: anEntity.
 	self updateProperty.
 	self window updateToolbar
@@ -268,7 +262,5 @@ MiMetaBrowser >> updateCommentOf: mooseDescription [
 { #category : 'initialization' }
 MiMetaBrowser >> updateProperty [
 
-	propertiesRelationsTable items: specModel selected allComplexProperties.
-	propertiesPropertiesTable items:
-		specModel selected allPrimitiveProperties
+	propertiesRelationsTable items: specModel selectedEntities first allComplexProperties
 ]

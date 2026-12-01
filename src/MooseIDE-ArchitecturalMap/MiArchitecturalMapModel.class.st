@@ -9,10 +9,11 @@ Collaborators:
 
 Invariants:
 - setting #entities: recomputes the root nodes and the default settings;
-- #miSelectedItem answers all the displayed entities.
+- #selectedEntities (inherited) is always a collection (empty by default), set by the browser through #selectedEntities: when the selection of the map changes;
+- #miSelectedItem answers #selectedEntities, or all the displayed entities when it is empty.
 
 Main API:
-- #entities, #entities:, #miSelectedItem;
+- #entities, #entities:, #selectedEntities:, #miSelectedItem;
 - #rootNodes, #childrenFor:, #tags, #associationTypes;
 - #doubleClickActOn:, #selectRelatedTo:;
 - settings: #hasSettings, #currentConfiguration, #updateFromConfiguration:.
@@ -36,8 +37,9 @@ Class {
 		'associationTypesMode',
 		'tagsMode'
 	],
-	#category : 'MooseIDE-ArchitecturalMap',
-	#package : 'MooseIDE-ArchitecturalMap'
+	#category : 'MooseIDE-ArchitecturalMap-Model',
+	#package : 'MooseIDE-ArchitecturalMap',
+	#tag : 'Model'
 }
 
 { #category : 'available' }
@@ -154,11 +156,11 @@ MiArchitecturalMapModel >> associationTypes [
 { #category : 'available' }
 MiArchitecturalMapModel >> availableAssociationTypes [
 
+	| queryable |
 	entities ifNil: [ ^ OrderedCollection new ].
 
-	^ ((entities select: #isQueryable) asMooseGroup allEntityTypes
-		   flatCollectAsSet: [ :class |
-		   class allIncomingAssociationTypesIn: entities metamodel ])
+	queryable := (entities select: #isQueryable) asMooseGroup.
+	^ (queryable allEntityTypes flatCollectAsSet: [ :class | class allIncomingAssociationTypesIn: queryable metamodel ])
 		  asOrderedCollection
 ]
 
@@ -353,8 +355,9 @@ MiArchitecturalMapModel >> layout [
 
 { #category : 'accessing' }
 MiArchitecturalMapModel >> miSelectedItem [
+	"The entities selected in the map, or all the displayed entities when none is selected"
 
-	^ self entities
+	^ selectedEntities ifEmpty: [ entities ]
 ]
 
 { #category : 'settings management' }

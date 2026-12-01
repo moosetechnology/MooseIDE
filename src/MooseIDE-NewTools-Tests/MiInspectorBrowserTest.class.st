@@ -13,8 +13,8 @@ MiInspectorBrowserTest >> assertFollowActionFor: aMooseObject [
 	"The browser receives a collection: it inspects the entity of a one-element collection (but a Moose model as itself)"
 
 	| expected |
-	expected := (aMooseObject isCollection and: [
-		             aMooseObject isMooseModel not and: [ aMooseObject size = 1 ] ])
+	expected := ((aMooseObject isMooseObject and: [ aMooseObject isMooseModel ]) not and: [
+		             aMooseObject size = 1 ])
 		            ifTrue: [ aMooseObject anyOne ]
 		            ifFalse: [ aMooseObject ].
 	self assert: browser miInspector model equals: expected
@@ -45,11 +45,10 @@ MiInspectorBrowserTest >> testCanPropagateMooseEntity [
 { #category : 'tests' }
 MiInspectorBrowserTest >> testCanPropagateMooseGroup [
 
-	browser followEntities: self mooseObjects asMooseGroup.
+	browser followEntities: { MooseEntity new. MooseEntity new } asMooseGroup.
 
 	self assert: browser canPropagate.
 	self assert: (browser toolbarButton: 'Propagate') isEnabled
-
 ]
 
 { #category : 'tests' }

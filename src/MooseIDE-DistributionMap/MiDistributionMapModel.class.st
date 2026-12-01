@@ -1,18 +1,19 @@
 "
 I am the model of the distribution map (MiDistributionMapBrowser).
 
-Purpose: keep the entities to display, compute their children (with a children query), find the tag of each child (which gives its color), and sort the entities.
+Purpose: keep the entities to display and the entities selected in the map, compute their children (with a children query), find the tag of each child (which gives its color), and sort the entities.
 
 Collaborators:
-- browser: MiDistributionMapBrowser;
+- browser: MiDistributionMapBrowser, which tells me the entities selected in the canvas (#selectedEntities:);
 - the tags: the tags of the Moose model of the entities, and dynamic tags (by default ""is stub"" and ""is dead"", see the class side); #tagFor: answers a MiNullDynamicTag when no tag applies;
 - the settings: children query, tags, base color.
 
 Invariants:
-- #miSelectedItem is not implemented yet (it is still the subclassResponsibility of MiAbstractModel); the browser propagates the selection of the map or the displayed entities.
+- #selectedEntities (inherited) is always a collection (empty by default);
+- #miSelectedItem answers #selectedEntities, or #entities when it is empty.
 
 Main API:
-- #entities, #entities:;
+- #entities, #entities:, #selectedEntities:, #miSelectedItem;
 - #childrenFor:, #tagFor:, #colorFor:, #orderOuterNodes:;
 - #tooManyEntities;
 - settings: #hasSettings, #currentConfiguration, #updateFromConfiguration:.
@@ -163,6 +164,13 @@ MiDistributionMapModel >> initializeSettings [
 	baseColor := self class defaultBaseColor.
 	childrenQuery := self defaultChildrenQuery.
 	tags := self fetchTags
+]
+
+{ #category : 'accessing' }
+MiDistributionMapModel >> miSelectedItem [
+	"The entities selected in the map, or all the displayed entities when none is selected"
+
+	^ selectedEntities ifEmpty: [ entities ]
 ]
 
 { #category : 'querying' }

@@ -8,10 +8,11 @@ Collaborators:
 - the settings: height, width and color metrics, their thresholds, start and end colors, displayed name (defaults on my class side).
 
 Invariants:
-- #miSelectedItem answers all the entities.
+- #selectedEntities (inherited) is always a collection (empty by default), set by the browser through #selectedEntities: when the selection of the map changes;
+- #miSelectedItem answers #selectedEntities, or all the entities when it is empty.
 
 Main API:
-- #entities, #entities:, #miSelectedItem;
+- #entities, #entities:, #selectedEntities:, #miSelectedItem;
 - #heightMetric, #widthMetric, #colorMetric, #availableMetrics, #availableMetricsForEntities;
 - settings: #hasSettings, #currentConfiguration, #updateFromConfiguration:.
 "
@@ -229,8 +230,9 @@ MiSystemComplexityModel >> initializeSettings [
 
 { #category : 'accessing' }
 MiSystemComplexityModel >> miSelectedItem [
+	"The entities selected in the map, or all the displayed entities when none is selected"
 
-	^ entities
+	^ selectedEntities ifEmpty: [ entities ]
 ]
 
 { #category : 'settings management' }

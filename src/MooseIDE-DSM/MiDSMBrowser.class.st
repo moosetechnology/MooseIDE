@@ -137,12 +137,6 @@ MiDSMBrowser >> mainPresenter: anObject [
 	mainPresenter := anObject 
 ]
 
-{ #category : 'accessing' }
-MiDSMBrowser >> miSelectedItem [
-
-	^ specModel miSelectedItem
-]
-
 { #category : 'api' }
 MiDSMBrowser >> showSCC: aCollection [
 	mainPresenter showSCC: aCollection 

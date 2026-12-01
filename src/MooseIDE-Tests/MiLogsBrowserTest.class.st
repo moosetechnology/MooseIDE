@@ -78,5 +78,5 @@ MiLogsBrowserTest >> testMiSelectedItemAfterSelection [
 	self receiveEntityToSelect.
 	(browser getSelectedPage) activePresenter getDisplayedList clickAtIndex: 1.
 
-	self assertCollection: browser miSelectedItem hasSameElements: {entityToSelect}
+	self assertCollection: browser miSelectedItem hasSameElements: entityToSelect
 ]

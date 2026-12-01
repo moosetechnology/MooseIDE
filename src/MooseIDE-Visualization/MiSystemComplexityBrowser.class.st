@@ -97,9 +97,9 @@ MiSystemComplexityBrowser >> buildVisualization [
 ]
 
 { #category : 'testing' }
-MiSystemComplexityBrowser >> canFollowEntity: anObject [
+MiSystemComplexityBrowser >> canFollowEntity: aCollection [
 
-	^ anObject isMooseObject and: [ anObject isCollection ]
+	^ self isCollectionOfMooseObjects: aCollection
 ]
 
 { #category : 'testing' }

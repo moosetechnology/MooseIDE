@@ -14,7 +14,7 @@ Class {
 
 { #category : 'accessing' }
 MiModelKeepsDisplayedEntitiesRule class >> rationale [
-	^ 'Rule 5: the model keeps the entities displayed by its browser in the #entities instance variable of MiAbstractModel, set by MiAbstractBrowser>>#followEntities: through #entities:. A model overriding the #entities getter may answer something else than what it received; override #entities: instead, calling super.'
+	^ 'The model keeps the entities displayed by its browser in the #entities instance variable of MiAbstractModel, set by MiAbstractBrowser>>#followEntities: through #entities:. A model overriding the #entities getter may answer something else than what it received; override #entities: instead, calling super.'
 ]
 
 { #category : 'accessing' }

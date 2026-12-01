@@ -137,9 +137,9 @@ MiCriticBrowser >> browserClosed [
 ]
 
 { #category : 'testing' }
-MiCriticBrowser >> canFollowEntity: anEntity [
+MiCriticBrowser >> canFollowEntity: aCollection [
 
-	^ anEntity isMooseObject
+	^ self isCollectionOfMooseObjects: aCollection
 ]
 
 { #category : 'layout' }

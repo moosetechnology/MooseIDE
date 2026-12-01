@@ -269,19 +269,19 @@ MiApplication >> itemsFor: aClass [
 ]
 
 { #category : 'buses' }
-MiApplication >> miPropagate: anObject [
+MiApplication >> miPropagate: aCollection [
+	"Puts aCollection of entities on the default bus"
 
-	anObject isMooseObject
-		ifTrue: [ self defaultBus globallySelect: anObject ]
-		ifFalse: [ self inform: 'No Moose object to propagate.' ]
+	self miPropagate: aCollection on: { self defaultBus }
 ]
 
 { #category : 'buses' }
-MiApplication >> miPropagate: anObject on: aCollectionOfBuses [
+MiApplication >> miPropagate: aCollection on: aCollectionOfBuses [
+	"Puts aCollection of entities on the buses. Only collections are propagated (a Moose model is itself a collection of entities)"
 
-	anObject isMooseObject
-		ifTrue: [ aCollectionOfBuses do: [ :bus | bus globallySelect: anObject ] ]
-		ifFalse: [ self inform: 'No Moose object to propagate.' ]
+	(aCollection isCollection and: [ aCollection isString not ])
+		ifTrue: [ aCollectionOfBuses do: [ :bus | bus globallySelect: aCollection ] ]
+		ifFalse: [ self inform: 'No collection of Moose entities to propagate.' ]
 ]
 
 { #category : 'style' }

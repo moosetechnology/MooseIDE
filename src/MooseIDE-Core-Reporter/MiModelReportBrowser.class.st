@@ -80,11 +80,13 @@ MiModelReportBrowser >> btnToolbarRefresh [
 ]
 
 { #category : 'testing' }
-MiModelReportBrowser >> canFollowEntity: anObject [
-	"note: MooseModel-s have a #mooseModel also so the test accepts
-	 any MooseModel or entity within a MooseModel"
+MiModelReportBrowser >> canFollowEntity: aCollection [
+	"Entities of a non-empty Moose model, or such a Moose model"
 
-	^anObject isMooseObject and: [ anObject mooseModel isNotEmpty ]
+	^ (self isCollectionOfMooseObjects: aCollection) and: [
+		  (MiAbstractModel mooseModelOf: aCollection)
+			  ifNil: [ false ]
+			  ifNotNil: [ :model | model isNotEmpty ] ]
 ]
 
 { #category : 'testing' }

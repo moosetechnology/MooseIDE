@@ -14,21 +14,13 @@ Class {
 	#package : 'MooseIDE-CriticBrowser-Tests'
 }
 
-{ #category : 'asserting' }
-MiCriticBrowserTest >> assertFollowActionFor: aMooseObject [
+{ #category : 'tests - actions' }
+MiCriticBrowserTest >> assertFollowActionFor: aCollection [
+	"The model keeps the received entities as a Moose group"
 
-	aMooseObject isCollection
-		ifTrue: [
-				self
-					assertCollection: browser specModel entities
-					includesAll: aMooseObject.
-				self
-					assert: browser specModel entities class
-					equals: aMooseObject class ]
-		ifFalse: [
-			self
-				assert: (browser specModel entities at: 1)
-				equals: aMooseObject ]
+	self
+		assertCollection: browser specModel entities
+		hasSameElements: aCollection
 ]
 
 { #category : 'running' }
@@ -248,9 +240,9 @@ MiCriticBrowserTest >> testFollowEntity [
 	entity3 := FamixStPackage new.
 	entity3 := { (entity3 name: 'Test') } asMooseGroup.
 	mooseObjects := {
-		                entity1.
-		                entity2.
-		                entity3 } asMooseGroup.
+		                { entity1 }.
+		                { entity2 }.
+		                entity3 }.
 
 	browser privateReceivingMode: MiFollowMode.
 	mooseObjects do: [ :mooseObject |

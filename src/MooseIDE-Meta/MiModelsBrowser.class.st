@@ -227,12 +227,6 @@ MiModelsBrowser >> listOfMooseModels: aList [
 ]
 
 { #category : 'accessing' }
-MiModelsBrowser >> miSelectedItem [
-
-	^ specModel selected
-]
-
-{ #category : 'accessing' }
 MiModelsBrowser >> miSelectedItemToPropagate [
 
 	^ specModel selectedModel

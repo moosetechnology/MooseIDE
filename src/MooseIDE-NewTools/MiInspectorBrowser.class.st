@@ -127,7 +127,7 @@ MiInspectorBrowser >> miSelectedItem [
 
 	| lastInspectorPage |
 	lastInspectorPage := mainPresenter millerList pages last.
-	^ lastInspectorPage model inspectedObject
+	^ self propagatableEntitiesIn: lastInspectorPage model inspectedObject
 ]
 
 { #category : 'accessing' }

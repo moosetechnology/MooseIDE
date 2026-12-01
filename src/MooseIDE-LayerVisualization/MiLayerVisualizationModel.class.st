@@ -11,7 +11,7 @@ Collaborators:
 Invariants:
 - subclasses must implement the class-side #queriesHolder; #findModelApplicableTo: answers the first subclass that applies, or nil;
 - #entities answers the received entities; the visualization shows layers built from their Moose model;
-- #miSelectedItem is not implemented yet (it is still the subclassResponsibility of MiAbstractModel).
+- #miSelectedItem answers an empty collection: the tool propagates nothing.
 
 Main API:
 - class side: #findModelApplicableTo:, #queriesHolder;
@@ -151,9 +151,7 @@ MiLayerVisualizationModel >> createTypeElementsFor: aCollectionOfMooseEntities [
 MiLayerVisualizationModel >> entities: aCollection [
 
 	super entities: aCollection.
-	self mooseModel: (aCollection isMooseModel
-			 ifTrue: [ aCollection ]
-			 ifFalse: [ aCollection mooseModel ])
+	self mooseModel: (self mooseModelOf: aCollection)
 ]
 
 { #category : 'building' }
@@ -182,6 +180,13 @@ MiLayerVisualizationModel >> initialize [
 	serverLayers := OrderedCollection new.
 	clientLayers := OrderedCollection new.
 	queriesHolder := self class queriesHolder new.
+]
+
+{ #category : 'accessing' }
+MiLayerVisualizationModel >> miSelectedItem [
+	"The layer visualization propagates nothing"
+
+	^ #(  )
 ]
 
 { #category : 'accessing' }

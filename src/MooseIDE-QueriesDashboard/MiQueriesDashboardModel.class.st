@@ -10,7 +10,7 @@ Invariants:
 - my browser slot is not set (the browser does not call #browser:);
 - the queries slot is not used;
 - #entities answers the received entities, from which #mooseModel is taken;
-- #miSelectedItem is not implemented yet (it is still the subclassResponsibility of MiAbstractModel).
+- #miSelectedItem answers an empty collection: the tool propagates nothing.
 
 Main API: #mooseModel, #mooseModel:, #entities.
 "
@@ -30,9 +30,14 @@ Class {
 MiQueriesDashboardModel >> entities: aCollection [
 
 	super entities: aCollection.
-	mooseModel := aCollection isMooseModel
-		              ifTrue: [ aCollection ]
-		              ifFalse: [ aCollection mooseModel ]
+	mooseModel := self mooseModelOf: aCollection
+]
+
+{ #category : 'accessing' }
+MiQueriesDashboardModel >> miSelectedItem [
+	"The queries dashboard propagates nothing"
+
+	^ #(  )
 ]
 
 { #category : 'accessing' }

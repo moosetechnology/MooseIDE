@@ -45,10 +45,9 @@ MiUMLBrowserTest >> testMiSelectedItemWithSelection [
 	map := self browserVisualization.
 	
 	browser followEntities: { entity1 . entity2 . entity3 }.
-	map canvas selectedShapes: { map shapeFromEntity: entity1 . map shapeFromEntity: entity3 }.
+	map canvas setSelectedShapes: (RSGroup with: (map shapeFromEntity: entity1) with: (map shapeFromEntity: entity3)).
 	
 	self assertCollection: browser miSelectedItem hasSameElements:   { entity1 . entity3 }.
-	
 ]
 
 { #category : 'tests' }

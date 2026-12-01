@@ -8,12 +8,13 @@ Collaborators:
 - logger: the MiLogger of the bus, which holds the logs (MiSelectedEntityLog), the most recent first.
 
 Invariants:
-- #logs, #entities and #selectedLogs answer empty collections until a logger is set or logs are selected;
+- #entities holds the entities last received from the bus (inherited); the logs hold everything propagated on it;
+- #logs and #selectedLogs answer empty collections until a logger is set or logs are selected;
 - #miSelectedItem answers the entities of the selected logs, collections flattened;
 - clearing or removing logs empties the selection.
 
 Main API:
-- #logger, #logger:, #logs, #entities;
+- #logger, #logger:, #logs;
 - #selectedLogs, #selectedLogs:, #miSelectedItem;
 - #clearLogs, #removeSelectedLogs.
 "
@@ -34,13 +35,6 @@ MiBusLogModel >> clearLogs [
 
 	logger ifNotNil: [ logger clean ].
 	selectedLogs := #(  )
-]
-
-{ #category : 'accessing' }
-MiBusLogModel >> entities [
-	"The entities of the displayed logs (an entity may itself be a collection)"
-
-	^ self logs collect: [ :log | log entity ]
 ]
 
 { #category : 'accessing' }

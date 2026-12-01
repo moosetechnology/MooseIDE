@@ -103,9 +103,9 @@ MiTagBrowser >> browserClosed [
 ]
 
 { #category : 'testing' }
-MiTagBrowser >> canFollowEntity: anObject [
+MiTagBrowser >> canFollowEntity: aCollection [
 
-	^ anObject isMooseObject
+	^ self isCollectionOfMooseObjects: aCollection
 ]
 
 { #category : 'testing' }

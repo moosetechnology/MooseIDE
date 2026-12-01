@@ -4,33 +4,26 @@ I am the model of MiMetaBrowser.
 Purpose: keep the class of the metamodel (an FM3 class) selected in the meta browser.
 
 Collaborators:
-- browser: MiMetaBrowser, which sets the selected class (#selected:).
+- browser: MiMetaBrowser, which sets the selected class (#selectedEntities:, a collection holding it).
 
 Invariants:
 - #entities answers the received entities; the browser shows the metamodel of one of them;
-- #miSelectedItem is not implemented yet (it is still the subclassResponsibility of MiAbstractModel); the browser propagates #selected.
+- #selectedEntities (inherited) is always a collection: empty until the browser selects a class, then holding it;
+- #miSelectedItem answers #selectedEntities.
 
-Main API: #selected, #selected:, #entities, #entities:.
+Main API: #selectedEntities, #selectedEntities:, #miSelectedItem, #entities, #entities:.
 "
 Class {
 	#name : 'MiMetaModel',
 	#superclass : 'MiAbstractModel',
-	#instVars : [
-		'selected'
-	],
 	#category : 'MooseIDE-Meta-MetaBrowser',
 	#package : 'MooseIDE-Meta',
 	#tag : 'MetaBrowser'
 }
 
 { #category : 'accessing' }
-MiMetaModel >> selected [
+MiMetaModel >> miSelectedItem [
+	"The selected class of the metamodel, as a collection (empty when none is selected)"
 
-	^ selected
-]
-
-{ #category : 'accessing' }
-MiMetaModel >> selected: anObject [
-
-	selected := anObject
+	^ selectedEntities
 ]

@@ -15,7 +15,7 @@ MiSystemComplexityBrowserTest >> browserClass [
 { #category : 'running' }
 MiSystemComplexityBrowserTest >> defaultEntityToSelect [
 
-	^ MooseGroup with: super defaultEntityToSelect
+	^ super defaultEntityToSelect asMooseGroup
 ]
 
 { #category : 'tests' }

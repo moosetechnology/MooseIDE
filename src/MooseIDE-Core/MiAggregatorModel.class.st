@@ -7,7 +7,7 @@ Collaborators:
 - browser: MiAggregatorBrowser, which I ask to refresh its list (#updateEntityList:) when new entities arrive.
 
 Invariants:
-- entities are kept in a Set, so an entity received twice appears once; #entities answers them as an Array, because Spec lists cannot use Sets;
+- #entities holds each aggregated entity once, in the order received (an OrderedCollection);
 - #miSelectedItem answers the selected entities (synonym of #selectedEntities).
 
 Main API:
@@ -19,9 +19,6 @@ Main API:
 Class {
 	#name : 'MiAggregatorModel',
 	#superclass : 'MiAbstractModel',
-	#instVars : [
-		'selectedEntities'
-	],
 	#category : 'MooseIDE-Core-Logger',
 	#package : 'MooseIDE-Core',
 	#tag : 'Logger'
@@ -37,18 +34,15 @@ MiAggregatorModel >> clearEntities [
 ]
 
 { #category : 'accessing' }
-MiAggregatorModel >> entities [
-	"converting into an Array because browser Sets have limitations
-	 (notably cannot be used as model of an SpListPresenter)"
-
-	^entities asArray
-]
-
-{ #category : 'accessing' }
 MiAggregatorModel >> entities: aCollection [
-	"Received entities are added to the ones already aggregated (not a plain setter)"
+	"Received entities are added to the ones already aggregated, each one once (not a plain setter)"
 
-	entities addAll: aCollection.
+	| known |
+	known := entities asSet.
+	aCollection do: [ :entity |
+			(known includes: entity) ifFalse: [
+					known add: entity.
+					entities add: entity ] ].
 	browser updateEntityList: self entities
 ]
 
@@ -57,9 +51,8 @@ MiAggregatorModel >> initialize [
 
 	super initialize.
 
-	entities := Set new.
+	entities := OrderedCollection new.
 	selectedEntities := OrderedCollection new
-
 ]
 
 { #category : 'accessing' }
@@ -88,12 +81,6 @@ MiAggregatorModel >> removeSelectedEntities [
 	selectedEntities removeAll.
 
 	browser updateEntityList: self entities
-]
-
-{ #category : 'accessing' }
-MiAggregatorModel >> selectedEntities [
-
-	^selectedEntities
 ]
 
 { #category : 'accessing' }
