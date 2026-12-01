@@ -38,6 +38,14 @@ BaselineOfMooseIDE >> customProjectAttributes [
 
 ]
 
+{ #category : 'packages' }
+BaselineOfMooseIDE >> defineArchitecturalRulesPackages: spec [
+
+	spec
+		package: 'MooseIDE-ArchitecturalRules' with: [ spec requires: #( 'MooseIDE-Core' ) ];
+		package: 'MooseIDE-ArchitecturalRules-Tests' with: [ spec requires: #( 'MooseIDE-ArchitecturalRules' ) ]
+]
+
 { #category : 'dependencies' }
 BaselineOfMooseIDE >> defineDependencies: spec [
 
@@ -128,7 +136,8 @@ BaselineOfMooseIDE >> definePackages: spec [
 		package: 'MooseIDE-Github-Importer' with: [ spec requires: #( 'MooseIDE-Meta' ) ];
 		package: 'MooseIDE-Github-Importer-Tests' with: [ spec requires: #( 'MooseIDE-Github-Importer' ) ].
 
-	self defineMooseCriticsPackages: spec
+	self defineMooseCriticsPackages: spec.
+	self defineArchitecturalRulesPackages: spec
 ]
 
 { #category : 'packages' }
