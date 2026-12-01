@@ -43,7 +43,7 @@ BaselineOfMooseIDE >> defineArchitecturalRulesPackages: spec [
 
 	spec
 		package: 'MooseIDE-ArchitecturalRules' with: [ spec requires: #( 'MooseIDE-Core' ) ];
-		package: 'MooseIDE-ArchitecturalRules-Tests' with: [ spec requires: #( 'MooseIDE-ArchitecturalRules' ) ]
+		package: 'MooseIDE-ArchitecturalRules-Tests' with: [ spec requires: #( 'MooseIDE-ArchitecturalRules' 'MooseIDE-Tests' ) ]
 ]
 
 { #category : 'dependencies' }

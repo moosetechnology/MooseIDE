@@ -183,6 +183,30 @@ MiCriticBrowserTest >> testDeleteSelectedRule [
 ]
 
 { #category : 'tests' }
+MiCriticBrowserTest >> testEntitiesForActionsAreViolatingEntities [
+	"The violating entities take precedence over the selection; they are not the selection"
+
+	| entity entityStub |
+	entity := FamixStMethod new.
+	entityStub := FamixStMethod new.
+	entity name: 'test'.
+	entityStub name: 'test'.
+	entityStub isStub: true.
+
+	rootContext addChild: stubRule.
+	browser specModel
+		entities: {
+				entity.
+				entityStub } asMooseGroup;
+		run.
+	browser updateResultList: browser specModel getAllViolations.
+
+	self assert: browser miSelectedItem isEmpty.
+	self assert: browser specModel entitiesForActions size equals: 1.
+	self assert: browser specModel entitiesForActions anyOne equals: entityStub
+]
+
+{ #category : 'tests' }
 MiCriticBrowserTest >> testExportRulesToStream [
 
 	| fileReference writeStream readStream stonReader cont cond1 cond2 cond3 hierarchy |
@@ -266,29 +290,6 @@ MiCriticBrowserTest >> testImportedRulesAreCorrectlyDisplayed [
 	self
 		assert: browser selectedRule query asRuleEditorString
 		equals: '[ :entity | entity isStub ]'
-]
-
-{ #category : 'tests' }
-MiCriticBrowserTest >> testMiSelectedItem [
-
-	| entity entityStub |
-	entity := FamixStMethod new.
-	entityStub := FamixStMethod new.
-	entity name: 'test'.
-	entityStub name: 'test'.
-	entityStub isStub: true.
-
-	"propagating the entity for the model to receive it"
-	rootContext addChild: stubRule.
-	browser specModel
-		entities: {
-				entity.
-				entityStub } asMooseGroup;
-		run.
-	browser updateResultList: browser specModel getAllViolations.
-
-	self assert: browser miSelectedItem size equals: 1.
-	self assert: browser miSelectedItem anyOne equals: entityStub
 ]
 
 { #category : 'tests' }
@@ -417,7 +418,7 @@ MiCriticBrowserTest >> testSingleEntitySelectedInEntitiesList [
 	tree selectItem: basicEntity.
 
 	self assert: browser specModel selectedEntities isCollection.
-	self assert: browser miSelectedItem isEmpty.
+	self assert: browser miSelectedItem asArray equals: { basicEntity }.
 	self assert: browser specModel entitiesForActions asArray equals: { basicEntity }.
 	self assert: browser canPropagate
 ]

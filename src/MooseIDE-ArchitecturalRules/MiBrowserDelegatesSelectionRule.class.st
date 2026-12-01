@@ -1,5 +1,5 @@
 "
-I check that browsers delegate #miSelectedItem to their model (issue #1692, complement of architectural rule 10): a subclass of MiAbstractBrowser must not override #miSelectedItem, the model keeps the selection (#selectedEntities:, #miSelectedItem, #entitiesForActions).
+I check that browsers delegate #miSelectedItem to their model (issue #1692, complement of MiModelSelectionDoesNotFallBackRule): a subclass of MiAbstractBrowser must not override #miSelectedItem, the model keeps the selection (#selectedEntities:, #miSelectedItem, #entitiesForActions).
 
 Collaborators: MiAbstractBrowser, which implements #miSelectedItem as `specModel miSelectedItem`; MiAbstractArchitecturalRule (#isBrowser:); Renraku, which gives me each class.
 
