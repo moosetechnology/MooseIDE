@@ -219,7 +219,7 @@ MiToolPropagatesCollectionRule >> returnedNodesOf: aMethod [
 
 	| returns |
 	returns := aMethod ast allChildren select: [ :node | node isReturn ].
-	returns ifEmpty: [ ^ { aMethod ast selfNode } ].
+	returns ifEmpty: [ ^ { OCVariableNode selfNode } ].
 	^ returns collect: [ :return | return value ]
 ]
 
