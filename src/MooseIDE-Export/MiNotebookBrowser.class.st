@@ -25,10 +25,11 @@ Collaborators:
 Invariants:
 - until an entity is received, the mooseModel binding holds a placeholder value (42);
 - each reception rebinds mooseModel to the Moose model of the received entity.
+- #miSelectedItem is not overridden: it is delegated to my model, which holds the selection.
 
 Main API:
 - class side: #open, #newModel;
-- #followEntities:, #canFollowEntity:, #miSelectedItem.
+- #followEntities:, #canFollowEntity:.
 "
 Class {
 	#name : 'MiNotebookBrowser',
@@ -113,10 +114,4 @@ MiNotebookBrowser >> initializePresenters [
 
 	notebook := self instantiate: INNotebookPresenter.
 	notebook addBinding: (WorkspaceVariable key: #mooseModel value: 42)
-]
-
-{ #category : 'accessing' }
-MiNotebookBrowser >> miSelectedItem [
-
-	^ specModel miSelectedItem
 ]

@@ -13,10 +13,11 @@ Collaborators:
 
 Invariants:
 - one entity at a time: a new reception replaces the displayed entity.
+- #miSelectedItem is not overridden: it is delegated to my model, which holds the selection.
 
 Main API:
 - class side: #open, #newModel;
-- #followEntities:, #canFollowEntity:, #miSelectedItem;
+- #followEntities:, #canFollowEntity:;
 - #editExternally:, #externalEditor.
 "
 Class {
@@ -139,12 +140,6 @@ MiSourceTextBrowser >> initializePresenters [
 	toolBarExternalEditor := self instantiate: MiSourceTextToolBar on: self.
 
 	textRenderer := self instantiate: MiSourceTextSpecRenderer on: specModel renderer
-]
-
-{ #category : 'accessing' }
-MiSourceTextBrowser >> miSelectedItem [
-
-	^ specModel miSelectedItem
 ]
 
 { #category : 'showing' }

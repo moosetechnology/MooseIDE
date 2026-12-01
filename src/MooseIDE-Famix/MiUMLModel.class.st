@@ -86,9 +86,9 @@ MiUMLModel >> initialize [
 
 { #category : 'accessing' }
 MiUMLModel >> miSelectedItem [
-	"The types selected in the diagram, or all the displayed types when none is selected"
+	"The types selected in the diagram (empty when none is selected)"
 
-	^ selectedEntities ifEmpty: [ entities ]
+	^ selectedEntities
 ]
 
 { #category : 'accessing' }

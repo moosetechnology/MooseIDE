@@ -288,9 +288,7 @@ MiCriticBrowserTest >> testMiSelectedItem [
 	browser updateResultList: browser specModel getAllViolations.
 
 	self assert: browser miSelectedItem size equals: 1.
-	self
-		assert: browser miSelectedItem anyOne violatingEntity
-		equals: entityStub
+	self assert: browser miSelectedItem anyOne equals: entityStub
 ]
 
 { #category : 'tests' }
@@ -404,6 +402,24 @@ MiCriticBrowserTest >> testSelectedTagSetAndGet [
 	browser followEntities: { entity }.
 	browser selectedTag: tag.
 	self assert: browser selectedTag equals: tag
+]
+
+{ #category : 'tests' }
+MiCriticBrowserTest >> testSingleEntitySelectedInEntitiesList [
+	"Selecting a leaf of the entities list gives a bare entity: the model keeps it as a collection"
+
+	| tree |
+	browser followEntities: {
+			basicEntity.
+			stubEntity } asMooseGroup.
+	tree := self browserEntitiesListTree.
+	tree expandAll.
+	tree selectItem: basicEntity.
+
+	self assert: browser specModel selectedEntities isCollection.
+	self assert: browser miSelectedItem isEmpty.
+	self assert: browser specModel entitiesForActions asArray equals: { basicEntity }.
+	self assert: browser canPropagate
 ]
 
 { #category : 'tests' }

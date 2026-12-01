@@ -11,4 +11,4 @@
 7. the browser inform the model of any changes in the selected entities
 8. all tool must be able to receive a collection of entities from the buses
 9. all tool must be able to propagate a collection of entities on the buses
-
+10. the Inspect, Propagate and Tag actions work on the selected entities; if there are none, they default back to all the received entities

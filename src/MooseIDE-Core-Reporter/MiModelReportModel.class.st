@@ -236,8 +236,9 @@ MiModelReportModel >> methodMembersStats: columns [
 
 { #category : 'accessing' }
 MiModelReportModel >> miSelectedItem [
+	"The report selects nothing: the actions work on the received entities (see #entitiesForActions)"
 
-	^#()
+	^ #(  )
 ]
 
 { #category : 'private - formatting' }

@@ -220,7 +220,8 @@ MiDuplicationBrowserTest >> testMiSelectedItem [
 
 	browser specModel entities: entities.
 
-	self denyEmpty: browser miSelectedItem.
+	self assertEmpty: browser miSelectedItem.
+	self assert: browser specModel entitiesForActions size equals: 2.
 	self assert: browser canPropagate.
 
 	browser specModel selectEntities: entities.

@@ -24,14 +24,16 @@ MiUMLBrowserTest >> testCanTagEntities [
 
 { #category : 'tests' }
 MiUMLBrowserTest >> testMiSelectedItem [
+	"Without selection, miSelectedItem is empty and the actions work on all the entities"
 
 	self assert: browser miSelectedItem isEmpty.
 
 	entityToSelect := FamixStClass named: 'TestClass'.
 	browser followEntities: { entityToSelect }.
 
-	self assert: browser miSelectedItem size equals: 1.
-	self assert: browser miSelectedItem anyOne equals: entityToSelect
+	self assert: browser miSelectedItem isEmpty.
+	self assert: browser specModel entitiesForActions size equals: 1.
+	self assert: browser specModel entitiesForActions anyOne equals: entityToSelect
 ]
 
 { #category : 'tests' }

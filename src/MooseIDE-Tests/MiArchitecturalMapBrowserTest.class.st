@@ -44,14 +44,18 @@ MiArchitecturalMapBrowserTest >> testMiSelectedItemWithSelection [
 
 { #category : 'tests' }
 MiArchitecturalMapBrowserTest >> testMiSelectedItemWithoutSelection [
-	"returns all entities"
-	| map |
-	map := browser visualization.
-	
-	browser followEntities: { entity1 . entity2 . entity3 }.
-	
-	self assertCollection: browser miSelectedItem hasSameElements:   { entity1 . entity2 . entity3 }.
-	
+	"miSelectedItem is empty, the actions work on all entities"
+
+	browser followEntities: {
+			entity1.
+			entity2.
+			entity3 }.
+
+	self assertEmpty: browser miSelectedItem.
+	self assertCollection: browser specModel entitiesForActions hasSameElements: {
+			entity1.
+			entity2.
+			entity3 }
 ]
 
 { #category : 'tests - tags' }

@@ -1,13 +1,13 @@
 "
 I am the model of MiPlaygroundBrowser.
 
-Purpose: keep the entities the playground received (set by MiAbstractBrowser>>#followEntities: through the inherited #entities:) (also bound in the playground as #receivedEntity), and answer the selected item, which in a playground is the result of evaluating its code.
+Purpose: keep the entities the playground received (set by MiAbstractBrowser>>#followEntities: through the inherited #entities:) (also bound in the playground as #receivedEntity), and answer the result of evaluating its code (#miSelectedItem); the playground propagates nothing for now (#entitiesForActions answers an empty collection).
 
 Collaborators: MiPlaygroundBrowser (my browser), which evaluates the code of its first page for me.
 
 Invariants: #entities always answers a collection, empty until something is received.
 
-Main API: #entities, #entities:, #miSelectedItem.
+Main API: #entities, #entities:, #miSelectedItem, #entitiesForActions.
 "
 Class {
 	#name : 'MiPlaygroundModel',
@@ -16,6 +16,13 @@ Class {
 	#package : 'MooseIDE-NewTools',
 	#tag : 'Playground'
 }
+
+{ #category : 'accessing' }
+MiPlaygroundModel >> entitiesForActions [
+	"The playground propagates nothing for now"
+
+	^ #(  )
+]
 
 { #category : 'accessing' }
 MiPlaygroundModel >> miSelectedItem [

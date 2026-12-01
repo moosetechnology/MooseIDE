@@ -451,9 +451,9 @@ MiAbstractBrowser >> canHighlight [
 
 { #category : 'testing' }
 MiAbstractBrowser >> canPropagate [
-	"Ideally we should use miSelectedItemToPropagate but this would make the models browser really slow since it would copy the whole model and reject the stubs each time I am called. So we do not care about checking the stubs here by calling #miSelectedItem."
+	"Ideally we should use miSelectedItemToPropagate but this would make the models browser really slow since it would copy the whole model and reject the stubs each time I am called. So we do not care about checking the stubs here and ask the model for the entities of the actions."
 
-	^ self miSelectedItem isNotEmpty
+	^ specModel entitiesForActions isNotEmpty
 ]
 
 { #category : 'testing' }
@@ -589,7 +589,7 @@ MiAbstractBrowser >> miSelectedItem [
 MiAbstractBrowser >> miSelectedItemToPropagate [
 	"Hook to be able to add some filters in the model browser."
 
-	^ self miSelectedItem
+	^ specModel entitiesForActions
 ]
 
 { #category : 'accessing' }

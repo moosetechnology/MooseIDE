@@ -136,6 +136,13 @@ MiModelsBrowser >> canFollowEntity: anObject [
 ]
 
 { #category : 'testing' }
+MiModelsBrowser >> canPropagate [
+	"Not based on #entitiesForActions, which copies the whole selected model to reject its stubs each time the toolbar is updated"
+
+	^ specModel miSelectedItem isNotEmpty
+]
+
+{ #category : 'testing' }
 MiModelsBrowser >> canTagEntities [
 	"manipulates models, not entities"
 	^false
@@ -226,10 +233,11 @@ MiModelsBrowser >> listOfMooseModels: aList [
 	modelsTable items: aList
 ]
 
-{ #category : 'accessing' }
-MiModelsBrowser >> miSelectedItemToPropagate [
+{ #category : 'actions' }
+MiModelsBrowser >> miInspect [
+	"Inspects the selected Moose model itself, stubs included, whatever the filter of stubs used when propagating"
 
-	^ specModel selectedModel
+	MiInspectorBrowser inspect: specModel miSelectedItem mooseInterestingEntity forBuses: buses
 ]
 
 { #category : 'accessing - tests' }

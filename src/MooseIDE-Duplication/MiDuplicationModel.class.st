@@ -257,7 +257,7 @@ MiDuplicationModel >> isSelected: anEntity [
 { #category : 'accessing' }
 MiDuplicationModel >> miSelectedItem [
 
-	^ selectedEntities ifEmpty: [ entities ]
+	^ selectedEntities
 ]
 
 { #category : 'private' }

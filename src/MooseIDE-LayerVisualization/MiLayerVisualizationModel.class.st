@@ -11,7 +11,7 @@ Collaborators:
 Invariants:
 - subclasses must implement the class-side #queriesHolder; #findModelApplicableTo: answers the first subclass that applies, or nil;
 - #entities answers the received entities; the visualization shows layers built from their Moose model;
-- #miSelectedItem answers an empty collection: the tool propagates nothing.
+- #miSelectedItem answers an empty collection: nothing is selected in the layers, so the actions work on all the received entities (#entitiesForActions).
 
 Main API:
 - class side: #findModelApplicableTo:, #queriesHolder;

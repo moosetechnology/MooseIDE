@@ -10,7 +10,8 @@ Collaborators:
 
 Invariants:
 - #entities: converts the received entities into a MooseGroup and resets the results;
-- #miSelectedItem answers the violating entities of the selected rule, or of all the rules when none is selected.
+- #miSelectedItem answers the violating entities of the selected rule, or of all the rules when none is selected;
+- #selectedEntities (#selectedEntities: wraps a single entity in a collection) holds the entities selected in the entities list (the browser reports them); #entitiesForActions answers #miSelectedItem or, if empty, them or, if empty, all #entities.
 
 Main API:
 - #entities:, #entities, #miSelectedItem;
@@ -93,6 +94,13 @@ MiCriticModel >> entities: aCollection [
 
 	super entities: aCollection asMooseGroup.
 	self resetResults
+]
+
+{ #category : 'accessing' }
+MiCriticModel >> entitiesForActions [
+	"The entities of the violations of the selected rule (or of all rules), else the entities selected in the list of entities, else all the received entities"
+
+	^ self miSelectedItem ifEmpty: [ selectedEntities ifEmpty: [ self entities ] ]
 ]
 
 { #category : 'accessing' }
@@ -189,6 +197,15 @@ MiCriticModel >> runCondition: aCondition [
 	self addViolationsFor: aCondition
 	
 	
+]
+
+{ #category : 'accessing' }
+MiCriticModel >> selectedEntities: anEntityOrCollection [
+	"The entities list of the browser selects a group or a single entity (a leaf): keep always a collection"
+
+	super selectedEntities: (anEntityOrCollection isCollection
+			 ifTrue: [ anEntityOrCollection ]
+			 ifFalse: [ { anEntityOrCollection } ])
 ]
 
 { #category : 'accessing' }

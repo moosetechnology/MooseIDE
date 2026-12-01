@@ -10,12 +10,12 @@ Collaborators:
 Invariants:
 - the root query is named after the Moose model of the received entities (""No entities"" if there are none);
 - the selected entities are always a collection, empty when nothing is selected in the result tree;
-- #miSelectedItem answers the selected entities (#selectedEntities:) or, if none, the result of the selected query.
+- #miSelectedItem answers the selected entities (#selectedEntities:), empty if none; #entitiesForActions answers them or, if none, the result of the selected query.
 
 Main API:
 - #resetRootQueryForEntities:, #rootQuery, #selectedQuery, #selectedQuery:, #selectedQueryResult;
 - #removeQuery:, #removeChild:fromParent:, #clearQueries, #queriesOfType:;
-- #entities, #entities:, #selectedEntities:, #resetEntities, #miSelectedItem.
+- #entities, #entities:, #selectedEntities:, #resetEntities, #miSelectedItem, #entitiesForActions.
 "
 Class {
 	#name : 'MiQueriesModel',
@@ -46,6 +46,13 @@ MiQueriesModel >> entities: aCollection [
 	self resetRootQueryForEntities: queryable
 ]
 
+{ #category : 'accessing' }
+MiQueriesModel >> entitiesForActions [
+	"The actions work on the entities selected in the result tree or, when none is selected, on the whole result of the selected query (not on #entities, the input of the root query)"
+
+	^ self miSelectedItem ifEmpty: [ self selectedQueryResult ]
+]
+
 { #category : 'initialization' }
 MiQueriesModel >> initialize [
 
@@ -56,9 +63,9 @@ MiQueriesModel >> initialize [
 
 { #category : 'accessing' }
 MiQueriesModel >> miSelectedItem [
-	"The entities selected in the result tree, or else the whole result of the selected query"
+	"The entities selected in the result tree (empty when none is selected)"
 
-	^ selectedEntities ifEmpty: [ self selectedQueryResult ]
+	^ selectedEntities
 ]
 
 { #category : 'brokerage' }
