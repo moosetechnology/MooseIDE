@@ -38,6 +38,13 @@ MiBusLogModel >> clearLogs [
 ]
 
 { #category : 'accessing' }
+MiBusLogModel >> entitiesForActions [
+	"The bus log works only on the entities of the selected logs: with no log selected, there is nothing to act on (its #entities are computed from all the logs, not received to be acted on)"
+
+	^ self miSelectedItem
+]
+
+{ #category : 'accessing' }
 MiBusLogModel >> logger [
 
 	^ logger

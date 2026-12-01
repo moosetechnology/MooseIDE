@@ -125,14 +125,17 @@ MiDeadCodeBrowserTest >> testActivateActionButtons [
 
 { #category : 'tests' }
 MiDeadCodeBrowserTest >> testAllDeadEntitiesAreMiSelected [
+	"With nothing selected, the actions work on all the dead entities"
 
-	self assert: browser miSelectedItem size equals: 0.
+	self assert: browser specModel entitiesForActions size equals: 0.
 
-	browser specModel deadEntities addAll: { FamixStMethod new . FamixStMethod new }.
+	browser specModel deadEntities addAll: {
+			FamixStMethod new.
+			FamixStMethod new }.
 	browser updateDeadEntities.
 
-	self assert: browser miSelectedItem size equals: 2.
-
+	self assert: browser miSelectedItem size equals: 0.
+	self assert: browser specModel entitiesForActions size equals: 2
 ]
 
 { #category : 'tests' }
@@ -308,13 +311,15 @@ MiDeadCodeBrowserTest >> testOnlySelectedDeadEntitiesAreMiSelected [
 
 	self assert: browser miSelectedItem size equals: 0.
 
-	browser specModel deadEntities addAll: { FamixStMethod new . FamixStMethod new }.
+	browser specModel deadEntities addAll: {
+			FamixStMethod new.
+			FamixStMethod new }.
 	browser updateDeadEntities.
 
 	self browserDeadEntitiesListPresenter selectIndex: 1.
 
 	self assert: browser miSelectedItem size equals: 1.
-
+	self assert: browser specModel entitiesForActions size equals: 1
 ]
 
 { #category : 'tests' }

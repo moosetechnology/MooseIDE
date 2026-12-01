@@ -226,9 +226,9 @@ MiCoUsageMapModel >> largestTag: groupsByTag in: containerBox [
 
 { #category : 'accessing' }
 MiCoUsageMapModel >> miSelectedItem [
-	"The selected entity, or all the displayed entities when none is selected"
+	"The selected entity as a collection (empty when none is selected, nil being a designed value of selectedEntity)"
 
-	^ selectedEntity ifNil: [ entities ] ifNotNil: [ :entity | { entity } ]
+	^ selectedEntity ifNil: [ #(  ) ] ifNotNil: [ :entity | { entity } ]
 ]
 
 { #category : 'instance creation' }

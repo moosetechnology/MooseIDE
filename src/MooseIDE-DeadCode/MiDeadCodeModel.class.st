@@ -15,7 +15,7 @@ Invariants:
 - #entities answers the candidate entities; #miSelectedItem answers the selected dead entities or, if none, all the dead entities.
 
 Main API:
-- #entities: (the candidate entities), #entities, #miSelectedItem, #miSelectedItems:;
+- #entities: (the candidate entities), #entities, #miSelectedItem, #entitiesForActions, #miSelectedItems:;
 - #availableRules, #chooseRules:, #unchooseRules:, #clearChosenRules;
 - #runComputation, #deadEntities, #refactorCode;
 - settings: #hasSettings, #currentConfiguration, #updateFromConfiguration:.
@@ -129,6 +129,13 @@ MiDeadCodeModel >> entities: aCollection [
 	self clearDeads
 ]
 
+{ #category : 'accessing' }
+MiDeadCodeModel >> entitiesForActions [
+	"The actions work on the selected dead entities or, when none is selected, on all the dead entities (not on the candidate entities, which are #entities)"
+
+	^ self miSelectedItem ifEmpty: [ deadEntities ]
+]
+
 { #category : 'testing' }
 MiDeadCodeModel >> hasSettings [
 
@@ -181,8 +188,9 @@ MiDeadCodeModel >> isNewDead: anEntity [
 
 { #category : 'accessing' }
 MiDeadCodeModel >> miSelectedItem [
+	"The selected dead entities (empty when none is selected)"
 
-	^selectedDeadEntities ifEmpty: [ deadEntities ] 
+	^ selectedDeadEntities
 ]
 
 { #category : 'accessing' }

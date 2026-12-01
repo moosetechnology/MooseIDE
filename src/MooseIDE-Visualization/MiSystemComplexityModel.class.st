@@ -230,9 +230,9 @@ MiSystemComplexityModel >> initializeSettings [
 
 { #category : 'accessing' }
 MiSystemComplexityModel >> miSelectedItem [
-	"The entities selected in the map, or all the displayed entities when none is selected"
+	"The entities selected in the map (empty when none is selected)"
 
-	^ selectedEntities ifEmpty: [ entities ]
+	^ selectedEntities
 ]
 
 { #category : 'settings management' }
