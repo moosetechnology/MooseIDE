@@ -286,7 +286,9 @@ MiCriticBrowser >> importRulesFromStream: aStream [
 MiCriticBrowser >> initializeLists [
 
 	entitiesList := self newMooseGroupsTreeTable.
-	entitiesList whenSelectedItemChangedDo: [ self updateToolbar ].
+	entitiesList whenSelectedItemChangedDo: [
+			specModel selectedEntities: entitiesList miSelectedItem.
+			self updateToolbar ].
 
 	rules := self newTree.
 	rules
@@ -294,18 +296,14 @@ MiCriticBrowser >> initializeLists [
 		display: [ :each | self displayRule: each ];
 		displayIcon: [ :each | self class iconForRuleComponent: each ];
 		children: [ :each | self class childrenForContext: each ];
-		contextMenu: [
-			(self class buildRuleCommandsGroupWith: self) asMenuPresenter ];
+		contextMenu: [ (self class buildRuleCommandsGroupWith: self) asMenuPresenter ];
 		beSingleSelection;
-		whenSelectedItemChangedDo: [ :selectedRule |
-			specModel selectedRule: selectedRule ];
-		whenSelectionChangedDo: [
-			specModel violations ifNotEmpty: [ self showSelectedRuleResult ] ].
+		whenSelectedItemChangedDo: [ :selectedRule | specModel selectedRule: selectedRule ];
+		whenSelectionChangedDo: [ specModel violations ifNotEmpty: [ self showSelectedRuleResult ] ].
 
 	rulesResult := self newMooseGroupsTreeTable
 		               displayIcon: #mooseIcon;
-		               childrenSortingBlock:
-			               #severityLevel descending , #displayString ascending;
+		               childrenSortingBlock: #severityLevel descending , #displayString ascending;
 		               manageNodesFromMenu;
 		               yourself
 ]
@@ -324,16 +322,6 @@ MiCriticBrowser >> initializeStatusLabel [
 
 	statusLabel := self newLabel.
 	self updateStatusLabel: 'Critic Browser is ready to work!'
-]
-
-{ #category : 'accessing' }
-MiCriticBrowser >> miSelectedItem [
-
-	^ (specModel selectedRule
-		   ifNil: [ specModel getAllViolations ]
-		   ifNotNil: [ :ruleComponent |
-		   specModel violationsOf: ruleComponent ]) ifEmpty: [
-		  entitiesList miSelectedItem ]
 ]
 
 { #category : 'actions' }

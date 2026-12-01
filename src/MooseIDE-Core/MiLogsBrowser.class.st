@@ -13,6 +13,7 @@ Collaborators:
 Invariants:
 - my model has no state: each page has its own MiBusLogModel;
 - I do not follow entities myself (#canFollowEntity: answers false), do not tag entities and have no settings.
+- #miSelectedItem is not overridden: it is delegated to my model, which holds the selection.
 
 Main API:
 - class side: #open, #newModel;
@@ -142,12 +143,6 @@ MiLogsBrowser >> initializeWindow: aMiWindowPresenter [
 		mainPresenter pages do: [ :page | 
 			page activePresenter ifNotNil: [ :presenter | 
 				presenter buses do: [ :bus | bus unregisterBrowser: presenter ] ] ] ]
-]
-
-{ #category : 'accessing' }
-MiLogsBrowser >> miSelectedItem [
-
-	^ specModel miSelectedItem
 ]
 
 { #category : 'accessing' }

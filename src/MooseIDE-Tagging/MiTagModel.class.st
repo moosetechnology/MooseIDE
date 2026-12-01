@@ -11,7 +11,7 @@ Collaborators:
 Invariants:
 - the Moose model is taken from the received entities when not set explicitly;
 - #entities answers an empty collection until entities are received;
-- #miSelectedItem answers the entities tagged with the current tag (empty when there is none).
+- #miSelectedItem answers the entities tagged with the current tag (empty when there is none); with none, the actions work on all the received entities (#entitiesForActions).
 
 Main API:
 - #entities, #entities:, #mooseModel, #mooseModel:, #miSelectedItem;

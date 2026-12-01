@@ -12,7 +12,7 @@ Collaborators:
 Invariants:
 - #runComputation applies the chosen rules, then the recursion (entities only called by dead entities are dead), and keeps only dead entities that are candidates;
 - receiving new entities clears the dead entities;
-- #entities answers the candidate entities; #miSelectedItem answers the selected dead entities or, if none, all the dead entities.
+- #entities answers the candidate entities; #miSelectedItem answers the selected dead entities (empty if none); #entitiesForActions answers them or, if none, all the dead entities.
 
 Main API:
 - #entities: (the candidate entities), #entities, #miSelectedItem, #entitiesForActions, #miSelectedItems:;

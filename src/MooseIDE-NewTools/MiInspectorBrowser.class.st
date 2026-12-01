@@ -10,11 +10,13 @@ Collaborators:
 - mainPresenter, an MiInspector (subclass of StInspectorPresenter), the inspector itself.
 
 Invariants:
-- receiving nil changes nothing.
+- receiving nil changes nothing;
+- I tell my model the entities of the last page of the inspector (#updateSelectionFromLastPage), which it propagates.
+- #miSelectedItem is not overridden: it is delegated to my model, which holds the selection.
 
 Main API:
 - class side: #open, #inspect:, #inspect:forBuses:, #newModel;
-- #followEntities:, #canFollowEntity:, #miSelectedItem, #miInspector.
+- #followEntities:, #canFollowEntity:, #miInspector.
 "
 Class {
 	#name : 'MiInspectorBrowser',
@@ -110,6 +112,7 @@ MiInspectorBrowser >> followEntities: aCollection [
 
 	super followEntities: aCollection.
 	mainPresenter model: self specModel entity.
+	self updateSelectionFromLastPage.
 	self withWindowDo: [ :window | window title: self windowTitle ].
 	self updateToolbar
 ]
@@ -117,17 +120,15 @@ MiInspectorBrowser >> followEntities: aCollection [
 { #category : 'initialization' }
 MiInspectorBrowser >> initializePresenters [
 
-	mainPresenter := self
-		                 instantiate: MiInspector
-		                 on: self specModel entity
+	mainPresenter := self instantiate: MiInspector on: self specModel entity.
+	self updateSelectionFromLastPage
 ]
 
-{ #category : 'accessing' }
-MiInspectorBrowser >> miSelectedItem [
+{ #category : 'actions' }
+MiInspectorBrowser >> updateSelectionFromLastPage [
+	"Tell the model which entities the last page of the inspector shows"
 
-	| lastInspectorPage |
-	lastInspectorPage := mainPresenter millerList pages last.
-	^ self propagatableEntitiesIn: lastInspectorPage model inspectedObject
+	specModel selectedEntities: (self propagatableEntitiesIn: mainPresenter millerList pages last model inspectedObject)
 ]
 
 { #category : 'accessing' }

@@ -44,9 +44,9 @@ MiFilesModel >> fileReference: anObject [
 
 { #category : 'accessing' }
 MiFilesModel >> miSelectedItem [
-	"The Moose model of the files, itself a collection of entities (empty before any is received)"
+	"Nothing is selected in the files browser: the actions work on all its entities (see #entitiesForActions)"
 
-	^ entities
+	^ #(  )
 ]
 
 { #category : 'accessing' }

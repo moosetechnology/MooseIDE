@@ -3,7 +3,7 @@ I am the Moose browser that replaces the Pharo playground.
 
 Accepted entities: anything.
 Highlight: none.
-Propagate: the result of evaluating the code of the playground (the selected text, or the current line).
+Propagate: nothing for now (#canPropagate answers false). Inspect: the result of evaluating the code of the playground (the selected text, or the current line).
 
 Bindings:
 - #receivedEntity: the latest received entity;
@@ -11,16 +11,17 @@ Bindings:
 See the Bindings button.
 
 Collaborators:
-- MiPlaygroundModel, my model, keeps the received entities and answers the selected item;
+- MiPlaygroundModel, my model, keeps the received entities;
 - playground, an MiPlayground (subclass of StPlaygroundPresenter), whose first page holds the code and its bindings.
 
 Invariants:
 - I am registered as the #workspace tool of the image (class-side #register, done in #initialize), so I replace the Pharo playground;
 - I have no browser toolbar (class-side #shouldBuildToolbar answers false), do not tag entities and have no settings.
+- #miSelectedItem is not overridden: it is delegated to my model, which holds the selection.
 
 Main API:
 - class side: #open, #newModel, #register;
-- #followEntities:, #canFollowEntity:, #miSelectedItem;
+- #followEntities:, #canFollowEntity:;
 - #evaluateFirstPage, #miInspect.
 "
 Class {
@@ -131,8 +132,9 @@ MiPlaygroundBrowser >> canFollowEntity: anObject [
 
 { #category : 'testing' }
 MiPlaygroundBrowser >> canPropagate [
+	"The playground propagates nothing for now"
 
-	^ true
+	^ false
 ]
 
 { #category : 'testing' }
@@ -181,12 +183,6 @@ MiPlaygroundBrowser >> initializePresenters [
 MiPlaygroundBrowser >> miInspect [
 
 	MiInspectorBrowser inspect: self evaluateFirstPage
-]
-
-{ #category : 'accessing' }
-MiPlaygroundBrowser >> miSelectedItem [
-
-	^ specModel miSelectedItem
 ]
 
 { #category : 'actions' }

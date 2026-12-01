@@ -24,8 +24,9 @@ MiInspector >> initializePresenters [
 	super initializePresenters.
 
 	millerList millerListPresenter whenColumnsChangedDo: [ :page |
-		millerList updatePaginator: page.
-		self owner updateToolbar ]
+			millerList updatePaginator: page.
+			self owner updateSelectionFromLastPage.
+			self owner updateToolbar ]
 ]
 
 { #category : 'private - factory' }

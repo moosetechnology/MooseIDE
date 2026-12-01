@@ -10,7 +10,7 @@ Collaborators:
 Invariants:
 - the root query is named after the Moose model of the received entities (""No entities"" if there are none);
 - the selected entities are always a collection, empty when nothing is selected in the result tree;
-- #miSelectedItem answers the selected entities (#selectedEntities:) or, if none, the result of the selected query.
+- #miSelectedItem answers the selected entities (#selectedEntities:), empty if none; #entitiesForActions answers them or, if none, the result of the selected query.
 
 Main API:
 - #resetRootQueryForEntities:, #rootQuery, #selectedQuery, #selectedQuery:, #selectedQueryResult;

@@ -9,7 +9,7 @@ The dead code can then be removed or commented out in the source files.
 
 Accepted entities: a collection of entities, some of which have invocations (behavioral entities: methods, functions).
 Highlight: none.
-Propagate: the selected dead entities or, if none, all the dead entities.
+Propagate: the selected dead entities or, if none, all the dead entities (MiDeadCodeModel>>#entitiesForActions).
 
 Collaborators:
 - MiDeadCodeModel, my model, keeps the candidate entities, the chosen rules and the dead entities, and runs the computation;
@@ -18,10 +18,11 @@ Collaborators:
 
 Invariants:
 - the window title shows the Moose model of the received entities.
+- #miSelectedItem is not overridden: it is delegated to my model, which holds the selection.
 
 Main API:
 - class side: #open, #newModel;
-- #followEntities:, #canFollowEntity:, #miSelectedItem;
+- #followEntities:, #canFollowEntity:;
 - #candidateEntities:, #updateChosenRules, #updateDeadEntities, #refactoringDone: called by the model.
 "
 Class {
@@ -141,12 +142,6 @@ MiDeadCodeBrowser >> initializePresenters [
 
 	ruleColumn := self instantiate: MiDeadCodeBrowserRuleColumn.
 	resultColumn := self instantiate: MiDeadCodeBrowserResultColumn.
-]
-
-{ #category : 'accessing' }
-MiDeadCodeBrowser >> miSelectedItem [
-
-	^specModel miSelectedItem 
 ]
 
 { #category : 'actions' }

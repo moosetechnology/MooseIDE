@@ -94,6 +94,13 @@ MiModelsModel >> defaultConfiguration [
 	^ self class defaultConfiguration
 ]
 
+{ #category : 'accessing' }
+MiModelsModel >> entitiesForActions [
+	"The actions work on the selected Moose model, without its stubs when they are filtered (see #selectedModel). My #entities are models, not entities to act on: with no selection there is nothing to act on"
+
+	^ self selectedModel
+]
+
 { #category : 'testing' }
 MiModelsModel >> hasSettings [
 

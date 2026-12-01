@@ -171,12 +171,6 @@ MiModelReportBrowser >> initializeToolbar [
 ]
 
 { #category : 'accessing' }
-MiModelReportBrowser >> miSelectedItem [
-
-	^#()
-]
-
-{ #category : 'accessing' }
 MiModelReportBrowser >> rawReport [
 
 	^ tabMicrodown text
