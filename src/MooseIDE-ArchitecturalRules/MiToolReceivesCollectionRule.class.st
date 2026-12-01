@@ -1,5 +1,5 @@
 "
-I check architectural rule 8: all tools must be able to receive a collection of entities from the buses. The #canFollowEntity: method of a browser (or of the model it delegates to) must accept a collection; tools expecting a single entity use #anyOne on it.
+I check that all tools must be able to receive a collection of entities from the buses. The #canFollowEntity: method of a browser (or of the model it delegates to) must accept a collection; tools expecting a single entity use #anyOne on it.
 
 Collaborators: MiAbstractArchitecturalRule (definitions of browsers and models, #isTool:); Renraku, which gives me each method (class-side #checksMethod).
 

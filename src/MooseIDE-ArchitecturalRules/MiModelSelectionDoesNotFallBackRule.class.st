@@ -1,5 +1,5 @@
 "
-I check architectural rule 10: the Inspect, Propagate and Tag actions work on the selected entities and, if there are none, on all the received entities. That fallback is done once, by MiAbstractModel>>#entitiesForActions; a model's #miSelectedItem answers only the selection (possibly empty) and must not fall back to the received entities.
+I check that the Inspect, Propagate and Tag actions work on the selected entities and, if there are none, on all the received entities. That fallback is done once, by MiAbstractModel>>#entitiesForActions; a model's #miSelectedItem answers only the selection (possibly empty) and must not fall back to the received entities.
 
 Collaborators: MiAbstractArchitecturalRule (#isModel:); Renraku, which gives me each class (class-side #checksClass); MiAbstractModel>>#entitiesForActions.
 

@@ -1,5 +1,5 @@
 "
-I check architectural rule 9: all tools must propagate a collection of entities on the buses. The #miSelectedItem and #miSelectedItemToPropagate methods of browsers and models must answer a collection; tools expecting a single entity use #anyOne on it.
+I check that all tools must propagate a collection of entities on the buses. The #miSelectedItem and #miSelectedItemToPropagate methods of browsers and models must answer a collection; tools expecting a single entity use #anyOne on it.
 
 Collaborators: MiAbstractArchitecturalRule (definitions of browsers and models, #isTool:, #modelNameFor:); Renraku, which gives me each method (class-side #checksMethod).
 

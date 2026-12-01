@@ -1,5 +1,5 @@
 "
-I check architectural rule 5: every concrete MooseIDE model keeps the entities displayed by its browser in the #entities instance variable inherited from MiAbstractModel. MiAbstractBrowser>>#followEntities: sets it with #entities:, and #entities answers it; I report the models that override the #entities getter, which may then answer something else.
+I check that every concrete MooseIDE model keeps the entities displayed by its browser in the #entities instance variable inherited from MiAbstractModel. MiAbstractBrowser>>#followEntities: sets it with #entities:, and #entities answers it; I report the models that override the #entities getter, which may then answer something else.
 
 Collaborators: MiAbstractModel; my superclass MiModelKeepsEntitiesRule (#isCheckedModel:).
 Invariants: same exemptions as my superclass; models overriding #entities: (calling super) are not reported.
