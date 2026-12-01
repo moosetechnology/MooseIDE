@@ -172,13 +172,6 @@ MiFilesBrowser >> initializeTreeTable [
 		beResizable
 ]
 
-{ #category : 'accessing' }
-MiFilesBrowser >> miSelectedItem [
-	"The Moose model of the files, itself a collection of entities"
-
-	^ specModel mooseModel ifNil: [ #(  ) ]
-]
-
 { #category : 'refreshing' }
 MiFilesBrowser >> refresh [
 

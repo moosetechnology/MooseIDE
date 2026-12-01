@@ -1,8 +1,9 @@
 Class {
 	#name : 'MiDoubleClickSettingPresenter',
 	#superclass : 'MiAbstractRadioButtonSettingPresenter',
-	#category : 'MooseIDE-ArchitecturalMap',
-	#package : 'MooseIDE-ArchitecturalMap'
+	#category : 'MooseIDE-ArchitecturalMap-Model',
+	#package : 'MooseIDE-ArchitecturalMap',
+	#tag : 'Model'
 }
 
 { #category : 'accessing' }

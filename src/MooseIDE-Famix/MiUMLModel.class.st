@@ -1,17 +1,18 @@
 "
 I am the model of MiUMLBrowser.
 
-Purpose: keep the types shown in the UML diagram, the selected one, and whether to show their attributes and methods.
+Purpose: keep the types shown in the UML diagram, the selected ones, and whether to show their attributes and methods.
 
 Collaborators:
-- browser: MiUMLBrowser;
+- browser: MiUMLBrowser, which sets the selected types (#selectedEntities:) when one is clicked or several are box-selected in the diagram;
 - the settings: show attributes, show methods (defaults on my class side).
 
 Invariants:
-- #miSelectedItem is not implemented yet (it is still the subclassResponsibility of MiAbstractModel); the browser propagates the selection of the diagram or the displayed types.
+- #selectedEntities (inherited) is always a collection (empty by default and after #unselectAll, done when new entities are received);
+- #miSelectedItem answers #selectedEntities, or all the displayed types when it is empty.
 
 Main API:
-- #entities, #entities:, #selected, #selected:, #unselectAll;
+- #entities, #entities:, #selectedEntities, #selectedEntities:, #unselectAll, #miSelectedItem;
 - #showAttributes, #showAttributes:, #showMethods, #showMethods:;
 - settings: #hasSettings, #currentConfiguration, #updateFromConfiguration:.
 "
@@ -19,7 +20,6 @@ Class {
 	#name : 'MiUMLModel',
 	#superclass : 'MiAbstractModel',
 	#instVars : [
-		'selected',
 		'showAttributes',
 		'showMethods'
 	],
@@ -85,15 +85,10 @@ MiUMLModel >> initialize [
 ]
 
 { #category : 'accessing' }
-MiUMLModel >> selected [
+MiUMLModel >> miSelectedItem [
+	"The types selected in the diagram, or all the displayed types when none is selected"
 
-	^ selected
-]
-
-{ #category : 'accessing' }
-MiUMLModel >> selected: anObject [
-
-	selected := anObject
+	^ selectedEntities ifEmpty: [ entities ]
 ]
 
 { #category : 'accessing' }
@@ -123,7 +118,7 @@ MiUMLModel >> showMethods: aBoolean [
 { #category : 'api - selection' }
 MiUMLModel >> unselectAll [
 
-	selected := nil
+	selectedEntities := #(  )
 ]
 
 { #category : 'settings management' }

@@ -19,9 +19,6 @@ Main API:
 Class {
 	#name : 'MiAggregatorModel',
 	#superclass : 'MiAbstractModel',
-	#instVars : [
-		'selectedEntities'
-	],
 	#category : 'MooseIDE-Core-Logger',
 	#package : 'MooseIDE-Core',
 	#tag : 'Logger'
@@ -84,12 +81,6 @@ MiAggregatorModel >> removeSelectedEntities [
 	selectedEntities removeAll.
 
 	browser updateEntityList: self entities
-]
-
-{ #category : 'accessing' }
-MiAggregatorModel >> selectedEntities [
-
-	^selectedEntities
 ]
 
 { #category : 'accessing' }

@@ -281,12 +281,6 @@ MiExportBrowser >> listEntityChanged [
 	self updateTable
 ]
 
-{ #category : 'accessing' }
-MiExportBrowser >> miSelectedItem [
-
-	^ entitiesTable items
-]
-
 { #category : 'columns management' }
 MiExportBrowser >> propertiesListForPopover [
 
@@ -303,14 +297,11 @@ MiExportBrowser >> propertiesListForPopover [
 				self specModel removeColumnForProperty: property.
 				self updateTable ].
 
-	list items: ((self miSelectedItem flatCollectAsSet: [ :entity |
-			  entity metadescription allPrimitiveProperties ])
+	list items: ((self specModel miSelectedItem flatCollectAsSet: [ :entity | entity metadescription allPrimitiveProperties ])
 		 , (self specModel columns reject: #isPropertyColumn) sorted:
-			 [ :property | self showsProperty: property ] descending
-			 , #name ascending).
+			 [ :property | self showsProperty: property ] descending , #name ascending).
 
-	list selectItems:
-		(list items select: [ :property | self showsProperty: property ]).
+	list selectItems: (list items select: [ :property | self showsProperty: property ]).
 
 	^ list
 ]

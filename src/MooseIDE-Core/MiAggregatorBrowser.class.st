@@ -145,12 +145,6 @@ MiAggregatorBrowser >> initializePresenters [
 	self initializeLayout
 ]
 
-{ #category : 'accessing' }
-MiAggregatorBrowser >> miSelectedItem [
-
-	^specModel selectedEntities ifEmpty: [ specModel entities ]
-]
-
 { #category : 'utilities' }
 MiAggregatorBrowser >> updateEntityList: entities [
 	"The list gets a copy, so that it is not changed behind its back when entities are added or removed"

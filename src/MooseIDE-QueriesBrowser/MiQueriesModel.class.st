@@ -22,8 +22,7 @@ Class {
 	#superclass : 'MiAbstractModel',
 	#instVars : [
 		'rootQuery',
-		'selectedQuery',
-		'selectedEntities'
+		'selectedQuery'
 	],
 	#category : 'MooseIDE-QueriesBrowser-Model',
 	#package : 'MooseIDE-QueriesBrowser',
@@ -52,8 +51,7 @@ MiQueriesModel >> initialize [
 
 	super initialize.
 	rootQuery := FQRootQuery new.
-	selectedQuery := rootQuery.
-	selectedEntities := #(  )
+	selectedQuery := rootQuery
 ]
 
 { #category : 'accessing' }
@@ -108,19 +106,6 @@ MiQueriesModel >> resetRootQueryForEntities: receivedEntities [
 MiQueriesModel >> rootQuery [
 
 	^ rootQuery
-]
-
-{ #category : 'accessing' }
-MiQueriesModel >> selectedEntities [
-
-	^ selectedEntities
-]
-
-{ #category : 'accessing' }
-MiQueriesModel >> selectedEntities: aCollection [
-	"The entities selected in the result tree of the browser"
-
-	selectedEntities := aCollection
 ]
 
 { #category : 'accessing' }

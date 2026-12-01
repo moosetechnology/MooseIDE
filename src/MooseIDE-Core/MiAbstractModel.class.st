@@ -10,11 +10,12 @@ Collaborators:
 
 Invariants:
 - #entities (an instance variable, always a collection, initially an empty MooseGroup) holds the entities received by the browser: MiAbstractBrowser>>#followEntities: sets it with #entities:. Subclasses override #entities: to compute what they show, calling super;
-- subclasses must implement #miSelectedItem (the selected entities, propagated by the browser);
+- #selectedEntities (an instance variable, always a collection, initially empty) holds the entities selected in the browser: the browser reports them with #selectedEntities:. Subclasses may override #selectedEntities: to react to the change, calling super;
+- subclasses must implement #miSelectedItem (the selected entities, propagated by the browser; typically #selectedEntities, or #entities when it is empty);
 - a model with settings answers true to #hasSettings and implements #initializeSettings, #defaultConfiguration, #currentConfiguration, #updateFromConfiguration: and #settingsPresenterExtent.
 
 Main API:
-- #browser:, #entities, #entities:, #miSelectedItem;
+- #browser:, #entities, #entities:, #selectedEntities, #selectedEntities:, #miSelectedItem;
 - #hasSettings, #openSettings;
 - #selectedTag, #selectedTag:, #tagSelectedEntities, #tagList;
 - #currentMooseModel, #currentApplication.
@@ -25,7 +26,8 @@ Class {
 	#instVars : [
 		'browser',
 		'selectedTag',
-		'entities'
+		'entities',
+		'selectedEntities'
 	],
 	#category : 'MooseIDE-Core-Browser',
 	#package : 'MooseIDE-Core',
@@ -106,9 +108,10 @@ MiAbstractModel >> entities [
 
 { #category : 'accessing' }
 MiAbstractModel >> entities: aCollection [
-	"Set by MiAbstractBrowser>>#followEntities: with the entities received from the buses. Subclasses override it to compute what they show from them, calling super"
+	"Set by MiAbstractBrowser>>#followEntities: with the entities received from the buses. The selection is reset. Subclasses override it to compute what they show from them, calling super"
 
-	entities := aCollection
+	entities := aCollection.
+	selectedEntities := #(  )
 ]
 
 { #category : 'testing' }
@@ -121,7 +124,8 @@ MiAbstractModel >> hasSettings [
 MiAbstractModel >> initialize [
 
 	super initialize.
-	entities := MooseGroup new
+	entities := MooseGroup new.
+	selectedEntities := #(  )
 ]
 
 { #category : 'initialization' }
@@ -166,6 +170,20 @@ MiAbstractModel >> privateSetTag: aTag onEntity: aMooseEntity [
 		newForEntity: aMooseEntity
 		tag: aTag.
 	
+]
+
+{ #category : 'accessing' }
+MiAbstractModel >> selectedEntities [
+	"The entities selected in the browser, always a collection (empty when none)"
+
+	^ selectedEntities
+]
+
+{ #category : 'accessing' }
+MiAbstractModel >> selectedEntities: aCollection [
+	"The browser reports the entities selected in it"
+
+	selectedEntities := aCollection
 ]
 
 { #category : 'tagging' }

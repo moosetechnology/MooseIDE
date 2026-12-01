@@ -130,5 +130,5 @@ MiUMLBrowser >> highlightEntity: anEntity [
 { #category : 'accessing' }
 MiUMLBrowser >> selected: anEntity [
 
-	specModel selected: anEntity
+	specModel selectedEntities: { anEntity }
 ]

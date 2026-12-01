@@ -231,12 +231,6 @@ MiDuplicationBrowser >> lstReplicatedFragments [
 	^ lstReplicatedFragments 
 ]
 
-{ #category : 'accessing' }
-MiDuplicationBrowser >> miSelectedItem [
-
-	^ specModel miSelectedItem
-]
-
 { #category : 'utilities' }
 MiDuplicationBrowser >> newCodePage: replica [
 	^MiDuplicationBrowserPage forReplica: replica

@@ -212,12 +212,6 @@ MiQueriesBrowser >> itemsFor: aClass [
 ]
 
 { #category : 'accessing' }
-MiQueriesBrowser >> miSelectedItem [
-
-	^ specModel miSelectedItem
-]
-
-{ #category : 'accessing' }
 MiQueriesBrowser >> rootQuery [
 
 	^ specModel rootQuery

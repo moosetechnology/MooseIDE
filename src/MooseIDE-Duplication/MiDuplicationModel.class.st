@@ -27,7 +27,6 @@ Class {
 	#name : 'MiDuplicationModel',
 	#superclass : 'MiAbstractModel',
 	#instVars : [
-		'selectedEntities',
 		'replicatedFragmentsHierarchy',
 		'maximumShownReplicas',
 		'repConfiguration'
@@ -237,7 +236,6 @@ MiDuplicationModel >> initialize [
 	super initialize.
 
 	entities := #(  ).
-	selectedEntities := #(  ).
 	replicatedFragmentsHierarchy := Dictionary new.
 
 	self initializeSettings

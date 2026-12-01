@@ -65,7 +65,9 @@ MiAbstractVisualization >> initialize [
 
 	highlightedEntities := MooseGroup new.
 
-	self script: [ :canvas | self buildInCanvas: canvas ]
+	self script: [ :canvas |
+			self buildInCanvas: canvas.
+			self tellOwnerSelectionChangesOf: canvas ]
 ]
 
 { #category : 'accessing' }
@@ -120,6 +122,13 @@ MiAbstractVisualization >> showLoadingMessage [
 	self canvas add: label.
 	self canvas zoomToFit.
 	self canvas signalUpdate
+]
+
+{ #category : 'running' }
+MiAbstractVisualization >> tellOwnerSelectionChangesOf: aCanvas [
+	"The canvas forgets its subscriptions when it is rebuilt, so I am called after each build"
+
+	aCanvas when: RSSelectionChangedEvent do: [ :event | owner selectedEntities: self miSelectedItem ] for: self
 ]
 
 { #category : 'highlighting' }

@@ -19,6 +19,21 @@ MiAccumulatorBrowserTest >> mooseObjects [
 	^{ self anEntity: 'a' . self anEntity: 'b' }
 ]
 
+{ #category : 'tests' }
+MiAccumulatorBrowserTest >> testActivateActionButtons [
+	"The aggregator propagates only its selection"
+
+	| entities |
+	browser actionButtons do: [ :button | self deny: button isEnabled ].
+
+	entities := self mooseObjects.
+	browser followEntities: entities.
+	browser specModel selectedEntities: { entities first }.
+	browser updateToolbar.
+
+	browser actionButtons do: [ :button | self assert: button isEnabled ]
+]
+
 { #category : 'tests - opening' }
 MiAccumulatorBrowserTest >> testCanOpenOnMooseEntity [
 
@@ -34,10 +49,13 @@ MiAccumulatorBrowserTest >> testCanOpenOnMooseEntity [
 { #category : 'running' }
 MiAccumulatorBrowserTest >> testCanPropagateAfterFollow [
 
-	browser followEntities: self mooseObjects.
+	| entities |
+	entities := self mooseObjects.
+	browser followEntities: entities.
+	self deny: browser canPropagate.
 
-	self assert: browser canPropagate.
-
+	browser specModel selectedEntities: { entities first }.
+	self assert: browser canPropagate
 ]
 
 { #category : 'running' }
@@ -99,7 +117,7 @@ MiAccumulatorBrowserTest >> testMiSelectedItemWithoutSelection [
 
 	browser followEntities: self mooseObjects.
 
-	self assert: browser miSelectedItem size equals: 2
+	self assert: browser miSelectedItem isEmpty
 ]
 
 { #category : 'running' }

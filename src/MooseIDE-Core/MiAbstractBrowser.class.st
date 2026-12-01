@@ -582,7 +582,7 @@ MiAbstractBrowser >> isMiBrowser [
 MiAbstractBrowser >> miSelectedItem [
 	"The entities selected in the browser, to be propagated. Always a collection, empty when there is nothing to propagate"
 
-	^ #(  )
+	^ specModel miSelectedItem
 ]
 
 { #category : 'accessing' }
@@ -665,6 +665,13 @@ MiAbstractBrowser >> registerToAdapterEvents: anAdapter [
 		for: self.
 
 	anAdapter when: WindowExpanded do: [ self browserExpanded ] for: self
+]
+
+{ #category : 'interactions' }
+MiAbstractBrowser >> selectedEntities: aCollection [
+	"Called by a visualization when the selection of its canvas changes: I report it to my model"
+
+	specModel selectedEntities: aCollection
 ]
 
 { #category : 'accessing' }

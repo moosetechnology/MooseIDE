@@ -37,8 +37,9 @@ Main API:
 Class {
 	#name : 'MiArchitecturalMapBrowser',
 	#superclass : 'MiAbstractVisualizationBrowser',
-	#category : 'MooseIDE-ArchitecturalMap',
-	#package : 'MooseIDE-ArchitecturalMap'
+	#category : 'MooseIDE-ArchitecturalMap-Browser',
+	#package : 'MooseIDE-ArchitecturalMap',
+	#tag : 'Browser'
 }
 
 { #category : 'accessing' }
@@ -128,7 +129,7 @@ MiArchitecturalMapBrowser >> doWithTimeout: aBlock [
 MiArchitecturalMapBrowser >> followEntities: anEntity [
 
 	super followEntities: anEntity.
-	specModel entities: anEntity asMooseGroup.
+
 	self runVisualization
 ]
 

@@ -2,15 +2,15 @@
 I am the abstract superclass of the MooseIDE browsers that show a visualization: architectural map, butterfly map, class blueprint, co-usage map, distribution map, heat map, system complexity and UML.
 
 Highlight: the received entities are highlighted in the visualization.
-Propagate: the entities selected in the visualization or, if none, all the entities of the model.
+Selection: when the selection of the canvas changes, the visualization (MiAbstractVisualization) sends the selected entities to my #selectedEntities: (MiAbstractBrowser), which passes them to my model (#selectedEntities:, which the models that keep them specialize). What is propagated is answered by #miSelectedItem of the model.
 
 Collaborators:
 - mainPresenter: the visualization, an instance of the class answered by the class-side #mapClass (a MiAbstractVisualization subclass), created with me as owner;
-- specModel: the model of the concrete browser, which keeps the displayed entities.
+- specModel: the model of the concrete browser, which keeps the displayed and the selected entities.
 
 Invariants:
 - I am abstract (class-side #isAbstract), so I have no model of my own; concrete subclasses define the class-side #mapClass and #newModel;
-- the visualization answers #miSelectedItem (possibly empty), #highlightEntities: and #run.
+- the visualization answers #miSelectedItem (the entities of the selected shapes, possibly empty), #highlightEntities: and #run.
 
 Main API:
 - #runVisualization: (re)draw the visualization;
@@ -109,14 +109,6 @@ MiAbstractVisualizationBrowser >> initializePresenters [
 
 	mainPresenter := self class mapClass owner: self.
 	self initializeLayout
-]
-
-{ #category : 'accessing' }
-MiAbstractVisualizationBrowser >> miSelectedItem [
-
-	^ mainPresenter miSelectedItem ifEmpty: [
-		  specModel ifNil: [ ^ #(  ) ].
-		  specModel entities ]
 ]
 
 { #category : 'actions' }

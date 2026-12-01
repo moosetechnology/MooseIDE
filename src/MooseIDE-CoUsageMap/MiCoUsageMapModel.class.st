@@ -10,7 +10,7 @@ Collaborators:
 
 Invariants:
 - #entities: replaces the container entities (#containerEntities answers #entities) and recomputes all the boxes;
-- #entities answers the container entities; #miSelectedItem answers the selected entity (one entity, not a collection).
+- #entities answers the container entities; #miSelectedItem answers a collection: the selected entity, or #entities when none is selected.
 
 Main API:
 - #entities:, #entities, #miSelectedItem, #selectedEntity:;
@@ -226,8 +226,9 @@ MiCoUsageMapModel >> largestTag: groupsByTag in: containerBox [
 
 { #category : 'accessing' }
 MiCoUsageMapModel >> miSelectedItem [
+	"The selected entity, or all the displayed entities when none is selected"
 
-	^ selectedEntity ifNil: [ #(  ) ] ifNotNil: [ :entity | { entity } ]
+	^ selectedEntity ifNil: [ entities ] ifNotNil: [ :entity | { entity } ]
 ]
 
 { #category : 'instance creation' }

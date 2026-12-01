@@ -229,7 +229,7 @@ MiMetaBrowser >> initializeProperties [
 { #category : 'enumerating' }
 MiMetaBrowser >> selected: anEntity [
 
-	specModel selected: anEntity.
+	specModel selectedEntities: { anEntity }.
 	self updateCommentOf: anEntity.
 	self updateProperty.
 	self window updateToolbar
@@ -262,7 +262,5 @@ MiMetaBrowser >> updateCommentOf: mooseDescription [
 { #category : 'initialization' }
 MiMetaBrowser >> updateProperty [
 
-	propertiesRelationsTable items: specModel selected allComplexProperties.
-	propertiesPropertiesTable items:
-		specModel selected allPrimitiveProperties
+	propertiesRelationsTable items: specModel selectedEntities first allComplexProperties
 ]

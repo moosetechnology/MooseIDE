@@ -28,7 +28,6 @@ Class {
 		'nodeColors',
 		'orderedNodesX',
 		'orderedNodesY',
-		'selectedEntities',
 		'dependencies',
 		'shouldShowSelfDependencies'
 	],
@@ -174,9 +173,7 @@ MiDSMModel >> initialize [
 	dependencies := MiDSMDependencyManager on: self.
 	graph := MiDSMDependencyGraph new dependencies: self dependencies.
 
-	selectedEntities := #().
 	orderedNodesY := orderedNodesX := #().
-
 ]
 
 { #category : 'initialization' }
@@ -317,7 +314,7 @@ MiDSMModel >> sccTuplesForTuple: tuple [
 { #category : 'accessing' }
 MiDSMModel >> selectedEntities: aCollection [
 
-	selectedEntities := aCollection.
+	super selectedEntities: aCollection.
 
 	browser updateToolbar
 ]
@@ -384,6 +381,7 @@ MiDSMModel >> withX: entitiesX withY: entitiesY [
 	"self computeMatrix: allEntities."
 
 	entities := entitiesX union: entitiesY.
+	selectedEntities := #(  ).
 	self computeMatrixWithX: entitiesX withY: entitiesY.
 
 	orderedNodesX := self orderNodes: entitiesX.
