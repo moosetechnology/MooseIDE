@@ -10,11 +10,11 @@ Collaborators:
 
 Invariants:
 - #entities: converts the received entities into a MooseGroup and resets the results;
-- #miSelectedItem answers the violating entities of the selected rule, or of all the rules when none is selected;
-- #selectedEntities (#selectedEntities: wraps a single entity in a collection) holds the entities selected in the entities list (the browser reports them); #entitiesForActions answers #miSelectedItem or, if empty, them or, if empty, all #entities.
+- #selectedEntities (#selectedEntities: wraps a single entity in a collection) holds the entities selected in the entities list (the browser reports them), and #miSelectedItem answers them, nothing else;
+- #violatingEntities answers the violating entities of the selected rule, or of all the rules when none is selected; #entitiesForActions answers them or, if empty, #miSelectedItem or, if empty, all #entities.
 
 Main API:
-- #entities:, #entities, #miSelectedItem;
+- #entities:, #entities, #miSelectedItem, #entitiesForActions;
 - #addChildToRootContext:, #addChild:toContext:, #removeChild:fromContext:, #deleteRuleComponent:;
 - #run, #runCondition:, #resetResults;
 - #getAllViolations, #violationsOf:, #selectedRule, #selectedRule:.
@@ -98,9 +98,9 @@ MiCriticModel >> entities: aCollection [
 
 { #category : 'accessing' }
 MiCriticModel >> entitiesForActions [
-	"The entities of the violations of the selected rule (or of all rules), else the entities selected in the list of entities, else all the received entities"
+	"The entities violating the selected rule (or any rule), else the entities selected in the list of entities, else all the received entities"
 
-	^ self miSelectedItem ifEmpty: [ selectedEntities ifEmpty: [ self entities ] ]
+	^ self violatingEntities ifEmpty: [ self miSelectedItem ifEmpty: [ self entities ] ]
 ]
 
 { #category : 'accessing' }
@@ -132,11 +132,9 @@ MiCriticModel >> initialize [
 
 { #category : 'accessing' }
 MiCriticModel >> miSelectedItem [
+	"The entities selected in the list of entities of the browser (empty when none is selected)"
 
-	^ (selectedRule
-		   ifNil: [ self getAllViolations ]
-		   ifNotNil: [ :ruleComponent | self violationsOf: ruleComponent ])
-		  collect: #violatingEntity
+	^ selectedEntities
 ]
 
 { #category : 'removing' }
@@ -218,6 +216,14 @@ MiCriticModel >> selectedRule [
 MiCriticModel >> selectedRule: anObject [
 
 	selectedRule := anObject
+]
+
+{ #category : 'accessing' }
+MiCriticModel >> violatingEntities [
+	"The entities violating the selected rule, or any rule when none is selected"
+
+	^ (selectedRule ifNil: [ self getAllViolations ] ifNotNil: [ :ruleComponent | self violationsOf: ruleComponent ]) collect:
+		  #violatingEntity
 ]
 
 { #category : 'accessing' }
