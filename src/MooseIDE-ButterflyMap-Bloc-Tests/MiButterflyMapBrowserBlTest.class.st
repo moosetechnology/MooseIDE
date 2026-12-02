@@ -1,12 +1,12 @@
 "
-The tests of the butterfly map browser (`MiButterflyMapBrowserTest`), on its Bloc front-end (`MiButterflyMapBrowserBl`), plus the choice of the front-end in the application, the drawing of the followed entity, the selection, and Be central node.
+The tests of the butterfly map browser (`MiButterflyMapBrowserTest`), on its Bloc front-end (`MiButterflyMapBrowserBl`), plus the class opened by the front-end of the application (`MiFrontEnd`, `MiBlocFrontEnd`), the drawing of the followed entity, the selection, and Be central node.
 
 ## Collaborators & Context
 - `MiButterflyMapBrowserTest`: the tests of any butterfly map browser; I only change the browser class (`#browserClass`).
 - The space of the browser: changes are drawn in its UI process, so the tests wait for it to settle (`BlSpace>>#deferAndSettle:`) before looking at the view.
 
 ## Assumptions & Invariants
-- The choice of the front-end in the application is restored after each test that changes it.
+- The front-end of the application is restored after each test that changes it (`#withFrontEnd:do:`).
 
 ## Main API
 - The tests only.
@@ -65,27 +65,19 @@ MiButterflyMapBrowserBlTest >> testFollowEntityDrawsTheMap [
 ]
 
 { #category : 'tests' }
-MiButterflyMapBrowserBlTest >> testFrontEndClassChosenInApplication [
+MiButterflyMapBrowserBlTest >> testFrontEndClassDefault [
+	"The default front-end opens the Roassal map"
 
-	| app previous |
-	app := MiButterflyMapBrowser currentApplication.
-	previous := app butterflyMapBrowserClass.
-	[
-		app butterflyMapBrowserClass: MiButterflyMapBrowserBl.
-		self assert: MiButterflyMapBrowser frontEndClass identicalTo: MiButterflyMapBrowserBl ] ensure: [
-		app butterflyMapBrowserClass: previous ]
+	self withFrontEnd: MiFrontEnd new do: [ self assert: MiButterflyMapBrowser frontEndClass identicalTo: MiButterflyMapBrowser ]
 ]
 
 { #category : 'tests' }
-MiButterflyMapBrowserBlTest >> testFrontEndClassDefault [
+MiButterflyMapBrowserBlTest >> testFrontEndClassInBlocFrontEnd [
+	"The Bloc front-end opens me instead of the Roassal map, and opens me as myself"
 
-	| app previous |
-	app := MiButterflyMapBrowser currentApplication.
-	previous := app butterflyMapBrowserClass.
-	[
-		app butterflyMapBrowserClass: nil.
-		self assert: MiButterflyMapBrowser frontEndClass identicalTo: MiButterflyMapBrowser ] ensure: [
-		app butterflyMapBrowserClass: previous ]
+	self withFrontEnd: MiBlocFrontEnd new do: [
+			self assert: MiButterflyMapBrowser frontEndClass identicalTo: self browserClass.
+			self assert: self browserClass frontEndClass identicalTo: self browserClass ]
 ]
 
 { #category : 'tests' }
@@ -126,4 +118,16 @@ MiButterflyMapBrowserBlTest >> testMiSelectedItemWithoutSelection [
 	browser followEntities: { entity }.
 	browser space deferAndSettle: [ ].
 	self assert: browser miSelectedItem asArray equals: { entity }
+]
+
+{ #category : 'running' }
+MiButterflyMapBrowserBlTest >> withFrontEnd: aFrontEnd do: aBlock [
+	"Run aBlock with aFrontEnd as the front-end of the application, then put back the previous one"
+
+	| app previous |
+	app := MiButterflyMapBrowser currentApplication.
+	previous := app frontEnd.
+	[
+		app frontEnd: aFrontEnd.
+		aBlock value ] ensure: [ app frontEnd: previous ]
 ]

@@ -5,14 +5,14 @@ I am a browser that displays an architectural map with Bloc and Toplo, as `MiArc
 - `MiBlMapBrowser`: my superclass, for the Bloc space, its theme, drawing the map in the UI process of the space, and the actions of the menu of the boxes.
 - `MiArchitecturalMapModel` (`specModel`): holds the entities and the settings. It calls me back (`#runVisualization` after a change of the settings) and asks me the layouts it can offer (`#availableMapLayouts`, `#defaultMapLayout`: `MiBlLayout` subclasses).
 - `MiArchiBlTreeBuilder` turns the model into a tree of nodes (`#buildTree`), and `MiArchiBlVisualization` (`view`) draws it with the layout of the model (`#newVisualizationOn:`).
-- The architectural map entry opens me instead of `MiArchitecturalMapBrowser` when the application says so (`MiArchitecturalMapBrowser class>>#frontEndClass`):
-	`MiApplication current architecturalMapBrowserClass: MiArchitecturalMapBrowserBl`
+- I replace `MiArchitecturalMapBrowser` (`#replacedBrowserClass`): the architectural map entry opens me instead when the front-end of the application is the Bloc one (`MiBlocFrontEnd`):
+	`MiApplication current frontEnd: MiBlocFrontEnd new`
 
 ## Assumptions & Invariants
 - The selection is made in the map (`MiArchiBlVisualization`), which tells me (`#selectedEntities:`); the model keeps it, and `#miSelectedItem` answers it from the model (empty when nothing is selected, as in the Roassal map). Each new drawing of the map starts with nothing selected. `#selectRelatedTo:` does nothing yet.
 
 ## Main API
-- `MiArchitecturalMapBrowserBl open`, or through the architectural map entry once chosen in the application.
+- `MiArchitecturalMapBrowserBl open`, or through the architectural map entry with the Bloc front-end.
 - `#followEntities:`: show the map of a collection of entities.
 - `#availableMapLayouts`, `#defaultMapLayout`: the layouts, for the model.
 - The rest comes from `MiBlMapBrowser` (`#runVisualization`, `#space`, `#view`...).
@@ -48,6 +48,12 @@ MiArchitecturalMapBrowserBl class >> open [
 
 	<script>
 	^ super open
+]
+
+{ #category : 'front-end' }
+MiArchitecturalMapBrowserBl class >> replacedBrowserClass [
+
+	^ MiArchitecturalMapBrowser
 ]
 
 { #category : 'specs' }
