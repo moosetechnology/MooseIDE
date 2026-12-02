@@ -4,18 +4,19 @@ I am the model of the distribution map (MiDistributionMapBrowser).
 Purpose: keep the entities to display and the entities selected in the map, compute their children (with a children query), find the tag of each child (which gives its color), and sort the entities.
 
 Collaborators:
-- browser: MiDistributionMapBrowser, which tells me the entities selected in the canvas (#selectedEntities:);
+- browser: MiDistributionMapBrowser, which tells me the entities selected in the canvas (#selectedEntities:), and which I ask (#askConfirmation:) to get the user's confirmation, as I have no GUI action;
 - the tags: the tags of the Moose model of the entities, and dynamic tags (by default ""is stub"" and ""is dead"", see the class side); #tagFor: answers a MiNullDynamicTag when no tag applies;
 - the settings: children query, tags, base color.
 
 Invariants:
 - #selectedEntities (inherited) is always a collection (empty by default);
+- #entities: keeps the previous entities when the user declines a large or mixed-kind collection (empty is always accepted);
 - #miSelectedItem answers #selectedEntities, or #entities when it is empty.
 
 Main API:
 - #entities, #entities:, #selectedEntities:, #miSelectedItem;
 - #childrenFor:, #tagFor:, #colorFor:, #orderOuterNodes:;
-- #tooManyEntities;
+- #tooManyEntities, #confirmEntities:;
 - settings: #hasSettings, #currentConfiguration, #updateFromConfiguration:.
 "
 Class {
@@ -103,6 +104,26 @@ MiDistributionMapModel >> colorForTag: aTag [
 	^ aTag color ifNil: [ baseColor ]
 ]
 
+{ #category : 'testing' }
+MiDistributionMapModel >> confirmEntities: aCollection [
+	"Whether aCollection can be received: when it is too large or mixes several kinds of entities, my browser asks the user for a confirmation"
+
+	| uniqType |
+	aCollection ifEmpty: [ ^ true ].
+
+	(aCollection size > self tooManyEntities and: [
+			 (browser askConfirmation: 'DistributionMap uses an algorithm in O^2.
+Propagating many entities to it will result in lengthy computation.
+Are you sure you want to continue ?') not ]) ifTrue: [ ^ false ].
+
+	uniqType := aCollection anyOne class.
+	^ (aCollection allSatisfy: [ :e | e class = uniqType ]) or: [
+			  browser askConfirmation: 'DistributionMap is intend to work on _one_ kind of entity (and their direct ''children'').
+You are propagating several different kinds of entities.
+Are you sure you want to continue ?
+(That might result in unecessary lengthy computation)' ]
+]
+
 { #category : 'settings management' }
 MiDistributionMapModel >> currentConfiguration [
 
@@ -123,6 +144,14 @@ MiDistributionMapModel >> defaultConfiguration [
 		  tags: self fetchTags;
 		  childrenQuery: self defaultChildrenQuery;
 		  yourself
+]
+
+{ #category : 'accessing' }
+MiDistributionMapModel >> entities: aCollection [
+	"Keeps aCollection as my entities, unless it is a large or heterogeneous collection and my browser says the user does not want it: then my previous entities (and selection) are kept. An empty collection is always accepted"
+
+	(self confirmEntities: aCollection) ifFalse: [ ^ self ].
+	super entities: aCollection
 ]
 
 { #category : 'accessing' }
