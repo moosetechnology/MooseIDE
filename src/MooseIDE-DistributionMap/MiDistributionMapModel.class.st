@@ -16,7 +16,7 @@ Invariants:
 Main API:
 - #entities, #entities:, #selectedEntities:, #miSelectedItem;
 - #childrenFor:, #tagFor:, #colorFor:, #orderOuterNodes:;
-- #tooManyEntities, #confirmEntities:;
+- #tooManyEntities;
 - settings: #hasSettings, #currentConfiguration, #updateFromConfiguration:.
 "
 Class {
@@ -104,26 +104,6 @@ MiDistributionMapModel >> colorForTag: aTag [
 	^ aTag color ifNil: [ baseColor ]
 ]
 
-{ #category : 'testing' }
-MiDistributionMapModel >> confirmEntities: aCollection [
-	"Whether aCollection can be received: when it is too large or mixes several kinds of entities, my browser asks the user for a confirmation"
-
-	| uniqType |
-	aCollection ifEmpty: [ ^ true ].
-
-	(aCollection size > self tooManyEntities and: [
-			 (browser askConfirmation: 'DistributionMap uses an algorithm in O^2.
-Propagating many entities to it will result in lengthy computation.
-Are you sure you want to continue ?') not ]) ifTrue: [ ^ false ].
-
-	uniqType := aCollection anyOne class.
-	^ (aCollection allSatisfy: [ :e | e class = uniqType ]) or: [
-			  browser askConfirmation: 'DistributionMap is intend to work on _one_ kind of entity (and their direct ''children'').
-You are propagating several different kinds of entities.
-Are you sure you want to continue ?
-(That might result in unecessary lengthy computation)' ]
-]
-
 { #category : 'settings management' }
 MiDistributionMapModel >> currentConfiguration [
 
@@ -150,7 +130,7 @@ MiDistributionMapModel >> defaultConfiguration [
 MiDistributionMapModel >> entities: aCollection [
 	"Keeps aCollection as my entities, unless it is a large or heterogeneous collection and my browser says the user does not want it: then my previous entities (and selection) are kept. An empty collection is always accepted"
 
-	(self confirmEntities: aCollection) ifFalse: [ ^ self ].
+	(self legitimateEntitySet: aCollection) ifFalse: [ ^ self ].
 	super entities: aCollection
 ]
 
@@ -193,6 +173,26 @@ MiDistributionMapModel >> initializeSettings [
 	baseColor := self class defaultBaseColor.
 	childrenQuery := self defaultChildrenQuery.
 	tags := self fetchTags
+]
+
+{ #category : 'private' }
+MiDistributionMapModel >> legitimateEntitySet: aCollection [
+	"Whether aCollection can be received: when it is too large or mixes several kinds of entities, my browser asks the user for a confirmation"
+
+	| uniqType |
+	aCollection ifEmpty: [ ^ true ].
+
+	(aCollection size > self tooManyEntities and: [
+			 (browser askConfirmation: 'DistributionMap uses an algorithm in O^2.
+Propagating many entities to it will result in lengthy computation.
+Are you sure you want to continue ?') not ]) ifTrue: [ ^ false ].
+
+	uniqType := aCollection anyOne class.
+	^ (aCollection allSatisfy: [ :e | e class = uniqType ]) or: [
+			  browser askConfirmation: 'DistributionMap is intend to work on _one_ kind of entity (and their direct ''children'').
+You are propagating several different kinds of entities.
+Are you sure you want to continue ?
+(That might result in unecessary lengthy computation)' ]
 ]
 
 { #category : 'accessing' }
