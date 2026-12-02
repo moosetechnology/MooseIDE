@@ -1,32 +1,35 @@
 "
-I draw with Bloc and Toplo the architectural map built by a `MiArchiBlTreeBuilder`: a box per visible node, an arrow per visible dependency, and the root boxes laid out by a `MiArchiBlLayout`. The map can be panned and zoomed with the mouse.
+I draw with Bloc and Toplo the architectural map built by a `MiArchiBlTreeBuilder`: a box per visible node, an arrow per visible dependency, and the root boxes laid out by a `MiArchiBlLayout`. The map can be panned and zoomed with the mouse, and its boxes moved by drag and drop.
 
 ## Collaborators & Context
+- Vocabulary: a *node* is model data (a `MiArchiBlNode` of the tree, for an entity or a tag); a *box* is the Bloc element drawn for a node (`boxesByNode`); the *viewport* is the outermost Bloc element, the one shown, holding everything else.
 - `MiArchiBlTreeBuilder` (`tree`): gives the root `MiArchiBlNode`s (`#roots`) and the `MiArchiBlDependency`s between the visible nodes (`#visibleDependencies`).
-- `MiArchiBlLayout` subclasses (`layoutClass`): place the root boxes in `nodesLayer`. The browser chooses the layout: its `MiArchitecturalMapModel>>#layout`, by default `MiArchitecturalMapBrowserBl>>#defaultMapLayout`.
+- `MiArchiBlLayout` subclasses (`layoutClass`): place the root boxes in `boxesLayer`. The browser chooses the layout: its `MiArchitecturalMapModel>>#layout`, by default `MiArchitecturalMapBrowserBl>>#defaultMapLayout`.
 - `tokenSource`: an element already in a space (the space root). Its Toplo theme gives the colors (`#tokenNamed:`).
-- `MiArchitecturalMapBrowserBl>>#showTree:` creates me in the Bloc UI process and puts my `#element` in its space.
-- The element tree I build: `element` (fills its parent, clips, gets the mouse) > `canvas` (frame layout with padding; moved and scaled) > from bottom to top `nodesLayer`, `halosLayer`, `linesLayer`.
+- `MiArchitecturalMapBrowserBl>>#showTree:` creates me in the Bloc UI process and puts my `#viewport` in its space.
+- The Bloc elements I build: `viewport` (fills its parent, clips, gets the mouse) > `canvas` (frame layout with padding; moved and scaled) > from bottom to top `boxesLayer`, `halosLayer`, `linesLayer`.
 - Bloc documentation followed (github.com/pharo-graphics/Bloc, doc/): LayoutAndConstraints (position is a request; layout handlers change only what differs) and GraphicalPatterns (zoom and pan).
 
 ## Assumptions & Invariants
-- `tree`, `layoutClass` and `tokenSource` must all be set before `#element` is first sent. There is no default layout.
-- I am built once and lazily, the first time `#element` is sent. To show a changed tree (expand/collapse, other layout), make a new visualization.
+- `tree`, `layoutClass` and `tokenSource` must all be set before `#viewport` is first sent. There is no default layout.
+- I am built once and lazily, the first time `#viewport` is sent. To show a changed tree (expand/collapse, other layout), make a new visualization.
 - A node's box has its label (`ToLabel`). A tag's box has the tag's color, and a box with children has a dashed border. A collapsed node's children get no box.
-- `elementsByNode` maps each node that has a box to that box. Each box also has its node in its `userData` at `#miArchitecturalMapNode`.
-- `linesLayer` and `nodesLayer` both fill the canvas, so they share their coordinates: the lines layer is never moved. Its children (one per line, filling it) are not clipped.
+- `boxesByNode` maps each node that has a box to that box. Each box also has its node in its `userData` at `#miArchitecturalMapNode`.
+- `linesLayer` and `boxesLayer` both fill the canvas, so they share their coordinates: the lines layer is never moved. Its children (one per line, filling it) are not clipped.
 - Lines are drawn over the boxes (the boxes are filled and nested, lines under them would be hidden), and ignore the mouse. A line goes from the border of the source box to the border of the target box, towards their centers, and ends with an arrow head (a `BlPolygonGeometry` triangle: this Bloc has no arrowheads) on the target border.
-- Lines are redrawn after a layout of `nodesLayer` only if some box bounds changed (`lastBounds`, kept as copies since `#boundsInSpace` is changed in place), so the space can settle.
+- Lines are redrawn after a layout of `boxesLayer` only if some box bounds changed (`lastBounds`, kept as copies since `#boundsInSpace` is changed in place), so the space can settle.
 - Each line has its dependency in its `userData` at `#miArchitecturalMapDependency`.
-- Pan and zoom are kept in `origin` (where the canvas is in `element`) and `zoom`, and applied together by `#applyTransform` (absolute scale, top left origin). Zoom is around the mouse cursor, by 1.1 per wheel step, between `#minZoom` and `#maxZoom`. Dragging with the mouse pressed pans (`dragFrom` is nil when the mouse is not pressed). Mouse positions are in space coordinates (`#position`, never `#screenPosition`).
-- Highlight: the mouse over a box (`BlMouseOverEvent`, which bubbles, handled on `element`) highlights the node of the innermost box under it (`#nodeUnder:`, walking up from the event target). Its dependencies both ways and the boxes at their other end get a yellow halo (`#haloColor`), and keep their own look: both are drawn in `halosLayer` (over the boxes, under the lines): a box gets a translucent yellow ring just outside its bounds (`#haloForBox:`; a gaussian shadow is too faint on a light background), a line a thin (3 px) translucent yellow stroke along it (`#haloForLine:`; Bloc shadows do not follow the stroke of a line). Over the background, or when the mouse leaves `element` (`BlMouseLeaveEvent`), nothing is highlighted. Only one node at a time (`highlightedNode`, nil for none); the highlight is reapplied when the lines are redrawn.
-- Not thread-safe: once my element is in an opened space, use me only from its UI process (`BlSpace>>#defer:`).
+- Pan and zoom are kept in `origin` (where the canvas is in `viewport`) and `zoom`, and applied together by `#applyTransform` (absolute scale, top left origin). Zoom is around the mouse cursor, by 1.1 per wheel step, between `#minZoom` and `#maxZoom`. Dragging the background pans. Mouse positions are in space coordinates (`#position`, never `#screenPosition`).
+- Moving boxes: pressing on a box and dragging moves it (`draggedBox`), pressing on the background pans (`draggedBox` is nil); `dragFrom` is nil when the mouse is not pressed. Moves are divided by the zoom, so the box follows the mouse. At the first move of a child, its container stops laying out its children (`#freezeLayoutOf:` replaces its layout by a `BlBasicLayout` with each child where it was), and after each move gets the size that contains all of them (`#fitToChildren:`). So a parent box grows to the right and down to contain a moved child; to the left and up, the child stops at the edge. Leaving the viewport ends a drag.
+- Highlight: the mouse over a box (`BlMouseOverEvent`, which bubbles, handled on `viewport`) highlights the node of the innermost box under it (`#nodeUnder:`, walking up from the event target). Its dependencies both ways and the boxes at their other end get a yellow halo (`#haloColor`), and keep their own look: both are drawn in `halosLayer` (over the boxes, under the lines): a box gets a translucent yellow ring just outside its bounds (`#haloForBox:`; a gaussian shadow is too faint on a light background), a line a thin (3 px) translucent yellow stroke along it (`#haloForLine:`; Bloc shadows do not follow the stroke of a line). Over the background, or when the mouse leaves `viewport` (`BlMouseLeaveEvent`), nothing is highlighted. Only one node at a time (`highlightedNode`, nil for none); the highlight is reapplied when the lines are redrawn.
+- Not thread-safe: once my viewport is in an opened space, use me only from its UI process (`BlSpace>>#defer:`).
 
 ## Main API
 - `MiArchiBlVisualization new tree: aTreeBuilder; layoutClass: aLayoutClass; tokenSource: aSpaceRoot; yourself`
-- `#element`: the element to add to the space (built on first send).
-- `#elementsByNode`: the box of each displayed node.
-- `#zoomBy:` a wheel event, `#panBy:` a move event, `#highlight:` a node or nil: the mouse interactions.
+- `#viewport`: the Bloc element to add to the space (built on first send). It shows the map: everything I draw is inside it.
+- `#boxesByNode`: the box (a Bloc element) of each displayed node.
+- `#zoomBy:` a wheel event, `#startDragAt:` / `#dragTo:` / `#endDrag` (move a box or pan), `#highlight:` a node or nil: the mouse interactions.
+- `#move:by:` a box and a delta in the coordinates of its parent.
 - For the tests: `#linesLayer`, `#halosLayer`, `#origin`, `#zoom`.
 "
 Class {
@@ -36,17 +39,18 @@ Class {
 		'tree',
 		'layoutClass',
 		'tokenSource',
-		'element',
 		'canvas',
-		'nodesLayer',
 		'linesLayer',
-		'elementsByNode',
 		'lastBounds',
 		'zoom',
 		'origin',
 		'dragFrom',
 		'highlightedNode',
-		'halosLayer'
+		'halosLayer',
+		'draggedBox',
+		'boxesByNode',
+		'viewport',
+		'boxesLayer'
 	],
 	#category : 'MooseIDE-ArchitecturalMap-Bloc-browser',
 	#package : 'MooseIDE-ArchitecturalMap-Bloc',
@@ -146,102 +150,7 @@ MiArchiBlVisualization >> boundsOf: anElement [
 ]
 
 { #category : 'building' }
-MiArchiBlVisualization >> build [
-	"Build and answer the element showing the map. It contains the canvas, which contains, from bottom to top, the nodes layer, the halos layer and the lines layer.
-	The order matters: the canvas needs the layers, the element needs the canvas"
-
-	self buildNodesLayer.
-	self buildHalosLayer.
-	self buildLinesLayer.
-	self buildCanvas.
-	self buildElement.
-	^ element
-]
-
-{ #category : 'building' }
-MiArchiBlVisualization >> buildCanvas [
-	"The lines over the nodes: the boxes are filled, and nested when expanded, so lines under them would be hidden. The halos of the highlighted lines are between them. Moved (origin) and zoomed by #applyTransform"
-
-	canvas := BlElement new
-		          layout: BlFrameLayout new;
-		          padding: (BlInsets all: 20);
-		          addChildren: {
-				          nodesLayer.
-				          halosLayer.
-				          linesLayer };
-		          yourself.
-	canvas constraintsDo: [ :c |
-			c horizontal fitContent.
-			c vertical fitContent ]
-]
-
-{ #category : 'building' }
-MiArchiBlVisualization >> buildElement [
-	"The element shown: it fills its parent and clips the canvas. It receives the mouse: wheel to zoom, drag to pan (the zoom and pan pattern of the Bloc guide on graphical patterns), over to highlight the dependencies of the box under the mouse, leave to remove the highlight"
-
-	element := BlElement new
-		           layout: BlBasicLayout new;
-		           clipChildren: true;
-		           addChild: canvas;
-		           yourself.
-	element constraintsDo: [ :c |
-			c horizontal matchParent.
-			c vertical matchParent ].
-	element
-		addEventHandlerOn: BlMouseWheelEvent do: [ :event | self zoomBy: event ];
-		addEventHandlerOn: BlMouseDownEvent do: [ :event | dragFrom := event position ];
-		addEventHandlerOn: BlMouseMoveEvent do: [ :event | self panBy: event ];
-		addEventHandlerOn: BlMouseUpEvent do: [ :event | dragFrom := nil ];
-		addEventHandlerOn: BlMouseOverEvent do: [ :event | self highlight: (self nodeUnder: event) ];
-		addEventHandlerOn: BlMouseLeaveEvent do: [ :event | self highlight: nil ]
-]
-
-{ #category : 'building' }
-MiArchiBlVisualization >> buildHalosLayer [
-	"The halos of the highlighted lines: over the boxes, under the lines. Like the lines layer, it fills the canvas and ignores the mouse"
-
-	halosLayer := BlElement new
-		              layout: BlBasicLayout new;
-		              clipChildren: false;
-		              preventMeAndChildrenMouseEvents;
-		              yourself.
-	halosLayer constraintsDo: [ :c |
-			c horizontal matchParent.
-			c vertical matchParent ]
-]
-
-{ #category : 'building' }
-MiArchiBlVisualization >> buildLinesLayer [
-	"The layer of the lines, over the nodes and out of the mouse events (they go to the boxes under it). It fills the canvas like the nodes layer (both are children of a frame layout with the same padding), so the two share their coordinates and the lines layer never needs to be moved"
-
-	linesLayer := BlElement new
-		              layout: BlBasicLayout new;
-		              clipChildren: false;
-		              preventMeAndChildrenMouseEvents;
-		              yourself.
-	linesLayer constraintsDo: [ :c |
-			c horizontal matchParent.
-			c vertical matchParent ]
-]
-
-{ #category : 'building' }
-MiArchiBlVisualization >> buildNodesLayer [
-	"The boxes of the root nodes, placed by the layout. The lines follow them each time a layout is computed"
-
-	nodesLayer := BlElement new.
-	layoutClass new applyOn: nodesLayer topElementsCount: tree roots size.
-	nodesLayer addChildren: (tree roots collect: [ :each | self elementForNode: each ]).
-	nodesLayer addEventHandlerOn: BlElementLayoutComputedEvent do: [ :event | self updateLines ]
-]
-
-{ #category : 'accessing' }
-MiArchiBlVisualization >> element [
-
-	^ element ifNil: [ self build ]
-]
-
-{ #category : 'building' }
-MiArchiBlVisualization >> elementForNode: aNode [
+MiArchiBlVisualization >> boxForNode: aNode [
 	"The box of aNode: its label, then (when expanded) the boxes of its children"
 
 	| box |
@@ -263,16 +172,154 @@ MiArchiBlVisualization >> elementForNode: aNode [
 					 constraintsDo: [ :c |
 							 c horizontal fitContent.
 							 c vertical fitContent ];
-					 addChildren: (aNode children collect: [ :each | self elementForNode: each ]);
+					 addChildren: (aNode children collect: [ :each | self boxForNode: each ]);
 					 yourself) ].
-	elementsByNode at: aNode put: box.
+	boxesByNode at: aNode put: box.
 	^ box
 ]
 
 { #category : 'accessing' }
-MiArchiBlVisualization >> elementsByNode [
+MiArchiBlVisualization >> boxesByNode [
 
-	^ elementsByNode
+	^ boxesByNode
+]
+
+{ #category : 'building' }
+MiArchiBlVisualization >> build [
+	"Build and answer the viewport showing the map. It contains the canvas, which contains, from bottom to top, the boxes layer, the halos layer and the lines layer.
+	The order matters: the canvas needs the layers, the viewport needs the canvas"
+
+	self buildBoxesLayer.
+	self buildHalosLayer.
+	self buildLinesLayer.
+	self buildCanvas.
+	self buildViewport.
+	^ viewport
+]
+
+{ #category : 'building' }
+MiArchiBlVisualization >> buildBoxesLayer [
+	"The boxes of the root nodes, placed by the layout. The lines follow them each time a layout is computed"
+
+	boxesLayer := BlElement new.
+	layoutClass new applyOn: boxesLayer topElementsCount: tree roots size.
+	boxesLayer addChildren: (tree roots collect: [ :each | self boxForNode: each ]).
+	boxesLayer addEventHandlerOn: BlElementLayoutComputedEvent do: [ :event | self updateLines ]
+]
+
+{ #category : 'building' }
+MiArchiBlVisualization >> buildCanvas [
+	"The lines over the nodes: the boxes are filled, and nested when expanded, so lines under them would be hidden. The halos of the highlighted lines are between them. Moved (origin) and zoomed by #applyTransform"
+
+	canvas := BlElement new
+		          layout: BlFrameLayout new;
+		          padding: (BlInsets all: 20);
+		          addChildren: {
+				          boxesLayer.
+				          halosLayer.
+				          linesLayer };
+		          yourself.
+	canvas constraintsDo: [ :c |
+			c horizontal fitContent.
+			c vertical fitContent ]
+]
+
+{ #category : 'building' }
+MiArchiBlVisualization >> buildHalosLayer [
+	"The halos of the highlighted lines: over the boxes, under the lines. Like the lines layer, it fills the canvas and ignores the mouse"
+
+	halosLayer := BlElement new
+		              layout: BlBasicLayout new;
+		              clipChildren: false;
+		              preventMeAndChildrenMouseEvents;
+		              yourself.
+	halosLayer constraintsDo: [ :c |
+			c horizontal matchParent.
+			c vertical matchParent ]
+]
+
+{ #category : 'building' }
+MiArchiBlVisualization >> buildLinesLayer [
+	"The layer of the lines, over the boxes and out of the mouse events (they go to the boxes under it). It fills the canvas like the boxes layer (both are children of a frame layout with the same padding), so the two share their coordinates and the lines layer never needs to be moved"
+
+	linesLayer := BlElement new
+		              layout: BlBasicLayout new;
+		              clipChildren: false;
+		              preventMeAndChildrenMouseEvents;
+		              yourself.
+	linesLayer constraintsDo: [ :c |
+			c horizontal matchParent.
+			c vertical matchParent ]
+]
+
+{ #category : 'building' }
+MiArchiBlVisualization >> buildViewport [
+	"The viewport shown: it fills its parent and clips the canvas. It receives the mouse: wheel to zoom, drag on a box to move it, drag on the background to pan (the zoom and pan pattern of the Bloc guide on graphical patterns), over to highlight the dependencies of the box under the mouse. Leaving the viewport removes the highlight and ends a drag (the button may be released outside, unseen)"
+
+	viewport := BlElement new
+		            layout: BlBasicLayout new;
+		            clipChildren: true;
+		            addChild: canvas;
+		            yourself.
+	viewport constraintsDo: [ :c |
+			c horizontal matchParent.
+			c vertical matchParent ].
+	viewport
+		addEventHandlerOn: BlMouseWheelEvent do: [ :event | self zoomBy: event ];
+		addEventHandlerOn: BlMouseDownEvent do: [ :event | self startDragAt: event ];
+		addEventHandlerOn: BlMouseMoveEvent do: [ :event | self dragTo: event ];
+		addEventHandlerOn: BlMouseUpEvent do: [ :event | self endDrag ];
+		addEventHandlerOn: BlMouseOverEvent do: [ :event | self highlight: (self nodeUnder: event) ];
+		addEventHandlerOn: BlMouseLeaveEvent do: [ :event |
+				self endDrag.
+				self highlight: nil ]
+]
+
+{ #category : 'interactions' }
+MiArchiBlVisualization >> dragTo: aMoveEvent [
+	"While the mouse is pressed (dragFrom is nil otherwise), move the pressed box, or pan the map when pressed on the background. Positions in space coordinates, not screen ones (which change when the window moves)"
+
+	| delta |
+	dragFrom ifNil: [ ^ self ].
+	delta := aMoveEvent position - dragFrom.
+	dragFrom := aMoveEvent position.
+	draggedBox
+		ifNil: [
+				origin := origin + delta.
+				self applyTransform ]
+		ifNotNil: [ self move: draggedBox by: delta / zoom ]
+]
+
+{ #category : 'interactions' }
+MiArchiBlVisualization >> endDrag [
+
+	dragFrom := nil.
+	draggedBox := nil
+]
+
+{ #category : 'moving' }
+MiArchiBlVisualization >> fitToChildren: aContainer [
+	"Give aContainer the size that contains all its children and their margins (a basic layout does not fit positioned children). Read from #measuredBounds: a moved child has its new position there at once, #position answers it only after the next layout"
+
+	| corner |
+	corner := aContainer children
+		          inject: 0 @ 0
+		          into: [ :max :each |
+		          max max: each measuredBounds position + each measuredBounds extent + (each margin right @ each margin bottom) ].
+	aContainer constraintsDo: [ :c |
+			c horizontal exact: corner x.
+			c vertical exact: corner y ]
+]
+
+{ #category : 'moving' }
+MiArchiBlVisualization >> freezeLayoutOf: aContainer [
+	"Replace the layout of aContainer (flow, grid...) by explicit positions: each child stays where the layout put it. Done once, at the first move of one of its children"
+
+	| positions |
+	(aContainer layout isKindOf: BlBasicLayout) ifTrue: [ ^ self ].
+	positions := aContainer children collect: [ :each | each -> each position ].
+	aContainer layout: BlBasicLayout new.
+	positions do: [ :each | each key position: each value ]
 ]
 
 { #category : 'styling' }
@@ -333,7 +380,7 @@ MiArchiBlVisualization >> highlight: aNodeOrNil [
 MiArchiBlVisualization >> initialize [
 
 	super initialize.
-	elementsByNode := IdentityDictionary new.
+	boxesByNode := IdentityDictionary new.
 	lastBounds := #(  ).
 	origin := 0 @ 0.
 	zoom := 1
@@ -341,7 +388,7 @@ MiArchiBlVisualization >> initialize [
 
 { #category : 'accessing' }
 MiArchiBlVisualization >> layoutClass: aLayoutClass [
-	"A subclass of MiArchiBlLayout (required before #element)"
+	"A subclass of MiArchiBlLayout (required before #viewport)"
 
 	layoutClass := aLayoutClass
 ]
@@ -357,8 +404,8 @@ MiArchiBlVisualization >> lineElementFor: aDependency [
 	"A line from the border of the source box to the border of the target box, ended by an arrow head on the border of the target"
 
 	| sourceBounds targetBounds from to line |
-	sourceBounds := self boundsOf: (elementsByNode at: aDependency source).
-	targetBounds := self boundsOf: (elementsByNode at: aDependency target).
+	sourceBounds := self boundsOf: (boxesByNode at: aDependency source).
+	targetBounds := self boundsOf: (boxesByNode at: aDependency target).
 	from := self borderPointOf: sourceBounds towards: targetBounds center.
 	to := self borderPointOf: targetBounds towards: sourceBounds center.
 	line := BlElement new
@@ -394,13 +441,24 @@ MiArchiBlVisualization >> minZoom [
 	^ 0.1
 ]
 
+{ #category : 'moving' }
+MiArchiBlVisualization >> move: aBox by: aPoint [
+	"Move aBox by aPoint (in the coordinates of its parent, so unzoomed) from where it is. Its parent stops laying out its children: they stay where they are. The parent grows to the right and down to contain the moved box; to the left and up, the box stops at the edge of its parent (keeping its margin)"
+
+	| container |
+	container := aBox parent.
+	self freezeLayoutOf: container.
+	aBox position: (aBox measuredBounds position + aPoint max: aBox margin left @ aBox margin top).
+	self fitToChildren: container
+]
+
 { #category : 'highlight' }
 MiArchiBlVisualization >> nodeUnder: aMouseEvent [
 	"The node of the innermost box under the mouse, nil on the background. Over events bubble up from the element under the mouse: walk up from it to the first box"
 
 	| current |
 	current := aMouseEvent target.
-	[ current isNil or: [ current == element ] ] whileFalse: [
+	[ current isNil or: [ current == viewport ] ] whileFalse: [
 			current userData at: #miArchitecturalMapNode ifPresent: [ :node | ^ node ].
 			current := current parent ].
 	^ nil
@@ -414,13 +472,11 @@ MiArchiBlVisualization >> origin [
 ]
 
 { #category : 'interactions' }
-MiArchiBlVisualization >> panBy: aMoveEvent [
-	"While the mouse is pressed (dragFrom is nil otherwise), move the map with it. Positions in space coordinates, not screen ones (which change when the window moves)"
+MiArchiBlVisualization >> startDragAt: aMouseDownEvent [
+	"Pressed on a box: it will be moved. On the background: the map will be panned (draggedBox stays nil)"
 
-	dragFrom ifNil: [ ^ self ].
-	origin := origin + (aMoveEvent position - dragFrom).
-	dragFrom := aMoveEvent position.
-	self applyTransform
+	dragFrom := aMouseDownEvent position.
+	draggedBox := (self nodeUnder: aMouseDownEvent) ifNotNil: [ :node | boxesByNode at: node ]
 ]
 
 { #category : 'styling' }
@@ -458,7 +514,7 @@ MiArchiBlVisualization >> updateHighlight [
 							 ifTrue: [ dependency target ]
 							 ifFalse: [ dependency source ]).
 					halosLayer addChild: (self haloForLine: line) ] ].
-	remoteNodes do: [ :node | halosLayer addChild: (self haloForBox: (elementsByNode at: node)) ]
+	remoteNodes do: [ :node | halosLayer addChild: (self haloForBox: (boxesByNode at: node)) ]
 ]
 
 { #category : 'lines' }
@@ -468,14 +524,20 @@ MiArchiBlVisualization >> updateLines [
 	The new lines show the current highlight (highlightedNode is nil when nothing is highlighted)"
 
 	| visible bounds |
-	bounds := elementsByNode values collect: [ :each | each boundsInSpace asRectangle ].
+	bounds := boxesByNode values collect: [ :each | each boundsInSpace asRectangle ].
 	bounds = lastBounds ifTrue: [ ^ self ].
 	lastBounds := bounds.
 	visible := tree visibleDependencies select: [ :each |
-		           (elementsByNode includesKey: each source) and: [ elementsByNode includesKey: each target ] ].
+		           (boxesByNode includesKey: each source) and: [ boxesByNode includesKey: each target ] ].
 	linesLayer removeChildren.
 	linesLayer addChildren: (visible collect: [ :each | self lineElementFor: each ]).
 	highlightedNode ifNotNil: [ self updateHighlight ]
+]
+
+{ #category : 'accessing' }
+MiArchiBlVisualization >> viewport [
+
+	^ viewport ifNil: [ self build ]
 ]
 
 { #category : 'testing' }
@@ -493,7 +555,7 @@ MiArchiBlVisualization >> zoomBy: aWheelEvent [
 	newZoom := (zoom * (aWheelEvent isScrollUp
 		             ifTrue: [ 1.1 ]
 		             ifFalse: [ 1 / 1.1 ]) min: self maxZoom) max: self minZoom.
-	cursor := element globalPointToLocal: aWheelEvent position.
+	cursor := viewport globalPointToLocal: aWheelEvent position.
 	origin := cursor - (newZoom / zoom * (cursor - origin)).
 	zoom := newZoom.
 	self applyTransform.
