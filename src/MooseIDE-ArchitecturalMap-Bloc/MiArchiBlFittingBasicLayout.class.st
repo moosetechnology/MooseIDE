@@ -16,9 +16,9 @@ I am a Bloc basic layout (children placed at their `position:`) that also suppor
 Class {
 	#name : 'MiArchiBlFittingBasicLayout',
 	#superclass : 'BlBasicLayout',
-	#category : 'MooseIDE-ArchitecturalMap-Bloc-browser',
+	#category : 'MooseIDE-ArchitecturalMap-Bloc-visualization',
 	#package : 'MooseIDE-ArchitecturalMap-Bloc',
-	#tag : 'browser'
+	#tag : 'visualization'
 }
 
 { #category : 'measure' }
