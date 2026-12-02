@@ -1,7 +1,7 @@
 "
 I am a browser that displays a distribution map: how a property (shown by colors, using tags) is distributed over the children of the received entities.
 
-Accepted entities: a collection of Moose entities, preferably all of the same kind. An empty collection is accepted (entities can be propagated later). A confirmation is asked before receiving entities of different kinds, or too many entities, as the algorithm is in O(n^2).
+Accepted entities: a collection of Moose entities, preferably all of the same kind. An empty collection is accepted (entities can be propagated later). #canFollowEntity: never interacts with the user; the model asks for a confirmation (through #askConfirmation: of the browser) before receiving entities of different kinds, or too many entities, as the algorithm is in O(n^2). If the user declines, the previous entities are kept.
 Highlight: the received entities, in the map.
 Propagate: the entities selected in the map or, if none, all the displayed entities.
 
@@ -31,7 +31,7 @@ Invariants:
 Main API:
 - class side: #open, #newModel, #mapClass;
 - #followEntities:, #canFollowEntity:, #runVisualization;
-- #addDynamicTags:, #availableQueries.
+- #addDynamicTags:, #availableQueries, #askConfirmation: (asks the user, for my model).
 "
 Class {
 	#name : 'MiDistributionMapBrowser',
@@ -99,6 +99,13 @@ MiDistributionMapBrowser >> addDynamicTags: aCollection [
 ]
 
 { #category : 'actions' }
+MiDistributionMapBrowser >> askConfirmation: aString [
+	"Asks the user to confirm aString, answers a Boolean. Used by my model, which has no GUI action"
+
+	^ UIManager default confirm: aString
+]
+
+{ #category : 'actions' }
 MiDistributionMapBrowser >> availableQueries [
 
 	^ (self application itemsFor: FQAbstractQuery) asOrderedCollection 
@@ -114,31 +121,9 @@ MiDistributionMapBrowser >> browserClosed [
 
 { #category : 'testing' }
 MiDistributionMapBrowser >> canFollowEntity: aCollection [
+	"Only tells whether aCollection can be followed, without interacting with the user (the bus asks every open browser). The empty collection is accepted: this allows to open on it and to propagate entities later. Large or mixed collections are checked by my model when it receives them"
 
-	| uniqType confirm |
-	aCollection isCollection ifFalse: [ ^ false ].
-
-	"for example, this allows to open on an empty collection
-	 (to propagate entities later)"
-	aCollection ifEmpty: [ ^ true ].
-
-	aCollection size > self specModel tooManyEntities ifTrue: [
-			confirm := UIManager default confirm:
-				           'DistributionMap uses an algorithm in O^2.
-Propagating many entities to it will result in lengthy computation.
-Are you sure you want to continue ?'.
-			confirm ifFalse: [ ^ false ] ].
-
-	uniqType := aCollection anyOne class.
-	(aCollection allSatisfy: [ :e | e class = uniqType ]) ifFalse: [
-			confirm := UIManager default confirm:
-				           'DistributionMap is intend to work on _one_ kind of entity (and their direct ''children'').
-You are propagating several different kinds of entities.
-Are you sure you want to continue ?
-(That might result in unecessary lengthy computation)'.
-			confirm ifFalse: [ ^ false ] ].
-
-	^ true
+	^ aCollection isCollection
 ]
 
 { #category : 'testing' }
