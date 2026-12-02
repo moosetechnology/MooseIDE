@@ -340,7 +340,7 @@ MiArchiBlVisualizationTest >> testCircularLayoutMakesRoomForExpandedBox [
 				parentPackage: package2;
 				mooseModel: model;
 				yourself ].
-	mapModel := self mapModelOf: MiArchitecturalMapBrowserBl.
+	mapModel := self blocMapModel.
 	mapModel entities: ({
 			 package1.
 			 package2 } , (#( 'package3' 'package4' 'package5' 'package6' ) collect: [ :each |

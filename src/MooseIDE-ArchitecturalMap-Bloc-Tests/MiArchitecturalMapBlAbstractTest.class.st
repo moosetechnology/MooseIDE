@@ -3,15 +3,17 @@ I am the common fixture of the tests of the Bloc architectural map: a Famix mode
 
 ## Collaborators & Context
 - `MiAbstractApplicationTest`: installs a `MiTestApplication` for the duration of each test.
-- `MiArchitecturalMapModel` and its browser (`#mapModelOf:`), `MiArchiBlTreeBuilder` (`#tree`).
+- `MiArchitecturalMapModel` and its browser (`#mapModelOf:`, `#blocMapModel`), `MiArchiBlTreeBuilder` (`#tree`).
 - Subclasses: `MiArchitecturalMapTreeBlTest` (the tree) and `MiArchiBlVisualizationTest` (its drawing).
 
 ## Assumptions & Invariants
 - I am abstract (`#isAbstract`): I hold no tests.
 - Each test gets a fresh model from `#setUp`. `#tree` builds a new tree on each send, all nodes collapsed.
+- The Bloc browsers made by `#blocMapModel` are never opened, but their Bloc space is (`SpBlSpaceInMorphPresenter` shows it at once): `blocBrowsers` keeps them, and `#tearDown` closes their spaces. Left open, these spaces keep running in the background, and Toplo errors there fail later tests.
 
 ## Main API
 - `#mapModelOf:` a browser class: a map model of the two packages, opened on that browser.
+- `#blocMapModel`: a map model of the two packages, on a Bloc browser whose space is closed at the end of the test.
 - `#tree`: a `MiArchiBlTreeBuilder` built from the Bloc browser's map model.
 - `#tagNamed:color:on:`: a new `FamixTag` of the model, on an entity.
 - `#treeWithTags:`: like `#tree`, with these tags shown (set through the map settings configuration, custom tags mode).
@@ -24,7 +26,8 @@ Class {
 		'package2',
 		'class1',
 		'class2',
-		'class3'
+		'class3',
+		'blocBrowsers'
 	],
 	#category : 'MooseIDE-ArchitecturalMap-Bloc-Tests',
 	#package : 'MooseIDE-ArchitecturalMap-Bloc-Tests'
@@ -34,6 +37,16 @@ Class {
 MiArchitecturalMapBlAbstractTest class >> isAbstract [
 
 	^ self == MiArchitecturalMapBlAbstractTest
+]
+
+{ #category : 'running' }
+MiArchitecturalMapBlAbstractTest >> blocMapModel [
+	"A map model of the two packages, with its Bloc browser. The browser is never opened, but its Bloc space is (SpBlSpaceInMorphPresenter shows it at once, and only the deletion of its window closes it): #tearDown closes it"
+
+	| mapModel |
+	mapModel := self mapModelOf: MiArchitecturalMapBrowserBl.
+	blocBrowsers add: mapModel browser.
+	^ mapModel
 ]
 
 { #category : 'running' }
@@ -54,6 +67,7 @@ MiArchitecturalMapBlAbstractTest >> setUp [
 
 	| model |
 	super setUp.
+	blocBrowsers := OrderedCollection new.
 	model := FamixStModel new.
 	package1 := FamixStPackage new
 		            name: 'package1';
@@ -103,10 +117,18 @@ MiArchitecturalMapBlAbstractTest >> tagNamed: aString color: aColor on: anEntity
 ]
 
 { #category : 'running' }
+MiArchitecturalMapBlAbstractTest >> tearDown [
+	"Close the Bloc spaces of the browsers made by #blocMapModel: left open, they keep running in the background, and Toplo errors there (skins, focus) fail later tests"
+
+	blocBrowsers do: [ :each | each space close ].
+	super tearDown
+]
+
+{ #category : 'running' }
 MiArchitecturalMapBlAbstractTest >> tree [
 
 	^ MiArchiBlTreeBuilder new
-		  mapModel: (self mapModelOf: MiArchitecturalMapBrowserBl);
+		  mapModel: self blocMapModel;
 		  build;
 		  yourself
 ]
@@ -116,7 +138,7 @@ MiArchitecturalMapBlAbstractTest >> treeWithTags: someTags [
 	"The tree of the Bloc browser's map model when someTags are shown (set as in the map settings: custom tags)"
 
 	| mapModel |
-	mapModel := self mapModelOf: MiArchitecturalMapBrowserBl.
+	mapModel := self blocMapModel.
 	mapModel updateFromConfiguration: (mapModel currentConfiguration
 			 tagsMode: #custom;
 			 tags: someTags;
