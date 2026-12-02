@@ -21,7 +21,7 @@ I draw with Bloc and Toplo the architectural map built by a `MiArchiBlTreeBuilde
 - Lines are redrawn after a layout of `boxesLayer` only if some box bounds changed (`lastBounds`), so the space can settle. The bounds are taken in the coordinates of the lines layer (`#placeOf:`), so zoom and pan, which move the canvas as a whole, redraw nothing: only moving boxes does.
 - Each line has its dependency in its `userData` at `#miArchitecturalMapDependency`.
 - Pan and zoom are kept in `origin` (where the canvas is in `viewport`) and `zoom`, and applied together by `#applyTransform` (absolute scale, top left origin). Zoom is around the mouse cursor, by 1.1 per wheel step, between `#minZoom` and `#maxZoom`. Dragging the background pans. Mouse positions are in space coordinates (`#position`, never `#screenPosition`).
-- Moving boxes: dragging a box moves it, dragging the background pans. Drags are Bloc drag events (`BlDragStartEvent`, `BlDragEvent`, `BlDragEndEvent`): the space starts one after a press and a move of a few pixels, sends it to the element that consumed the drag start (the innermost box, see `#beDraggable:`, or else `viewport`), and ends it at the release, wherever it happens. `lastDragPosition` is the mouse position at the previous drag event, for the move since then (`#dragDeltaOf:`); it is nil out of a drag. Moves are divided by the zoom, so the box follows the mouse. At the first move of a child, its container stops laying out its children (`#freezeLayoutOf:` replaces its layout by a `MiArchiBlFittingBasicLayout` with each child where it was): from then on it is as big as needed to contain all of them. So a parent box grows to the right and down to contain a moved child, or a child drawn again bigger; to the left and up, the child stops at the edge.
+- Moving boxes: dragging a box moves it, dragging the background pans. Dragging a selected box moves all the selected boxes, each within its own parent, but those inside another selected box, moved with it (`#boxesMovedWith:`); dragging a box that is not selected moves it alone. Drags are Bloc drag events (`BlDragStartEvent`, `BlDragEvent`, `BlDragEndEvent`): the space starts one after a press and a move of a few pixels, sends it to the element that consumed the drag start (the innermost box, see `#beDraggable:`, or else `viewport`), and ends it at the release, wherever it happens. `lastDragPosition` is the mouse position at the previous drag event, for the move since then (`#dragDeltaOf:`); it is nil out of a drag. Moves are divided by the zoom, so the box follows the mouse. At the first move of a child, its container stops laying out its children (`#freezeLayoutOf:` replaces its layout by a `MiArchiBlFittingBasicLayout` with each child where it was): from then on it is as big as needed to contain all of them. So a parent box grows to the right and down to contain a moved child, or a child drawn again bigger; to the left and up, the child stops at the edge.
 - Selection: a click on a box selects it alone, a shift-click adds it to the selection or removes it (`#beSelectable:`, `#clickOn:shift:`), a click on the background clears it. Bloc sends no click after a drag, so moving a box selects nothing. `selectedNodes` keeps the selection in the order of the clicks; each change is told to `browser` (the entities of the nodes), and marks the boxes with a light brown ring (`#selectionColor`) in `selectionLayer`, drawn again when boxes move (`#updateSelectionRings`). A selected node whose box disappears (a child of a collapsed node) leaves the selection (`#unselectNodesWithoutBox`).
 - Layers over the boxes, from bottom to top: `selectionLayer`, `halosLayer`, `linesLayer` (`#newOverlayLayer`: they share the coordinates of the boxes and ignore the mouse).
 - Menu: each box is a Toplo element with a context menu (`#giveMenuTo:for:`), opened by a right click. Its items are chosen when it opens (`#menuItemsFor:`), in order:
@@ -127,11 +127,14 @@ MiArchiBlVisualization >> backgroundFor: aNode [
 
 { #category : 'interactions' }
 MiArchiBlVisualization >> beDraggable: aBox [
-	"Dragging aBox moves it within its parent (#move:by:), by the move of the mouse divided by the zoom, so it follows the mouse"
+	"Dragging aBox moves it, and the other selected boxes if it is selected (#boxesMovedWith:), each within its parent (#move:by:), by the move of the mouse divided by the zoom, so they follow the mouse"
 
 	aBox
 		addEventHandlerOn: BlDragStartEvent do: [ :event | self startDrag: event ];
-		addEventHandlerOn: BlDragEvent do: [ :event | self move: event currentTarget by: (self dragDeltaOf: event) / zoom ];
+		addEventHandlerOn: BlDragEvent do: [ :event |
+				| delta |
+				delta := (self dragDeltaOf: event) / zoom.
+				(self boxesMovedWith: event currentTarget) do: [ :each | self move: each by: delta ] ];
 		addEventHandlerOn: BlDragEndEvent do: [ :event | self endDrag: event ]
 ]
 
@@ -240,6 +243,14 @@ MiArchiBlVisualization >> boxes [
 	"All the boxes drawn, found in the boxes layer: the elements that know their node. A map has few boxes, so they are looked up rather than kept in a dictionary"
 
 	^ boxesLayer allChildrenBreadthFirstSelect: [ :each | (self nodeOf: each) isNotNil ]
+]
+
+{ #category : 'interactions' }
+MiArchiBlVisualization >> boxesMovedWith: aBox [
+	"The boxes moved when aBox is dragged: aBox alone if it is not selected; otherwise all the selected boxes, but those inside another selected box (moved with it, they must not be moved twice)"
+
+	(selectedNodes includes: (self nodeOf: aBox)) ifFalse: [ ^ { aBox } ].
+	^ selectedNodes reject: [ :each | self isInsideSelectedNode: each ] thenCollect: [ :each | self boxOf: each ]
 ]
 
 { #category : 'accessing' }
@@ -509,6 +520,16 @@ MiArchiBlVisualization >> isDrawn: aDependency [
 	"False if its line was hidden from the menu of its source box (outgoing links) or of its target box (incoming links)"
 
 	^ ((hiddenOutgoing includes: aDependency source) or: [ hiddenIncoming includes: aDependency target ]) not
+]
+
+{ #category : 'selection' }
+MiArchiBlVisualization >> isInsideSelectedNode: aNode [
+	"True if an ancestor of aNode is selected. A root node has no parent (nil)"
+
+	| ancestors |
+	aNode parent ifNil: [ ^ false ].
+	ancestors := aNode parent withAllParents.
+	^ selectedNodes anySatisfy: [ :each | ancestors includes: each ]
 ]
 
 { #category : 'menu' }
