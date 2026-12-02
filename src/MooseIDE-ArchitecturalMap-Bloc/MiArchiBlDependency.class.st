@@ -1,11 +1,19 @@
 "
-I am a dependency of an architectural map shown with Bloc: from a source node to a target node (MiArchiBlNode), with the Famix associations behind it.
+I am a dependency of the Bloc architectural map: from a `source` node to a `target` node (`MiArchiBlNode`), with the Famix associations behind it.
 
-Collaborators: MiArchiBlTreeBuilder creates me, either for one association between two entities (#dependencies) or for all those between two visible nodes (#visibleDependencies); MiArchiBlVisualization draws me as a line.
+## Collaborators & Context
+- `MiArchiBlTreeBuilder`: creates me in two forms. `#dependencies` gives one dependency per association between two entities of the map (`#association:`). `#visibleDependencies` gives one dependency per pair of visible nodes, with all the associations between their descendants (`#associations:`).
+- `MiArchiBlVisualization>>#updateLines`: draws a line for each visible dependency, between the boxes of my source and target.
+- The associations are Famix associations, as answered by `MiArchitecturalMapModel>>#getDependenciesFor:`.
 
-Invariant: I always have at least one association.
+## Assumptions & Invariants
+- `source` and `target` are nodes of the same tree. A visible dependency never goes from a node to itself.
+- `associations` is always set by my creator, with at least one association.
+- I am a plain value: built once, then only read.
 
-API: #source, #target, #associations, #association (the first one)
+## Main API
+- `MiArchiBlDependency new source: aNode; target: aNode; association: anAssociation; yourself` (or `associations: aCollection`)
+- `#source`, `#target`, `#associations`, `#association` (the first one).
 "
 Class {
 	#name : 'MiArchiBlDependency',
