@@ -1,8 +1,8 @@
 "
-I lay out the root nodes of the Bloc architectural map in a grid of about as many columns as rows (`BlGridLayout`).
+I lay out the root nodes of a Bloc map in a grid of about as many columns as rows (`BlGridLayout`).
 
 ## Collaborators & Context
-- `MiArchiBlLayout`: my superclass, see it for how layouts are chosen and applied.
+- `MiBlLayout`: my superclass, see it for how layouts are chosen and applied.
 - `BlGridLayout`: does the work.
 - `MiArchiBlVisualization>>#childrenContainerFor:` also uses me, whatever the layout of the map, to lay out the children of an expanded node in its box: a square block rather than one long line.
 
@@ -14,27 +14,27 @@ I lay out the root nodes of the Bloc architectural map in a grid of about as man
 - `#applyOn:topElementsCount:`; class side `#layoutName` ('Grid'), `#layoutDescription`.
 "
 Class {
-	#name : 'MiArchiBlGridLayout',
-	#superclass : 'MiArchiBlLayout',
-	#category : 'MooseIDE-ArchitecturalMap-Bloc-data',
-	#package : 'MooseIDE-ArchitecturalMap-Bloc',
-	#tag : 'data'
+	#name : 'MiBlGridLayout',
+	#superclass : 'MiBlLayout',
+	#category : 'MooseIDE-Visualization-Bloc-layouts',
+	#package : 'MooseIDE-Visualization-Bloc',
+	#tag : 'layouts'
 }
 
 { #category : 'accessing' }
-MiArchiBlGridLayout class >> layoutDescription [
+MiBlGridLayout class >> layoutDescription [
 
 	^ 'A grid of about as many columns as rows'
 ]
 
 { #category : 'accessing' }
-MiArchiBlGridLayout class >> layoutName [
+MiBlGridLayout class >> layoutName [
 
 	^ 'Grid'
 ]
 
 { #category : 'layout' }
-MiArchiBlGridLayout >> applyOn: anElement topElementsCount: anInteger [
+MiBlGridLayout >> applyOn: anElement topElementsCount: anInteger [
 
 	anElement layout: (BlGridLayout horizontal
 			 columnCount: (anInteger sqrt ceiling max: 1);

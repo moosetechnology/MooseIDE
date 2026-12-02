@@ -2,7 +2,7 @@
 I am a browser that displays an architectural map with Bloc and Toplo, as `MiArchitecturalMapBrowser` does with Roassal, on the same model (`MiArchitecturalMapModel`). I accept and follow collections of `MooseObject`s.
 
 ## Collaborators & Context
-- `MiArchitecturalMapModel` (`specModel`): holds the entities and the settings. It calls me back (`#runVisualization` after a change of the settings) and asks me the layouts it can offer (`#availableMapLayouts`, `#defaultMapLayout`: `MiArchiBlLayout` subclasses).
+- `MiArchitecturalMapModel` (`specModel`): holds the entities and the settings. It calls me back (`#runVisualization` after a change of the settings) and asks me the layouts it can offer (`#availableMapLayouts`, `#defaultMapLayout`: `MiBlLayout` subclasses).
 - `MiArchiBlTreeBuilder` turns the model into a tree of nodes, and `MiArchiBlVisualization` (`view`) draws it. I am its browser: the menu of a box asks me to inspect (`MiInspectorBrowser`) or propagate (on my buses) the entity of its node.
 - `SpBlSpaceInMorphPresenter` (`mapPresenter`): embeds the Bloc space of the map in Spec. I give the space a Toplo theme, light or dark like the Pharo theme (`#toploTheme`).
 - `MiAbstractBrowser`: I am a MooseIDE browser (bus, follow / receive entities). I am not in the world menu: the architectural map entry opens me instead of `MiArchitecturalMapBrowser` when the application says so (`MiArchitecturalMapBrowser class>>#frontEndClass`):
@@ -75,7 +75,7 @@ MiArchitecturalMapBrowserBl class >> title [
 { #category : 'layouts' }
 MiArchitecturalMapBrowserBl >> availableMapLayouts [
 
-	^ MiArchiBlLayout availableLayouts
+	^ MiBlLayout availableLayouts
 ]
 
 { #category : 'testing' }
@@ -87,7 +87,7 @@ MiArchitecturalMapBrowserBl >> canFollowEntity: aCollection [
 { #category : 'layouts' }
 MiArchitecturalMapBrowserBl >> defaultMapLayout [
 
-	^ MiArchiBlFlowLayout
+	^ MiBlFlowLayout
 ]
 
 { #category : 'actions' }

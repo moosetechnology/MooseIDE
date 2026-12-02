@@ -419,7 +419,7 @@ MiArchiBlVisualizationTest >> testCircularLayoutKeepsBoxesInside [
 	| visualization layerBounds |
 	visualization := MiArchiBlVisualization new
 		                 tree: self tree;
-		                 layoutClass: MiArchiBlCircularLayout;
+		                 layoutClass: MiBlCircularLayout;
 		                 tokenSource: space root;
 		                 yourself.
 	self layOut: visualization.
@@ -453,7 +453,7 @@ MiArchiBlVisualizationTest >> testCircularLayoutMakesRoomForExpandedBox [
 		        yourself.
 	visualization := self layOut: (MiArchiBlVisualization new
 			                  tree: tree;
-			                  layoutClass: MiArchiBlCircularLayout;
+			                  layoutClass: MiBlCircularLayout;
 			                  tokenSource: space root;
 			                  yourself).
 	self choose: 'Expand' in: (self rightClick: (self boxOf: package2 in: visualization)).
@@ -1221,7 +1221,7 @@ MiArchiBlVisualizationTest >> visualizationOf: aTree [
 
 	^ MiArchiBlVisualization new
 		  tree: aTree;
-		  layoutClass: MiArchiBlFlowLayout;
+		  layoutClass: MiBlFlowLayout;
 		  tokenSource: space root;
 		  yourself
 ]

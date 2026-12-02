@@ -11,18 +11,18 @@ I am a Bloc basic layout (children placed at their `position:`) that also suppor
 - Children ignored by the layout are measured as by `BlBasicLayout`, and do not count in the size.
 
 ## Main API
-- `aContainer layout: MiArchiBlFittingBasicLayout new`, with fitContent constraints (for an exact constraint, the exact size is kept).
+- `aContainer layout: MiBlFittingBasicLayout new`, with fitContent constraints (for an exact constraint, the exact size is kept).
 "
 Class {
-	#name : 'MiArchiBlFittingBasicLayout',
+	#name : 'MiBlFittingBasicLayout',
 	#superclass : 'BlBasicLayout',
-	#category : 'MooseIDE-ArchitecturalMap-Bloc-visualization',
-	#package : 'MooseIDE-ArchitecturalMap-Bloc',
-	#tag : 'visualization'
+	#category : 'MooseIDE-Visualization-Bloc-layouts',
+	#package : 'MooseIDE-Visualization-Bloc',
+	#tag : 'layouts'
 }
 
 { #category : 'measure' }
-MiArchiBlFittingBasicLayout >> measure: anElement with: anExtentSpec [
+MiBlFittingBasicLayout >> measure: anElement with: anExtentSpec [
 	"Measure the children (as a basic layout), then take the size that contains them all, with their right and bottom margins, as far as anExtentSpec allows (fitContent: all of it; exact: the exact size)"
 
 	| corner |

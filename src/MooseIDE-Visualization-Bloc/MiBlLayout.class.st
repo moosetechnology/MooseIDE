@@ -1,11 +1,11 @@
 "
-I am the abstract superclass of the layouts that arrange the root nodes of the Bloc architectural map. A layout sets the Bloc layout and the size constraints of the element holding the root boxes.
+I am the abstract superclass of the layouts that arrange the root nodes of a Bloc map. A layout sets the Bloc layout and the size constraints of the element holding the root boxes.
 
 ## Collaborators & Context
-- `MiArchitecturalMapBrowserBl`: offers my subclasses to its model (`#availableMapLayouts`, which answers `MiArchiBlLayout class>>#availableLayouts`, and `#defaultMapLayout`).
+- `MiArchitecturalMapBrowserBl` (the only map that offers a choice of layouts): offers my subclasses to its model (`#availableMapLayouts`, which answers `MiBlLayout class>>#availableLayouts`, and `#defaultMapLayout`).
 - `MiArchitecturalMapModel` / its settings: keep the chosen class (`#layout`) and show `#layoutName` and `#layoutDescription` in the settings.
-- `MiArchiBlVisualization>>#buildNodesLayer`: creates an instance of the chosen class and sends it `#applyOn:topElementsCount:`.
-- Subclasses: `MiArchiBlFlowLayout`, `MiArchiBlGridLayout`, `MiArchiBlLinearLayout`, `MiArchiBlCircularLayout`. They use Bloc and Toplo layouts.
+- `MiArchiBlVisualization>>#fillBoxesLayer`: creates an instance of the chosen class and sends it `#applyOn:topElementsCount:`.
+- Subclasses: `MiBlFlowLayout`, `MiBlGridLayout`, `MiBlLinearLayout`, `MiBlCircularLayout`. They use Bloc and Toplo layouts.
 
 ## Assumptions & Invariants
 - The settings handle classes, not instances, as in the Roassal version of the map: what describes a layout is on the class side.
@@ -18,49 +18,49 @@ I am the abstract superclass of the layouts that arrange the root nodes of the B
 - Instance side: `#applyOn: anElement topElementsCount: anInteger` (subclass responsibility).
 "
 Class {
-	#name : 'MiArchiBlLayout',
+	#name : 'MiBlLayout',
 	#superclass : 'Object',
-	#category : 'MooseIDE-ArchitecturalMap-Bloc-data',
-	#package : 'MooseIDE-ArchitecturalMap-Bloc',
-	#tag : 'data'
+	#category : 'MooseIDE-Visualization-Bloc-layouts',
+	#package : 'MooseIDE-Visualization-Bloc',
+	#tag : 'layouts'
 }
 
 { #category : 'accessing' }
-MiArchiBlLayout class >> availableLayouts [
-	"What MiArchitecturalMapBrowserBl>>availableMapLayouts answers"
+MiBlLayout class >> availableLayouts [
+	"The layouts offered in the settings of a map, e.g. MiArchitecturalMapBrowserBl>>availableMapLayouts"
 
 	^ {
-		  MiArchiBlFlowLayout.
-		  MiArchiBlGridLayout.
-		  MiArchiBlLinearLayout.
-		  MiArchiBlCircularLayout }
+		  MiBlFlowLayout.
+		  MiBlGridLayout.
+		  MiBlLinearLayout.
+		  MiBlCircularLayout }
 ]
 
 { #category : 'testing' }
-MiArchiBlLayout class >> isAbstract [
+MiBlLayout class >> isAbstract [
 
-	^ self == MiArchiBlLayout
+	^ self == MiBlLayout
 ]
 
 { #category : 'accessing' }
-MiArchiBlLayout class >> layoutDescription [
+MiBlLayout class >> layoutDescription [
 	"Shown in the map settings, as help"
 
 	^ self layoutName
 ]
 
 { #category : 'accessing' }
-MiArchiBlLayout class >> layoutName [
+MiBlLayout class >> layoutName [
 	"Shown in the map settings"
 
 	^ self subclassResponsibility
 ]
 
 { #category : 'layout' }
-MiArchiBlLayout >> applyOn: anElement topElementsCount: anInteger [
+MiBlLayout >> applyOn: anElement topElementsCount: anInteger [
 	"Lay out the root nodes of the map.
 	anElement is the element that will hold one child element per root node (boxesLayer in MiArchiBlVisualization>>#buildBoxesLayer). Set its Bloc layout (e.g. a BlGridLayout) and its size constraints (e.g. fitContent).
-	anInteger is the number of root nodes. It is given because this method is called before the children are added to anElement, so they cannot be counted there. Some layouts need it, e.g. MiArchiBlGridLayout uses it to choose its number of columns."
+	anInteger is the number of root nodes. It is given because this method is called before the children are added to anElement, so they cannot be counted there. Some layouts need it, e.g. MiBlGridLayout uses it to choose its number of columns."
 
 	self subclassResponsibility
 ]

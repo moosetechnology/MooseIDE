@@ -114,8 +114,10 @@ BaselineOfMooseIDE >> definePackages: spec [
 		package: 'MooseIDE-Meta' with: [ spec requires: #( 'MooseIDE-Core' 'MooseIDE-Famix' ) ];
 		package: 'MooseIDE-ArchitecturalMap' with: [ spec requires: #( 'MooseIDE-Visualization' ) ];
 		package: 'MooseIDE-ArchitecturalMap-Tests' with: [ spec requires: #( 'MooseIDE-ArchitecturalMap' 'MooseIDE-Tests' ) ];
+		package: 'MooseIDE-Visualization-Bloc'
+		with: [ spec requires: #( 'MooseIDE-Core' 'MooseIDE-NewTools' 'Bloc' 'Toplo' ) ];
 		package: 'MooseIDE-ArchitecturalMap-Bloc'
-		with: [ spec requires: #( 'MooseIDE-ArchitecturalMap' 'MooseIDE-NewTools' 'Bloc' 'Toplo' ) ];
+		with: [ spec requires: #( 'MooseIDE-ArchitecturalMap' 'MooseIDE-Visualization-Bloc' ) ];
 		package: 'MooseIDE-ArchitecturalMap-Bloc-Tests'
 		with: [ spec requires: #( 'MooseIDE-ArchitecturalMap-Bloc' 'MooseIDE-ArchitecturalMap-Tests' ) ];
 		package: 'MooseIDE-DeadCode' with: [ spec requires: #( 'MooseIDE-Core' ) ];
