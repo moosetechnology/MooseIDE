@@ -318,8 +318,12 @@ MiArchitecturalRuntimeTest >> testRule [
 
 { #category : 'accessing' }
 MiArchitecturalRuntimeTest >> tools [
-	"Every concrete tool of the MooseIDE-* packages, as MiAbstractArchitecturalRule defines a browser"
+	"Every concrete tool of the MooseIDE-* packages, as MiAbstractArchitecturalRule defines a browser, leaving out the browsers defined in test packages"
 
-	^ (MiAbstractBrowser allSubclasses select: [ :each | each isAbstract not and: [ each package name beginsWith: 'MooseIDE-' ] ])
-		  sorted: [ :a :b | a name < b name ]
+	^ (MiAbstractBrowser allSubclasses select: [ :each |
+			   | packageName |
+			   packageName := each package name.
+			   each isAbstract not and: [ (packageName beginsWith: 'MooseIDE-') and: [ (packageName endsWith: '-Tests') not ] ] ]) sorted: [
+		  :a
+		  :b | a name < b name ]
 ]
