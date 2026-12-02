@@ -8,7 +8,7 @@ I am the abstract superclass of the nodes of a map drawn with Bloc. A node stand
 - `MiArchiBlVisualization`: draws a box for each node (`#boxForNode:`). It shows the label, uses `#color` as background (the theme's when nil), gives a dashed border to a node with children, and draws the children's boxes inside only when the node is expanded.
 
 ## Assumptions & Invariants
-- I am abstract (`#isAbstract`): use a subclass. `#color` is nil (the theme's) and `#isTag` false unless a subclass says otherwise.
+- I am abstract (`#isAbstract`): use a subclass. `#color` is nil (the theme's) and `#isTag` false (`Object>>#isTag`) unless a subclass says otherwise.
 - `entity` is the model object of the node: a Moose entity or a tag.
 - `parent` and `children` agree: `#children:` sets me as the parent of each child. The root has no parent. I do not sort the children.
 - A node is collapsed at first (`isExpanded` is false). A collapsed node hides its descendants, and their dependencies are drawn on it.
@@ -99,13 +99,6 @@ MiBlNode >> isExpanded [
 MiBlNode >> isExpanded: aBoolean [
 
 	isExpanded := aBoolean
-]
-
-{ #category : 'testing' }
-MiBlNode >> isTag [
-	"Whether I stand for a tag rather than for an entity"
-
-	^ false
 ]
 
 { #category : 'accessing' }
