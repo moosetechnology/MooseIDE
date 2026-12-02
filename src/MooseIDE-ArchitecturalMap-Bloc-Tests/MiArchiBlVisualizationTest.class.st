@@ -157,7 +157,7 @@ MiArchiBlVisualizationTest >> lineFrom: sourceEntity to: targetEntity in: aVisua
 
 	^ aVisualization linesLayer children detect: [ :each |
 			  | dependency |
-			  dependency := each userData at: #miArchitecturalMapDependency.
+			  dependency := each userData at: #miBlDependency.
 			  dependency source entity == sourceEntity and: [ dependency target entity == targetEntity ] ]
 ]
 
@@ -212,7 +212,7 @@ MiArchiBlVisualizationTest >> pairsOfLinesIn: aVisualization [
 	^ aVisualization linesLayer children
 		  collect: [ :each |
 				  | dependency |
-				  dependency := each userData at: #miArchitecturalMapDependency.
+				  dependency := each userData at: #miBlDependency.
 				  dependency source entity -> dependency target entity ]
 		  as: Set
 ]
