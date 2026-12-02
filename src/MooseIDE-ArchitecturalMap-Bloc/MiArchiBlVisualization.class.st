@@ -3,8 +3,8 @@ I draw with Bloc and Toplo the architectural map built by a `MiArchiBlTreeBuilde
 
 ## Collaborators & Context
 - `browser` (a `MiArchitecturalMapBrowserBl`, optional: nil in some tests): told the selected entities (`MiAbstractBrowser>>#selectedEntities:`, which keeps them in its model); inspects and propagates entities for the menu of the boxes.
-- Vocabulary: a *node* is model data (a `MiArchiBlNode` of the tree, for an entity or a tag); a *box* is the Bloc element drawn for a node (`#boxOf:`, `#nodeOf:`); the *viewport* is the outermost Bloc element, the one shown, holding everything else.
-- `MiArchiBlTreeBuilder` (`tree`): gives the root `MiArchiBlNode`s (`#roots`) and the `MiArchiBlDependency`s between the visible nodes (`#visibleDependencies`).
+- Vocabulary: a *node* is model data (a `MiBlNode` of the tree, for an entity or a tag); a *box* is the Bloc element drawn for a node (`#boxOf:`, `#nodeOf:`); the *viewport* is the outermost Bloc element, the one shown, holding everything else.
+- `MiArchiBlTreeBuilder` (`tree`): gives the root `MiBlNode`s (`#roots`) and the `MiBlDependency`s between the visible nodes (`#visibleDependencies`).
 - `MiBlLayout` subclasses (`layoutClass`): place the root boxes in `boxesLayer`. The browser chooses the layout: its `MiArchitecturalMapModel>>#layout`, by default `MiArchitecturalMapBrowserBl>>#defaultMapLayout`.
 - `tokenSource`: an element already in a space (the space root). Its Toplo theme gives the colors (`#tokenNamed:`).
 - `MiArchitecturalMapBrowserBl>>#showTree:` creates me in the Bloc UI process and puts my `#viewport` in its space.
