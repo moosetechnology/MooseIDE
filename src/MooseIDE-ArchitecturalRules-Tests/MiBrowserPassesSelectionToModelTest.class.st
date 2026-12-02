@@ -43,6 +43,7 @@ MiBrowserPassesSelectionToModelTest >> exemptions [
 		  (#MiQueriesDashboardBrowser -> 'no entity selection in its UI').
 		  (#MiSourceTextBrowser -> 'no entity selection in its UI').
 		  (#MiTagBrowser -> 'no entity selection in its UI').
+		  (#MiArchitecturalMapBrowserBl -> 'no entity selection in its UI yet (display only)').
 		  (#MiDSMBrowser -> 'selects through matrix cells, not checked yet').
 		  (#MiClassBlueprintBrowser -> 'its selection is the displayed type, not a canvas selection, see #1707').
 		  (#MiLayerVisualizationBrowser -> 'needs a language-specific model, none is loaded').
