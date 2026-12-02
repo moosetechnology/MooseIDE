@@ -12,7 +12,7 @@ I am a browser that displays an architectural map with Bloc and Toplo, as `MiArc
 - The tree is built in the calling process (`#runVisualization`), but drawn in the Bloc UI process of the space (`#showTree:`, through `BlSpace>>#defer:`): Bloc elements must only be touched there.
 - Each run replaces the whole drawing: a new `MiArchiBlVisualization` is made and replaces the children of the space root.
 - `view` is nil until the first entities are shown.
-- Display only for now: no selection (`#selectRelatedTo:` does nothing; `#miSelectedItem`, answered by the model, stays empty, so the actions work on all the entities).
+- The selection is made in the map (`MiArchiBlVisualization`), which tells me (`#selectedEntities:`); the model keeps it, and `#miSelectedItem` answers it from the model (empty when nothing is selected, as in the Roassal map). Each new drawing of the map starts with nothing selected. `#selectRelatedTo:` does nothing yet.
 
 ## Main API
 - `MiArchitecturalMapBrowserBl open`, or through the architectural map entry once chosen in the application.
@@ -144,6 +144,7 @@ MiArchitecturalMapBrowserBl >> selectRelatedTo: anEntity [
 
 { #category : 'building' }
 MiArchitecturalMapBrowserBl >> showTree: aTree [
+	"A new drawing of the map: nothing is selected in it, so nothing is in the model either"
 
 	| root |
 	root := self space root.
@@ -153,6 +154,7 @@ MiArchitecturalMapBrowserBl >> showTree: aTree [
 		        tokenSource: root;
 		        browser: self;
 		        yourself.
+	specModel selectedEntities: #(  ).
 	root removeChildren.
 	root addChild: view viewport
 ]
