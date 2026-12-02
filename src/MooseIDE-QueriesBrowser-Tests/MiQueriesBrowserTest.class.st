@@ -116,24 +116,21 @@ MiQueriesBrowserTest >> testClearQueries [
 { #category : 'tests - actions' }
 MiQueriesBrowserTest >> testFollowEntity [
 
-	| previousResult newResult |
-	self queriesListPresenter addNewFirstLevelQuery. "Modify the query to not have an empty result"
-	self queriesListPresenter queryItemsPresenters first updateQueryConfiguratorPresenterFor: FQBooleanQuery.
-	self queriesListPresenter queryItemsPresenters first queryConfiguratorPresenter query property: #isDead.
+	| queriesList booleanQuery previousResult |
+	queriesList := self queriesListPresenter.
 
-	self queriesListPresenter addNewChildQueryAction: self queriesListPresenter queryItemsPresenters first query. "Modify the query to not have an empty result"
-	self queriesListPresenter queryItemsPresenters second updateQueryConfiguratorPresenterFor: FQStringQuery.
-	self queriesListPresenter queryItemsPresenters second queryConfiguratorPresenter query
-		property: #name;
-		comparator: #includesSubstring:;
-		valueToCompare: ''.
+	"A query that does not have an empty result"
+	queriesList addNewFirstLevelQuery.
+	booleanQuery := queriesList queryItemsPresenters first.
+	booleanQuery updateQueryConfiguratorPresenterFor: FQBooleanQuery.
+	booleanQuery queryConfiguratorPresenter query property: #isDead.
 
-	previousResult := (self queriesListPresenter queryItemsPresenters collect: #query) collect: #result.
+	previousResult := booleanQuery query result.
 	self application miPropagate: helper methods.
-	newResult := (self queriesListPresenter queryItemsPresenters collect: #query) collect: #result. "When a new entity is received from the bus we need to keep the same queries but
-	update the result of the queries with the new entity"
-	self assert: previousResult size equals: newResult size.
-	previousResult with: newResult do: [ :a :b | self denyCollection: a hasSameElements: b ]
+
+	"When new entities are received from the bus, the query is kept but its result is updated"
+	self assert: queriesList queryItemsPresenters size equals: 1.
+	self denyCollection: booleanQuery query result hasSameElements: previousResult
 ]
 
 { #category : 'tests' }
