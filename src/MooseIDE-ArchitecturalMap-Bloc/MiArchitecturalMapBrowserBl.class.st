@@ -3,8 +3,8 @@ I am a browser that displays an architectural map with Bloc and Toplo, as MiArch
 Accepted entities: a collection of MooseObjects.
 
 Collaborators:
-- my model calls me back (#runVisualization after a change of the settings) and asks me the layouts it can offer (#availableMapLayouts, #defaultMapLayout: MiArchitecturalMapLayoutBl subclasses);
-- the map is shown in a Bloc space embedded in Spec (SpBlSpaceInMorphPresenter), drawn by a MiArchitecturalMapViewBl from a MiArchitecturalMapTreeBl.
+- my model calls me back (#runVisualization after a change of the settings) and asks me the layouts it can offer (#availableMapLayouts, #defaultMapLayout: MiArchiBlLayout subclasses);
+- the map is shown in a Bloc space embedded in Spec (SpBlSpaceInMorphPresenter), drawn by a MiArchiBlVisualization from a MiArchiBlTreeBuilder.
 
 Invariant: the space has a Toplo theme, light or dark as the Pharo one, before anything is drawn in it.
 
@@ -20,8 +20,9 @@ Class {
 		'mapPresenter',
 		'view'
 	],
-	#category : 'MooseIDE-ArchitecturalMap-Bloc',
-	#package : 'MooseIDE-ArchitecturalMap-Bloc'
+	#category : 'MooseIDE-ArchitecturalMap-Bloc-browser',
+	#package : 'MooseIDE-ArchitecturalMap-Bloc',
+	#tag : 'browser'
 }
 
 { #category : 'menu' }
@@ -65,7 +66,7 @@ MiArchitecturalMapBrowserBl class >> title [
 { #category : 'layouts' }
 MiArchitecturalMapBrowserBl >> availableMapLayouts [
 
-	^ MiArchitecturalMapLayoutBl availableLayouts
+	^ MiArchiBlLayout availableLayouts
 ]
 
 { #category : 'testing' }
@@ -77,7 +78,7 @@ MiArchitecturalMapBrowserBl >> canFollowEntity: aCollection [
 { #category : 'layouts' }
 MiArchitecturalMapBrowserBl >> defaultMapLayout [
 
-	^ MiArchitecturalMapFlowLayoutBl
+	^ MiArchiBlFlowLayout
 ]
 
 { #category : 'actions' }
@@ -103,7 +104,7 @@ MiArchitecturalMapBrowserBl >> runVisualization [
 	"Build the map from the model and show it, in the UI process of Bloc"
 
 	| tree |
-	tree := MiArchitecturalMapTreeBl new
+	tree := MiArchiBlTreeBuilder new
 		        mapModel: specModel;
 		        build;
 		        yourself.
@@ -122,7 +123,7 @@ MiArchitecturalMapBrowserBl >> showTree: aTree [
 
 	| root |
 	root := self space root.
-	view := MiArchitecturalMapViewBl new
+	view := MiArchiBlVisualization new
 		        tree: aTree;
 		        layoutClass: specModel layout;
 		        tokenSource: root;

@@ -2,26 +2,27 @@
 I am a layout of the root nodes of an architectural map shown with Bloc: see my class-side #layoutDescription and my superclass.
 "
 Class {
-	#name : 'MiArchitecturalMapLinearLayoutBl',
-	#superclass : 'MiArchitecturalMapLayoutBl',
-	#category : 'MooseIDE-ArchitecturalMap-Bloc',
-	#package : 'MooseIDE-ArchitecturalMap-Bloc'
+	#name : 'MiArchiBlLinearLayout',
+	#superclass : 'MiArchiBlLayout',
+	#category : 'MooseIDE-ArchitecturalMap-Bloc-data',
+	#package : 'MooseIDE-ArchitecturalMap-Bloc',
+	#tag : 'data'
 }
 
 { #category : 'accessing' }
-MiArchitecturalMapLinearLayoutBl class >> layoutDescription [
+MiArchiBlLinearLayout class >> layoutDescription [
 
 	^ 'One column'
 ]
 
 { #category : 'accessing' }
-MiArchitecturalMapLinearLayoutBl class >> layoutName [
+MiArchiBlLinearLayout class >> layoutName [
 
 	^ 'Linear'
 ]
 
 { #category : 'layout' }
-MiArchitecturalMapLinearLayoutBl >> applyOn: anElement topElementsCount: anInteger [
+MiArchiBlLinearLayout >> applyOn: anElement topElementsCount: anInteger [
 
 	anElement layout: BlLinearLayout vertical.
 	anElement constraintsDo: [ :c |

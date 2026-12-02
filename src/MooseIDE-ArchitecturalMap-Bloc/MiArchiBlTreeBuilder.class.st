@@ -1,15 +1,27 @@
 "
-I build, from a MiArchitecturalMapModel, the tree of MiArchitecturalMapNodeBl shown by MiArchitecturalMapBrowserBl, as MiArchitecturalMapBuilder builds its HNodes for Roassal:
-- the roots: a node per tag of the model, then (unless the model hides the received entities) a node per root entity of the model, sorted by name;
-- the children of an entity: the model's #childrenFor:, sorted by name; the children of a tag: its tagged entities not already in the map, labelled with their parent's name;
-- the dependencies: for each entity of the map, the model's #getDependenciesFor: whose source is in the map too (MiArchitecturalMapDependencyBl).
+I build, from a `MiArchitecturalMapModel`, the tree of `MiArchiBlNode` and the `MiArchiBlDependency` between them that `MiArchitecturalMapBrowserBl` shows.
 
-Invariant: an entity has one node at most (nodesByMooseID).
+## Collaborators & Context
+- `MiArchitecturalMapModel` (`mapModel`): gives the root entities (`#rootNodes`), the tags (`#tags`), the children of an entity (`#childrenFor:`), its dependencies (`#getDependenciesFor:`) and whether received entities are hidden (`#hideReceivedEntities`).
+- `MiArchiBlNode`: a node of the tree, for a Moose entity or a tag (`FamixTag`).
+- `MiArchiBlDependency`: a dependency from a source node to a target node, with its associations.
+- `MiArchitecturalMapBrowserBl>>#runVisualization` creates and builds me; the browser then draws my `roots` and `#visibleDependencies` with Bloc.
 
-API: #mapModel:, #build, #roots, #dependencies, #visibleDependencies (lifted to the nodes shown: a collapsed node stands for its descendants)
+## Assumptions & Invariants
+- `mapModel` must be set, and have received its entities, before `#build`; `#build` resets everything, so it can be sent again to rebuild.
+- `roots`: a node per tag of the model first, then (unless received entities are hidden) a node per root entity. The children of a node are sorted by name.
+- An entity is shown once: `nodesByMooseID` maps each entity's mooseID to its single node. An entity met again (cycle, or in two places) is not built twice. A tag keeps only the tagged entities that are not already elsewhere in the map, labelled `owner.name` to tell them apart.
+- `dependencies` only links entities that are both in the map (sources outside the map are dropped).
+- Not thread-safe: build me in one process, then only read me (the browser hands me over to the Bloc UI process).
+
+## Main API
+- `MiArchiBlTreeBuilder new mapModel: aMapModel; build; yourself`
+- `#roots`: the root nodes of the tree.
+- `#dependencies`: the dependencies between entity nodes.
+- `#visibleDependencies`: the dependencies lifted to the nodes currently shown (a collapsed node stands for its descendants), one per pair of visible nodes with all their associations, none from a node to itself. Computed on each call, so it follows expand/collapse.
 "
 Class {
-	#name : 'MiArchitecturalMapTreeBl',
+	#name : 'MiArchiBlTreeBuilder',
 	#superclass : 'Object',
 	#instVars : [
 		'mapModel',
@@ -17,12 +29,13 @@ Class {
 		'nodesByMooseID',
 		'dependencies'
 	],
-	#category : 'MooseIDE-ArchitecturalMap-Bloc',
-	#package : 'MooseIDE-ArchitecturalMap-Bloc'
+	#category : 'MooseIDE-ArchitecturalMap-Bloc-browser',
+	#package : 'MooseIDE-ArchitecturalMap-Bloc',
+	#tag : 'browser'
 }
 
 { #category : 'building' }
-MiArchitecturalMapTreeBl >> build [
+MiArchiBlTreeBuilder >> build [
 	"Build the nodes from the map model, then the dependencies between them (as MiArchitecturalMapBuilder>>build)"
 
 	nodesByMooseID := Dictionary new.
@@ -34,13 +47,13 @@ MiArchitecturalMapTreeBl >> build [
 ]
 
 { #category : 'building' }
-MiArchitecturalMapTreeBl >> computeDependencies [
+MiArchiBlTreeBuilder >> computeDependencies [
 	"For each entity of the map, its dependencies (MiArchitecturalMapModel>>getDependenciesFor:) whose source is in the map: source node -> target node, with the association"
 
 	nodesByMooseID valuesDo: [ :targetNode |
 			(mapModel getDependenciesFor: targetNode entity) do: [ :association |
 					nodesByMooseID at: association source mooseID ifPresent: [ :sourceNode |
-							dependencies add: (MiArchitecturalMapDependencyBl new
+							dependencies add: (MiArchiBlDependency new
 									 source: sourceNode;
 									 target: targetNode;
 									 association: association;
@@ -48,31 +61,31 @@ MiArchitecturalMapTreeBl >> computeDependencies [
 ]
 
 { #category : 'accessing' }
-MiArchitecturalMapTreeBl >> dependencies [
+MiArchiBlTreeBuilder >> dependencies [
 	"The dependencies between the nodes of the map, at the level of their entities (see #visibleDependencies)"
 
 	^ dependencies
 ]
 
 { #category : 'accessing' }
-MiArchitecturalMapTreeBl >> mapModel [
+MiArchiBlTreeBuilder >> mapModel [
 
 	^ mapModel
 ]
 
 { #category : 'accessing' }
-MiArchitecturalMapTreeBl >> mapModel: aMapModel [
+MiArchiBlTreeBuilder >> mapModel: aMapModel [
 
 	mapModel := aMapModel
 ]
 
 { #category : 'building' }
-MiArchitecturalMapTreeBl >> nodeForEntity: anEntity [
+MiArchiBlTreeBuilder >> nodeForEntity: anEntity [
 	"A new node for anEntity and its children. If anEntity already has a node: that node if it has no parent yet, nil otherwise (an entity is shown once)"
 
 	| node |
 	nodesByMooseID at: anEntity mooseID ifPresent: [ :existing | ^ existing parent ifNil: [ existing ] ifNotNil: [ nil ] ].
-	node := MiArchitecturalMapNodeBl new
+	node := MiArchiBlNode new
 		        entity: anEntity;
 		        name: anEntity fullDisplayString;
 		        yourself.
@@ -85,7 +98,7 @@ MiArchitecturalMapTreeBl >> nodeForEntity: anEntity [
 ]
 
 { #category : 'building' }
-MiArchitecturalMapTreeBl >> nodeForTag: aTag [
+MiArchiBlTreeBuilder >> nodeForTag: aTag [
 	"A node for aTag, its children are its tagged entities not already in the map, labelled with the name of their parent to tell them apart"
 
 	| children |
@@ -98,7 +111,7 @@ MiArchitecturalMapTreeBl >> nodeForTag: aTag [
 									 nextPutAll: owner name;
 									 nextPut: $. ].
 						 stream nextPutAll: child entity name ]) ].
-	^ MiArchitecturalMapNodeBl new
+	^ MiArchiBlNode new
 		  entity: aTag;
 		  name: (String streamContents: [ :stream | aTag displayStringOn: stream ]);
 		  color: aTag color;
@@ -107,7 +120,7 @@ MiArchitecturalMapTreeBl >> nodeForTag: aTag [
 ]
 
 { #category : 'building' }
-MiArchitecturalMapTreeBl >> rootEntityNodes [
+MiArchiBlTreeBuilder >> rootEntityNodes [
 
 	^ self sortedByName: (mapModel rootNodes
 			   collect: [ :each |
@@ -118,19 +131,19 @@ MiArchitecturalMapTreeBl >> rootEntityNodes [
 ]
 
 { #category : 'accessing' }
-MiArchitecturalMapTreeBl >> roots [
+MiArchiBlTreeBuilder >> roots [
 
 	^ roots
 ]
 
 { #category : 'building' }
-MiArchitecturalMapTreeBl >> sortedByName: aCollection [
+MiArchiBlTreeBuilder >> sortedByName: aCollection [
 
 	^ aCollection asOrderedCollection sort: [ :a :b | a name < b name ]
 ]
 
 { #category : 'building' }
-MiArchitecturalMapTreeBl >> visibleDependencies [
+MiArchiBlTreeBuilder >> visibleDependencies [
 	"The dependencies lifted to the nodes shown (a collapsed node stands for its descendants): one per pair of visible nodes, source -> target, with all the associations between them. None from a node to itself"
 
 	| byPair |
@@ -141,7 +154,7 @@ MiArchitecturalMapTreeBl >> visibleDependencies [
 			to := each target visibleNode.
 			from == to ifFalse: [ (byPair at: from -> to ifAbsentPut: [ OrderedCollection new ]) add: each association ] ].
 	^ byPair associations collect: [ :pair |
-			  MiArchitecturalMapDependencyBl new
+			  MiArchiBlDependency new
 				  source: pair key key;
 				  target: pair key value;
 				  associations: pair value;
