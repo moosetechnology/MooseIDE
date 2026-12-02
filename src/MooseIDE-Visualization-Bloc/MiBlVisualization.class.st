@@ -2,7 +2,7 @@
 I am the abstract superclass of the maps drawn with Bloc and Toplo: nested boxes for a tree of `MiBlNode`, arrows for the `MiBlDependency` between them. I hold what the maps share: pan and zoom, dragging boxes, selection, highlight of the dependencies, context menus, expand/collapse. A subclass decides where the root boxes go (`#fillBoxesLayer`) and can add menu items.
 
 ## Collaborators & Context
-- Subclasses: `MiArchiBlVisualization` (architectural map).
+- Subclasses: `MiArchiBlVisualization` (architectural map), `MiButterflyBlVisualization` (butterfly map).
 - `browser` (a `MiArchitecturalMapBrowserBl`, optional: nil in some tests): told the selected entities (`MiAbstractBrowser>>#selectedEntities:`, which keeps them in its model); inspects and propagates entities for the menu of the boxes.
 - Vocabulary: a *node* is model data (a `MiBlNode` of the tree, for an entity or a tag); a *box* is the Bloc element drawn for a node (`#boxOf:`, `#nodeOf:`); the *viewport* is the outermost Bloc element, the one shown, holding everything else.
 - `tree`: any object answering `#roots` (the root `MiBlNode`s) and `#visibleDependencies` (the `MiBlDependency`s between the nodes shown), e.g. `MiArchiBlTreeBuilder`.
@@ -921,4 +921,17 @@ MiBlVisualization >> zoomBy: aWheelEvent [
 	zoom := newZoom.
 	self applyTransform.
 	aWheelEvent consumed: true
+]
+
+{ #category : 'interactions' }
+MiBlVisualization >> zoomToFit [
+	"Zoom and pan so that the whole canvas shows in the viewport, centered, within #minZoom and #maxZoom. Uses the sizes of the last layout: nothing before the first one (an empty canvas). The scale is absolute (#applyTransform), so the extent of the canvas is its unzoomed one"
+
+	| canvasExtent viewportExtent |
+	canvasExtent := canvas extent.
+	viewportExtent := viewport extent.
+	(canvasExtent x = 0 or: [ canvasExtent y = 0 ]) ifTrue: [ ^ self ].
+	zoom := ((viewportExtent x / canvasExtent x min: viewportExtent y / canvasExtent y) min: self maxZoom) max: self minZoom.
+	origin := viewportExtent - (canvasExtent * zoom) / 2.
+	self applyTransform
 ]

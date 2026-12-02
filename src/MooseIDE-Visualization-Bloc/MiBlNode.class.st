@@ -2,7 +2,7 @@
 I am the abstract superclass of the nodes of a map drawn with Bloc. A node stands for a model object, and I hold what all nodes share: their place in the tree, their label, and whether their children are shown.
 
 ## Collaborators & Context
-- Subclasses, one per kind of map: `MiArchiBlEntityNode` (a Moose entity) and `MiArchiBlTagNode` (a `FamixTag`, with its color) for the architectural map.
+- Subclasses, one per kind of map: `MiArchiBlEntityNode` (a Moose entity) and `MiArchiBlTagNode` (a `FamixTag`, with its color) for the architectural map; `MiButterflyBlNode` for the butterfly map.
 - The tree builder of each map creates the nodes and sets their name and children (e.g. `MiArchiBlTreeBuilder`, `#nodeForEntity:`, `#nodeForTag:`).
 - `MiBlDependency`: links two nodes. A tree builder lifts the dependencies to the nodes shown with `#visibleNode`.
 - `MiArchiBlVisualization`: draws a box for each node (`#boxForNode:`). It shows the label, uses `#color` as background (the theme's when nil), gives a dashed border to a node with children, and draws the children's boxes inside only when the node is expanded.

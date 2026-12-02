@@ -3,7 +3,7 @@ I check at run time that the browser informs the model of any change in the sele
 
 Purpose: on every tool, select one item in its selection widget and check that the model answers exactly the selected entity (for BusLog, the entities of the selected log; for Models, the selected Moose model; for Meta, the selected metamodel class).
 Collaborators: MiArchitecturalRuntimeTest (tool list, fixture, failure message, the selection helpers); each tool browser, reached through #instVarNamed: since the application has no accessor for its widgets.
-Invariants: one helper per tool, inherited, named #selectIn<ToolClassName>: and answering the entities expected from the model; the visualization browsers share #selectInVisualizationBrowser:. A tool without helper fails the test. Every tool is either checked or listed in #exemptions with its reason.
+Invariants: one helper per tool, inherited, named #selectIn<ToolClassName>: and answering the entities expected from the model; the visualization browsers share #selectInVisualizationBrowser:, the Bloc maps #selectInBlocMapBrowser:. A tool without helper fails the test. Every tool is either checked or listed in #exemptions with its reason.
 Main API: #testRule (inherited), #exemptions, #checkTool:, the #selectIn...: helpers.
 "
 Class {
@@ -43,7 +43,6 @@ MiBrowserPassesSelectionToModelTest >> exemptions [
 		  (#MiQueriesDashboardBrowser -> 'no entity selection in its UI').
 		  (#MiSourceTextBrowser -> 'no entity selection in its UI').
 		  (#MiTagBrowser -> 'no entity selection in its UI').
-		  (#MiArchitecturalMapBrowserBl -> 'no entity selection in its UI yet (display only)').
 		  (#MiDSMBrowser -> 'selects through matrix cells, not checked yet').
 		  (#MiClassBlueprintBrowser -> 'its selection is the displayed type, not a canvas selection, see #1707').
 		  (#MiLayerVisualizationBrowser -> 'needs a language-specific model, none is loaded').
