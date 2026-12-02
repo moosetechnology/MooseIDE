@@ -1,13 +1,13 @@
 "
-I am a layout of the root nodes of an architectural map shown with Bloc (MiArchitecturalMapBrowserBl).
+I am the abstract superclass of the layouts that arrange the root nodes of the Bloc architectural map (MiArchitecturalMapBrowserBl).
 
-Collaborators: MiArchitecturalMapBrowserBl offers my subclasses to its MiArchitecturalMapModel (#availableMapLayouts), as MiArchitecturalMapBrowser offers Roassal layout classes; MiArchitecturalMapViewBl instantiates the chosen one.
+The list of layouts the user can pick in the map settings is MiArchitecturalMapLayoutBl class>>#availableLayouts. It contains classes, not instances, as in the Roassal version of the map. This is why each subclass defines on its class side:
+- #layoutName: the label shown in the settings
+- #layoutDescription: the help text (by default, the name)
 
-Invariant: the map settings hold layout classes, so the class side answers what the settings show (#layoutName, #layoutDescription).
+Collaborators: MiArchitecturalMapBrowserBl offers these classes to its MiArchitecturalMapModel (#availableMapLayouts); MiArchitecturalMapViewBl instantiates the chosen one.
 
-API:
-- class side: #availableLayouts, #layoutName, #layoutDescription
-- instance side: #applyOn:count: lays out the element holding the root nodes
+When a layout is chosen, the view creates an instance and sends it #applyOn:topElementsCount:, with the element holding the root nodes and their number. The instance sets that element's layout and size constraints.
 "
 Class {
 	#name : 'MiArchitecturalMapLayoutBl',
@@ -48,8 +48,10 @@ MiArchitecturalMapLayoutBl class >> layoutName [
 ]
 
 { #category : 'layout' }
-MiArchitecturalMapLayoutBl >> applyOn: anElement count: anInteger [
-	"Lay out the anInteger children of anElement (the root nodes of the map), setting its layout and its size constraints"
+MiArchitecturalMapLayoutBl >> applyOn: anElement topElementsCount: anInteger [
+	"Lay out the root nodes of the map.
+	anElement is the element that will hold one child element per root node (nodesLayer in MiArchitecturalMapViewBl>>#build). Set its Bloc layout (e.g. a BlGridLayout) and its size constraints (e.g. fitContent).
+	anInteger is the number of root nodes. It is given because this method is called before the children are added to anElement, so they cannot be counted there. Some layouts need it, e.g. MiArchitecturalMapGridLayoutBl uses it to choose its number of columns."
 
 	self subclassResponsibility
 ]
