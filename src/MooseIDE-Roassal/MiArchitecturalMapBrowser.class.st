@@ -87,14 +87,13 @@ MiArchitecturalMapBrowser class >> title [
 
 { #category : 'layouts' }
 MiArchitecturalMapBrowser >> availableDoubleClickActions [
-	"What a double click on a shape of the map can do (MiArchitecturalMapModel>>#availableDoubleClickActions)"
+	"What a double click on a shape of the map can do (MiArchitecturalMapModel>>#availableDoubleClickActions).
+	Plain commands, so that the settings can be saved: the model gives them the browser and the shape when it executes a copy (MiArchitecturalMapModel>>#doubleClickActOn:)"
 
 	^ {
 		  MiExpandCollapseShapeCommand new.
 		  MiInspectShapeCommand new.
-		  (MiPropagateShapeCommand new
-			   browser: self;
-			   yourself) }
+		  MiPropagateShapeCommand new }
 ]
 
 { #category : 'layouts' }
