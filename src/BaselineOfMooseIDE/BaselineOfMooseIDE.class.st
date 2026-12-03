@@ -115,21 +115,18 @@ BaselineOfMooseIDE >> definePackages: spec [
 		package: 'MooseIDE-Meta' with: [ spec requires: #( 'MooseIDE-Core' 'MooseIDE-Famix' ) ];
 		package: 'MooseIDE-ArchitecturalMap' with: [ spec requires: #( 'MooseIDE-Core' 'MooseIDE-Tagging' ) ];
 		package: 'MooseIDE-Roassal-ArchitecturalMap'
-		with: [ spec requires: #( 'MooseIDE-ArchitecturalMap' 'MooseIDE-Visualization' ) ];
-		package: 'MooseIDE-ArchitecturalMap-Tests'
-		with: [ spec requires: #( 'MooseIDE-Roassal-ArchitecturalMap' 'MooseIDE-Tests' ) ];
+		with: [ spec requires: #( 'MooseIDE-ArchitecturalMap' 'MooseIDE-Visualization' 'MooseIDE-Tests' ) ];
 		package: 'MooseIDE-Visualization-Bloc'
 		with: [ spec requires: #( 'MooseIDE-Core' 'MooseIDE-NewTools' 'Bloc' 'Toplo' ) ];
 		package: 'MooseIDE-Bloc' with: [ spec requires: #( 'MooseIDE-Visualization-Bloc' ) ];
 		package: 'MooseIDE-Bloc-ArchitecturalMap'
-		with: [ spec requires: #( 'MooseIDE-ArchitecturalMap' 'MooseIDE-Bloc' 'MooseIDE-ArchitecturalMap-Tests' ) ];
+		with: [ spec requires: #( 'MooseIDE-ArchitecturalMap' 'MooseIDE-Bloc' 'MooseIDE-Roassal-ArchitecturalMap' ) ];
 		package: 'MooseIDE-DeadCode' with: [ spec requires: #( 'MooseIDE-Core' ) ];
 		package: 'MooseIDE-DeadCode-Tests' with: [ spec requires: #( 'MooseIDE-DeadCode' 'MooseIDE-Tests' ) ];
 		package: 'MooseIDE-DSM' with: [ spec requires: #( 'MooseIDE-Visualization' 'AIHierarchicalClustering' ) ];
 		package: 'MooseIDE-DistributionMap' with: [ spec requires: #( 'MooseIDE-Visualization' 'AIHierarchicalClustering' ) ];
 		package: 'MooseIDE-HeatMap' with: [ spec requires: #( 'MooseIDE-Visualization' ) ];
-		package: 'MooseIDE-Tests'
-		with: [ spec requires: #( 'MooseIDE-Visualization' 'MooseIDE-Roassal-ArchitecturalMap' 'MooseIDE-Roassal-ButterflyMap' ) ];
+		package: 'MooseIDE-Tests' with: [ spec requires: #( 'MooseIDE-Visualization' ) ];
 		package: 'MooseIDE-AttributedText';
 		package: 'MooseIDE-Famix' with: [ spec requires: #( 'MooseIDE-Visualization' 'MooseIDE-AttributedText' ) ];
 		package: 'MooseIDE-QueriesBrowser' with: [ spec requires: #( 'MooseIDE-Core' 'FamixQueries' ) ];
@@ -144,10 +141,10 @@ BaselineOfMooseIDE >> definePackages: spec [
 		package: 'MooseIDE-Duplication' with: [ spec requires: #( 'MooseIDE-Core' ) ];
 		package: 'MooseIDE-ButterflyMap' with: [ spec requires: #( 'MooseIDE-Core' ) ];
 		package: 'MooseIDE-Roassal-ButterflyMap'
-		with: [ spec requires: #( 'MooseIDE-ButterflyMap' 'MooseIDE-Visualization' 'MooseIDE-NewTools' ) ];
-		package: 'MooseIDE-ButterflyMap-Tests' with: [ spec requires: #( 'MooseIDE-Roassal-ButterflyMap' ) ];
+		with: [ spec requires: #( 'MooseIDE-ButterflyMap' 'MooseIDE-Visualization' 'MooseIDE-NewTools' 'MooseIDE-Tests' ) ];
+		package: 'MooseIDE-ButterflyMap-Tests' with: [ spec requires: #( 'MooseIDE-ButterflyMap' ) ];
 		package: 'MooseIDE-Bloc-ButterflyMap'
-		with: [ spec requires: #( 'MooseIDE-ButterflyMap' 'MooseIDE-Bloc' 'MooseIDE-Tests' ) ];
+		with: [ spec requires: #( 'MooseIDE-ButterflyMap' 'MooseIDE-Bloc' 'MooseIDE-Roassal-ButterflyMap' ) ];
 		package: 'MooseIDE-QueriesDashboard' with: [ spec requires: #( 'MooseIDE-Core' 'MooseIDE-Roassal' ) ];
 		package: 'MooseIDE-LayerVisualization' with: [ spec requires: #( 'MooseIDE-Core' 'MooseIDE-Visualization' 'MooseIDE-QueriesDashboard' ) ];
 		package: 'MooseIDE-ClassBlueprint' with: [ spec requires: #( 'MooseIDE-Visualization' 'ClassBlueprint' ) ];
