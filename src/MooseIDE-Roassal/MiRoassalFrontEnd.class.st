@@ -3,7 +3,7 @@ I am the Roassal front-end of MooseIDE: the browsers drawn with Roassal, plus th
 
 ## Collaborators & Context
 - `MiFrontEnd`: my superclass, which offers my browsers with the common ones, under their names.
-- My browsers are those that answer me from `#specificFrontEndClass` (class side): `MiAbstractVisualizationBrowser` (in my package, MooseIDE-Roassal) and its subclasses, and the other browsers that draw with Roassal (DSM, meta browser, layer visualization, queries dashboard). The architectural and butterfly maps are in the MooseIDE-Roassal-<tool> packages, with the Roassal code of their tools (MooseIDE-Roassal-ArchitecturalMap, MooseIDE-Roassal-ButterflyMap); their models stay in the packages of the tools. The other browsers are still in the packages of their tools. All these packages require mine.
+- My browsers are those that answer me from `#specificFrontEndClass` (class side): `MiAbstractVisualizationBrowser` (in my package, MooseIDE-Roassal) and its subclasses, and the other browsers that draw with Roassal (DSM, meta browser, layer visualization, queries dashboard). They are in the MooseIDE-Roassal-<tool> packages (MooseIDE-Roassal-ArchitecturalMap, MooseIDE-Roassal-DSM, MooseIDE-Roassal-UML…), with the Roassal code of their tools; the models stay in the packages of the tools (MooseIDE-<tool>). Only the co-usage map browser is still in the package of its tool (MooseIDE-CoUsageMap). All these packages require mine.
 
 ## Assumptions & Invariants
 - MooseIDE-Roassal does not refer to the packages of the tools: they require it.
