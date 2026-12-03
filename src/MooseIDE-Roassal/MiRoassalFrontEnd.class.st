@@ -10,7 +10,7 @@ I am the Roassal front-end of MooseIDE: the browsers drawn with Roassal, plus th
 - Stateless.
 
 ## Main API
-- `MiApplication current frontEnd: MiRoassalFrontEnd new`
+- `MiApplication useRoassalFrontEnd` (same as `MiApplication current frontEnd: MiRoassalFrontEnd new`)
 - Everything from `MiFrontEnd`.
 "
 Class {

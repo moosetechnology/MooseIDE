@@ -56,3 +56,15 @@ MiBlocFrontEndTest >> testOneBrowserPerName [
 	names := MiBlocFrontEnd new browserNames.
 	self assert: names asSet size equals: names size
 ]
+
+{ #category : 'tests' }
+MiBlocFrontEndTest >> testUseBlocFrontEnd [
+	"MiApplication class>>#useBlocFrontEnd makes me the front-end of the current application"
+
+	| app previous |
+	app := MiApplication current.
+	previous := app frontEnd.
+	[
+		MiApplication useBlocFrontEnd.
+		self assert: app frontEnd class identicalTo: MiBlocFrontEnd ] ensure: [ app frontEnd: previous ]
+]

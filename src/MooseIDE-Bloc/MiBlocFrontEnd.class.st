@@ -12,7 +12,7 @@ I am the Bloc front-end of MooseIDE: the browsers drawn with Bloc and Toplo, plu
 - Stateless.
 
 ## Main API
-- `MiApplication current frontEnd: MiBlocFrontEnd new`
+- `MiApplication useBlocFrontEnd` (same as `MiApplication current frontEnd: MiBlocFrontEnd new`)
 - Everything from `MiFrontEnd`.
 "
 Class {

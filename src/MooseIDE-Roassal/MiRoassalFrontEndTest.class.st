@@ -60,3 +60,16 @@ MiRoassalFrontEndTest >> testOneBrowserPerName [
 	names := MiRoassalFrontEnd new browserNames.
 	self assert: names asSet size equals: names size
 ]
+
+{ #category : 'tests' }
+MiRoassalFrontEndTest >> testUseRoassalFrontEnd [
+	"MiApplication class>>#useRoassalFrontEnd makes me the front-end of the current application"
+
+	| app previous |
+	app := MiApplication current.
+	previous := app frontEnd.
+	[
+		MiApplication useBlocFrontEnd.
+		MiApplication useRoassalFrontEnd.
+		self assert: app frontEnd class identicalTo: MiRoassalFrontEnd ] ensure: [ app frontEnd: previous ]
+]
