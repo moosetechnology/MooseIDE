@@ -233,7 +233,7 @@ MiApplication >> deleteBusNamed: aName [
 MiApplication >> frontEnd [
 	"The front-end in use: the browsers it offers, under their names, in the Moose menu and when a browser is opened (MiAbstractBrowser class>>#frontEndClass). Until one is set (#frontEnd:), the default one of the loaded packages (MiFrontEnd class>>#default)"
 
-	^ frontEnd ifNil: [ MiFrontEnd default ]
+	^ frontEnd ifNil: [ frontEnd := MiFrontEnd default ]
 ]
 
 { #category : 'settings' }

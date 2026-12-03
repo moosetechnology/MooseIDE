@@ -38,7 +38,16 @@ MiFrontEnd class >> allSpecificBrowserClasses [
 MiFrontEnd class >> default [
 	"A new instance of the front-end of a new application: the loaded one that says it is the default (MiRoassalFrontEnd), or else me, with the common browsers only"
 
-	^ (self allSubclasses detect: [ :each | each isDefault ] ifNone: [ self ]) new
+	| frontEnds |
+	frontEnds := self allSubclasses.
+	^(frontEnds
+		detect: [ :each | each isDefault ]
+		ifNone: [
+			frontEnds
+				ifEmpty: [ self ]
+				ifNotEmpty: [ frontEnds anyOne ]
+			])
+		new
 ]
 
 { #category : 'testing' }
