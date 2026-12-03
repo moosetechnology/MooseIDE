@@ -1,5 +1,5 @@
 "
-I am the model of the butterfly map browsers: MiButterflyMapBrowser (Roassal, in MooseIDE-Roassal-ButterflyMap, with the ButterflyTree it draws) and MiButterflyMapBrowserBl (Bloc).
+I am the model of the butterfly map browsers: MiButterflyMapBrowser (Roassal, in MooseIDE-Roassal, tag ButterflyMap, with the ButterflyTree it draws) and MiButterflyMapBrowserBl (Bloc).
 
 Purpose: keep the central entity of the butterfly map, and compute the entities around it with queries: clients on the left (#leftEntitiesFor:), providers on the right (#rightEntitiesFor:), and children (#childrenFor:).
 

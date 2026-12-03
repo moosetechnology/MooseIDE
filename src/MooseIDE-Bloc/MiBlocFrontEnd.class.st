@@ -3,11 +3,11 @@ I am the Bloc front-end of MooseIDE: the browsers drawn with Bloc and Toplo, plu
 
 ## Collaborators & Context
 - `MiFrontEnd`: my superclass, which offers my browsers with the common ones, under their names.
-- My browsers are those that answer me from `#specificFrontEndClass` (class side): `MiBlMapBrowser` (in my package, MooseIDE-Bloc) and its subclasses, in the MooseIDE-Bloc-<tool> packages with the visualizations of their tools: `MiArchitecturalMapBrowserBl` in MooseIDE-Bloc-ArchitecturalMap, `MiButterflyMapBrowserBl` in MooseIDE-Bloc-ButterflyMap. The generic visualization is in MooseIDE-Visualization-Bloc.
+- My browsers are those that answer me from `#specificFrontEndClass` (class side): `MiBlMapBrowser` (in my package, MooseIDE-Bloc) and its subclasses, also in my package, one tag per tool with the visualizations and tests of the tool: `MiArchitecturalMapBrowserBl` (tag ArchitecturalMap), `MiButterflyMapBrowserBl` (tag ButterflyMap). The generic visualization is in MooseIDE-Visualization-Bloc.
 - `MiApplication>>#frontEnd:` installs me.
 
 ## Assumptions & Invariants
-- MooseIDE-Bloc does not refer to the Bloc packages of the tools: they require it.
+- MooseIDE-Bloc refers to the model packages of the tools, never the reverse. Its tests subclass the Roassal map tests, so it requires MooseIDE-Roassal for now.
 - The Roassal tools without a Bloc version are not offered: they need Roassal.
 - Stateless.
 

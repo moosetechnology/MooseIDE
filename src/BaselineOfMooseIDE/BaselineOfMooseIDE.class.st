@@ -71,9 +71,10 @@ BaselineOfMooseIDE >> defineDependencies: spec [
 { #category : 'groups' }
 BaselineOfMooseIDE >> defineGroups: spec [
 	"RoassalFrontEnd and BlocFrontEnd (not Roassal and Bloc: Bloc is the name of a dependency) each load one front-end (MiRoassalFrontEnd, MiBlocFrontEnd) and the packages that do not need the other one.
-	The drawing code of each front-end, browsers included, is in its own packages (MooseIDE-Roassal-<tool>, MooseIDE-Bloc-<tool>, which require MooseIDE-Roassal or MooseIDE-Bloc); the models are shared (MooseIDE-<tool>).
-	All the tools are split this way except the co-usage map, whose browser is still in MooseIDE-CoUsageMap. So BlocFrontEnd still loads MooseIDE-Roassal (through MooseIDE-CoUsageMap), and Roassal itself (MooseIDE-Core requires RoassalExporters).
-	Most test packages need MooseIDE-Tests, hence the Roassal browsers: they are in RoassalFrontEnd only. The tests of the front-end packages are in a Tests tag of these packages (the MooseIDE-Bloc-<tool> tests are subclasses of the tests of the Roassal maps, so for now loading a Bloc map loads its Roassal version too)."
+	The drawing code of each front-end, browsers and their tests included, is in its own package (MooseIDE-Roassal, MooseIDE-Bloc), one tag per tool; the models are shared (MooseIDE-<tool>).
+	All the tools are split this way except the co-usage map, whose browser is still in MooseIDE-CoUsageMap.
+	For now BlocFrontEnd still loads MooseIDE-Roassal: the Bloc map tests are subclasses of the Roassal map tests, and the co-usage map needs it. Roassal itself is loaded anyway (MooseIDE-Core requires RoassalExporters).
+	Most test packages need MooseIDE-Tests: they are in RoassalFrontEnd only."
 
 	spec
 		group: 'CriticBrowser-Metamodel'
@@ -119,17 +120,6 @@ BaselineOfMooseIDE >> defineGroups: spec [
 			'MooseIDE-ArchitecturalRules'
 			'MooseIDE-ButterflyMap-Tests'
 			'MooseIDE-Roassal'
-			'MooseIDE-Roassal-ArchitecturalMap'
-			'MooseIDE-Roassal-ButterflyMap'
-			'MooseIDE-Roassal-ClassBlueprint'
-			'MooseIDE-Roassal-DistributionMap'
-			'MooseIDE-Roassal-DSM'
-			'MooseIDE-Roassal-HeatMap'
-			'MooseIDE-Roassal-LayerVisualization'
-			'MooseIDE-Roassal-QueriesDashboard'
-			'MooseIDE-Roassal-UML'
-			'MooseIDE-Roassal-MetaBrowser'
-			'MooseIDE-Roassal-SystemComplexity'
 			'MooseIDE-Tests'
 			'MooseIDE-CriticBrowser-Tests'
 			'MooseIDE-DeadCode-Tests'
@@ -176,8 +166,7 @@ BaselineOfMooseIDE >> defineGroups: spec [
 			'MooseIDE-ButterflyMap-Tests'
 			'MooseIDE-Visualization-Bloc'
 			'MooseIDE-Bloc'
-			'MooseIDE-Bloc-ArchitecturalMap'
-			'MooseIDE-Bloc-ButterflyMap' )
+			)
 ]
 
 { #category : 'packages' }
@@ -210,17 +199,20 @@ BaselineOfMooseIDE >> definePackages: spec [
 		package: 'MooseIDE-Core' with: [ spec requires: #( 'LabelContractor' 'RoassalExporters' ) ];
 		package: 'MooseIDE-WelcomeBrowser'
 		with: [ spec requires: #( 'MooseIDE-Core' 'MooseIDE-Meta' 'MooseIDE-CoUsageMap' 'MooseIDE-NewTools' 'MooseIDE-QueriesBrowser' ) ];
-		package: 'MooseIDE-Roassal' with: [ spec requires: #( 'MooseIDE-Core' 'RoassalExporters' ) ];
+		package: 'MooseIDE-Roassal'
+		with: [
+			spec requires:
+					#( 'MooseIDE-Core' 'RoassalExporters' 'MooseIDE-Visualization' 'MooseIDE-NewTools' 'MooseIDE-Tests'
+					   'MooseIDE-ArchitecturalMap' 'MooseIDE-ButterflyMap' 'MooseIDE-ClassBlueprint' 'MooseIDE-DistributionMap'
+					   'MooseIDE-DSM' 'MooseIDE-HeatMap' 'MooseIDE-LayerVisualization' 'MooseIDE-QueriesDashboard' 'MooseIDE-Famix'
+					   'MooseIDE-Meta' ) ];
 		package: 'MooseIDE-Visualization' with: [ spec requires: #( 'MooseIDE-Core' 'HierarchicalVisualizations' ) ];
 		package: 'MooseIDE-Meta' with: [ spec requires: #( 'MooseIDE-Core' 'MooseIDE-Famix' ) ];
 		package: 'MooseIDE-ArchitecturalMap' with: [ spec requires: #( 'MooseIDE-Core' 'MooseIDE-Tagging' ) ];
-		package: 'MooseIDE-Roassal-ArchitecturalMap'
-		with: [ spec requires: #( 'MooseIDE-ArchitecturalMap' 'MooseIDE-Roassal' 'MooseIDE-Visualization' 'MooseIDE-Tests' ) ];
 		package: 'MooseIDE-Visualization-Bloc'
 		with: [ spec requires: #( 'MooseIDE-Core' 'MooseIDE-NewTools' 'Bloc' 'Toplo' ) ];
-		package: 'MooseIDE-Bloc' with: [ spec requires: #( 'MooseIDE-Visualization-Bloc' ) ];
-		package: 'MooseIDE-Bloc-ArchitecturalMap'
-		with: [ spec requires: #( 'MooseIDE-ArchitecturalMap' 'MooseIDE-Bloc' 'MooseIDE-Roassal-ArchitecturalMap' ) ];
+		package: 'MooseIDE-Bloc'
+		with: [ spec requires: #( 'MooseIDE-Visualization-Bloc' 'MooseIDE-ArchitecturalMap' 'MooseIDE-ButterflyMap' 'MooseIDE-Roassal' ) ];
 		package: 'MooseIDE-DeadCode' with: [ spec requires: #( 'MooseIDE-Core' ) ];
 		package: 'MooseIDE-DeadCode-Tests' with: [ spec requires: #( 'MooseIDE-DeadCode' 'MooseIDE-Tests' ) ];
 		package: 'MooseIDE-DSM' with: [ spec requires: #( 'MooseIDE-Core' 'AIHierarchicalClustering' ) ];
@@ -240,26 +232,10 @@ BaselineOfMooseIDE >> definePackages: spec [
 		package: 'MooseIDE-Export' with: [ spec requires: #( 'MooseIDE-Core' 'InteractiveNotebook' ) ];
 		package: 'MooseIDE-Duplication' with: [ spec requires: #( 'MooseIDE-Core' ) ];
 		package: 'MooseIDE-ButterflyMap' with: [ spec requires: #( 'MooseIDE-Core' ) ];
-		package: 'MooseIDE-Roassal-ButterflyMap'
-		with: [ spec requires: #( 'MooseIDE-ButterflyMap' 'MooseIDE-Roassal' 'MooseIDE-Visualization' 'MooseIDE-NewTools' 'MooseIDE-Tests' ) ];
 		package: 'MooseIDE-ButterflyMap-Tests' with: [ spec requires: #( 'MooseIDE-ButterflyMap' ) ];
-		package: 'MooseIDE-Bloc-ButterflyMap'
-		with: [ spec requires: #( 'MooseIDE-ButterflyMap' 'MooseIDE-Bloc' 'MooseIDE-Roassal-ButterflyMap' ) ];
 		package: 'MooseIDE-QueriesDashboard' with: [ spec requires: #( 'MooseIDE-Core' ) ];
 		package: 'MooseIDE-LayerVisualization' with: [ spec requires: #( 'MooseIDE-Core' 'MooseIDE-QueriesDashboard' ) ];
 		package: 'MooseIDE-ClassBlueprint' with: [ spec requires: #( 'MooseIDE-Core' 'ClassBlueprint' ) ];
-		package: 'MooseIDE-Roassal-ClassBlueprint'
-		with: [ spec requires: #( 'MooseIDE-ClassBlueprint' 'MooseIDE-Roassal' 'MooseIDE-Visualization' 'MooseIDE-Tests' ) ];
-		package: 'MooseIDE-Roassal-DistributionMap'
-		with: [ spec requires: #( 'MooseIDE-DistributionMap' 'MooseIDE-Roassal' 'MooseIDE-Visualization' 'MooseIDE-NewTools' 'MooseIDE-Tests' ) ];
-		package: 'MooseIDE-Roassal-DSM' with: [ spec requires: #( 'MooseIDE-DSM' 'MooseIDE-Roassal' 'MooseIDE-Visualization' 'MooseIDE-Tests' ) ];
-		package: 'MooseIDE-Roassal-HeatMap' with: [ spec requires: #( 'MooseIDE-HeatMap' 'MooseIDE-Roassal' 'MooseIDE-Visualization' 'MooseIDE-Tests' ) ];
-		package: 'MooseIDE-Roassal-LayerVisualization'
-		with: [ spec requires: #( 'MooseIDE-LayerVisualization' 'MooseIDE-Roassal' 'MooseIDE-Visualization' ) ];
-		package: 'MooseIDE-Roassal-QueriesDashboard' with: [ spec requires: #( 'MooseIDE-QueriesDashboard' 'MooseIDE-Roassal' 'MooseIDE-NewTools' ) ];
-		package: 'MooseIDE-Roassal-UML' with: [ spec requires: #( 'MooseIDE-Famix' 'MooseIDE-Roassal' 'MooseIDE-Visualization' 'MooseIDE-Tests' ) ];
-		package: 'MooseIDE-Roassal-MetaBrowser' with: [ spec requires: #( 'MooseIDE-Meta' 'MooseIDE-Roassal-UML' ) ];
-		package: 'MooseIDE-Roassal-SystemComplexity' with: [ spec requires: #( 'MooseIDE-Roassal' 'MooseIDE-Visualization' 'MooseIDE-Tests' ) ];
 		package: 'MooseIDE-Spotter';
 		package: 'MooseIDE-Core-Reporter' with: [ spec requires: #( 'MooseIDE-Core' ) ];
 		package: 'MooseIDE-Spotter-Tests' with: [ spec requires: #( 'MooseIDE-Spotter' ) ];

@@ -1,5 +1,5 @@
 "
-I am the model of the architectural map browsers: MiArchitecturalMapBrowser (Roassal, in MooseIDE-Roassal-ArchitecturalMap) and MiArchitecturalMapBrowserBl (Bloc). I do not depend on their graphics libraries.
+I am the model of the architectural map browsers: MiArchitecturalMapBrowser (Roassal, in MooseIDE-Roassal, tag ArchitecturalMap) and MiArchitecturalMapBrowserBl (Bloc). I do not depend on their graphics libraries.
 
 Purpose: hold the entities to display in the architectural map and compute what the map shows: the root nodes (the entities that are not children of another displayed entity), the children of each node (#childrenFor:, using a children query), the virtual entities, the tags and the associations to draw.
 
