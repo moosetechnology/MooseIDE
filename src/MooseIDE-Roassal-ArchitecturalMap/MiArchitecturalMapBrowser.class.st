@@ -37,8 +37,8 @@ Main API:
 Class {
 	#name : 'MiArchitecturalMapBrowser',
 	#superclass : 'MiAbstractVisualizationBrowser',
-	#category : 'MooseIDE-ArchitecturalMap-Browser',
-	#package : 'MooseIDE-ArchitecturalMap',
+	#category : 'MooseIDE-Roassal-ArchitecturalMap-Browser',
+	#package : 'MooseIDE-Roassal-ArchitecturalMap',
 	#tag : 'Browser'
 }
 
@@ -83,6 +83,18 @@ MiArchitecturalMapBrowser class >> open [
 MiArchitecturalMapBrowser class >> title [
 
 	^ 'Architectural map'
+]
+
+{ #category : 'layouts' }
+MiArchitecturalMapBrowser >> availableDoubleClickActions [
+	"What a double click on a shape of the map can do (MiArchitecturalMapModel>>#availableDoubleClickActions)"
+
+	^ {
+		  MiExpandCollapseShapeCommand new.
+		  MiInspectShapeCommand new.
+		  (MiPropagateShapeCommand new
+			   browser: self;
+			   yourself) }
 ]
 
 { #category : 'layouts' }

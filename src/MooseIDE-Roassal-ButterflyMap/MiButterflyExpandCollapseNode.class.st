@@ -1,8 +1,8 @@
 Class {
 	#name : 'MiButterflyExpandCollapseNode',
 	#superclass : 'MiButterflyNodeMenuItem',
-	#category : 'MooseIDE-ButterflyMap-Menu',
-	#package : 'MooseIDE-ButterflyMap',
+	#category : 'MooseIDE-Roassal-ButterflyMap-Menu',
+	#package : 'MooseIDE-Roassal-ButterflyMap',
 	#tag : 'Menu'
 }
 

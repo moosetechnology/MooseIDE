@@ -4,9 +4,9 @@ A force based layout for Roassal with parameterstunned for ArchitecturalMap wher
 Class {
 	#name : 'MiForceBasedLayout',
 	#superclass : 'RSForceBasedLayout',
-	#category : 'MooseIDE-ArchitecturalMap-Model',
-	#package : 'MooseIDE-ArchitecturalMap',
-	#tag : 'Model'
+	#category : 'MooseIDE-Roassal-ArchitecturalMap-Visualization',
+	#package : 'MooseIDE-Roassal-ArchitecturalMap',
+	#tag : 'Visualization'
 }
 
 { #category : 'as yet unclassified' }

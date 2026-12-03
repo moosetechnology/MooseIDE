@@ -7,9 +7,9 @@ Class {
 		'entity',
 		'childrenBlock'
 	],
-	#category : 'MooseIDE-ButterflyMap-Model',
-	#package : 'MooseIDE-ButterflyMap',
-	#tag : 'Model'
+	#category : 'MooseIDE-Roassal-ButterflyMap-Tree',
+	#package : 'MooseIDE-Roassal-ButterflyMap',
+	#tag : 'Tree'
 }
 
 { #category : 'adding' }

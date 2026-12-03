@@ -4,9 +4,9 @@ Butterfly visualization.
 Class {
 	#name : 'MiButterflyMapVisualization',
 	#superclass : 'MiAbstractHierarchicalVisualization',
-	#category : 'MooseIDE-ButterflyMap-Browser',
-	#package : 'MooseIDE-ButterflyMap',
-	#tag : 'Browser'
+	#category : 'MooseIDE-Roassal-ButterflyMap-Visualization',
+	#package : 'MooseIDE-Roassal-ButterflyMap',
+	#tag : 'Visualization'
 }
 
 { #category : 'running' }

@@ -36,8 +36,8 @@ Main API:
 Class {
 	#name : 'MiButterflyMapBrowser',
 	#superclass : 'MiAbstractVisualizationBrowser',
-	#category : 'MooseIDE-ButterflyMap-Browser',
-	#package : 'MooseIDE-ButterflyMap',
+	#category : 'MooseIDE-Roassal-ButterflyMap-Browser',
+	#package : 'MooseIDE-Roassal-ButterflyMap',
 	#tag : 'Browser'
 }
 

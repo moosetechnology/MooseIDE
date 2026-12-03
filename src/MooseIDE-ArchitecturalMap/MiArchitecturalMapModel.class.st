@@ -1,10 +1,10 @@
 "
-I am the model of MiArchitecturalMapBrowser.
+I am the model of the architectural map browsers: MiArchitecturalMapBrowser (Roassal, in MooseIDE-Roassal-ArchitecturalMap) and MiArchitecturalMapBrowserBl (Bloc). I do not depend on their graphics libraries.
 
 Purpose: hold the entities to display in the architectural map and compute what the map shows: the root nodes (the entities that are not children of another displayed entity), the children of each node (#childrenFor:, using a children query), the virtual entities, the tags and the associations to draw.
 
 Collaborators:
-- browser: MiArchitecturalMapBrowser;
+- browser: MiArchitecturalMapBrowser or MiArchitecturalMapBrowserBl. It gives the layouts and the double-click actions I offer (#availableDoubleClickActions: the Roassal shape commands, none for the Bloc map, so the default double-click action may be nil);
 - the settings (MiAbstractSettingsConfiguration): children query, association types, tags, layout, double-click action, hiding of the received entities and of megamorphic invocations, weighted links, directories as root nodes. Their default values are on my class side.
 
 Invariants:
@@ -147,11 +147,9 @@ MiArchitecturalMapModel >> availableAssociationTypes [
 
 { #category : 'available' }
 MiArchitecturalMapModel >> availableDoubleClickActions [
+	"What a double click on the map can do, according to the front-end (my browser)"
 
-	^ {
-		  MiExpandCollapseShapeCommand new.
-		  MiInspectShapeCommand new.
-		  MiPropagateShapeCommand new }
+	^ browser availableDoubleClickActions
 ]
 
 { #category : 'accessing' }
@@ -271,8 +269,9 @@ MiArchitecturalMapModel >> defaultConfiguration [
 
 { #category : 'settings management' }
 MiArchitecturalMapModel >> defaultDoubleClickAction [
+	"The first action the browser offers; nil when it offers none (the Bloc map)"
 
-	^ self availableDoubleClickActions first
+	^ self availableDoubleClickActions ifEmpty: [ nil ] ifNotEmpty: [ :actions | actions first ]
 ]
 
 { #category : 'accessing' }

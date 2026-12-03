@@ -5,9 +5,9 @@ I compute the herarchical map using `MiArchitecturalMapBuilder`.
 Class {
 	#name : 'MiArchitecturalMapVisualization',
 	#superclass : 'MiAbstractHierarchicalVisualization',
-	#category : 'MooseIDE-ArchitecturalMap-Browser',
-	#package : 'MooseIDE-ArchitecturalMap',
-	#tag : 'Browser'
+	#category : 'MooseIDE-Roassal-ArchitecturalMap-Visualization',
+	#package : 'MooseIDE-Roassal-ArchitecturalMap',
+	#tag : 'Visualization'
 }
 
 { #category : 'running' }

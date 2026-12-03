@@ -1,9 +1,9 @@
 Class {
 	#name : 'MiShowOutgoingMenuItem',
 	#superclass : 'MiArchitecturalNodeMenuItem',
-	#category : 'MooseIDE-ArchitecturalMap-Browser',
-	#package : 'MooseIDE-ArchitecturalMap',
-	#tag : 'Browser'
+	#category : 'MooseIDE-Roassal-ArchitecturalMap-Menu',
+	#package : 'MooseIDE-Roassal-ArchitecturalMap',
+	#tag : 'Menu'
 }
 
 { #category : 'testing' }

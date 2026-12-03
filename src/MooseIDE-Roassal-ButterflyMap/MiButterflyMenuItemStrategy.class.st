@@ -1,8 +1,8 @@
 Class {
 	#name : 'MiButterflyMenuItemStrategy',
 	#superclass : 'HDefaultMenuItemStrategy',
-	#category : 'MooseIDE-ButterflyMap-Menu',
-	#package : 'MooseIDE-ButterflyMap',
+	#category : 'MooseIDE-Roassal-ButterflyMap-Menu',
+	#package : 'MooseIDE-Roassal-ButterflyMap',
 	#tag : 'Menu'
 }
 
