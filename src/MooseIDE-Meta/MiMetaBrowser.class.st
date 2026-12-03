@@ -95,6 +95,13 @@ MiMetaBrowser class >> open [
 	^ super open
 ]
 
+{ #category : 'front-end' }
+MiMetaBrowser class >> specificFrontEndClass [
+	"I draw with Roassal"
+
+	^ MiRoassalFrontEnd
+]
+
 { #category : 'specs' }
 MiMetaBrowser class >> title [
 

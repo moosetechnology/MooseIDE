@@ -146,7 +146,7 @@ BaselineOfMooseIDE >> definePackages: spec [
 		with: [ spec requires: #( 'MooseIDE-ButterflyMap' 'MooseIDE-Bloc' ) ];
 		package: 'MooseIDE-ButterflyMap-Bloc-Tests'
 		with: [ spec requires: #( 'MooseIDE-ButterflyMap-Bloc' 'MooseIDE-Tests' ) ];
-		package: 'MooseIDE-QueriesDashboard' with: [ spec requires: #( 'MooseIDE-Core' ) ];
+		package: 'MooseIDE-QueriesDashboard' with: [ spec requires: #( 'MooseIDE-Core' 'MooseIDE-Roassal' ) ];
 		package: 'MooseIDE-LayerVisualization' with: [ spec requires: #( 'MooseIDE-Core' 'MooseIDE-Visualization' 'MooseIDE-QueriesDashboard' ) ];
 		package: 'MooseIDE-ClassBlueprint' with: [ spec requires: #( 'MooseIDE-Visualization' 'ClassBlueprint' ) ];
 		package: 'MooseIDE-ClassBlueprint-Tests' with: [ spec requires: #( 'MooseIDE-ClassBlueprint' ) ];

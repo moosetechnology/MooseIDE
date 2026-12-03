@@ -53,6 +53,13 @@ MiLayerVisualizationBrowser class >> menuPriority [
 	^ self menuVisualizationToolsPriority + 1
 ]
 
+{ #category : 'front-end' }
+MiLayerVisualizationBrowser class >> specificFrontEndClass [
+	"I draw with Roassal"
+
+	^ MiRoassalFrontEnd
+]
+
 { #category : 'world menu' }
 MiLayerVisualizationBrowser class >> title [
 

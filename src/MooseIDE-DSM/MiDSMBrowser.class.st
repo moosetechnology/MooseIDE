@@ -94,6 +94,13 @@ MiDSMBrowser class >> openWithX: entitiesX withY: entitiesY [
 
 ]
 
+{ #category : 'front-end' }
+MiDSMBrowser class >> specificFrontEndClass [
+	"I draw with Roassal"
+
+	^ MiRoassalFrontEnd
+]
+
 { #category : 'specs' }
 MiDSMBrowser class >> title [
 

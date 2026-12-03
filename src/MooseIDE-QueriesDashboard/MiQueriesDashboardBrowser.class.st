@@ -67,6 +67,13 @@ MiQueriesDashboardBrowser class >> open [
 	super open
 ]
 
+{ #category : 'front-end' }
+MiQueriesDashboardBrowser class >> specificFrontEndClass [
+	"I draw with Roassal"
+
+	^ MiRoassalFrontEnd
+]
+
 { #category : 'accessing' }
 MiQueriesDashboardBrowser class >> title [
 
