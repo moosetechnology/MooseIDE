@@ -15,8 +15,9 @@ I test the tree of the Bloc architectural map (`MiArchiBlTreeBuilder`): its root
 Class {
 	#name : 'MiArchitecturalMapTreeBlTest',
 	#superclass : 'MiArchitecturalMapBlAbstractTest',
-	#category : 'MooseIDE-ArchitecturalMap-Bloc-Tests',
-	#package : 'MooseIDE-ArchitecturalMap-Bloc-Tests'
+	#category : 'MooseIDE-Bloc-ArchitecturalMap-Tests',
+	#package : 'MooseIDE-Bloc-ArchitecturalMap',
+	#tag : 'Tests'
 }
 
 { #category : 'running' }

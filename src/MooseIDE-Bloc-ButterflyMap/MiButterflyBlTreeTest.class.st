@@ -13,8 +13,9 @@ I test `MiButterflyBlTree`, the butterfly of the Bloc butterfly map: the central
 Class {
 	#name : 'MiButterflyBlTreeTest',
 	#superclass : 'MiButterflyBlAbstractTest',
-	#category : 'MooseIDE-ButterflyMap-Bloc-Tests',
-	#package : 'MooseIDE-ButterflyMap-Bloc-Tests'
+	#category : 'MooseIDE-Bloc-ButterflyMap-Tests',
+	#package : 'MooseIDE-Bloc-ButterflyMap',
+	#tag : 'Tests'
 }
 
 { #category : 'tests' }

@@ -24,8 +24,9 @@ Class {
 	#instVars : [
 		'space'
 	],
-	#category : 'MooseIDE-ArchitecturalMap-Bloc-Tests',
-	#package : 'MooseIDE-ArchitecturalMap-Bloc-Tests'
+	#category : 'MooseIDE-Bloc-ArchitecturalMap-Tests',
+	#package : 'MooseIDE-Bloc-ArchitecturalMap',
+	#tag : 'Tests'
 }
 
 { #category : 'running' }

@@ -20,8 +20,8 @@ I am a browser that displays a butterfly map with Bloc and Toplo, as `MiButterfl
 Class {
 	#name : 'MiButterflyMapBrowserBl',
 	#superclass : 'MiBlMapBrowser',
-	#category : 'MooseIDE-ButterflyMap-Bloc-browser',
-	#package : 'MooseIDE-ButterflyMap-Bloc',
+	#category : 'MooseIDE-Bloc-ButterflyMap-browser',
+	#package : 'MooseIDE-Bloc-ButterflyMap',
 	#tag : 'browser'
 }
 

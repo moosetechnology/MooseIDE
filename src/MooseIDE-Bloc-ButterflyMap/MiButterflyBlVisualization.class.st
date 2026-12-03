@@ -21,8 +21,8 @@ I draw with Bloc and Toplo the butterfly map of a `MiButterflyBlTree`: the centr
 Class {
 	#name : 'MiButterflyBlVisualization',
 	#superclass : 'MiBlVisualization',
-	#category : 'MooseIDE-ButterflyMap-Bloc-browser',
-	#package : 'MooseIDE-ButterflyMap-Bloc',
+	#category : 'MooseIDE-Bloc-ButterflyMap-browser',
+	#package : 'MooseIDE-Bloc-ButterflyMap',
 	#tag : 'browser'
 }
 

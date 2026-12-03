@@ -20,8 +20,8 @@ I am a browser that displays an architectural map with Bloc and Toplo, as `MiArc
 Class {
 	#name : 'MiArchitecturalMapBrowserBl',
 	#superclass : 'MiBlMapBrowser',
-	#category : 'MooseIDE-ArchitecturalMap-Bloc-browser',
-	#package : 'MooseIDE-ArchitecturalMap-Bloc',
+	#category : 'MooseIDE-Bloc-ArchitecturalMap-browser',
+	#package : 'MooseIDE-Bloc-ArchitecturalMap',
 	#tag : 'browser'
 }
 

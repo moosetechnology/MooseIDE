@@ -14,8 +14,9 @@ The tests of the butterfly map browser (`MiButterflyMapBrowserTest`), on its Blo
 Class {
 	#name : 'MiButterflyMapBrowserBlTest',
 	#superclass : 'MiButterflyMapBrowserTest',
-	#category : 'MooseIDE-ButterflyMap-Bloc-Tests',
-	#package : 'MooseIDE-ButterflyMap-Bloc-Tests'
+	#category : 'MooseIDE-Bloc-ButterflyMap-Tests',
+	#package : 'MooseIDE-Bloc-ButterflyMap',
+	#tag : 'Tests'
 }
 
 { #category : 'running' }

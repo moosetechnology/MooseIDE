@@ -17,7 +17,7 @@ I am a node of the Bloc architectural map that stands for a Moose entity (a pack
 Class {
 	#name : 'MiArchiBlEntityNode',
 	#superclass : 'MiBlNode',
-	#category : 'MooseIDE-ArchitecturalMap-Bloc-data',
-	#package : 'MooseIDE-ArchitecturalMap-Bloc',
+	#category : 'MooseIDE-Bloc-ArchitecturalMap-data',
+	#package : 'MooseIDE-Bloc-ArchitecturalMap',
 	#tag : 'data'
 }

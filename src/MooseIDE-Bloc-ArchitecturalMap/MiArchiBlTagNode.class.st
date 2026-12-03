@@ -21,8 +21,8 @@ Class {
 	#instVars : [
 		'color'
 	],
-	#category : 'MooseIDE-ArchitecturalMap-Bloc-data',
-	#package : 'MooseIDE-ArchitecturalMap-Bloc',
+	#category : 'MooseIDE-Bloc-ArchitecturalMap-data',
+	#package : 'MooseIDE-Bloc-ArchitecturalMap',
 	#tag : 'data'
 }
 

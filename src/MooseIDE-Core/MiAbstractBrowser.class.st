@@ -25,7 +25,9 @@ Instance side:
 Class side:
 - #newModel: the model of the browser;
 - #title: the window title;
-- #menuCommandOn: to appear in the Moose browsers menu;
+- #isInMooseMenu (and #buildMenuItemIn:) to appear in the Moose menu, built from the browsers of the front-end of the application;
+- #specificFrontEndClass: the front-end that alone offers the browser, because it depends on that front-end's graphics library (MiRoassalFrontEnd, MiBlocFrontEnd); nil, the default, for a browser common to all the front-ends;
+- #browserName: the name a front-end offers it under (its menu label); the versions of a tool for two front-ends share it;
 - #open, #openOnEntities: to open a browser.
 Spec methods: #initializePresenters, #defaultLayout, ...
 

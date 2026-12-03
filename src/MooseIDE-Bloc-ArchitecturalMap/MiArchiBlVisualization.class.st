@@ -18,8 +18,8 @@ Class {
 	#instVars : [
 		'layoutClass'
 	],
-	#category : 'MooseIDE-ArchitecturalMap-Bloc-browser',
-	#package : 'MooseIDE-ArchitecturalMap-Bloc',
+	#category : 'MooseIDE-Bloc-ArchitecturalMap-browser',
+	#package : 'MooseIDE-Bloc-ArchitecturalMap',
 	#tag : 'browser'
 }
 

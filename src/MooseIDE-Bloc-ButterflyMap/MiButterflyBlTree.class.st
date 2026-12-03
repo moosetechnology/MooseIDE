@@ -27,8 +27,8 @@ Class {
 		'mapModel',
 		'central'
 	],
-	#category : 'MooseIDE-ButterflyMap-Bloc-data',
-	#package : 'MooseIDE-ButterflyMap-Bloc',
+	#category : 'MooseIDE-Bloc-ButterflyMap-data',
+	#package : 'MooseIDE-Bloc-ButterflyMap',
 	#tag : 'data'
 }
 

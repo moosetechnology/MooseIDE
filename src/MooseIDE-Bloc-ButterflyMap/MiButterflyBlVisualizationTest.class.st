@@ -20,8 +20,9 @@ Class {
 	#instVars : [
 		'space'
 	],
-	#category : 'MooseIDE-ButterflyMap-Bloc-Tests',
-	#package : 'MooseIDE-ButterflyMap-Bloc-Tests'
+	#category : 'MooseIDE-Bloc-ButterflyMap-Tests',
+	#package : 'MooseIDE-Bloc-ButterflyMap',
+	#tag : 'Tests'
 }
 
 { #category : 'running' }

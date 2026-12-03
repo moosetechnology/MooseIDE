@@ -4,8 +4,9 @@ The tests of the architectural map browser, run on its Bloc front-end (MiArchite
 Class {
 	#name : 'MiArchitecturalMapBrowserBlTest',
 	#superclass : 'MiArchitecturalMapBrowserTest',
-	#category : 'MooseIDE-ArchitecturalMap-Bloc-Tests',
-	#package : 'MooseIDE-ArchitecturalMap-Bloc-Tests'
+	#category : 'MooseIDE-Bloc-ArchitecturalMap-Tests',
+	#package : 'MooseIDE-Bloc-ArchitecturalMap',
+	#tag : 'Tests'
 }
 
 { #category : 'running' }
