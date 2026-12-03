@@ -46,14 +46,6 @@ MiHeatMapBrowser class >> mapClass [
 ]
 
 { #category : 'world menu' }
-MiHeatMapBrowser class >> menuCommandOn: aBuilder [
-
-	<worldMenu>
-	<miBrowsersMenu>
-	^ self buildMenuItemIn: aBuilder
-]
-
-{ #category : 'world menu' }
 MiHeatMapBrowser class >> menuItem [
 
 	^ #HeatMapBrowser

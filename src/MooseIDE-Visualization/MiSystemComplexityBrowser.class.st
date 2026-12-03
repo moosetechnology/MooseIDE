@@ -41,18 +41,16 @@ Class {
 	#tag : 'System Complexity'
 }
 
+{ #category : 'world menu' }
+MiSystemComplexityBrowser class >> buildMenuItemIn: aBuilder [
+
+	^ (super buildMenuItemIn: aBuilder) withSeparatorAfter
+]
+
 { #category : 'accessing' }
 MiSystemComplexityBrowser class >> mapClass [
 
 	^MiSystemComplexityVisualization
-]
-
-{ #category : 'world menu' }
-MiSystemComplexityBrowser class >> menuCommandOn: aBuilder [
-
-	<worldMenu>
-	<miBrowsersMenu>
-	^ (self buildMenuItemIn: aBuilder) withSeparatorAfter
 ]
 
 { #category : 'world menu' }

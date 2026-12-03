@@ -54,14 +54,6 @@ MiButterflyMapBrowser class >> mapClass [
 ]
 
 { #category : 'world menu' }
-MiButterflyMapBrowser class >> menuCommandOn: aBuilder [
-
-	<worldMenu>
-	<miBrowsersMenu>
-	^ self buildMenuItemIn: aBuilder
-]
-
-{ #category : 'world menu' }
 MiButterflyMapBrowser class >> menuIconName [
 
 	^ #mooseButterfly

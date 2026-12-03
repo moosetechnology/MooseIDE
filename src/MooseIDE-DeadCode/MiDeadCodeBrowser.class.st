@@ -46,10 +46,9 @@ MiDeadCodeBrowser class >> defaultPreferredExtent [
 ]
 
 { #category : 'world menu' }
-MiDeadCodeBrowser class >> menuCommandOn: aBuilder [
+MiDeadCodeBrowser class >> isInMooseMenu [
 
-	<worldMenu>
-	^ self buildMenuItemIn: aBuilder
+	^ true
 ]
 
 { #category : 'world menu' }

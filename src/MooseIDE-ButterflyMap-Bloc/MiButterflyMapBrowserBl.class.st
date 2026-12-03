@@ -5,7 +5,7 @@ I am a browser that displays a butterfly map with Bloc and Toplo, as `MiButterfl
 - `MiBlMapBrowser`: my superclass, for the Bloc space, its theme, drawing the map in the UI process of the space, and the actions of the menu of the boxes.
 - `MiButterflyMapModel` (`specModel`): holds the central entity and the queries of the settings (children, clients, providers). Receiving entities (`#followEntities:`) sets the central entity; changing it, or the settings, makes the model call me back (`#runVisualization`).
 - `MiButterflyBlTree` turns the model into the butterfly (`#buildTree`), and `MiButterflyBlVisualization` (`view`) draws it (`#newVisualizationOn:`).
-- I replace `MiButterflyMapBrowser` (`#replacedBrowserClass`): the butterfly map entry opens me instead when the front-end of the application is the Bloc one (`MiBlocFrontEnd`):
+- I am a browser of the Bloc front-end (`MiBlocFrontEnd`), under the name of the Roassal map (`#menuLabel`, hence `#browserName`): with that front-end, the Moose menu offers me, and opening the Roassal map opens me:
 	`MiApplication current frontEnd: MiBlocFrontEnd new`
 
 ## Assumptions & Invariants
@@ -32,9 +32,28 @@ MiButterflyMapBrowserBl class >> defaultPreferredExtent [
 ]
 
 { #category : 'world menu' }
+MiButterflyMapBrowserBl class >> menuIconName [
+
+	^ #mooseButterfly
+]
+
+{ #category : 'world menu' }
 MiButterflyMapBrowserBl class >> menuItem [
 
 	^ #MiButterflyMapBrowserBl
+]
+
+{ #category : 'world menu' }
+MiButterflyMapBrowserBl class >> menuLabel [
+	"The name of the Roassal version (#browserName): the Bloc front-end offers me in its place"
+
+	^ 'Butterfly map'
+]
+
+{ #category : 'world menu' }
+MiButterflyMapBrowserBl class >> menuPriority [
+
+	^ self menuVisualizationToolsPriority + 2
 ]
 
 { #category : 'instance creation' }
@@ -48,12 +67,6 @@ MiButterflyMapBrowserBl class >> open [
 
 	<script>
 	^ super open
-]
-
-{ #category : 'front-end' }
-MiButterflyMapBrowserBl class >> replacedBrowserClass [
-
-	^ MiButterflyMapBrowser
 ]
 
 { #category : 'specs' }

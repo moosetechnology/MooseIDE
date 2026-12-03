@@ -33,10 +33,9 @@ Class {
 }
 
 { #category : 'world menu' }
-MiAggregatorBrowser class >> menuCommandOn: aBuilder [
+MiAggregatorBrowser class >> isInMooseMenu [
 
-	<worldMenu>
-	^ self buildMenuItemIn: aBuilder
+	^ true
 ]
 
 { #category : 'world menu' }

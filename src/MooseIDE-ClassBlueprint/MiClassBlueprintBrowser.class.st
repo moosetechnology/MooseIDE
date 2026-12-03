@@ -36,14 +36,6 @@ MiClassBlueprintBrowser class >> mapClass [
 ]
 
 { #category : 'world menu' }
-MiClassBlueprintBrowser class >> menuCommandOn: aBuilder [
-
-	<worldMenu>
-	<miBrowsersMenu>
-	^ self buildMenuItemIn: aBuilder
-]
-
-{ #category : 'world menu' }
 MiClassBlueprintBrowser class >> menuItem [
 
 	^ #ClassBlueprintBrowser

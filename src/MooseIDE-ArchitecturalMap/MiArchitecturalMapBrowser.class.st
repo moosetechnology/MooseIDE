@@ -55,14 +55,6 @@ MiArchitecturalMapBrowser class >> mapClass [
 ]
 
 { #category : 'world menu' }
-MiArchitecturalMapBrowser class >> menuCommandOn: aBuilder [
-
-	<worldMenu>
-	<miBrowsersMenu>
-	^ self buildMenuItemIn: aBuilder
-]
-
-{ #category : 'world menu' }
 MiArchitecturalMapBrowser class >> menuItem [
 
 	^ #MiArchitecturalMapBrowser

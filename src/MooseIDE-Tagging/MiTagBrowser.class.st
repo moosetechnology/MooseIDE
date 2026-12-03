@@ -48,11 +48,9 @@ MiTagBrowser class >> defaultPreferredExtent [
 ]
 
 { #category : 'world menu' }
-MiTagBrowser class >> menuCommandOn: aBuilder [
+MiTagBrowser class >> isInMooseMenu [
 
-	<worldMenu>
-	<miBrowsersMenu>
-	^ self buildMenuItemIn: aBuilder
+	^ true
 ]
 
 { #category : 'world menu' }

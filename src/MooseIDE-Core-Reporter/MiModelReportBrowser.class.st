@@ -34,10 +34,9 @@ Class {
 }
 
 { #category : 'world menu' }
-MiModelReportBrowser class >> menuCommandOn: aBuilder [
+MiModelReportBrowser class >> isInMooseMenu [
 
-	<worldMenu>
-	^ self buildMenuItemIn: aBuilder
+	^ true
 ]
 
 { #category : 'world menu' }

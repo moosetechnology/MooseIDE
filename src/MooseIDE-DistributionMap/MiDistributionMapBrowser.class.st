@@ -53,14 +53,6 @@ MiDistributionMapBrowser class >> mapClass [
 ]
 
 { #category : 'world menu' }
-MiDistributionMapBrowser class >> menuCommandOn: aBuilder [
-
-	<worldMenu>
-	<miBrowsersMenu>
-	^ self buildMenuItemIn: aBuilder
-]
-
-{ #category : 'world menu' }
 MiDistributionMapBrowser class >> menuItem [
 
 	^ #DMBrowser

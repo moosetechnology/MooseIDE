@@ -110,14 +110,16 @@ BaselineOfMooseIDE >> definePackages: spec [
 		package: 'MooseIDE-Core' with: [ spec requires: #( 'LabelContractor' 'RoassalExporters' ) ];
 		package: 'MooseIDE-WelcomeBrowser'
 		with: [ spec requires: #( 'MooseIDE-Core' 'MooseIDE-Meta' 'MooseIDE-CoUsageMap' 'MooseIDE-NewTools' 'MooseIDE-QueriesBrowser' ) ];
-		package: 'MooseIDE-Visualization' with: [ spec requires: #( 'MooseIDE-Core' 'HierarchicalVisualizations' ) ];
+		package: 'MooseIDE-Roassal' with: [ spec requires: #( 'MooseIDE-Core' 'RoassalExporters' ) ];
+		package: 'MooseIDE-Visualization' with: [ spec requires: #( 'MooseIDE-Core' 'MooseIDE-Roassal' 'HierarchicalVisualizations' ) ];
 		package: 'MooseIDE-Meta' with: [ spec requires: #( 'MooseIDE-Core' 'MooseIDE-Famix' ) ];
 		package: 'MooseIDE-ArchitecturalMap' with: [ spec requires: #( 'MooseIDE-Visualization' ) ];
 		package: 'MooseIDE-ArchitecturalMap-Tests' with: [ spec requires: #( 'MooseIDE-ArchitecturalMap' 'MooseIDE-Tests' ) ];
 		package: 'MooseIDE-Visualization-Bloc'
 		with: [ spec requires: #( 'MooseIDE-Core' 'MooseIDE-NewTools' 'Bloc' 'Toplo' ) ];
+		package: 'MooseIDE-Bloc' with: [ spec requires: #( 'MooseIDE-Visualization-Bloc' ) ];
 		package: 'MooseIDE-ArchitecturalMap-Bloc'
-		with: [ spec requires: #( 'MooseIDE-ArchitecturalMap' 'MooseIDE-Visualization-Bloc' ) ];
+		with: [ spec requires: #( 'MooseIDE-ArchitecturalMap' 'MooseIDE-Bloc' ) ];
 		package: 'MooseIDE-ArchitecturalMap-Bloc-Tests'
 		with: [ spec requires: #( 'MooseIDE-ArchitecturalMap-Bloc' 'MooseIDE-ArchitecturalMap-Tests' ) ];
 		package: 'MooseIDE-DeadCode' with: [ spec requires: #( 'MooseIDE-Core' ) ];
@@ -141,7 +143,7 @@ BaselineOfMooseIDE >> definePackages: spec [
 		package: 'MooseIDE-ButterflyMap' with: [ spec requires: #( 'MooseIDE-Core' 'MooseIDE-Visualization' ) ];
 		package: 'MooseIDE-ButterflyMap-Tests' with: [ spec requires: #( 'MooseIDE-ButterflyMap' ) ];
 		package: 'MooseIDE-ButterflyMap-Bloc'
-		with: [ spec requires: #( 'MooseIDE-ButterflyMap' 'MooseIDE-Visualization-Bloc' ) ];
+		with: [ spec requires: #( 'MooseIDE-ButterflyMap' 'MooseIDE-Bloc' ) ];
 		package: 'MooseIDE-ButterflyMap-Bloc-Tests'
 		with: [ spec requires: #( 'MooseIDE-ButterflyMap-Bloc' 'MooseIDE-Tests' ) ];
 		package: 'MooseIDE-QueriesDashboard' with: [ spec requires: #( 'MooseIDE-Core' ) ];

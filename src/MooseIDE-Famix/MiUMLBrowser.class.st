@@ -48,14 +48,6 @@ MiUMLBrowser class >> mapClass [
 ]
 
 { #category : 'world menu' }
-MiUMLBrowser class >> menuCommandOn: aBuilder [
-
-	<worldMenu>
-	<miBrowsersMenu>
-	^ self buildMenuItemIn: aBuilder
-]
-
-{ #category : 'world menu' }
 MiUMLBrowser class >> menuIconName [
 
 	^ #mooseUml

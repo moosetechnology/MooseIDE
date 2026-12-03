@@ -231,15 +231,17 @@ MiApplication >> deleteBusNamed: aName [
 
 { #category : 'settings' }
 MiApplication >> frontEnd [
-	"The front-end in use: it says which browser class to open for a browser (MiAbstractBrowser class>>#frontEndClass). MiFrontEnd by default: every browser opens as itself"
+	"The front-end in use: the browsers it offers, under their names, in the Moose menu and when a browser is opened (MiAbstractBrowser class>>#frontEndClass). Until one is set (#frontEnd:), the default one of the loaded packages (MiFrontEnd class>>#default)"
 
-	^ frontEnd
+	^ frontEnd ifNil: [ MiFrontEnd default ]
 ]
 
 { #category : 'settings' }
 MiApplication >> frontEnd: aFrontEnd [
+	"Use aFrontEnd from now on. The Moose menu of the menu bar is built again, with its browsers"
 
-	frontEnd := aFrontEnd
+	frontEnd := aFrontEnd.
+	MenubarMorph showMenubar ifTrue: [ MenubarMorph reset ]
 ]
 
 { #category : 'accessing' }
@@ -266,8 +268,6 @@ MiApplication >> initialize [
 	producers := Dictionary new.
 
 	mooseModelsTag := Dictionary new: 5.
-
-	frontEnd := MiFrontEnd new.
 
 	self beDropFilesHandler.
 	self registerToModelsAnnouncements
