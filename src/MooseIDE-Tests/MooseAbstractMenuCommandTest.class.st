@@ -11,7 +11,7 @@ MooseAbstractMenuCommandTest >> testMenuCommandOn [
 
 	| builder |
 	builder := PragmaMenuBuilder new.
-	self assert: builder itemList isNil.
+	self assert: builder itemList equals: nil.
 
 	MooseAbstractMenuCommand menuCommandOn: builder.
 

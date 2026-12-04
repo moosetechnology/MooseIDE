@@ -188,7 +188,7 @@ MiDuplicationModelTest >> testHighlightEntities [
 	(model browser stub selectFragments: Any) will: [ 
 		:receivedFragments | selectedFragments := receivedFragments ].
 
-	self assert: selectedFragments isNil.
+	self assert: selectedFragments equals: nil.
 
 	model highlightEntities: { method1 }.
 	self assert: selectedFragments isCollection.

@@ -39,7 +39,7 @@ ButterflyNodeTest >> testAddChild [
 		          entity: Mock new;
 		          yourself.
 	butterflyNode add: aBNode.
-	self assert: (butterflyNode children includes: aBNode).
+	self assertCollection: butterflyNode children includesAll: { aBNode }.
 	self assert: aBNode parent equals: butterflyNode
 ]
 
@@ -73,7 +73,7 @@ ButterflyNodeTest >> testRemoveChild [
 		          yourself.
 	butterflyNode add: aBNode.
 	butterflyNode remove: aBNode.
-	self deny: (butterflyNode children includes: aBNode).
+	self denyCollection: butterflyNode children includesAny: { aBNode }.
 	
 ]
 

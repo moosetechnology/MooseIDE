@@ -33,7 +33,7 @@ MiVisualizationThemeTest >> testNonDefaultIconTheme [
 	
 	theme iconTheme: { FamixTClass -> #blah }.
 
-	self assert: (theme mooseIconNameFor: FamixJavaMethod new) isNil.
+	self assert: (theme mooseIconNameFor: FamixJavaMethod new) equals: nil.
 	self assert: (theme mooseIconNameFor: FamixJavaClass new) equals: #blah.
 ]
 

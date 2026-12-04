@@ -74,8 +74,10 @@ MiButterflyBlTreeTest >> testFirstLevel [
 			client1.
 			client2 }.
 	self assert: (self entitiesOf: tree rightLevels first) equals: { provider }.
-	self assert:
-		(tree leftLevels first allSatisfy: [ :each | each isLeft and: [ each level = 1 and: [ each anchor == tree central ] ] ])
+	tree leftLevels first do: [ :each |
+		self assert: each isLeft.
+		self assert: each level equals: 1.
+		self assert: each anchor equals: tree central ]
 ]
 
 { #category : 'tests' }
@@ -101,7 +103,7 @@ MiButterflyBlTreeTest >> testNodesInsideABox [
 	central := self tree central.
 	self assert: (self entitiesOf: central children) equals: (center methods asArray sort: [ :a :b | a name < b name ]).
 	self deny: central isExpanded.
-	self deny: (central children anySatisfy: [ :each | each isInButterfly ])
+	central children do: [ :each | self deny: each isInButterfly ]
 ]
 
 { #category : 'tests' }

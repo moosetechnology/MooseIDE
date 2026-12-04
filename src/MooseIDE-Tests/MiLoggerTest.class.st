@@ -23,31 +23,31 @@ MiLoggerTest >> setUp [
 MiLoggerTest >> testClean [
 	| logs |
 	logs := logger logs.
-	self assert: logs isEmpty.
+	self assertEmpty: logs.
 	
 	logger newLogFor: MooseEntity new.
-	self assert: logger logs isNotEmpty.
+	self denyEmpty: logger logs.
 	
 	logger clean.
-	self assert: logger logs isEmpty.
+	self assertEmpty: logger logs.
 	self assert: logger logs identicalTo: logs
 ]
 
 { #category : 'tests' }
 MiLoggerTest >> testMostRecentEntity [
 	| entity |
-	self assert: logger mostRecentEntity isNil.
+	self assert: logger mostRecentEntity equals: nil.
 	entity := MooseEntity new.
 	logger newLogFor: entity.
-	self assert: logger mostRecentEntity identicalTo: entity
+	self assert: logger mostRecentEntity equals: entity
 ]
 
 { #category : 'tests' }
 MiLoggerTest >> testMostRecentLog [
 	| log |
-	self assert: logger mostRecentLog isNil.
+	self assert: logger mostRecentLog equals: nil.
 	log := logger newLogFor: MooseEntity new.
-	self assert: logger mostRecentLog identicalTo: log
+	self assert: logger mostRecentLog equals: log
 ]
 
 { #category : 'tests' }
@@ -57,20 +57,20 @@ MiLoggerTest >> testNewLogFor [
 
 	"Logging an entity --> log creation"
 	firstLog := logger newLogFor: entity.
-	self assert: firstLog class identicalTo: MiSelectedEntityLog.
-	self assert: firstLog entity identicalTo: entity.
+	self assert: firstLog class equals: MiSelectedEntityLog.
+	self assert: firstLog entity equals: entity.
 	self assertCollection: logger logs hasSameElements: {firstLog}.
 
 	"Logging the same entity --> returning the previous log"
 	secondLog := logger newLogFor: entity.
-	self assert: secondLog identicalTo: firstLog.
+	self assert: secondLog equals: firstLog.
 	self assertCollection: logger logs hasSameElements: {firstLog}.
 
 	"Logging another entity --> new log"
 	group := MooseGroup new.
 	thirdLog := logger newLogFor: group.
-	self assert: thirdLog class identicalTo: MiSelectedEntityLog.
-	self assert: thirdLog entity identicalTo: group.
+	self assert: thirdLog class equals: MiSelectedEntityLog.
+	self assert: thirdLog entity equals: group.
 	self
 		assertCollection: logger logs
 		hasSameElements:

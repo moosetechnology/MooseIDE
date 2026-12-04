@@ -35,7 +35,7 @@ MiDistributionMapModelConfirmationTest >> setUp [
 MiDistributionMapModelConfirmationTest >> testEmptyCollectionIsAcceptedWithoutConfirmation [
 
 	model entities: #(  ).
-	self assert: model entities isEmpty.
+	self assertEmpty: model entities.
 	self assert: asked equals: 0
 ]
 

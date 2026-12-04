@@ -91,9 +91,7 @@ MiApplicationTest >> testDeleteBusNamed [
 	
 	self application deleteBusNamed: self application class defaultBusName.
 
-	self deny:
-		(self application buses anySatisfy: [ :app | 
-			 app name = self application class defaultBusName ]).
+	self application buses do: [ :app | self deny: app name equals: self application class defaultBusName ].
 	self assert: self application buses size equals: initialSize - 1
 ]
 

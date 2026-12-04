@@ -35,7 +35,7 @@ MiArchitecturalMapTreeBlTest >> testChildren [
 	self assert: (roots second children collect: #entity as: Array) equals: {
 			class2.
 			class3 }.
-	self assert: (roots second children allSatisfy: [ :each | each parent == roots second ])
+	roots second children do: [ :each | self assert: each parent equals: roots second ]
 ]
 
 { #category : 'tests' }
@@ -50,7 +50,7 @@ MiArchitecturalMapTreeBlTest >> testDependencies [
 { #category : 'tests' }
 MiArchitecturalMapTreeBlTest >> testNoTagNodeWithoutTags [
 
-	self deny: (self tree roots anySatisfy: [ :each | each isTag ])
+	self tree roots do: [ :each | self deny: each isTag ]
 ]
 
 { #category : 'tests' }
@@ -59,8 +59,10 @@ MiArchitecturalMapTreeBlTest >> testNodeKinds [
 
 	| roots |
 	roots := self tree roots.
-	self assert: (roots allSatisfy: [ :each | each class == MiArchiBlEntityNode ]).
-	self assert: (roots second children allSatisfy: [ :each | each class == MiArchiBlEntityNode and: [ each isTag not ] ])
+	roots do: [ :each | self assert: each class equals: MiArchiBlEntityNode ].
+	roots second children do: [ :each |
+		self assert: each class equals: MiArchiBlEntityNode.
+		self deny: each isTag ]
 ]
 
 { #category : 'tests' }
