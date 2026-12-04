@@ -1,3 +1,12 @@
+"
+I am a generic setting presenter for the choice of one value in a drop list.
+
+Collaborators:
+- the caller (a settings configuration's #settingsPresenters), which gives the label, the help, the items, how to display them, the initial choice and what to do when it changes; I do not read the configuration myself.
+
+Main API:
+- #label:, #help:, #items:, #display:, #selectItem:, #whenSelectedDo:.
+"
 Class {
 	#name : 'MiDroplistSettingPresenter',
 	#superclass : 'MiAbstractSettingPresenter',

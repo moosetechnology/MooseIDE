@@ -1,3 +1,12 @@
+"
+I am a generic setting presenter for a numeric setting: a number input, followed by an optional unit.
+
+Collaborators:
+- the caller (a settings configuration's #settingsPresenters), which gives the label, the help, the initial number, the bounds, the unit and what to do when the number changes; I do not read the configuration myself.
+
+Main API:
+- #label:, #help:, #number:, #minimum:, #maximum:, #unit:, #whenNumberChangedDo:.
+"
 Class {
 	#name : 'MiNumberSettingPresenter',
 	#superclass : 'MiAbstractSettingPresenter',

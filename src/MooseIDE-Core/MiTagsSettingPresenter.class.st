@@ -1,3 +1,16 @@
+"
+I let the user choose tags among those of the configuration: all, some or none of them. Each tag is shown with its name and its color icon.
+
+Collaborators:
+- the configuration, which answers #availableTags and keeps the chosen tags (#tags) and the selection mode (#tagsMode);
+- the application, which answers the icon of a tag (#iconForTag:).
+
+Invariants:
+- I have no label nor help of my own: the caller gives them (#label:, #help:), since the meaning of the chosen tags depends on the visualization;
+- #selectItem: and #unselectItem: change the configuration's collection of chosen tags in place.
+
+Main API: that of MiAbstractSelectableSettingPresenter.
+"
 Class {
 	#name : 'MiTagsSettingPresenter',
 	#superclass : 'MiAbstractSelectableSettingPresenter',

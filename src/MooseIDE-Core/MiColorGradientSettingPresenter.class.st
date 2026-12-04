@@ -1,3 +1,15 @@
+"
+I let the user choose the two ends of a color range: the start color, for the lowest values, and the end color, for the highest. Each end has a button that opens a color picker; between them, a Roassal canvas shows the gradient.
+
+Collaborators:
+- the configuration, which answers and stores the colors (#startColor, #startColor:, #endColor, #endColor:);
+- Roassal (#newRoassal), to draw the gradient.
+
+Invariants:
+- the gradient is redrawn at each color change.
+
+Main API: label and help on the class side.
+"
 Class {
 	#name : 'MiColorGradientSettingPresenter',
 	#superclass : 'MiAbstractColorSettingPresenter',

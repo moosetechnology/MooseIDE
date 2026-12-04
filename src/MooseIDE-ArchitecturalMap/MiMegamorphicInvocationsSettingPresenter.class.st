@@ -1,3 +1,15 @@
+"
+I let the user hide the megamorphic invocations of the architectural map: those with more candidates than a threshold (e.g. #new, #add:). A check box turns hiding on; the threshold field and its labels are shown only while it is on.
+
+Collaborators:
+- the configuration, which answers and stores the choice (#hideMegamorphicInvocations, #hideMegamorphicInvocations:) and the threshold (#megamorphicTreshold, #megamorphicTreshold:);
+- my owner, whose layout I set again when the threshold field appears or disappears, so that it is recomputed.
+
+Invariants:
+- the threshold is at least 1.
+
+Main API: #label and #help, on the instance side.
+"
 Class {
 	#name : 'MiMegamorphicInvocationsSettingPresenter',
 	#superclass : 'MiAbstractSettingPresenter',

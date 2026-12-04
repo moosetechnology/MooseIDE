@@ -1,3 +1,16 @@
+"
+I let the user choose the query a visualization uses to get the children, the clients or the providers of an entity, in a drop list of the queries available in the application, the default query of the application first.
+
+Collaborators:
+- the application, which answers #availableQueries and the default queries (#defaultChildrenQuery, #defaultClientsQuery, #defaultProvidersQuery);
+- the configuration, which answers and stores the chosen query (#childrenQuery, #clientsQuery or #providersQuery, and their setters).
+
+Invariants:
+- after creation, the caller sends one of #beForChildren, #beForClients or #beForProviders: it sets my label and help, selects the query of the configuration and says where the choice is stored. Without it, the choice is stored nowhere.
+
+Main API:
+- #beForChildren, #beForClients, #beForProviders.
+"
 Class {
 	#name : 'MiQuerySettingPresenter',
 	#superclass : 'MiAbstractSettingPresenter',

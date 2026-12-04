@@ -1,3 +1,14 @@
+"
+I let the user choose the layout of the entities in the architectural map. The buttons are laid out on several rows (MiMultipleRowsLayout).
+
+Collaborators:
+- the configuration, which answers the available layouts (#availableLayouts), shown with their #layoutName and #layoutDescription, and stores the choice (#layout, #layout:).
+
+Invariants:
+- the current layout is recognized by equality.
+
+Main API: that of MiAbstractRadioButtonSettingPresenter; label and help on the class side.
+"
 Class {
 	#name : 'MiLayoutSettingPresenter',
 	#superclass : 'MiAbstractRadioButtonSettingPresenter',

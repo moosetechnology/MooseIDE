@@ -1,3 +1,14 @@
+"
+I let the user choose how the source code is cleaned (whitespace, comments) before duplication is detected. Cleaners are specific to a programming language.
+
+Collaborators:
+- the configuration, which answers the available cleaners (#availableSourceCleaners), shown with their #displayString and #description, and stores the choice (#sourcesCleaner, #sourcesCleaner:).
+
+Invariants:
+- the current cleaner is recognized by its class: the configuration may hold another instance than the one offered.
+
+Main API: that of MiAbstractRadioButtonSettingPresenter; label and help on the class side.
+"
 Class {
 	#name : 'MiCodeCleanerSettingPresenter',
 	#superclass : 'MiAbstractRadioButtonSettingPresenter',

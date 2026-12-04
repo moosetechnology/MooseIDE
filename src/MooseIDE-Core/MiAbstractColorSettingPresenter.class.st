@@ -1,3 +1,17 @@
+"
+I am the abstract superclass of the setting presenters that let the user choose colors with a color picker.
+
+Collaborators:
+- the configuration (a MiAbstractSettingsConfiguration subclass), where my subclasses read and store the colors;
+- the Spec color picker (#newColorPicker), opened in a dialog.
+
+Invariants:
+- while the dialog is open, each color change is applied at once (preview) to the button and, through the action block, to the configuration; cancelling the dialog applies the original color again;
+- parentButton and actionBlock are those of the last opened dialog.
+
+Main API:
+- #openColorPickerFrom:on:action:, for the buttons of my subclasses.
+"
 Class {
 	#name : 'MiAbstractColorSettingPresenter',
 	#superclass : 'MiAbstractSettingPresenter',

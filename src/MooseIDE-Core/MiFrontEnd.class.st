@@ -2,12 +2,12 @@
 I am a front-end of MooseIDE: the set of browsers it offers, each under its name. The browsers that depend on a graphics library (Roassal, Bloc) belong to the front-end of that library; I offer the others, common to all the front-ends.
 
 ## Collaborators & Context
-- Subclasses, one per graphics library: `MiRoassalFrontEnd` (MooseIDE-Roassal), `MiBlocFrontEnd` (MooseIDE-Bloc). The browsers of a front-end live in the packages of their tools, which require the package of the front-end. If a package is not loaded, its front-end or its browsers are not there.
+- Subclasses, one per graphics library: `MiRoassalFrontEnd` (MooseIDE-Roassal), `MiBlocFrontEnd` (MooseIDE-Bloc). The browsers of a front-end live in the package of the front-end, one tag per tool; that package requires the model packages of the tools. If a package is not loaded, its front-end or its browsers are not there.
 - `MiApplication` (`#frontEnd`, `#frontEnd:`): holds the front-end in use, by default the one that says so (`#default`, `#isDefault`).
 - `MiAbstractBrowser` (class side): `#specificFrontEndClass`, the front-end a browser belongs to (nil when common); `#browserName`, the name a browser is offered under (its menu label by default); `#isInMooseMenu`; `#frontEndClass`, what opens when the browser is opened (`#browserClassFor:`); `#browsersMenuOn:`, the Moose menu, made of my `#menuBrowserClasses`.
 
 ## Assumptions & Invariants
-- Each browser declares its own front-end (`#specificFrontEndClass`, usually inherited from an abstract browser of the front-end: `MiAbstractVisualizationBrowser`, `MiBlMapBrowser`); a front-end does not list its browsers, so that a tool package can depend on the front-end package and not the other way round.
+- Each browser declares its own front-end (`#specificFrontEndClass`, usually inherited from an abstract browser of the front-end: `MiAbstractVisualizationBrowser`, `MiBlMapBrowser`); a front-end does not list its browsers: each browser declares its front-end.
 - The common browsers are all the concrete browsers that declare no front-end (`#commonBrowserClasses`): a new browser that depends on no graphics library is in every front-end without being declared.
 - The versions of a tool for two front-ends have the same name (e.g. 'Architectural map'), so opening one opens the version of the front-end in use; a front-end offers at most one browser per name.
 - A browser that the front-end in use does not offer opens as itself (`#browserClassFor:`).
