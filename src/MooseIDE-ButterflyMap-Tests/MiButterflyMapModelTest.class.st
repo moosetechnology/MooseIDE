@@ -1,6 +1,19 @@
+"
+I test `MiButterflyMapModel`, the model of the Butterfly Map: its default queries (children, clients, providers), the children it finds for an entity, and that setting the current entity asks the browser to redraw.
+
+## Collaborators & Context
+- The browser is a `Mock` whose `#application` answers the test application.
+- `MiAbstractApplicationTest`: each test runs with a `MiTestApplication` as `MiApplication current`.
+
+## Assumptions & Invariants
+- `model` has a current entity (a `Mock`) when a test starts.
+
+## Main API
+- The tests only.
+"
 Class {
 	#name : 'MiButterflyMapModelTest',
-	#superclass : 'TestCase',
+	#superclass : 'MiAbstractApplicationTest',
 	#instVars : [
 		'model'
 	],
@@ -16,7 +29,7 @@ MiButterflyMapModelTest >> setUp [
 	super setUp.
 
 	browser := Mock new.
-	browser stub application willReturn: MiApplication current.
+	browser stub application willReturn: self application.
 
 	model := MiButterflyMapModel new
 		         browser: browser;
