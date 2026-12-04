@@ -200,19 +200,20 @@ BaselineOfMooseIDE >> definePackages: spec [
 		package: 'MooseIDE-Core' with: [ spec requires: #( 'LabelContractor' 'RoassalExporters' ) ];
 		package: 'MooseIDE-WelcomeBrowser'
 		with: [ spec requires: #( 'MooseIDE-Core' 'MooseIDE-Meta' 'MooseIDE-CoUsageMap' 'MooseIDE-NewTools' 'MooseIDE-QueriesBrowser' ) ];
-		package: 'MooseIDE-Roassal' with: [
-				spec requires:
-						#( 'MooseIDE-Core' 'RoassalExporters' 'MooseIDE-Visualization' 'MooseIDE-NewTools' 'MooseIDE-Tests' 'MooseIDE-ArchitecturalMap'
-						   'MooseIDE-ButterflyMap' 'MooseIDE-ClassBlueprint' 'MooseIDE-CoUsageMap' 'MooseIDE-DistributionMap'
-						   'MooseIDE-DSM' 'MooseIDE-HeatMap' 'MooseIDE-LayerVisualization' 'MooseIDE-QueriesDashboard' 'MooseIDE-Famix'
-						   'MooseIDE-Meta' ) ];
+		package: 'MooseIDE-Roassal'
+		with: [
+			spec requires:
+					#( 'MooseIDE-Core' 'RoassalExporters' 'MooseIDE-Visualization' 'MooseIDE-NewTools' 'MooseIDE-Tests'
+					   'MooseIDE-ArchitecturalMap' 'MooseIDE-ButterflyMap' 'MooseIDE-ClassBlueprint' 'MooseIDE-CoUsageMap'
+					   'MooseIDE-DistributionMap' 'MooseIDE-DSM' 'MooseIDE-HeatMap' 'MooseIDE-LayerVisualization'
+					   'MooseIDE-QueriesDashboard' 'MooseIDE-Famix' 'MooseIDE-Meta' ) ];
 		package: 'MooseIDE-Visualization' with: [ spec requires: #( 'MooseIDE-Core' 'HierarchicalVisualizations' ) ];
 		package: 'MooseIDE-Meta' with: [ spec requires: #( 'MooseIDE-Core' 'MooseIDE-Famix' ) ];
 		package: 'MooseIDE-ArchitecturalMap' with: [ spec requires: #( 'MooseIDE-Core' 'MooseIDE-Tagging' ) ];
-		package: 'MooseIDE-Visualization-Bloc' with: [ spec requires: #( 'MooseIDE-Core' 'MooseIDE-NewTools' 'Bloc' 'Toplo' ) ];
+		package: 'MooseIDE-Visualization-Bloc'
+		with: [ spec requires: #( 'MooseIDE-Core' 'MooseIDE-NewTools' 'Bloc' 'Toplo' ) ];
 		package: 'MooseIDE-Bloc'
-		with: [
-			spec requires: #( 'MooseIDE-Visualization-Bloc' 'MooseIDE-ArchitecturalMap' 'MooseIDE-ButterflyMap' 'MooseIDE-Roassal' ) ];
+		with: [ spec requires: #( 'MooseIDE-Visualization-Bloc' 'MooseIDE-ArchitecturalMap' 'MooseIDE-ButterflyMap' 'MooseIDE-Roassal' ) ];
 		package: 'MooseIDE-DeadCode' with: [ spec requires: #( 'MooseIDE-Core' ) ];
 		package: 'MooseIDE-DeadCode-Tests' with: [ spec requires: #( 'MooseIDE-DeadCode' 'MooseIDE-Tests' ) ];
 		package: 'MooseIDE-DSM' with: [ spec requires: #( 'MooseIDE-Core' 'AIHierarchicalClustering' ) ];
