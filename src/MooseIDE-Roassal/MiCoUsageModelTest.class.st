@@ -1,9 +1,21 @@
+"
+I test `MiCoUsageMapModel`, the model of the Co-Usage Map: the containers and inner boxes it builds from methods and the attributes they use, their sizes, the automatic coloring of containers from the tags of their inner boxes, and the last tag used.
+
+## Collaborators & Context
+- `MiCoUsageMapBrowser`: built in setUp on my model.
+- `MiCoUsageTestFamixFixture`: the methods and attributes given to the model.
+- `MiAbstractApplicationTest`: each test runs with a `MiTestApplication` as `MiApplication current`.
+
+## Assumptions & Invariants
+- `specModel` holds all the methods of the fixture when a test starts.
+
+## Main API
+- The tests only.
+"
 Class {
 	#name : 'MiCoUsageModelTest',
-	#superclass : 'TestCase',
+	#superclass : 'MiAbstractApplicationTest',
 	#instVars : [
-		'previousApplication',
-		'application',
 		'specModel'
 	],
 	#category : 'MooseIDE-Roassal-CoUsageMap',
@@ -15,24 +27,9 @@ Class {
 MiCoUsageModelTest >> setUp [
 
 	super setUp.
-
 	specModel := MiCoUsageMapModel new.
-
-	previousApplication := MiApplication current.
-	application := MiTestApplication new.
-	MiApplication current: application.
-
 	MiCoUsageMapBrowser newApplication: application model: specModel.
 	specModel entities: MiCoUsageTestFamixFixture new allMethods
-]
-
-{ #category : 'initialization' }
-MiCoUsageModelTest >> tearDown [
-
-	MiApplication reset.
-	MiApplication current: previousApplication.
-
-	super tearDown
 ]
 
 { #category : 'tests' }
@@ -131,22 +128,19 @@ MiCoUsageModelTest >> testAutomaticColorSeveralInnerBoxAndAboveThreshold [
 MiCoUsageModelTest >> testAutomaticColorSeveralInnerBoxAndBelowThreshold [
 
 	| tag |
-
 	tag := specModel currentMooseModel tagNamed: 'aTag'.
 	specModel setTag: tag onInnerBox: (specModel getInnerBoxNamed: #att3).
 
 	specModel settings threshold75PercentGroup: 65.
 	specModel automaticColor.
 
-	self assert: (specModel containerBoxNamed: #method3) mooseEntity allTags isEmpty
-
+	self assertEmpty: (specModel containerBoxNamed: #method3) mooseEntity allTags
 ]
 
 { #category : 'tests' }
 MiCoUsageModelTest >> testLastTagInitialization [
 
-	self assert: specModel selectedTag isNil.
-
+	self assert: specModel selectedTag equals: nil
 ]
 
 { #category : 'tests' }

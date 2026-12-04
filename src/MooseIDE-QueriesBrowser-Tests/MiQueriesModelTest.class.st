@@ -1,10 +1,21 @@
+"
+I test `MiQueriesModel`, the model of the Queries Browser: adding, selecting, removing and clearing queries in its query tree, and resetting the root query on new entities.
+
+## Collaborators & Context
+- `MiQueriesBrowser`: built in setUp on my model, it receives the classes and methods of `FQTestsHelper`.
+- `MiAbstractApplicationTest`: each test runs with a `MiTestApplication` as `MiApplication current`.
+
+## Assumptions & Invariants
+- `specModel` holds the entities of `FQTestsHelper` when a test starts; its root query has no child.
+
+## Main API
+- The tests only; `#unionQuery` builds a union of two subqueries of the root query.
+"
 Class {
 	#name : 'MiQueriesModelTest',
-	#superclass : 'TestCase',
+	#superclass : 'MiAbstractApplicationTest',
 	#instVars : [
-		'specModel',
-		'previousApplication',
-		'application'
+		'specModel'
 	],
 	#category : 'MooseIDE-QueriesBrowser-Tests-Queries Browser',
 	#package : 'MooseIDE-QueriesBrowser-Tests',
@@ -16,28 +27,9 @@ MiQueriesModelTest >> setUp [
 
 	| browser |
 	super setUp.
-
 	specModel := MiQueriesModel new.
-
-	previousApplication := MiApplication current.
-	previousApplication unregisterForDropFilesEvent.
-
-	application := MiTestApplication new.
-	MiApplication current: application.
-
-	browser := MiQueriesBrowser
-		           newApplication: application
-		           model: specModel.
+	browser := MiQueriesBrowser newApplication: application model: specModel.
 	browser followEntities: FQTestsHelper new classesAndMethods
-]
-
-{ #category : 'running' }
-MiQueriesModelTest >> tearDown [
-
-	MiApplication reset.
-	MiApplication current: previousApplication.
-	previousApplication beDropFilesHandler.
-	super tearDown
 ]
 
 { #category : 'tests' }
@@ -64,11 +56,12 @@ MiQueriesModelTest >> testClearQueries [
 
 	specModel selectedQuery: query2.
 
-	self assert: (specModel rootQuery allChildren includes: query).
-	self assert: (specModel rootQuery allChildren includes: query2).
+	self assertCollection: specModel rootQuery allChildren hasSameElements: {
+			query.
+			query2 }.
 	self assert: specModel selectedQuery equals: query2.
 	specModel clearQueries.
-	self assert: specModel rootQuery allChildren isEmpty.
+	self assertEmpty: specModel rootQuery allChildren.
 	self assert: specModel selectedQuery equals: specModel rootQuery
 ]
 
@@ -79,9 +72,7 @@ MiQueriesModelTest >> testRemoveNAryQuery [
 	unionQuery := self unionQuery.
 	specModel rootQuery addChild: unionQuery.
 
-	self
-		assert: specModel rootQuery children anyOne
-		equals: unionQuery subqueries first.
+	self assert: specModel rootQuery children anyOne equals: unionQuery subqueries first.
 
 	specModel removeQuery: unionQuery.
 
@@ -98,9 +89,8 @@ MiQueriesModelTest >> testRemoveQuery [
 	query2 beChildOf: query.
 
 	specModel removeQuery: query.
-	
-	self deny: (specModel rootQuery children includes: query).
-	self deny: (specModel rootQuery children includes: query2)
+
+	self assertEmpty: specModel rootQuery allChildren
 ]
 
 { #category : 'tests' }
