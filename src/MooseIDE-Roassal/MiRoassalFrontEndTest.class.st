@@ -3,16 +3,17 @@ I test `MiRoassalFrontEnd`: it is the default front-end, offers the visualizatio
 
 ## Collaborators & Context
 - `MiFrontEnd`: the common browsers (`MiFrontEndTest`).
+- `MiAbstractApplicationTest`: each test runs with a `MiTestApplication` as `MiApplication current`.
 
 ## Assumptions & Invariants
-- No test changes the front-end of the application.
+- A test that changes the front-end changes it on the test application only, never on the user's application.
 
 ## Main API
 - The tests only.
 "
 Class {
 	#name : 'MiRoassalFrontEndTest',
-	#superclass : 'TestCase',
+	#superclass : 'MiAbstractApplicationTest',
 	#category : 'MooseIDE-Roassal-Tests',
 	#package : 'MooseIDE-Roassal',
 	#tag : 'Tests'

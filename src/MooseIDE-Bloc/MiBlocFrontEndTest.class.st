@@ -4,16 +4,17 @@ I test `MiBlocFrontEnd`: it offers the Bloc maps with the common ones, one per n
 ## Collaborators & Context
 - `MiFrontEnd`: the common browsers (`MiFrontEndTest`).
 - The tests of the Bloc maps check that a Bloc map opens instead of its Roassal version.
+- `MiAbstractApplicationTest`: each test runs with a `MiTestApplication` as `MiApplication current`.
 
 ## Assumptions & Invariants
-- No test changes the front-end of the application.
+- A test that changes the front-end changes it on the test application only, never on the user's application.
 
 ## Main API
 - The tests only.
 "
 Class {
 	#name : 'MiBlocFrontEndTest',
-	#superclass : 'TestCase',
+	#superclass : 'MiAbstractApplicationTest',
 	#category : 'MooseIDE-Bloc-Tests',
 	#package : 'MooseIDE-Bloc',
 	#tag : 'Tests'
