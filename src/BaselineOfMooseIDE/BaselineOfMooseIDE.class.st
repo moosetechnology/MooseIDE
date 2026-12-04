@@ -117,14 +117,11 @@ BaselineOfMooseIDE >> defineGroups: spec [
 			'MooseIDE-QueriesBrowser'
 			'MooseIDE-WelcomeBrowser'
 			'MooseIDE-ArchitecturalRules'
-			'MooseIDE-ButterflyMap-Tests'
-			'MooseIDE-DistributionMap-Tests'
 			'MooseIDE-Roassal'
 			'MooseIDE-Tests'
 			'MooseIDE-CriticBrowser-Tests'
 			'MooseIDE-DeadCode-Tests'
 			'MooseIDE-Tagging-Tests'
-			'MooseIDE-CoUsageMap-Tests'
 			'MooseIDE-NewTools-Tests'
 			'MooseIDE-QueriesBrowser-Tests'
 			'MooseIDE-ArchitecturalRules-Tests' );
@@ -163,8 +160,6 @@ BaselineOfMooseIDE >> defineGroups: spec [
 			'MooseIDE-QueriesBrowser'
 			'MooseIDE-WelcomeBrowser'
 			'MooseIDE-ArchitecturalRules'
-			'MooseIDE-ButterflyMap-Tests'
-			'MooseIDE-DistributionMap-Tests'
 			'MooseIDE-Visualization-Bloc'
 			'MooseIDE-Bloc'
 			)
@@ -218,9 +213,9 @@ BaselineOfMooseIDE >> definePackages: spec [
 		package: 'MooseIDE-DeadCode-Tests' with: [ spec requires: #( 'MooseIDE-DeadCode' 'MooseIDE-Tests' ) ];
 		package: 'MooseIDE-DSM' with: [ spec requires: #( 'MooseIDE-Core' 'AIHierarchicalClustering' ) ];
 		package: 'MooseIDE-DistributionMap' with: [ spec requires: #( 'MooseIDE-Core' 'MooseIDE-Tagging' 'AIHierarchicalClustering' ) ];
-		package: 'MooseIDE-DistributionMap-Tests' with: [ spec requires: #( 'MooseIDE-DistributionMap' ) ];
 		package: 'MooseIDE-HeatMap' with: [ spec requires: #( 'MooseIDE-Core' ) ];
-		package: 'MooseIDE-Tests' with: [ spec requires: #( 'MooseIDE-Visualization' ) ];
+		package: 'MooseIDE-Tests'
+		with: [ spec requires: #( 'MooseIDE-Visualization' 'MooseIDE-ButterflyMap' 'MooseIDE-CoUsageMap' 'MooseIDE-DistributionMap' ) ];
 		package: 'MooseIDE-AttributedText';
 		package: 'MooseIDE-Famix' with: [ spec requires: #( 'MooseIDE-Core' 'MooseIDE-AttributedText' ) ];
 		package: 'MooseIDE-QueriesBrowser' with: [ spec requires: #( 'MooseIDE-Core' 'FamixQueries' ) ];
@@ -228,13 +223,11 @@ BaselineOfMooseIDE >> definePackages: spec [
 		package: 'MooseIDE-Tagging' with: [ spec requires: #( 'MooseIDE-Core' ) ];
 		package: 'MooseIDE-Tagging-Tests' with: [ spec requires: #( 'MooseIDE-Tagging' 'MooseIDE-Tests' ) ];
 		package: 'MooseIDE-CoUsageMap' with: [ spec requires: #( 'MooseIDE-Core' 'MooseIDE-NewTools' ) ];
-		package: 'MooseIDE-CoUsageMap-Tests' with: [ spec requires: #( 'MooseIDE-CoUsageMap' 'MooseIDE-Tests' ) ];
 		package: 'MooseIDE-NewTools' with: [ spec requires: #( 'MooseIDE-Meta' 'MooseIDE-Core' 'FamixQueries' ) ];
 		package: 'MooseIDE-NewTools-Tests' with: [ spec requires: #( 'MooseIDE-NewTools' 'MooseIDE-Tests' ) ];
 		package: 'MooseIDE-Export' with: [ spec requires: #( 'MooseIDE-Core' 'InteractiveNotebook' ) ];
 		package: 'MooseIDE-Duplication' with: [ spec requires: #( 'MooseIDE-Core' ) ];
 		package: 'MooseIDE-ButterflyMap' with: [ spec requires: #( 'MooseIDE-Core' ) ];
-		package: 'MooseIDE-ButterflyMap-Tests' with: [ spec requires: #( 'MooseIDE-ButterflyMap' 'MooseIDE-Tests' ) ];
 		package: 'MooseIDE-QueriesDashboard' with: [ spec requires: #( 'MooseIDE-Core' ) ];
 		package: 'MooseIDE-LayerVisualization' with: [ spec requires: #( 'MooseIDE-Core' 'MooseIDE-QueriesDashboard' ) ];
 		package: 'MooseIDE-ClassBlueprint' with: [ spec requires: #( 'MooseIDE-Core' 'ClassBlueprint' ) ];
