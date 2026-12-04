@@ -1,6 +1,6 @@
 Class {
 	#name : 'MiCoInnerBoxTest',
-	#superclass : 'TestCase',
+	#superclass : 'MiAbstractApplicationTest',
 	#category : 'MooseIDE-Tests-Browsers',
 	#package : 'MooseIDE-Tests',
 	#tag : 'Browsers'

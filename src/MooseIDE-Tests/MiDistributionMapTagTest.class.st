@@ -3,7 +3,7 @@ I test tag usage in DistributionMap
 "
 Class {
 	#name : 'MiDistributionMapTagTest',
-	#superclass : 'TestCase',
+	#superclass : 'MiAbstractApplicationTest',
 	#instVars : [
 		'model',
 		'simpleTag',

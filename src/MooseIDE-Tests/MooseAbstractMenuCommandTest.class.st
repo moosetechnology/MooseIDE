@@ -1,6 +1,6 @@
 Class {
 	#name : 'MooseAbstractMenuCommandTest',
-	#superclass : 'TestCase',
+	#superclass : 'MiAbstractApplicationTest',
 	#category : 'MooseIDE-Tests-Menubar',
 	#package : 'MooseIDE-Tests',
 	#tag : 'Menubar'

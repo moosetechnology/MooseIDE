@@ -3,7 +3,7 @@ A MiLoggerTest is a test class for testing the behavior of MiLogger
 "
 Class {
 	#name : 'MiLoggerTest',
-	#superclass : 'TestCase',
+	#superclass : 'MiAbstractApplicationTest',
 	#instVars : [
 		'logger'
 	],
@@ -14,6 +14,8 @@ Class {
 
 { #category : 'running' }
 MiLoggerTest >> setUp [
+
+	super setUp.
 	logger := MiLogger new
 ]
 

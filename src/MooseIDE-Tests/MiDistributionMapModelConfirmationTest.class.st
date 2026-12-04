@@ -3,7 +3,7 @@ I test that MiDistributionMapModel asks its browser for a confirmation before re
 "
 Class {
 	#name : 'MiDistributionMapModelConfirmationTest',
-	#superclass : 'TestCase',
+	#superclass : 'MiAbstractApplicationTest',
 	#instVars : [
 		'model',
 		'answer',

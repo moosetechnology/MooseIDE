@@ -1,6 +1,6 @@
 Class {
 	#name : 'MiCoInnerEntitiesAttributeAccessExtractorTest',
-	#superclass : 'TestCase',
+	#superclass : 'MiAbstractApplicationTest',
 	#instVars : [
 		'mooseModel',
 		'extractor'

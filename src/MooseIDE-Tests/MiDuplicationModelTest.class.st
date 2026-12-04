@@ -1,6 +1,6 @@
 Class {
 	#name : 'MiDuplicationModelTest',
-	#superclass : 'TestCase',
+	#superclass : 'MiAbstractApplicationTest',
 	#instVars : [
 		'method1',
 		'method2',
@@ -53,6 +53,7 @@ MiDuplicationModelTest >> replicaFor: anEntity source: lineInterval inFragment: 
 { #category : 'running' }
 MiDuplicationModelTest >> setUp [
 
+	super setUp.
 	model := MiDuplicationModel new.
 	model browser: Mock new.
 

@@ -1,6 +1,6 @@
 Class {
 	#name : 'MiSourceTextRendererTest',
-	#superclass : 'TestCase',
+	#superclass : 'MiAbstractApplicationTest',
 	#instVars : [
 		'renderer'
 	],
