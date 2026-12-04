@@ -1,3 +1,13 @@
+"
+I am a generic setting presenter for a multi-line text setting. My text area is 200 wide and about 3 lines high, unless the caller sets its size.
+
+Collaborators:
+- the caller (a settings configuration's #settingsPresenters), which gives the label, the help, the initial text and what to do when it changes; I do not read the configuration myself.
+
+Main API:
+- #label:, #help:, #text:, #whenTextChangedDo:;
+- #inputFieldWidth:, #inputFieldHeight:.
+"
 Class {
 	#name : 'MiTextAreaSettingPresenter',
 	#superclass : 'MiAbstractSettingPresenter',

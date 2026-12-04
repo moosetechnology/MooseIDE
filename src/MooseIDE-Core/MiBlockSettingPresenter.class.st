@@ -1,3 +1,14 @@
+"
+I let the user write the source of a one-argument block that computes the color value of an entity, e.g. [ :entity | entity numberOfMethods ], in a code editor.
+
+Collaborators:
+- the configuration, which answers and stores the source (#colorBlockSource, #colorBlockSource:).
+
+Invariants:
+- the source is stored as text at each change; I neither compile nor check it.
+
+Main API: label and help on the class side.
+"
 Class {
 	#name : 'MiBlockSettingPresenter',
 	#superclass : 'MiAbstractSettingPresenter',

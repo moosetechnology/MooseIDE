@@ -1,3 +1,12 @@
+"
+I am a generic setting presenter for a one-line text setting.
+
+Collaborators:
+- the caller (a settings configuration's #settingsPresenters), which gives the label, the help, the initial text and what to do when it changes; I do not read the configuration myself.
+
+Main API:
+- #label:, #help:, #text:, #whenTextChangedDo:.
+"
 Class {
 	#name : 'MiTextFieldSettingPresenter',
 	#superclass : 'MiAbstractSettingPresenter',

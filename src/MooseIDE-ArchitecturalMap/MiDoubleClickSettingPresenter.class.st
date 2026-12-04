@@ -1,3 +1,14 @@
+"
+I let the user choose the action run when an entity of the architectural map is double-clicked.
+
+Collaborators:
+- the configuration, which answers the available actions (#availableDoubleClickActions), commands shown with their #name and #description, and stores the choice (#doubleClickAction, #doubleClickAction:).
+
+Invariants:
+- the current action is recognized by its class: the configuration may hold another instance than the one offered.
+
+Main API: that of MiAbstractRadioButtonSettingPresenter; label and help on the class side.
+"
 Class {
 	#name : 'MiDoubleClickSettingPresenter',
 	#superclass : 'MiAbstractRadioButtonSettingPresenter',

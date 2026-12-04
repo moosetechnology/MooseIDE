@@ -1,3 +1,19 @@
+"
+I am the abstract superclass of the setting presenters that select a subset of a collection of items (e.g. tags, association types), with three radio buttons: All, Custom and None. Custom shows a table with a check box per item.
+
+Collaborators:
+- the configuration (a MiAbstractSettingsConfiguration subclass), which holds the available items, the selected ones and, if it stores it, the selection mode (#all, #custom or #none).
+
+Invariants:
+- the table is visible only in Custom mode;
+- at opening, the mode stored in the configuration is used; if it is not stored (nil), it is guessed from the selection: all items selected gives All, none gives None, otherwise Custom.
+
+Main API, defined by subclasses:
+- #allItems, #selectedItems;
+- #selectItem:, #unselectItem:, #selectAll, #selectNone: change the selection in the configuration;
+- #selectionMode, #selectionMode:: read and store the mode in the configuration;
+- optional: #displayItem: (printString by default), #iconColumn (none by default).
+"
 Class {
 	#name : 'MiAbstractSelectableSettingPresenter',
 	#superclass : 'MiAbstractSettingPresenter',
