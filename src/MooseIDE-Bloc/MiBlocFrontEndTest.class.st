@@ -65,6 +65,7 @@ MiBlocFrontEndTest >> testUseBlocFrontEnd [
 	app := MiApplication current.
 	previous := app frontEnd.
 	[
-		MiApplication useBlocFrontEnd.
-		self assert: app frontEnd class identicalTo: MiBlocFrontEnd ] ensure: [ app frontEnd: previous ]
+		MiApplication blocFrontEnd.
+		self assert: app frontEnd class identicalTo: MiBlocFrontEnd ]
+	ensure: [ app frontEnd: previous ]
 ]

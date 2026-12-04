@@ -69,7 +69,8 @@ MiRoassalFrontEndTest >> testUseRoassalFrontEnd [
 	app := MiApplication current.
 	previous := app frontEnd.
 	[
-		MiApplication useBlocFrontEnd.
-		MiApplication useRoassalFrontEnd.
-		self assert: app frontEnd class identicalTo: MiRoassalFrontEnd ] ensure: [ app frontEnd: previous ]
+		MiApplication blocFrontEnd.
+		MiApplication roassalFrontEnd.
+		self assert: app frontEnd class identicalTo: MiRoassalFrontEnd ]
+	ensure: [ app frontEnd: previous ]
 ]
