@@ -4,9 +4,9 @@ Class {
 	#instVars : [
 		'mooseModel'
 	],
-	#category : 'MooseIDE-CoUsageMap-Tests-Browser',
-	#package : 'MooseIDE-CoUsageMap-Tests',
-	#tag : 'Browser'
+	#category : 'MooseIDE-Roassal-CoUsageMap',
+	#package : 'MooseIDE-Roassal',
+	#tag : 'CoUsageMap'
 }
 
 { #category : 'running' }
@@ -123,13 +123,12 @@ MiCoUsageMapBrowserTest >> testSettingsAction [
 { #category : 'tests' }
 MiCoUsageMapBrowserTest >> testSettingsChangeValue [
 
-	settingsWindow := browser specModel openSettings.
+	settingsWindow := browser openSettings.
 
 	self settingsInnerBoxExtractorListPresenter selectItem: MiCoInnerEntitiesClientClassesExtractor.
-	self settingsApplyButtonPresenter  click.
-		
-	self assert: browser specModel settings innerBoxExtractor equals: MiCoInnerEntitiesClientClassesExtractor .
+	self settingsApplyButtonPresenter click.
 
+	self assert: browser specModel settings innerBoxExtractor equals: MiCoInnerEntitiesClientClassesExtractor
 ]
 
 { #category : 'tests' }
@@ -137,17 +136,14 @@ MiCoUsageMapBrowserTest >> testSettingsClickCancel [
 
 	self skip: 'until settings are made standard'.
 
-	self
-		assert: browser specModel settings innerBoxExtractor
-		equals: browser specModel settings defaultInnerBoxExtractor.
+	self assert: browser specModel settings innerBoxExtractor equals: browser specModel settings defaultInnerBoxExtractor.
 
-	settingsWindow := browser specModel openSettings.
+	settingsWindow := browser openSettings.
 	self settingsInnerBoxExtractorListPresenter selectItem: MiCoInnerEntitiesClientClassesExtractor.
 
 	self settingsCloseButtonPresenter click.
 
-	self assert: browser specModel settings innerBoxExtractor equals: MiCoInnerEntitiesAttributeAccessExtractor.
-
+	self assert: browser specModel settings innerBoxExtractor equals: MiCoInnerEntitiesAttributeAccessExtractor
 ]
 
 { #category : 'tests' }
@@ -171,25 +167,20 @@ MiCoUsageMapBrowserTest >> testSettingsClickReset [
 
 	browser specModel settings innerBoxExtractor: 'Blah'.
 
-	settingsWindow := browser specModel openSettings.
+	settingsWindow := browser openSettings.
 
-	self
-		assert: self settingsInnerBoxExtractorListPresenter text
-		equals: 'Blah'.
+	self assert: self settingsInnerBoxExtractorListPresenter text equals: 'Blah'.
 
 	self settingsResetButtonPresenter click.
 
-	self
-		deny: self settingsInnerBoxExtractorListPresenter text
-		equals: 'Blah'.
-	self deny: self settingsInnerBoxExtractorListPresenter text isEmpty.
-
+	self deny: self settingsInnerBoxExtractorListPresenter text equals: 'Blah'.
+	self deny: self settingsInnerBoxExtractorListPresenter text isEmpty
 ]
 
 { #category : 'tests' }
 MiCoUsageMapBrowserTest >> testSettingsDefaultValues [
 
-	settingsWindow := browser specModel openSettings.
+	settingsWindow := browser openSettings.
 
-	self assert: browser specModel settings innerBoxExtractor equals: MiCoInnerEntitiesAttributeAccessExtractor.
+	self assert: browser specModel settings innerBoxExtractor equals: MiCoInnerEntitiesAttributeAccessExtractor
 ]

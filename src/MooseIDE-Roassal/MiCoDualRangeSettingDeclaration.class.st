@@ -9,9 +9,9 @@ Class {
 		'leftText',
 		'rightText'
 	],
-	#category : 'MooseIDE-CoUsageMap-Settings',
-	#package : 'MooseIDE-CoUsageMap',
-	#tag : 'Settings'
+	#category : 'MooseIDE-Roassal-CoUsageMap',
+	#package : 'MooseIDE-Roassal',
+	#tag : 'CoUsageMap'
 }
 
 { #category : 'accessing' }

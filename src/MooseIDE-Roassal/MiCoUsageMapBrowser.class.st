@@ -36,9 +36,9 @@ Main API:
 Class {
 	#name : 'MiCoUsageMapBrowser',
 	#superclass : 'MiAbstractVisualizationBrowser',
-	#category : 'MooseIDE-CoUsageMap-Browser',
-	#package : 'MooseIDE-CoUsageMap',
-	#tag : 'Browser'
+	#category : 'MooseIDE-Roassal-CoUsageMap',
+	#package : 'MooseIDE-Roassal',
+	#tag : 'CoUsageMap'
 }
 
 { #category : 'accessing' }
@@ -118,6 +118,16 @@ MiCoUsageMapBrowser >> initializePresenters [
 { #category : 'accessing' }
 MiCoUsageMapBrowser >> mapVisualization [
 	^ mainPresenter
+]
+
+{ #category : 'actions' }
+MiCoUsageMapBrowser >> openSettings [
+	"note: should use default settings infrastructure"
+
+	^ MiCoUsageMapSettingsPresenter new
+		  settings: specModel settings;
+		  specModel: specModel;
+		  openDialog
 ]
 
 { #category : 'accessing' }

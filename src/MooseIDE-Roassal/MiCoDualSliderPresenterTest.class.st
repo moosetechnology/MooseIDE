@@ -4,9 +4,9 @@ A MiCoDualSliderPresenterTest is a test class for testing the behavior of MiCoDu
 Class {
 	#name : 'MiCoDualSliderPresenterTest',
 	#superclass : 'TestCase',
-	#category : 'MooseIDE-CoUsageMap-Tests-Sliders',
-	#package : 'MooseIDE-CoUsageMap-Tests',
-	#tag : 'Sliders'
+	#category : 'MooseIDE-Roassal-CoUsageMap',
+	#package : 'MooseIDE-Roassal',
+	#tag : 'CoUsageMap'
 }
 
 { #category : 'tests' }

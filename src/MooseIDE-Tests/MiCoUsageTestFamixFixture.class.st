@@ -19,9 +19,9 @@ Main API: #method1 to #method5, #att1, #att3 to #att6, #var2 answer the correspo
 Class {
 	#name : 'MiCoUsageTestFamixFixture',
 	#superclass : 'FamixStModel',
-	#category : 'MooseIDE-CoUsageMap-Tests-Resource',
-	#package : 'MooseIDE-CoUsageMap-Tests',
-	#tag : 'Resource'
+	#category : 'MooseIDE-Tests-Helpers',
+	#package : 'MooseIDE-Tests',
+	#tag : 'Helpers'
 }
 
 { #category : 'testing' }

@@ -14,9 +14,9 @@ Class {
 		'getMax',
 		'setMax'
 	],
-	#category : 'MooseIDE-CoUsageMap-Sliders',
-	#package : 'MooseIDE-CoUsageMap',
-	#tag : 'Sliders'
+	#category : 'MooseIDE-Roassal-CoUsageMap',
+	#package : 'MooseIDE-Roassal',
+	#tag : 'CoUsageMap'
 }
 
 { #category : 'default values' }

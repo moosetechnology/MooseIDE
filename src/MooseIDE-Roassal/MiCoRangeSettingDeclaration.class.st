@@ -4,9 +4,9 @@ utility class to create a new widged made in Roassal. This widget is used in Sys
 Class {
 	#name : 'MiCoRangeSettingDeclaration',
 	#superclass : 'RangeSettingDeclaration',
-	#category : 'MooseIDE-CoUsageMap-Settings',
-	#package : 'MooseIDE-CoUsageMap',
-	#tag : 'Settings'
+	#category : 'MooseIDE-Roassal-CoUsageMap',
+	#package : 'MooseIDE-Roassal',
+	#tag : 'CoUsageMap'
 }
 
 { #category : 'user interface' }

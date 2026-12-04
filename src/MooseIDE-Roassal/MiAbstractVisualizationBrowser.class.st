@@ -1,7 +1,7 @@
 "
 I am the abstract superclass of the MooseIDE browsers that show a visualization: architectural map, butterfly map, class blueprint, co-usage map, distribution map, heat map, system complexity and UML.
 
-I belong to the Roassal front-end (`#specificFrontEndClass`: `MiRoassalFrontEnd`), and my subclasses are in its Moose menu (`#isInMooseMenu`). They stay in the packages of their tools, which require my package, MooseIDE-Roassal.
+I belong to the Roassal front-end (`#specificFrontEndClass`: `MiRoassalFrontEnd`), and my subclasses are in its Moose menu (`#isInMooseMenu`). They are in my package, MooseIDE-Roassal, one tag per tool.
 
 Highlight: the received entities are highlighted in the visualization.
 Selection: when the selection of the canvas changes, the visualization (MiAbstractVisualization) sends the selected entities to my #selectedEntities: (MiAbstractBrowser), which passes them to my model (#selectedEntities:, which the models that keep them specialize). What is propagated is answered by #miSelectedItem of the model.

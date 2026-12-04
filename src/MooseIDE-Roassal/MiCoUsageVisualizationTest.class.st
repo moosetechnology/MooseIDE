@@ -1,9 +1,9 @@
 Class {
 	#name : 'MiCoUsageVisualizationTest',
 	#superclass : 'MiCoUsageAbstractTest',
-	#category : 'MooseIDE-CoUsageMap-Tests-Browser',
-	#package : 'MooseIDE-CoUsageMap-Tests',
-	#tag : 'Browser'
+	#category : 'MooseIDE-Roassal-CoUsageMap',
+	#package : 'MooseIDE-Roassal',
+	#tag : 'CoUsageMap'
 }
 
 { #category : 'tests' }
