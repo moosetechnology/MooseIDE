@@ -3,7 +3,7 @@ A MiSaveQueriesCommandTest is a test class for testing the behavior of MiSaveQue
 "
 Class {
 	#name : 'MiSaveQueriesCommandTest',
-	#superclass : 'TestCase',
+	#superclass : 'MiAbstractApplicationTest',
 	#instVars : [
 		'saver',
 		'fixture'
