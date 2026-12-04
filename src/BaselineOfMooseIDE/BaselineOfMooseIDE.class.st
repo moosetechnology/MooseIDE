@@ -118,6 +118,7 @@ BaselineOfMooseIDE >> defineGroups: spec [
 			'MooseIDE-WelcomeBrowser'
 			'MooseIDE-ArchitecturalRules'
 			'MooseIDE-ButterflyMap-Tests'
+			'MooseIDE-DistributionMap-Tests'
 			'MooseIDE-Roassal'
 			'MooseIDE-Tests'
 			'MooseIDE-CriticBrowser-Tests'
@@ -163,6 +164,7 @@ BaselineOfMooseIDE >> defineGroups: spec [
 			'MooseIDE-WelcomeBrowser'
 			'MooseIDE-ArchitecturalRules'
 			'MooseIDE-ButterflyMap-Tests'
+			'MooseIDE-DistributionMap-Tests'
 			'MooseIDE-Visualization-Bloc'
 			'MooseIDE-Bloc'
 			)
@@ -216,6 +218,7 @@ BaselineOfMooseIDE >> definePackages: spec [
 		package: 'MooseIDE-DeadCode-Tests' with: [ spec requires: #( 'MooseIDE-DeadCode' 'MooseIDE-Tests' ) ];
 		package: 'MooseIDE-DSM' with: [ spec requires: #( 'MooseIDE-Core' 'AIHierarchicalClustering' ) ];
 		package: 'MooseIDE-DistributionMap' with: [ spec requires: #( 'MooseIDE-Core' 'MooseIDE-Tagging' 'AIHierarchicalClustering' ) ];
+		package: 'MooseIDE-DistributionMap-Tests' with: [ spec requires: #( 'MooseIDE-DistributionMap' ) ];
 		package: 'MooseIDE-HeatMap' with: [ spec requires: #( 'MooseIDE-Core' ) ];
 		package: 'MooseIDE-Tests' with: [ spec requires: #( 'MooseIDE-Visualization' ) ];
 		package: 'MooseIDE-AttributedText';
