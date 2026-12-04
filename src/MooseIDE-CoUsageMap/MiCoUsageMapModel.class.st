@@ -255,16 +255,6 @@ MiCoUsageMapModel >> newInnerBoxFor: anObject [
 		yourself
 ]
 
-{ #category : 'settings' }
-MiCoUsageMapModel >> openSettings [
-	"note: should use default settings infrastructure"
-
-	^MiCoUsageMapSettingsPresenter new
-		settings: settings ;
-		specModel: self ;
-		openDialog
-]
-
 { #category : 'events' }
 MiCoUsageMapModel >> quickTaggingOn: entity [ 
 

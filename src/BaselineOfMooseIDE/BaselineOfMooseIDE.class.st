@@ -72,8 +72,7 @@ BaselineOfMooseIDE >> defineDependencies: spec [
 BaselineOfMooseIDE >> defineGroups: spec [
 	"RoassalFrontEnd and BlocFrontEnd (not Roassal and Bloc: Bloc is the name of a dependency) each load one front-end (MiRoassalFrontEnd, MiBlocFrontEnd) and the packages that do not need the other one.
 	The drawing code of each front-end, browsers and their tests included, is in its own package (MooseIDE-Roassal, MooseIDE-Bloc), one tag per tool; the models are shared (MooseIDE-<tool>).
-	All the tools are split this way except the co-usage map, whose browser is still in MooseIDE-CoUsageMap.
-	For now BlocFrontEnd still loads MooseIDE-Roassal: the Bloc map tests are subclasses of the Roassal map tests, and the co-usage map needs it. Roassal itself is loaded anyway (MooseIDE-Core requires RoassalExporters).
+	For now BlocFrontEnd still loads MooseIDE-Roassal: the Bloc map tests are subclasses of the Roassal map tests. Roassal itself is loaded anyway (MooseIDE-Core requires RoassalExporters).
 	Most test packages need MooseIDE-Tests: they are in RoassalFrontEnd only."
 
 	spec
@@ -203,9 +202,9 @@ BaselineOfMooseIDE >> definePackages: spec [
 		with: [
 			spec requires:
 					#( 'MooseIDE-Core' 'RoassalExporters' 'MooseIDE-Visualization' 'MooseIDE-NewTools' 'MooseIDE-Tests'
-					   'MooseIDE-ArchitecturalMap' 'MooseIDE-ButterflyMap' 'MooseIDE-ClassBlueprint' 'MooseIDE-DistributionMap'
-					   'MooseIDE-DSM' 'MooseIDE-HeatMap' 'MooseIDE-LayerVisualization' 'MooseIDE-QueriesDashboard' 'MooseIDE-Famix'
-					   'MooseIDE-Meta' ) ];
+					   'MooseIDE-ArchitecturalMap' 'MooseIDE-ButterflyMap' 'MooseIDE-ClassBlueprint' 'MooseIDE-CoUsageMap'
+					   'MooseIDE-DistributionMap' 'MooseIDE-DSM' 'MooseIDE-HeatMap' 'MooseIDE-LayerVisualization'
+					   'MooseIDE-QueriesDashboard' 'MooseIDE-Famix' 'MooseIDE-Meta' ) ];
 		package: 'MooseIDE-Visualization' with: [ spec requires: #( 'MooseIDE-Core' 'HierarchicalVisualizations' ) ];
 		package: 'MooseIDE-Meta' with: [ spec requires: #( 'MooseIDE-Core' 'MooseIDE-Famix' ) ];
 		package: 'MooseIDE-ArchitecturalMap' with: [ spec requires: #( 'MooseIDE-Core' 'MooseIDE-Tagging' ) ];
@@ -225,7 +224,7 @@ BaselineOfMooseIDE >> definePackages: spec [
 		package: 'MooseIDE-QueriesBrowser-Tests' with: [ spec requires: #( 'MooseIDE-QueriesBrowser' 'MooseIDE-Tests' ) ];
 		package: 'MooseIDE-Tagging' with: [ spec requires: #( 'MooseIDE-Core' ) ];
 		package: 'MooseIDE-Tagging-Tests' with: [ spec requires: #( 'MooseIDE-Tagging' 'MooseIDE-Tests' ) ];
-		package: 'MooseIDE-CoUsageMap' with: [ spec requires: #( 'MooseIDE-Core' 'MooseIDE-Roassal' 'MooseIDE-Visualization' ) ];
+		package: 'MooseIDE-CoUsageMap' with: [ spec requires: #( 'MooseIDE-Core' 'MooseIDE-NewTools' ) ];
 		package: 'MooseIDE-CoUsageMap-Tests' with: [ spec requires: #( 'MooseIDE-CoUsageMap' 'MooseIDE-Tests' ) ];
 		package: 'MooseIDE-NewTools' with: [ spec requires: #( 'MooseIDE-Meta' 'MooseIDE-Core' 'FamixQueries' ) ];
 		package: 'MooseIDE-NewTools-Tests' with: [ spec requires: #( 'MooseIDE-NewTools' 'MooseIDE-Tests' ) ];

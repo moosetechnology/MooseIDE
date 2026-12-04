@@ -8,9 +8,9 @@ Class {
 		'specModel',
 		'mapBuilder'
 	],
-	#category : 'MooseIDE-CoUsageMap-Browser',
-	#package : 'MooseIDE-CoUsageMap',
-	#tag : 'Browser'
+	#category : 'MooseIDE-Roassal-CoUsageMap',
+	#package : 'MooseIDE-Roassal',
+	#tag : 'CoUsageMap'
 }
 
 { #category : 'running' }

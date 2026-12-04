@@ -11,9 +11,9 @@ Class {
 		'highlight',
 		'mapBuilder'
 	],
-	#category : 'MooseIDE-CoUsageMap-Roassal3',
-	#package : 'MooseIDE-CoUsageMap',
-	#tag : 'Roassal3'
+	#category : 'MooseIDE-Roassal-CoUsageMap',
+	#package : 'MooseIDE-Roassal',
+	#tag : 'CoUsageMap'
 }
 
 { #category : 'accessing' }

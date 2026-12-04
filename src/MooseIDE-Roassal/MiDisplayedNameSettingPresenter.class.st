@@ -1,3 +1,11 @@
+"
+I let the user choose how the entities are named in the system complexity visualization: #name, the name alone, or #mooseName, the whole containment path (e.g. TopContainer.TypeContainer.Class).
+
+Collaborators:
+- the configuration, which answers and stores the choice (#displayedName, #displayedName:).
+
+Main API: that of MiAbstractRadioButtonSettingPresenter; label and help on the class side.
+"
 Class {
 	#name : 'MiDisplayedNameSettingPresenter',
 	#superclass : 'MiAbstractRadioButtonSettingPresenter',

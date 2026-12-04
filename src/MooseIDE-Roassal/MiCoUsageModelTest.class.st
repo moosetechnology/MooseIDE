@@ -6,9 +6,9 @@ Class {
 		'application',
 		'specModel'
 	],
-	#category : 'MooseIDE-CoUsageMap-Tests-Model',
-	#package : 'MooseIDE-CoUsageMap-Tests',
-	#tag : 'Model'
+	#category : 'MooseIDE-Roassal-CoUsageMap',
+	#package : 'MooseIDE-Roassal',
+	#tag : 'CoUsageMap'
 }
 
 { #category : 'running' }

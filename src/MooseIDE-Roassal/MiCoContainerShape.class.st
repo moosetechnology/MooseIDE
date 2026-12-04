@@ -4,9 +4,9 @@ Utility class to customize a composite shape from roassal
 Class {
 	#name : 'MiCoContainerShape',
 	#superclass : 'RSComposite',
-	#category : 'MooseIDE-CoUsageMap-Roassal3',
-	#package : 'MooseIDE-CoUsageMap',
-	#tag : 'Roassal3'
+	#category : 'MooseIDE-Roassal-CoUsageMap',
+	#package : 'MooseIDE-Roassal',
+	#tag : 'CoUsageMap'
 }
 
 { #category : 'accessing' }
