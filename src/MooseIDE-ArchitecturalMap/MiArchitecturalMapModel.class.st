@@ -1,10 +1,10 @@
 "
-I am the model of MiArchitecturalMapBrowser.
+I am the model of the architectural map browsers: MiArchitecturalMapBrowser (Roassal, in MooseIDE-Roassal, tag ArchitecturalMap) and MiArchitecturalMapBrowserBl (Bloc). I do not depend on their graphics libraries.
 
 Purpose: hold the entities to display in the architectural map and compute what the map shows: the root nodes (the entities that are not children of another displayed entity), the children of each node (#childrenFor:, using a children query), the virtual entities, the tags and the associations to draw.
 
 Collaborators:
-- browser: MiArchitecturalMapBrowser;
+- browser: MiArchitecturalMapBrowser or MiArchitecturalMapBrowserBl. It gives the layouts and the double-click actions I offer (#availableDoubleClickActions: the Roassal shape commands, none for the Bloc map, so the default double-click action may be nil);
 - the settings (MiAbstractSettingsConfiguration): children query, association types, tags, layout, double-click action, hiding of the received entities and of megamorphic invocations, weighted links, directories as root nodes. Their default values are on my class side.
 
 Invariants:
@@ -41,19 +41,6 @@ Class {
 	#package : 'MooseIDE-ArchitecturalMap',
 	#tag : 'Model'
 }
-
-{ #category : 'available' }
-MiArchitecturalMapModel class >> availableLayouts [
-	"RSLayout withAllSubclasses reject: [ :c | c isAbstract ]
-But some of them require specific configuration that we cannot easily specify here so we choose a subset of the simplest ones"
-
-	^ {
-		  RSFlowLayout.
-		  RSCircleLayout.
-		  RSGridLayout.
-		  RSTreeLayout.
-		  MiForceBasedLayout }
-]
 
 { #category : 'as yet unclassified' }
 MiArchitecturalMapModel class >> defaultDynamicTagIsDead [
@@ -93,12 +80,6 @@ MiArchitecturalMapModel class >> defaultHideMegamorphicInvocations [
 MiArchitecturalMapModel class >> defaultHideReceivedEntities [
 
 	^ false
-]
-
-{ #category : 'defaults' }
-MiArchitecturalMapModel class >> defaultLayout [
-
-	^ RSFlowLayout
 ]
 
 { #category : 'defaults' }
@@ -166,11 +147,16 @@ MiArchitecturalMapModel >> availableAssociationTypes [
 
 { #category : 'available' }
 MiArchitecturalMapModel >> availableDoubleClickActions [
+	"What a double click on the map can do, according to the front-end (my browser)"
 
-	^ {
-		  MiExpandCollapseShapeCommand new.
-		  MiInspectShapeCommand new.
-		  MiPropagateShapeCommand new }
+	^ browser availableDoubleClickActions
+]
+
+{ #category : 'accessing' }
+MiArchitecturalMapModel >> availableLayouts [
+	"The layouts my browser (the front-end) can lay out the map with"
+
+	^ browser availableMapLayouts
 ]
 
 { #category : 'available' }
@@ -244,7 +230,7 @@ MiArchitecturalMapModel >> currentConfiguration [
 		  associationTypesMode: associationTypesMode;
 		  availableDoubleClickActions: self availableDoubleClickActions;
 		  doubleClickAction: doubleClickAction;
-		  availableLayouts: self class availableLayouts;
+		  availableLayouts: self availableLayouts;
 		  layout: layout;
 		  availableTags: self availableTags;
 		  tags: tags copy;
@@ -267,26 +253,31 @@ MiArchitecturalMapModel >> defaultConfiguration [
 		  associationTypesMode: #all;
 		  availableDoubleClickActions: self availableDoubleClickActions;
 		  doubleClickAction: self defaultDoubleClickAction;
-		  availableLayouts: self class availableLayouts;
-		  layout: self class defaultLayout;
+		  availableLayouts: self availableLayouts;
+		  layout: self defaultLayout;
 		  availableTags: self availableTags;
 		  tags: self class defaultTags;
 		  tagsMode: #none;
 		  hideReceivedEntities: self class defaultHideReceivedEntities;
 		  childrenQuery: self defaultChildrenQuery;
-		  hideMegamorphicInvocations:
-			  self class defaultHideMegamorphicInvocations;
+		  hideMegamorphicInvocations: self class defaultHideMegamorphicInvocations;
 		  megamorphicTreshold: self class defaultMegamorphicTreshold;
-		  showDirectoriesAsRootNodes:
-			  self class defaultShowDirectoriesAsRootNodes;
+		  showDirectoriesAsRootNodes: self class defaultShowDirectoriesAsRootNodes;
 		  weightedLinks: self class weightedLinks;
 		  yourself
 ]
 
 { #category : 'settings management' }
 MiArchitecturalMapModel >> defaultDoubleClickAction [
+	"The first action the browser offers; nil when it offers none (the Bloc map)"
 
-	^ self availableDoubleClickActions first
+	^ self availableDoubleClickActions ifEmpty: [ nil ] ifNotEmpty: [ :actions | actions first ]
+]
+
+{ #category : 'accessing' }
+MiArchitecturalMapModel >> defaultLayout [
+
+	^ browser defaultMapLayout
 ]
 
 { #category : 'settings' }
@@ -306,6 +297,15 @@ MiArchitecturalMapModel >> entities: aCollection [
 	super entities: aCollection.
 	self recomputeRootNodes.
 	self recomputeDefaultSettings
+]
+
+{ #category : 'accessing' }
+MiArchitecturalMapModel >> getDependenciesFor: anEntity [
+	"The incoming dependencies of anEntity shown in the map: those of the selected association types, without the hidden ones (megamorphic invocations). Entities that cannot be queried have none"
+
+	anEntity isQueryable ifFalse: [ ^ #(  ) ].
+	^ associationTypes flatCollect: [ :associationType |
+		  (anEntity queryLocal: #in with: associationType) reject: [ :dependency | self shouldHideDependency: dependency ] ]
 ]
 
 { #category : 'testing' }
@@ -330,11 +330,11 @@ MiArchitecturalMapModel >> initializeSettings [
 	childrenQuery := self defaultChildrenQuery.
 	hideReceivedEntities := self class defaultHideReceivedEntities.
 	doubleClickAction := self defaultDoubleClickAction.
-	layout := self class defaultLayout.
+	layout := self defaultLayout.
 	hideMegamorphicInvocations := self class defaultHideMegamorphicInvocations.
 	megamorphicTreshold := self class defaultMegamorphicTreshold.
 	showDirectoriesAsRootNodes := self class defaultShowDirectoriesAsRootNodes.
-	weightedLinks := self class weightedLinks 
+	weightedLinks := self class weightedLinks
 ]
 
 { #category : 'settings' }

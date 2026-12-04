@@ -5,7 +5,7 @@ Purpose: gather the tools, feed each of them directly (#followEntity:) with the 
 Collaborators: MiAbstractBrowser and its concrete subclasses of the MooseIDE-* packages (the tools, same definition as MiAbstractArchitecturalRule); MiTestApplication (through MiAbstractApplicationTest); FamixStModel (the fixture).
 Invariants: a tool is checked unless my subclass lists it in #exemptions, with one line of reason. A tool accepting none of the fixture entities is reported as a failure, never silently skipped. Browsers opened by a check are closed in #tearDown.
 Main API: subclasses implement #checkDescription, #exemptions and #checkTool: (answering nil or the reason of the failure); I provide #tools, #newFixtureModel, #openOn:, #testRule.
-Selection helpers shared by the subclasses: #selectIn: (using #selectIn<ToolClassName>: or #selectInVisualizationBrowser:), answering the entities expected from the model, and #hasSelectionHelperFor:.
+Selection helpers shared by the subclasses: #selectIn: (using #selectIn<ToolClassName>: or #selectInVisualizationBrowser:; the Bloc maps share #selectInBlocMapBrowser:), answering the entities expected from the model, and #hasSelectionHelperFor:.
 "
 Class {
 	#name : 'MiArchitecturalRuntimeTest',
@@ -172,12 +172,30 @@ MiArchitecturalRuntimeTest >> selectIn: aBrowser [
 ]
 
 { #category : 'selecting' }
+MiArchitecturalRuntimeTest >> selectInBlocMapBrowser: aBrowser [
+	"The Bloc maps draw in the UI process of their space (MiBlMapBrowser>>#showTree:): wait for the drawing, then select there the first box, as a click does, and answer its entity"
+
+	| view node |
+	aBrowser space deferAndSettle: [ ].
+	view := aBrowser view.
+	node := view nodeOf: view boxes first.
+	aBrowser space deferAndSettle: [ view selectNodes: { node } ].
+	^ { node entity }
+]
+
+{ #category : 'selecting' }
 MiArchitecturalRuntimeTest >> selectInMiAggregatorBrowser: aBrowser [
 
 	| list |
 	list := (aBrowser instVarNamed: 'lstEntities') listPresenter.
 	list selectIndex: 1.
 	^ { list selectedItem }
+]
+
+{ #category : 'selecting' }
+MiArchitecturalRuntimeTest >> selectInMiArchitecturalMapBrowserBl: aBrowser [
+
+	^ self selectInBlocMapBrowser: aBrowser
 ]
 
 { #category : 'selecting' }
@@ -189,6 +207,12 @@ MiArchitecturalRuntimeTest >> selectInMiBusLogBrowser: aBrowser [
 	list := aBrowser instVarNamed: 'list'.
 	list selectIndex: 1.
 	^ list selectedItem entity
+]
+
+{ #category : 'selecting' }
+MiArchitecturalRuntimeTest >> selectInMiButterflyMapBrowserBl: aBrowser [
+
+	^ self selectInBlocMapBrowser: aBrowser
 ]
 
 { #category : 'selecting' }

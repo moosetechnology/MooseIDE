@@ -13,7 +13,8 @@ Class {
 		'dropFileHandlers',
 		'mooseModelsTag',
 		'currentModelsBrowser',
-		'visualizationTimeout'
+		'visualizationTimeout',
+		'frontEnd'
 	],
 	#classVars : [
 		'Current'
@@ -208,7 +209,7 @@ MiApplication >> defaultClientsQuery [
 { #category : 'queries' }
 MiApplication >> defaultProvidersQuery [
 
-	^ (FQCollectScriptQuery script: [ :entity | entity allClients ])
+	^ (FQCollectScriptQuery script: [ :entity | entity allProviders ])
 		  name: 'All providers';
 		  yourself
 ]
@@ -226,6 +227,21 @@ MiApplication >> deleteBusNamed: aName [
 	buses
 		detect: [ :bus | bus name = aName ]
 		ifFound: [ :bus | self deleteBus: bus ]
+]
+
+{ #category : 'settings' }
+MiApplication >> frontEnd [
+	"The front-end in use: the browsers it offers, under their names, in the Moose menu and when a browser is opened (MiAbstractBrowser class>>#frontEndClass). Until one is set (#frontEnd:), the default one of the loaded packages (MiFrontEnd class>>#default)"
+
+	^ frontEnd ifNil: [ frontEnd := MiFrontEnd default ]
+]
+
+{ #category : 'settings' }
+MiApplication >> frontEnd: aFrontEnd [
+	"Use aFrontEnd from now on. The Moose menu of the menu bar is built again, with its browsers"
+
+	frontEnd := aFrontEnd.
+	MenubarMorph showMenubar ifTrue: [ MenubarMorph reset ]
 ]
 
 { #category : 'accessing' }
@@ -306,6 +322,7 @@ MiApplication >> mooseStyleSheet [
 				#backgroundColor: #0000001F
 			}
 		],
+		.vRule [ Draw { #color: #0000001F, #backgroundColor: #0000001F } ],
 		.itemList [
 			Container { #borderWidth: 1, #borderColor: #00000020 },
 			Draw { #backgroundColor: #00000010 },

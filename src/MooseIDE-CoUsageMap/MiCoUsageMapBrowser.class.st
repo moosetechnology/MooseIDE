@@ -54,14 +54,6 @@ MiCoUsageMapBrowser class >> mapClass [
 ]
 
 { #category : 'world menu' }
-MiCoUsageMapBrowser class >> menuCommandOn: aBuilder [
-
-	<worldMenu>
-	<miBrowsersMenu>
-	^ self buildMenuItemIn: aBuilder
-]
-
-{ #category : 'world menu' }
 MiCoUsageMapBrowser class >> menuItem [
 
 	^ #FilesBrowser

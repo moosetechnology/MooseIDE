@@ -1,15 +1,16 @@
 "
-I am the model of MiButterflyMapBrowser.
+I am the model of the butterfly map browsers: MiButterflyMapBrowser (Roassal, in MooseIDE-Roassal, tag ButterflyMap, with the ButterflyTree it draws) and MiButterflyMapBrowserBl (Bloc).
 
 Purpose: keep the central entity of the butterfly map, and compute the entities around it with queries: clients on the left (#leftEntitiesFor:), providers on the right (#rightEntitiesFor:), and children (#childrenFor:).
 
 Collaborators:
-- browser: MiButterflyMapBrowser;
+- browser: MiButterflyMapBrowser or MiButterflyMapBrowserBl, told to draw the map again (#runVisualization) when the central entity changes;
+- MiButterflyMapBuilder (Roassal) and MiButterflyBlTree (Bloc) ask me what is around an entity;
 - the settings, which define the clients, providers and children queries.
 
 Invariants:
 - #entities answers the received entities; the map is centered on one of them (#currentEntity), which navigation in the map can change;
-- #miSelectedItem answers the central entity in a collection (empty when there is none).
+- #miSelectedItem answers the entities selected in the map (#selectedEntities, kept by MiAbstractModel), else the central entity in a collection (empty when there is none).
 
 Main API:
 - #currentEntity, #currentEntity:;
@@ -100,10 +101,10 @@ MiButterflyMapModel >> leftEntitiesFor: anEntity [
 
 { #category : 'accessing' }
 MiButterflyMapModel >> miSelectedItem [
+	"The entities selected in the map, else the central entity (in a collection, empty when there is none)"
 
-	^ self currentEntity
-		  ifNil: [ #(  ) ]
-		  ifNotNil: [ :entity | { entity } ]
+	selectedEntities ifNotEmpty: [ ^ selectedEntities ].
+	^ self currentEntity ifNil: [ #(  ) ] ifNotNil: [ :entity | { entity } ]
 ]
 
 { #category : 'computing' }
