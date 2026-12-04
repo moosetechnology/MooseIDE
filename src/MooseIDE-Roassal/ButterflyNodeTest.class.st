@@ -1,6 +1,6 @@
 Class {
 	#name : 'ButterflyNodeTest',
-	#superclass : 'TestCase',
+	#superclass : 'MiAbstractApplicationTest',
 	#instVars : [
 		'randomGenerator',
 		'butterflyNode'

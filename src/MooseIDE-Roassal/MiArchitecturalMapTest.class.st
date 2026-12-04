@@ -1,6 +1,6 @@
 Class {
 	#name : 'MiArchitecturalMapTest',
-	#superclass : 'TestCase',
+	#superclass : 'MiAbstractApplicationTest',
 	#category : 'MooseIDE-Roassal-ArchitecturalMap',
 	#package : 'MooseIDE-Roassal',
 	#tag : 'ArchitecturalMap'
