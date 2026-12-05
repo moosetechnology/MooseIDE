@@ -3,7 +3,7 @@ A MiCoSliderPresenterTest is a test class for testing the behavior of MiCoSlider
 "
 Class {
 	#name : 'MiCoSliderPresenterTest',
-	#superclass : 'TestCase',
+	#superclass : 'MiAbstractApplicationTest',
 	#category : 'MooseIDE-Roassal-CoUsageMap',
 	#package : 'MooseIDE-Roassal',
 	#tag : 'CoUsageMap'

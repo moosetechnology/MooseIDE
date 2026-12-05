@@ -1,6 +1,6 @@
 Class {
 	#name : 'MiDuplicationModelTest',
-	#superclass : 'TestCase',
+	#superclass : 'MiAbstractApplicationTest',
 	#instVars : [
 		'method1',
 		'method2',
@@ -53,6 +53,7 @@ MiDuplicationModelTest >> replicaFor: anEntity source: lineInterval inFragment: 
 { #category : 'running' }
 MiDuplicationModelTest >> setUp [
 
+	super setUp.
 	model := MiDuplicationModel new.
 	model browser: Mock new.
 
@@ -187,7 +188,7 @@ MiDuplicationModelTest >> testHighlightEntities [
 	(model browser stub selectFragments: Any) will: [ 
 		:receivedFragments | selectedFragments := receivedFragments ].
 
-	self assert: selectedFragments isNil.
+	self assert: selectedFragments equals: nil.
 
 	model highlightEntities: { method1 }.
 	self assert: selectedFragments isCollection.

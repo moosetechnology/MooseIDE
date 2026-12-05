@@ -19,7 +19,7 @@ MiArchitecturalMapBrowserBlTest >> browserClass [
 MiArchitecturalMapBrowserBlTest >> testAvailableLayoutsAreTheBlocOnes [
 
 	self assert: browser specModel availableLayouts equals: MiBlLayout availableLayouts.
-	self assert: (browser specModel availableLayouts allSatisfy: [ :each | each layoutName isString ])
+	browser specModel availableLayouts do: [ :each | self assert: each layoutName isString ]
 ]
 
 { #category : 'tests' }

@@ -1,9 +1,9 @@
 Class {
 	#name : 'MiCoInnerBoxTest',
-	#superclass : 'TestCase',
-	#category : 'MooseIDE-CoUsageMap-Tests-Model',
-	#package : 'MooseIDE-CoUsageMap-Tests',
-	#tag : 'Model'
+	#superclass : 'MiAbstractApplicationTest',
+	#category : 'MooseIDE-Tests-Browsers',
+	#package : 'MooseIDE-Tests',
+	#tag : 'Browsers'
 }
 
 { #category : 'tests' }

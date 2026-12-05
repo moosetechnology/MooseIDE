@@ -4,16 +4,17 @@ I test `MiBlocFrontEnd`: it offers the Bloc maps with the common ones, one per n
 ## Collaborators & Context
 - `MiFrontEnd`: the common browsers (`MiFrontEndTest`).
 - The tests of the Bloc maps check that a Bloc map opens instead of its Roassal version.
+- `MiAbstractApplicationTest`: each test runs with a `MiTestApplication` as `MiApplication current`.
 
 ## Assumptions & Invariants
-- No test changes the front-end of the application.
+- A test that changes the front-end changes it on the test application only, never on the user's application.
 
 ## Main API
 - The tests only.
 "
 Class {
 	#name : 'MiBlocFrontEndTest',
-	#superclass : 'TestCase',
+	#superclass : 'MiAbstractApplicationTest',
 	#category : 'MooseIDE-Bloc-Tests',
 	#package : 'MooseIDE-Bloc',
 	#tag : 'Tests'
@@ -26,27 +27,23 @@ MiBlocFrontEndTest >> testBrowserNamed [
 	| frontEnd |
 	frontEnd := MiBlocFrontEnd new.
 	frontEnd specificBrowserClasses do: [ :each |
-			self assert: (frontEnd browserNamed: each browserName) identicalTo: each.
-			self assert: (frontEnd browserClassFor: each) identicalTo: each ]
+			self assert: (frontEnd browserNamed: each browserName) equals: each.
+			self assert: (frontEnd browserClassFor: each) equals: each ]
 ]
 
 { #category : 'tests' }
 MiBlocFrontEndTest >> testOffersItsBrowsersAndTheCommonOnes [
 	"And no browser of another front-end"
 
-	| browsers mine |
-	browsers := MiBlocFrontEnd new browserClasses.
-	mine := MiBlocFrontEnd new specificBrowserClasses.
-	self assert: (browsers includesAll: mine).
-	self assert: (browsers includesAll: MiFrontEnd new browserClasses).
-	self deny:
-		(browsers anySatisfy: [ :each | (MiFrontEnd allSpecificBrowserClasses includes: each) and: [ (mine includes: each) not ] ])
+	self
+		assertCollection: MiBlocFrontEnd new browserClasses
+		hasSameElements: MiBlocFrontEnd new specificBrowserClasses , MiFrontEnd new browserClasses
 ]
 
 { #category : 'tests' }
 MiBlocFrontEndTest >> testOffersOnlyBlocBrowsers [
 
-	self assert: (MiBlocFrontEnd new specificBrowserClasses allSatisfy: [ :each | each inheritsFrom: MiBlMapBrowser ])
+	MiBlocFrontEnd new specificBrowserClasses do: [ :each | self assert: (each inheritsFrom: MiBlMapBrowser) ]
 ]
 
 { #category : 'tests' }
@@ -59,13 +56,8 @@ MiBlocFrontEndTest >> testOneBrowserPerName [
 
 { #category : 'tests' }
 MiBlocFrontEndTest >> testUseBlocFrontEnd [
-	"MiApplication class>>#useBlocFrontEnd makes me the front-end of the current application"
+	"MiApplication class>>#blocFrontEnd makes me the front-end of the current application"
 
-	| app previous |
-	app := MiApplication current.
-	previous := app frontEnd.
-	[
-		MiApplication blocFrontEnd.
-		self assert: app frontEnd class identicalTo: MiBlocFrontEnd ]
-	ensure: [ app frontEnd: previous ]
+	application class blocFrontEnd.
+	self assert: application frontEnd class equals: MiBlocFrontEnd
 ]

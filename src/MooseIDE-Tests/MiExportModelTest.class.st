@@ -3,7 +3,7 @@ A MiExportModelTest is a test class for testing the behavior of MiExportModel
 "
 Class {
 	#name : 'MiExportModelTest',
-	#superclass : 'TestCase',
+	#superclass : 'MiAbstractApplicationTest',
 	#instVars : [
 		'model'
 	],

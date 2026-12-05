@@ -1,6 +1,6 @@
 Class {
 	#name : 'MiArchitecturalMapTest',
-	#superclass : 'TestCase',
+	#superclass : 'MiAbstractApplicationTest',
 	#category : 'MooseIDE-Roassal-ArchitecturalMap',
 	#package : 'MooseIDE-Roassal',
 	#tag : 'ArchitecturalMap'
@@ -36,7 +36,7 @@ MiArchitecturalMapTest >> testShapeFromEntity [
 			       entity }.
 	map buildInCanvas: map canvas.
 
-	self assert: (map shapeFromEntity: entity) notNil.
+	self deny: (map shapeFromEntity: entity) equals: nil.
 	self assert:
 		(map shapeFromEntity: (FamixStClass named: 'entity3')) isNil
 ]

@@ -1,6 +1,6 @@
 Class {
 	#name : 'MiImportModelFromFileDialogTest',
-	#superclass : 'TestCase',
+	#superclass : 'MiAbstractApplicationTest',
 	#instVars : [
 		'dialog',
 		'emptyJSONFile',

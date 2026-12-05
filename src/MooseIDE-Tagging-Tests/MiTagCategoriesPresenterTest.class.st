@@ -24,8 +24,7 @@ MiTagCategoriesPresenterTest >> testCloseCategoryCreationForm [
 	self assert: (presenter layout children anySatisfy: [ :elt | 
 			 elt = presenter categoryCreationForm ]).
 	presenter categoryCreationForm cancelButton click.
-	self deny: (presenter layout children anySatisfy: [ :elt | 
-			 elt = presenter categoryCreationForm ])
+	presenter layout children do: [ :elt | self deny: elt equals: presenter categoryCreationForm ]
 ]
 
 { #category : 'tests' }
@@ -37,8 +36,7 @@ MiTagCategoriesPresenterTest >> testInitializeDropList [
 { #category : 'tests' }
 MiTagCategoriesPresenterTest >> testOpenCategoryCreationForm [
 
-	self deny: (presenter layout children anySatisfy: [ :elt | 
-			 elt = presenter categoryCreationForm ]).
+	presenter layout children do: [ :elt | self deny: elt equals: presenter categoryCreationForm ].
 	presenter addCategoryButton click.
 
 	self assert: (presenter layout children anySatisfy: [ :elt | 

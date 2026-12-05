@@ -3,7 +3,7 @@ I test that MiDistributionMapModel asks its browser for a confirmation before re
 "
 Class {
 	#name : 'MiDistributionMapModelConfirmationTest',
-	#superclass : 'TestCase',
+	#superclass : 'MiAbstractApplicationTest',
 	#instVars : [
 		'model',
 		'answer',
@@ -35,7 +35,7 @@ MiDistributionMapModelConfirmationTest >> setUp [
 MiDistributionMapModelConfirmationTest >> testEmptyCollectionIsAcceptedWithoutConfirmation [
 
 	model entities: #(  ).
-	self assert: model entities isEmpty.
+	self assertEmpty: model entities.
 	self assert: asked equals: 0
 ]
 

@@ -1,13 +1,13 @@
 Class {
 	#name : 'MiCoInnerEntitiesAttributeAccessExtractorTest',
-	#superclass : 'TestCase',
+	#superclass : 'MiAbstractApplicationTest',
 	#instVars : [
 		'mooseModel',
 		'extractor'
 	],
-	#category : 'MooseIDE-CoUsageMap-Tests-Model',
-	#package : 'MooseIDE-CoUsageMap-Tests',
-	#tag : 'Model'
+	#category : 'MooseIDE-Tests-Browsers',
+	#package : 'MooseIDE-Tests',
+	#tag : 'Browsers'
 }
 
 { #category : 'running' }

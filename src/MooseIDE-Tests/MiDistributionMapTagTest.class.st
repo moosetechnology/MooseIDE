@@ -3,7 +3,7 @@ I test tag usage in DistributionMap
 "
 Class {
 	#name : 'MiDistributionMapTagTest',
-	#superclass : 'TestCase',
+	#superclass : 'MiAbstractApplicationTest',
 	#instVars : [
 		'model',
 		'simpleTag',
@@ -12,8 +12,9 @@ Class {
 		'class1',
 		'class2'
 	],
-	#category : 'MooseIDE-DistributionMap-Tests',
-	#package : 'MooseIDE-DistributionMap-Tests'
+	#category : 'MooseIDE-Tests-Browsers',
+	#package : 'MooseIDE-Tests',
+	#tag : 'Browsers'
 }
 
 { #category : 'running' }

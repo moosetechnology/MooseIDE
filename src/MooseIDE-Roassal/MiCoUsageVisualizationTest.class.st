@@ -36,9 +36,9 @@ MiCoUsageVisualizationTest >> test04Highlight [
 		shape: shapes first;
 		yourself.
 	shapes first announce: event.
-	self assert: (shapes allSatisfy: [ :shape | 
-			 shape border color = border color and: [ 
-				 shape border width = border width ] ]).
+	shapes do: [ :shape |
+		self assert: shape border color equals: border color.
+		self assert: shape border width equals: border width ].
 
 	event := RSMouseLeave new
 		shape: shapes first;

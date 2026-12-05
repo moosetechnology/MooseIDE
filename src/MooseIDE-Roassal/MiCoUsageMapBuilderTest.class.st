@@ -28,7 +28,7 @@ MiCoUsageMapBuilderTest >> testQuickTaggingWithoutLastTag [
 	builder menuManager clickOn: event.
 
 	self assert: innerBox tag isNil.
-	self assert: (shapes allSatisfy: [ :shape | shape color = tagColor ]).
+	shapes do: [ :shape | self assert: shape color equals: tagColor ].
 
 ]
 
@@ -47,7 +47,7 @@ MiCoUsageMapBuilderTest >> testQuickTaggingWithoutMetaKey [
 	builder menuManager clickOn: event.
 
 	self assert: innerBox tag equals: tag.
-	self assert: (shapes allSatisfy: [ :shape | shape color = tag color ]).
+	shapes do: [ :shape | self assert: shape color equals: tag color ].
 
 ]
 
@@ -60,7 +60,7 @@ MiCoUsageMapBuilderTest >> testSeveralInnerBoxesColorWithTag [
 	tag := self createTag: 'aTag'.
 	self specModel setTag: tag onInnerBox: attribute.
 
-	self assert: (shapes allSatisfy: [ :shape | shape color = tag color ]).
+	shapes do: [ :shape | self assert: shape color equals: tag color ].
 
 ]
 
@@ -73,7 +73,7 @@ MiCoUsageMapBuilderTest >> testSeveralInnerBoxesColorWithoutTag [
 	shapes := builder canvas deepShapesFromModel: attribute.
 	tagColor := builder colorFromTags: nil.
 
-	self assert: (shapes allSatisfy: [ :shape | shape color = tagColor ]).
+	shapes do: [ :shape | self assert: shape color equals: tagColor ].
 
 ]
 

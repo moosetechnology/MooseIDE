@@ -1,6 +1,6 @@
 Class {
 	#name : 'MiSourceTextRendererTest',
-	#superclass : 'TestCase',
+	#superclass : 'MiAbstractApplicationTest',
 	#instVars : [
 		'renderer'
 	],
@@ -52,7 +52,7 @@ MiSourceTextRendererTest >> testClickTargetOfAccessIsAttribute [
 	attribute := FamixJavaAttribute new name: 'declaredMethod'.
 	access := FamixJavaAccess new variable: attribute.
 
-	self assert: (MiSourceTextIdentifierHighlight new highlightedEntity: access) clickTarget identicalTo: attribute
+	self assert: (MiSourceTextIdentifierHighlight new highlightedEntity: access) clickTarget equals: attribute
 ]
 
 { #category : 'tests - click' }
@@ -61,7 +61,7 @@ MiSourceTextRendererTest >> testClickTargetOfEntityIsEntity [
 	| method |
 	method := FamixJavaMethod new name: 'aMethod'.
 
-	self assert: (MiSourceTextIdentifierHighlight new highlightedEntity: method) clickTarget identicalTo: method
+	self assert: (MiSourceTextIdentifierHighlight new highlightedEntity: method) clickTarget equals: method
 ]
 
 { #category : 'tests - click' }
@@ -298,7 +298,7 @@ MiSourceTextRendererTest >> testHighlightNoKeywordInComment [
 	renderer renderTextFor: entity.
 
 	self assert: renderer highlights size equals: 2.
-	self assert: (renderer highlights noneSatisfy: [ :hghlght | hghlght class = MiSourceTextKeywordHighlight ])
+	renderer highlights do: [ :hghlght | self deny: hghlght class equals: MiSourceTextKeywordHighlight ]
 ]
 
 { #category : 'tests - highlighting' }

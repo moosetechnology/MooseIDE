@@ -3,16 +3,17 @@ I test `MiRoassalFrontEnd`: it is the default front-end, offers the visualizatio
 
 ## Collaborators & Context
 - `MiFrontEnd`: the common browsers (`MiFrontEndTest`).
+- `MiAbstractApplicationTest`: each test runs with a `MiTestApplication` as `MiApplication current`.
 
 ## Assumptions & Invariants
-- No test changes the front-end of the application.
+- A test that changes the front-end changes it on the test application only, never on the user's application.
 
 ## Main API
 - The tests only.
 "
 Class {
 	#name : 'MiRoassalFrontEndTest',
-	#superclass : 'TestCase',
+	#superclass : 'MiAbstractApplicationTest',
 	#category : 'MooseIDE-Roassal-Tests',
 	#package : 'MooseIDE-Roassal',
 	#tag : 'Tests'
@@ -25,24 +26,22 @@ MiRoassalFrontEndTest >> testBrowserNamed [
 	| frontEnd |
 	frontEnd := MiRoassalFrontEnd new.
 	frontEnd specificBrowserClasses do: [ :each |
-			self assert: (frontEnd browserNamed: each browserName) identicalTo: each.
-			self assert: (frontEnd browserClassFor: each) identicalTo: each ]
+			self assert: (frontEnd browserNamed: each browserName) equals: each.
+			self assert: (frontEnd browserClassFor: each) equals: each ]
 ]
 
 { #category : 'tests' }
 MiRoassalFrontEndTest >> testIsTheDefault [
 
-	self assert: MiFrontEnd default class identicalTo: MiRoassalFrontEnd
+	self assert: MiFrontEnd default class equals: MiRoassalFrontEnd
 ]
 
 { #category : 'tests' }
 MiRoassalFrontEndTest >> testOffersItsBrowsersAndTheCommonOnes [
 
-	| browsers |
-	browsers := MiRoassalFrontEnd new browserClasses.
-	self assert: (browsers includesAll: MiRoassalFrontEnd new specificBrowserClasses).
-	self assert: (browsers includesAll: MiFrontEnd new browserClasses).
-	self assert: browsers size equals: MiRoassalFrontEnd new specificBrowserClasses size + MiFrontEnd new browserClasses size
+	self
+		assertCollection: MiRoassalFrontEnd new browserClasses
+		hasSameElements: MiRoassalFrontEnd new specificBrowserClasses , MiFrontEnd new browserClasses
 ]
 
 { #category : 'tests' }
@@ -63,14 +62,9 @@ MiRoassalFrontEndTest >> testOneBrowserPerName [
 
 { #category : 'tests' }
 MiRoassalFrontEndTest >> testUseRoassalFrontEnd [
-	"MiApplication class>>#useRoassalFrontEnd makes me the front-end of the current application"
+	"MiApplication class>>#roassalFrontEnd makes me the front-end of the current application"
 
-	| app previous |
-	app := MiApplication current.
-	previous := app frontEnd.
-	[
-		MiApplication blocFrontEnd.
-		MiApplication roassalFrontEnd.
-		self assert: app frontEnd class identicalTo: MiRoassalFrontEnd ]
-	ensure: [ app frontEnd: previous ]
+	application class blocFrontEnd.
+	application class roassalFrontEnd.
+	self assert: application frontEnd class equals: MiRoassalFrontEnd
 ]

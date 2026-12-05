@@ -1,6 +1,6 @@
 Class {
 	#name : 'MooseAbstractMenuCommandTest',
-	#superclass : 'TestCase',
+	#superclass : 'MiAbstractApplicationTest',
 	#category : 'MooseIDE-Tests-Menubar',
 	#package : 'MooseIDE-Tests',
 	#tag : 'Menubar'
@@ -11,7 +11,7 @@ MooseAbstractMenuCommandTest >> testMenuCommandOn [
 
 	| builder |
 	builder := PragmaMenuBuilder new.
-	self assert: builder itemList isNil.
+	self assert: builder itemList equals: nil.
 
 	MooseAbstractMenuCommand menuCommandOn: builder.
 

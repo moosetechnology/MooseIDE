@@ -48,12 +48,12 @@ MiFrontEndTest >> testCommonBrowsersAreInNoFrontEnd [
 	| common |
 	common := MiFrontEnd new browserClasses.
 	self assert: (common includes: MiTagBrowser).
-	self deny: (common anySatisfy: [ :each | MiFrontEnd allSpecificBrowserClasses includes: each ])
+	common do: [ :each | self deny: (MiFrontEnd allSpecificBrowserClasses includes: each) ]
 ]
 
 { #category : 'tests' }
 MiFrontEndTest >> testMenuBrowsers [
 
-	self assert: (MiFrontEnd new menuBrowserClasses allSatisfy: [ :each | each isInMooseMenu ]).
+	MiFrontEnd new menuBrowserClasses do: [ :each | self assert: each isInMooseMenu ].
 	self assert: (MiFrontEnd new menuBrowserClasses includes: MiTagBrowser)
 ]
