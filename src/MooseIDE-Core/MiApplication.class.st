@@ -51,6 +51,7 @@ MiApplication class >> reset [
 
 { #category : 'settings' }
 MiApplication class >> visualizationTimeoutSetting: aBuilder [
+	"The #moose group is declared in Famix (FamixJavaFoldersImporter class>>#mooseSettingsOn:), not in Moose: MooseIDE loads Famix, but is built without Moose"
 
 	<systemsettings>
 	| aMiApplication |
