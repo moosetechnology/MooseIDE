@@ -10,7 +10,7 @@ I am the DCL modules of the architecture rules of MooseIDE, built once per test 
 - All my modules are built in `#setUp` and never change: no module is built when a test asks for it.
 - An extension method is in the module of the package defining it, not in the module of its class.
 - No manifest class is in a module (`#isManifest:`): its references are no dependencies.
-- The modules: the graphics libraries (stubs in the model), the two front-end packages MooseIDE-Roassal and MooseIDE-Bloc, the test packages, and the tools: every other MooseIDE package.
+- The modules: the graphics libraries (stubs in the model), the two front-ends (MooseIDE-Roassal; MooseIDE-Bloc with MooseIDE-Visualization-Bloc), the test packages, and the tools: every other MooseIDE package.
 
 ## Main API
 - `MiArchitectureModulesResource current`
@@ -59,10 +59,11 @@ MiArchitectureModulesResource >> buildLibraryModules [
 
 { #category : 'building' }
 MiArchitectureModulesResource >> buildMooseIDEModules [
+	"The Bloc front-end includes MooseIDE-Visualization-Bloc, the drawing toolkit of the Bloc maps: only MooseIDE-Bloc uses it, and the baseline loads it only with the Bloc front-end"
 
 	modules
 		at: #roassalFrontEnd put: (self module: 'Roassal front-end' packages: 'MooseIDE-Roassal') ;
-		at: #blocFrontEnd put: (self module: 'Bloc tools' packages: 'MooseIDE-Bloc') ;
+		at: #blocFrontEnd put: (self module: 'Bloc front-end' packages: 'MooseIDE-(Visualization-)?Bloc') ;
 		at: #tests put: (self module: 'All tests' packages: 'MooseIDE-(.+-)?Tests') ;
 		at: #allMoose put: (self module: 'All of MooseIDE' packages: 'MooseIDE-.+') ;
 		at: #mooseTools put: (DCLModuleExplicit

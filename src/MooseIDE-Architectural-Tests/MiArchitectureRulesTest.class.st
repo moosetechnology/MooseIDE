@@ -125,7 +125,7 @@ MiArchitectureRulesTest >> testModulesAreNotEmpty [
 { #category : 'tests' }
 MiArchitectureRulesTest >> testOnlyTheBlocFrontEndUsesBloc [
 	"Only the Bloc front-end (see #blocFrontEnd module in `MiArchitectureModulesResource`) uses Bloc (see #blocLibrary module in `MiArchitectureModulesResource`), so that MooseIDE can load without Bloc with the Roassal front-end.
-	onlyCan: any entity of the model (see `MiArchitectureModelResource`) outside #blocFrontEnd that refers to a Bloc class or subclasses one is a violation, whatever its package. MooseIDE-Visualization-Bloc is not in #blocFrontEnd, so its uses of Bloc are violations.
+	onlyCan: any entity of the model (see `MiArchitectureModelResource`) outside #blocFrontEnd that refers to a Bloc class or subclasses one is a violation, whatever its package. MooseIDE-Visualization-Bloc is in #blocFrontEnd: it is the drawing toolkit of the Bloc maps.
 	Only references and inheritance are checked: invocations are not reliable in Smalltalk, a message send links to every method with that selector.
 	An extension method is in the module of the package defining it: an extension method of a Bloc class defined in a MooseIDE package is in that package's module.
 	If failing, #violations are found in the debugger"
