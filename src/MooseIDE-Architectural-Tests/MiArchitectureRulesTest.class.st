@@ -1,5 +1,5 @@
 "
-I check the organisation of MooseIDE in front-ends (Roassal, Bloc) with DCL constraints (ArchitecturalConstraints, github.com/moosetechnology/DependencyConstraint) on a Famix model of the MooseIDE packages. Each test states its constraints and asserts them with `#assertRule:`. The organisation that DCL cannot express is checked on the image itself by `MiArchitecturePlacementTest`, which needs no model.
+I check the organisation of MooseIDE in front-ends (Roassal, Bloc) with DCL constraints (ArchitecturalConstraints, github.com/moosetechnology/DependencyConstraint) on a Famix model of the MooseIDE packages. Each test states its constraints and asserts them with `#assertRule:`.
 
 ## Collaborators & Context
 - `MiArchitectureModulesResource`: the modules the constraints are stated on (`#module:`, `#modules`), built once per test run.
@@ -50,18 +50,24 @@ MiArchitectureRulesTest >> module: aSymbol [
 
 { #category : 'tests' }
 MiArchitectureRulesTest >> testBlocFrontendIgnoreRoassalOne [
-	"Test all dependencies except invocations which may be misleading"
+	"The Bloc front-end (see #blocFrontEnd module in `MiArchitectureModulesResource`) must work without the Roassal front-end (see #roassalFrontEnd module in `MiArchitectureModulesResource`) so that it can load without the Roassal front-end: none of MooseIDE-Bloc's classes or methods refers to a class of MooseIDE-Roassal or subclasses one.
+	Only references and inheritance are checked: invocations are not reliable in Smalltalk, a message send links to every method with that selector.
+	An extension method is in the module of the package defining it. The test classes of the Tests tag of each package are in its module too: a Bloc test subclassing a Roassal test is a violation.
+	If failing, #violations are found in the debugger"
 
 	self assertRule: (((self module: #blocFrontEnd) cannot reference: (self module: #roassalFrontEnd))
 		description: 'Bloc front-end references Roassal one').
 	self assertRule: (((self module: #blocFrontEnd) cannot inherit: (self module: #roassalFrontEnd))
 		description: 'Bloc front-end inherits from Roassal one').
-
 ]
 
 { #category : 'tests' }
 MiArchitectureRulesTest >> testModelsIgnoreFrontEnds [
-	"Test all dependencies except invocations which may be misleading"
+	"The tools (see #mooseTools module in `MiArchitectureModulesResource`) do not depend on the front-ends: they neither refer to a class of a front-end package nor subclass one.
+	The front-end is chosen at run time (MiApplication) and gives each tool its browser (MiAbstractBrowser class>>#specificFrontEndClass), so the tools must work with either front-end, or none.
+	Only references and inheritance are checked: invocations are not reliable in Smalltalk, a message send links to every method with that selector.
+	An extension method is in the module of the package defining it: MiApplication>>#roassalFrontEnd, defined in MooseIDE-Roassal, is in the Roassal front-end, not in the tools.
+	If failing, #violations are found in the debugger"
 
 	self assertRule: (((self module: #mooseTools) cannot reference: (self module: #roassalFrontEnd))
 		description: 'Tools references Roassal frontEnd').
@@ -76,7 +82,8 @@ MiArchitectureRulesTest >> testModelsIgnoreFrontEnds [
 
 { #category : 'tests' }
 MiArchitectureRulesTest >> testModulesAreNotEmpty [
-	"An empty module would make its rules pass for nothing (a renamed package, a changed regex)"
+	"An empty module would make its rules pass for nothing (a renamed package, a changed regex).
+	Checks every module of MiArchitectureModulesResource, the intermediate ones (#tests) included."
 
 	MiArchitectureModulesResource current moduleNames do: [ :aModule |
 		self
@@ -87,6 +94,11 @@ MiArchitectureRulesTest >> testModulesAreNotEmpty [
 
 { #category : 'tests' }
 MiArchitectureRulesTest >> testOnlyTheBlocFrontEndUsesBloc [
+	"Only the Bloc front-end (see #blocFrontEnd module in `MiArchitectureModulesResource`) uses Bloc (see #blocLibrary module in `MiArchitectureModulesResource`), so that MooseIDE can load without Bloc with the Roassal front-end.
+	onlyCan: any entity of the model (see `MiArchitectureModelResource`) outside #blocFrontEnd that refers to a Bloc class or subclasses one is a violation, whatever its package. MooseIDE-Visualization-Bloc is not in #blocFrontEnd, so its uses of Bloc are violations.
+	Only references and inheritance are checked: invocations are not reliable in Smalltalk, a message send links to every method with that selector.
+	An extension method is in the module of the package defining it: an extension method of a Bloc class defined in a MooseIDE package is in that package's module.
+	If failing, #violations are found in the debugger"
 
 	self assertRule: (((self module: #blocFrontEnd) onlyCan reference: (self module: #blocLibrary))
 		description: 'Something outside BlocFrontEnd references Bloc').
@@ -97,6 +109,11 @@ MiArchitectureRulesTest >> testOnlyTheBlocFrontEndUsesBloc [
 
 { #category : 'tests' }
 MiArchitectureRulesTest >> testOnlyTheRoassalFrontEndUsesRoassal [
+	"Only the Roassal front-end (see #roassalFrontEnd module in `MiArchitectureModulesResource`) uses Roassal (see #roassalLibrary module in `MiArchitectureModulesResource`), so that MooseIDE can load without Roassal with the Bloc front-end.
+	onlyCan: any entity of the model outside #roassalFrontEnd that refers to a Roassal class or subclasses is a violation.
+	Only references and inheritance are checked: invocations are not reliable in Smalltalk, a message send links to every method with that selector.
+	An extension method is in the module of the package defining it: an extension method of a Roassal or Hierarchical class defined in a MooseIDE package is in that package's module.
+	If failing, #violations are found in the debugger"
 
 	self assertRule: (((self module: #roassalFrontEnd) onlyCan reference: (self module: #roassalLibrary))
 		description: 'Something outside RoassalFrontEnd references Roassal').
@@ -107,11 +124,13 @@ MiArchitectureRulesTest >> testOnlyTheRoassalFrontEndUsesRoassal [
 
 { #category : 'tests' }
 MiArchitectureRulesTest >> testRoassalFrontendIgnoreBlocOne [
-	"Test all dependencies except invocations which may be misleading"
+	"The Roassal front-end (see #roassalFrontEnd module in `MiArchitectureModulesResource`) works without the Bloc front-end (see #blocFrontEnd module in `MiArchitectureModulesResource`): none of its classes or methods refers to a class of MooseIDE-Bloc or subclasses one, so that the Roassal front-end can load without the Bloc one.
+	Only references and inheritance are checked: invocations are not reliable in Smalltalk, a message send links to every method with that selector.
+	An extension method is in the module of the package defining it. The test classes of the Tests tag of each package are in its module too.
+	If failing, violations are found in the debugger"
 
 	self assertRule: (((self module: #roassalFrontEnd) cannot reference: (self module: #blocFrontEnd))
 		description: 'Roassal front-end references Bloc one').
 	self assertRule: (((self module: #roassalFrontEnd) cannot inherit: (self module: #blocFrontEnd))
 		description: 'Roassal front-end inherits from Bloc one').
-
 ]
