@@ -3,7 +3,7 @@ I am the common fixture of the tests of the Bloc architectural map: a Famix mode
 
 ## Collaborators & Context
 - `MiAbstractApplicationTest`: installs a `MiTestApplication` for the duration of each test.
-- `MiArchitecturalMapModel` and its browser (`#mapModelOf:`, `#blocMapModel`), `MiArchiBlTreeBuilder` (`#tree`).
+- `MiArchitecturalMapModel` and its Bloc browser (`#blocMapModel`), `MiArchiBlTreeBuilder` (`#tree`).
 - Subclasses: `MiArchitecturalMapTreeBlTest` (the tree) and `MiArchiBlVisualizationTest` (its drawing).
 
 ## Assumptions & Invariants
@@ -12,7 +12,6 @@ I am the common fixture of the tests of the Bloc architectural map: a Famix mode
 - The Bloc browsers made by `#blocMapModel` are never opened, but their Bloc space is (`SpBlSpaceInMorphPresenter` shows it at once): `blocBrowsers` keeps them, and `#tearDown` closes their spaces. Left open, these spaces keep running in the background, and Toplo errors there fail later tests.
 
 ## Main API
-- `#mapModelOf:` a browser class: a map model of the two packages, opened on that browser.
 - `#blocMapModel`: a map model of the two packages, on a Bloc browser whose space is closed at the end of the test.
 - `#tree`: a `MiArchiBlTreeBuilder` built from the Bloc browser's map model.
 - `#tagNamed:color:on:`: a new `FamixTag` of the model, on an entity.
@@ -42,24 +41,15 @@ MiArchitecturalMapBlAbstractTest class >> isAbstract [
 
 { #category : 'running' }
 MiArchitecturalMapBlAbstractTest >> blocMapModel [
-	"A map model of the two packages, with its Bloc browser. The browser is never opened, but its Bloc space is (SpBlSpaceInMorphPresenter shows it at once, and only the deletion of its window closes it): #tearDown closes it"
+	"A map model of the two packages, with its Bloc browser (the model asks it its layouts). The browser is never opened, but its Bloc space is (SpBlSpaceInMorphPresenter shows it at once, and only the deletion of its window closes it): #tearDown closes it"
 
 	| mapModel |
-	mapModel := self mapModelOf: MiArchitecturalMapBrowserBl.
-	blocBrowsers add: mapModel browser.
-	^ mapModel
-]
-
-{ #category : 'running' }
-MiArchitecturalMapBlAbstractTest >> mapModelOf: aBrowserClass [
-	"A map model of the two packages, with its browser (the model asks it its layouts)"
-
-	| mapModel |
-	mapModel := aBrowserClass newModel.
-	aBrowserClass on: mapModel.
+	mapModel := MiArchitecturalMapBrowserBl newModel.
+	MiArchitecturalMapBrowserBl on: mapModel.
 	mapModel entities: {
 			package1.
 			package2 } asMooseGroup.
+	blocBrowsers add: mapModel browser.
 	^ mapModel
 ]
 

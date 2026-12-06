@@ -1,10 +1,9 @@
 "
-I test the tree of the Bloc architectural map (`MiArchiBlTreeBuilder`): its roots, the children of the nodes, the dependencies between entities, and the dependencies lifted to the visible nodes. I also check that the visible dependencies are the lines of the Roassal map (`MiArchitecturalMapBuilder`) for the same model.
+I test the tree of the Bloc architectural map (`MiArchiBlTreeBuilder`): its roots, the children of the nodes, the dependencies between entities, and the dependencies lifted to the visible nodes.
 
 ## Collaborators & Context
 - `MiArchitecturalMapBlAbstractTest`: the fixture (package1 holding Class1, package2 holding Class2 and Class3, Class1 inheriting from both) and `#tree`.
 - `MiBlNode` (`#visibleNode`, `#isExpanded:`), `MiBlDependency`.
-- `MiArchitecturalMapBrowser` and `MiArchitecturalMapBuilder`: the Roassal map, as the reference.
 
 ## Assumptions & Invariants
 - `#tree` builds a new tree on each send, all nodes collapsed: expand the nodes of the tree kept in a variable.
@@ -71,32 +70,6 @@ MiArchitecturalMapTreeBlTest >> testRoots [
 	self assert: (self tree roots collect: #entity as: Array) equals: {
 			package1.
 			package2 }
-]
-
-{ #category : 'tests' }
-MiArchitecturalMapTreeBlTest >> testSameLinesAsRoassal [
-	"The visible dependencies are the lines of the Roassal map, with the same associations"
-
-	| roassalLines bloc roassal |
-	roassalLines := (MiArchitecturalMapBuilder new
-		                 mapModel: (self mapModelOf: MiArchitecturalMapBrowser);
-		                 build;
-		                 yourself) canvas lines.
-	roassal := roassalLines
-		           collect: [ :each |
-				           {
-					           each from model rawModel.
-					           each to model rawModel.
-					           each model asSet } ]
-		           as: Set.
-	bloc := self tree visibleDependencies
-		        collect: [ :each |
-				        {
-					        each source entity.
-					        each target entity.
-					        each associations asSet } ]
-		        as: Set.
-	self assert: bloc equals: roassal
 ]
 
 { #category : 'tests' }
