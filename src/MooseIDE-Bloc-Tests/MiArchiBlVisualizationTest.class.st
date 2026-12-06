@@ -507,6 +507,24 @@ MiArchiBlVisualizationTest >> testDashedBorderForNodeWithChildren [
 	self deny: (self boxOf: class2 in: visualization) border style isDashed
 ]
 
+{ #category : 'tests - menu' }
+MiArchiBlVisualizationTest >> testDoubleClickAsksBrowser [
+	"A double click on Class1 asks the browser to act on Class1"
+
+	| visualization browser |
+	browser := MiArchiBlBrowserFixture new.
+	visualization := (self visualizationOf: self expandedTree)
+		                 browser: browser;
+		                 yourself.
+	self layOut: visualization.
+	self mouseAll: {
+			BlMouseDownEvent primary.
+			BlMouseUpEvent primary.
+			BlMouseDownEvent primary.
+			BlMouseUpEvent primary } at: (self boxOf: class1 in: visualization) children first boundsInSpace center.
+	self assert: (browser requests select: [ :each | each key = #doubleClick ]) asArray equals: { (#doubleClick -> class1) }
+]
+
 { #category : 'tests - moving' }
 MiArchiBlVisualizationTest >> testDragBoxLeavesOtherBoxesInPlace [
 	"The layout of the map is replaced by explicit positions: package2 stays where it was"

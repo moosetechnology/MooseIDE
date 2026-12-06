@@ -57,6 +57,11 @@ MiBlMapBrowser >> buildTree [
 	^ self subclassResponsibility
 ]
 
+{ #category : 'actions' }
+MiBlMapBrowser >> doubleClickOnEntity: anEntity [
+	"Asked by a double click on a box of the map. Nothing by default: a map whose model has a double-click setting carries it out"
+]
+
 { #category : 'initialization' }
 MiBlMapBrowser >> initializePresenters [
 	"The theme is given to the space in its own process (BlSpace>>#defer:): its pulse loop already runs, and installing the theme adds event handlers to the root that the loop may use at once (a focus event reached the skin state generator of the root before it knew its element: 'isEnabled sent to nil'). Deferred blocks run in order, so the theme is there before the map is drawn (#runVisualization defers too)"

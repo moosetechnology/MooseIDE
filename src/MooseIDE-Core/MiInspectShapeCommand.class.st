@@ -1,9 +1,12 @@
+"
+I inspect the element of a map I am run on (`#miInspect`): a Roassal shape or a Moose entity. See `MiShapeCommand`.
+"
 Class {
 	#name : 'MiInspectShapeCommand',
 	#superclass : 'MiShapeCommand',
-	#category : 'MooseIDE-Visualization-Commands',
-	#package : 'MooseIDE-Visualization',
-	#tag : 'Commands'
+	#category : 'MooseIDE-Core-Command',
+	#package : 'MooseIDE-Core',
+	#tag : 'Command'
 }
 
 { #category : 'default' }

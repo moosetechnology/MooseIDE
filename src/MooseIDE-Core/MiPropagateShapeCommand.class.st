@@ -1,9 +1,12 @@
+"
+I propagate the element of a map I am run on on the buses of the browser (`#miPropagateOn:`), without the browser receiving it back (`#freezeDuring:`): a Roassal shape or a Moose entity. See `MiShapeCommand`.
+"
 Class {
 	#name : 'MiPropagateShapeCommand',
 	#superclass : 'MiShapeCommand',
-	#category : 'MooseIDE-Visualization-Commands',
-	#package : 'MooseIDE-Visualization',
-	#tag : 'Commands'
+	#category : 'MooseIDE-Core-Command',
+	#package : 'MooseIDE-Core',
+	#tag : 'Command'
 }
 
 { #category : 'default' }
