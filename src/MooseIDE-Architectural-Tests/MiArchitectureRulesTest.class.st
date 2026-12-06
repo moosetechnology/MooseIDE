@@ -45,13 +45,7 @@ MiArchitectureRulesTest >> assertRule: aDCLConstraint [
 { #category : 'helpers' }
 MiArchitectureRulesTest >> module: aSymbol [
 
-	^ self modules module: aSymbol 
-]
-
-{ #category : 'helpers' }
-MiArchitectureRulesTest >> modules [
-
-	^ MiArchitectureModulesResource current
+	^MiArchitectureModulesResource current module: aSymbol 
 ]
 
 { #category : 'tests' }
