@@ -5,6 +5,13 @@ Class {
 	#package : 'BaselineOfMooseIDE'
 }
 
+{ #category : 'dependencies' }
+BaselineOfMooseIDE >> architecturalConstraints: spec [
+	"DCL (DependencyConstraint): the architecture tests check MooseIDE with it, and the critic browser can run its constraints (MiCBConstraintCondition). It depends on Famix only"
+
+	spec baseline: 'ArchitecturalConstraints' with: [ spec repository: 'github://moosetechnology/DependencyConstraint:master/src' ]
+]
+
 { #category : 'baselines' }
 BaselineOfMooseIDE >> baseline: spec [
 
@@ -51,7 +58,8 @@ BaselineOfMooseIDE >> defineArchitecturalRulesPackages: spec [
 
 	spec
 		package: 'MooseIDE-RenrakuArchitectureRules' with: [ spec requires: #( 'MooseIDE-Core' ) ];
-		package: 'MooseIDE-RenrakuArchitectureRules-Tests' with: [ spec requires: #( 'MooseIDE-RenrakuArchitectureRules' 'MooseIDE-Roassal' 'MooseIDE-Tests' ) ]
+		package: 'MooseIDE-RenrakuArchitectureRules-Tests' with: [ spec requires: #( 'MooseIDE-RenrakuArchitectureRules' 'MooseIDE-Roassal' 'MooseIDE-Tests' ) ];
+		package: 'MooseIDE-Architectural-Tests' with: [ spec requires: #( 'MooseIDE-Core' 'ArchitecturalConstraints' ) ]
 ]
 
 { #category : 'dependencies' }
@@ -64,6 +72,7 @@ BaselineOfMooseIDE >> defineDependencies: spec [
 	self interactiveNotebook: spec.
 	self classBlueprint: spec.
 	self blocAndToplo: spec.
+	self architecturalConstraints: spec.
 
 	spec for: #WithFamix do: [ self famixQueries: spec ]
 ]
@@ -124,7 +133,10 @@ BaselineOfMooseIDE >> defineGroups: spec [
 			'MooseIDE-DeadCode-Tests'
 			'MooseIDE-Tagging-Tests'
 			'MooseIDE-NewTools-Tests'
-			'MooseIDE-QueriesBrowser-Tests' );
+			'MooseIDE-QueriesBrowser-Tests'
+			'MooseIDE-BulkEditor-Tests'
+			'MooseIDE-Duplication-Tests'
+			'MooseIDE-Architectural-Tests' );
 		group: 'RoassalFrontEnd'
 		with: #( 'Common' 'MooseIDE-Roassal' );
 		group: 'BlocFrontEnd'
@@ -139,7 +151,7 @@ BaselineOfMooseIDE >> defineGroups: spec [
 BaselineOfMooseIDE >> defineMooseCriticsPackages: spec [
 
 	spec
-		package: 'MooseIDE-CriticBrowser' with: [ spec requires: #( 'MooseIDE-Core' 'Famix-CriticBrowser-Entities' ) ];
+		package: 'MooseIDE-CriticBrowser' with: [ spec requires: #( 'MooseIDE-Core' 'Famix-CriticBrowser-Entities' 'ArchitecturalConstraints' ) ];
 		package: 'MooseIDE-CriticBrowser-Tests' with: [ spec requires: #( 'MooseIDE-Tests' 'MooseIDE-CriticBrowser' ) ];
 		
 		package: 'Famix-CriticBrowser-ManualEntities' with: [ spec requires: #( 'FamixQueries' ) ];
@@ -199,6 +211,7 @@ BaselineOfMooseIDE >> definePackages: spec [
 		package: 'MooseIDE-NewTools-Tests' with: [ spec requires: #( 'MooseIDE-NewTools' 'MooseIDE-Tests' ) ];
 		package: 'MooseIDE-Export' with: [ spec requires: #( 'MooseIDE-Core' 'InteractiveNotebook' ) ];
 		package: 'MooseIDE-Duplication' with: [ spec requires: #( 'MooseIDE-Core' ) ];
+		package: 'MooseIDE-Duplication-Tests' with: [ spec requires: #( 'MooseIDE-Duplication' ) ];
 		package: 'MooseIDE-ButterflyMap' with: [ spec requires: #( 'MooseIDE-Core' ) ];
 		package: 'MooseIDE-QueriesDashboard' with: [ spec requires: #( 'MooseIDE-Core' ) ];
 		package: 'MooseIDE-LayerVisualization' with: [ spec requires: #( 'MooseIDE-Core' 'MooseIDE-QueriesDashboard' ) ];
@@ -207,6 +220,7 @@ BaselineOfMooseIDE >> definePackages: spec [
 		package: 'MooseIDE-Core-Reporter' with: [ spec requires: #( 'MooseIDE-Core' ) ];
 		package: 'MooseIDE-Spotter-Tests' with: [ spec requires: #( 'MooseIDE-Spotter' ) ];
 		package: 'MooseIDE-BulkEditor';
+		package: 'MooseIDE-BulkEditor-Tests' with: [ spec requires: #( 'MooseIDE-BulkEditor' ) ];
 		package: 'MooseIDE-Github-Importer' with: [ spec requires: #( 'MooseIDE-Meta' ) ];
 		package: 'MooseIDE-Github-Importer-Tests' with: [ spec requires: #( 'MooseIDE-Github-Importer' ) ].
 
