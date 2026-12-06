@@ -43,9 +43,39 @@ MiArchitectureRulesTest >> assertRule: aDCLConstraint [
 ]
 
 { #category : 'helpers' }
-MiArchitectureRulesTest >> module: aSymbol [
+MiArchitectureRulesTest >> blocFrontEndModule [
 
-	^MiArchitectureModulesResource current module: aSymbol 
+	^ self modules blocFrontEnd
+]
+
+{ #category : 'helpers' }
+MiArchitectureRulesTest >> blocLibraryModule [
+
+	^ self modules blocLibrary
+]
+
+{ #category : 'helpers' }
+MiArchitectureRulesTest >> modules [
+
+	^ MiArchitectureModulesResource current
+]
+
+{ #category : 'helpers' }
+MiArchitectureRulesTest >> mooseToolsModule [
+
+	^ self modules mooseTools
+]
+
+{ #category : 'helpers' }
+MiArchitectureRulesTest >> roassalFrontEndModule [
+
+	^ self modules roassalFrontEnd
+]
+
+{ #category : 'helpers' }
+MiArchitectureRulesTest >> roassalLibraryModule [
+
+	^ self modules roassalLibrary
 ]
 
 { #category : 'tests' }
@@ -55,9 +85,9 @@ MiArchitectureRulesTest >> testBlocFrontendIgnoreRoassalOne [
 	An extension method is in the module of the package defining it. The test classes of the Tests tag of each package are in its module too: a Bloc test subclassing a Roassal test is a violation.
 	If failing, #violations are found in the debugger"
 
-	self assertRule: (((self module: #blocFrontEnd) cannot reference: (self module: #roassalFrontEnd))
+	self assertRule: ((self blocFrontEndModule cannot reference: self roassalFrontEndModule)
 		description: 'Bloc front-end references Roassal one').
-	self assertRule: (((self module: #blocFrontEnd) cannot inherit: (self module: #roassalFrontEnd))
+	self assertRule: ((self blocFrontEndModule cannot inherit: self roassalFrontEndModule)
 		description: 'Bloc front-end inherits from Roassal one').
 ]
 
@@ -69,14 +99,14 @@ MiArchitectureRulesTest >> testModelsIgnoreFrontEnds [
 	An extension method is in the module of the package defining it: MiApplication>>#roassalFrontEnd, defined in MooseIDE-Roassal, is in the Roassal front-end, not in the tools.
 	If failing, #violations are found in the debugger"
 
-	self assertRule: (((self module: #mooseTools) cannot reference: (self module: #roassalFrontEnd))
+	self assertRule: ((self mooseToolsModule cannot reference: self roassalFrontEndModule)
 		description: 'Tools references Roassal frontEnd').
-	self assertRule: (((self module: #mooseTools) cannot inherit: (self module: #roassalFrontEnd))
+	self assertRule: ((self mooseToolsModule cannot inherit: self roassalFrontEndModule)
 		description: 'Tools inherits from Roassal frontEnd').
 
-	self assertRule: (((self module: #mooseTools) cannot reference: (self module: #blocFrontEnd))
+	self assertRule: ((self mooseToolsModule cannot reference: self blocFrontEndModule)
 		description: 'Tools references Bloc frontEnd').
-	self assertRule: (((self module: #mooseTools) cannot inherit: (self module: #blocFrontEnd))
+	self assertRule: ((self mooseToolsModule cannot inherit: self blocFrontEndModule)
 		description: 'Tools inherits from Bloc frontEnd').
 ]
 
@@ -85,9 +115,9 @@ MiArchitectureRulesTest >> testModulesAreNotEmpty [
 	"An empty module would make its rules pass for nothing (a renamed package, a changed regex).
 	Checks every module of MiArchitectureModulesResource, the intermediate ones (#tests) included."
 
-	MiArchitectureModulesResource current moduleNames do: [ :aModule |
+	self modules moduleNames do: [ :aModule |
 		self
-			deny: (self module: aModule) isEmpty
+			deny: (self modules module: aModule) isEmpty
 		 	description: ('Module {1} is empty' format: {aModule})
 	]
 ]
@@ -100,10 +130,10 @@ MiArchitectureRulesTest >> testOnlyTheBlocFrontEndUsesBloc [
 	An extension method is in the module of the package defining it: an extension method of a Bloc class defined in a MooseIDE package is in that package's module.
 	If failing, #violations are found in the debugger"
 
-	self assertRule: (((self module: #blocFrontEnd) onlyCan reference: (self module: #blocLibrary))
+	self assertRule: ((self blocFrontEndModule onlyCan reference: self blocLibraryModule)
 		description: 'Something outside BlocFrontEnd references Bloc').
 
-	self assertRule: (((self module: #blocFrontEnd) onlyCan inherit: (self module: #blocLibrary))
+	self assertRule: ((self blocFrontEndModule onlyCan inherit: self blocLibraryModule)
 		description: 'Something outside BlocFrontEnd inherits from Bloc')
 ]
 
@@ -115,10 +145,10 @@ MiArchitectureRulesTest >> testOnlyTheRoassalFrontEndUsesRoassal [
 	An extension method is in the module of the package defining it: an extension method of a Roassal or Hierarchical class defined in a MooseIDE package is in that package's module.
 	If failing, #violations are found in the debugger"
 
-	self assertRule: (((self module: #roassalFrontEnd) onlyCan reference: (self module: #roassalLibrary))
+	self assertRule: ((self roassalFrontEndModule onlyCan reference: self roassalLibraryModule)
 		description: 'Something outside RoassalFrontEnd references Roassal').
 
-	self assertRule: (((self module: #roassalFrontEnd) onlyCan inherit: (self module: #roassalLibrary))
+	self assertRule: ((self roassalFrontEndModule onlyCan inherit: self roassalLibraryModule)
 		description: 'Something outside RoassalFrontEnd inherits from Roassal')
 ]
 
@@ -129,8 +159,8 @@ MiArchitectureRulesTest >> testRoassalFrontendIgnoreBlocOne [
 	An extension method is in the module of the package defining it. The test classes of the Tests tag of each package are in its module too.
 	If failing, #violations are found in the debugger"
 
-	self assertRule: (((self module: #roassalFrontEnd) cannot reference: (self module: #blocFrontEnd))
+	self assertRule: ((self roassalFrontEndModule cannot reference: self blocFrontEndModule)
 		description: 'Roassal front-end references Bloc one').
-	self assertRule: (((self module: #roassalFrontEnd) cannot inherit: (self module: #blocFrontEnd))
+	self assertRule: ((self roassalFrontEndModule cannot inherit: self blocFrontEndModule)
 		description: 'Roassal front-end inherits from Bloc one').
 ]

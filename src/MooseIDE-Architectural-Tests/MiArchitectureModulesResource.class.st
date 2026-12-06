@@ -3,17 +3,19 @@ I am the DCL modules of the architecture rules of MooseIDE, built once per test 
 
 ## Collaborators & Context
 - `MiArchitectureModelResource`: the model I build on (`#resources`); it holds no test package.
-- `DCLModuleExplicit`: my modules, made from package names (`#module:packages:`, `#module:packages:except:`), with the classes, their methods and the extension methods of these packages, or from other modules (`#module:union:`). DCL has no module on package names.
+- `DCLModuleExplicit`: my modules, made from a package regex (`#module:packages:`: the classes, their own methods and the extension methods of these packages) or from a module minus others (`#moduleFromBase:minus:`). DCL has no module on package names.
 - `MiArchitectureRulesTest`: my user, whose tests state DCL constraints between my modules.
 
 ## Assumptions & Invariants
 - All my modules are built in `#setUp` and never change: no module is built when a test asks for it.
-- The organisation they describe: models (MooseIDE-<tool>), the front-ends Roassal and Bloc, each a base (MooseIDE-Roassal and MooseIDE-Visualization, MooseIDE-Bloc and MooseIDE-Visualization-Bloc) and its MooseIDE-<front-end>-<tool> packages, and the graphics libraries (stubs in the model).
+- An extension method is in the module of the package defining it, not in the module of its class.
 - No manifest class is in a module (`#isManifest:`): its references are no dependencies.
+- The modules: the graphics libraries (stubs in the model), the two front-end packages MooseIDE-Roassal and MooseIDE-Bloc, the test packages, and the tools: every other MooseIDE package.
 
 ## Main API
 - `MiArchitectureModulesResource current`
-- `#module: aSymbol`: a module, named as in the build methods: `#roassalLibrary`, `#blocLibrary`, `#roassalBase`, `#roassalTools`, `#blocBase`, `#blocTools`, `#roassalFrontEnd`, `#blocFrontEnd`, `#frontEnds`, `#models`.
+- One getter per module a test states constraints on: `#roassalLibrary`, `#blocLibrary`, `#roassalFrontEnd`, `#blocFrontEnd`, `#mooseTools`.
+- `#moduleNames` and `#module: aSymbol`, to go through all of them.
 
 "
 Class {
@@ -32,6 +34,18 @@ Class {
 MiArchitectureModulesResource class >> resources [
 
 	^ { MiArchitectureModelResource }
+]
+
+{ #category : 'modules' }
+MiArchitectureModulesResource >> blocFrontEnd [
+
+	^ modules at: #blocFrontEnd
+]
+
+{ #category : 'modules' }
+MiArchitectureModulesResource >> blocLibrary [
+
+	^ modules at: #blocLibrary
 ]
 
 { #category : 'building' }
@@ -121,6 +135,24 @@ MiArchitectureModulesResource >> moduleFromBase: baseName minus: moduleCollectio
 MiArchitectureModulesResource >> moduleNames [
 
 	^modules keys
+]
+
+{ #category : 'modules' }
+MiArchitectureModulesResource >> mooseTools [
+
+	^ modules at: #mooseTools
+]
+
+{ #category : 'modules' }
+MiArchitectureModulesResource >> roassalFrontEnd [
+
+	^ modules at: #roassalFrontEnd
+]
+
+{ #category : 'modules' }
+MiArchitectureModulesResource >> roassalLibrary [
+
+	^ modules at: #roassalLibrary
 ]
 
 { #category : 'running' }
