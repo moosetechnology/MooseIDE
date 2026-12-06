@@ -82,7 +82,7 @@ MiArchitectureRulesTest >> roassalLibraryModule [
 MiArchitectureRulesTest >> testBlocFrontendIgnoreRoassalOne [
 	"The Bloc front-end (see #blocFrontEnd module in `MiArchitectureModulesResource`) must work without the Roassal front-end (see #roassalFrontEnd module in `MiArchitectureModulesResource`) so that it can load without the Roassal front-end: none of MooseIDE-Bloc's classes or methods refers to a class of MooseIDE-Roassal or subclasses one.
 	Only references and inheritance are checked: invocations are not reliable in Smalltalk, a message send links to every method with that selector.
-	An extension method is in the module of the package defining it. The test classes of the Tests tag of each package are in its module too: a Bloc test subclassing a Roassal test is a violation.
+	An extension method is in the module of the package defining it. The tests of each front-end (MooseIDE-Roassal-Tests, MooseIDE-Bloc-Tests) are in its module too: a Bloc test that refers to a Roassal test is a violation.
 	If failing, #violations are found in the debugger"
 
 	self assertRule: ((self blocFrontEndModule cannot reference: self roassalFrontEndModule)
@@ -158,7 +158,7 @@ self skip: 'Need to finish separating Roassal from MooseIDE'.
 MiArchitectureRulesTest >> testRoassalFrontendIgnoreBlocOne [
 	"The Roassal front-end (see #roassalFrontEnd module in `MiArchitectureModulesResource`) works without the Bloc front-end (see #blocFrontEnd module in `MiArchitectureModulesResource`): none of its classes or methods refers to a class of MooseIDE-Bloc or subclasses one, so that the Roassal front-end can load without the Bloc one.
 	Only references and inheritance are checked: invocations are not reliable in Smalltalk, a message send links to every method with that selector.
-	An extension method is in the module of the package defining it. The test classes of the Tests tag of each package are in its module too.
+	An extension method is in the module of the package defining it. The tests of each front-end (MooseIDE-Roassal-Tests, MooseIDE-Bloc-Tests) are in its module too: a Bloc test that refers to a Roassal test is a violation.
 	If failing, #violations are found in the debugger"
 
 	self assertRule: ((self roassalFrontEndModule cannot reference: self blocFrontEndModule)

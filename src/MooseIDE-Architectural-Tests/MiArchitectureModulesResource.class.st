@@ -10,7 +10,7 @@ I am the DCL modules of the architecture rules of MooseIDE, built once per test 
 - All my modules are built in `#setUp` and never change: no module is built when a test asks for it.
 - An extension method is in the module of the package defining it, not in the module of its class.
 - No manifest class is in a module (`#isManifest:`): its references are no dependencies.
-- The modules: the graphics libraries (stubs in the model), the two front-ends (MooseIDE-Roassal; MooseIDE-Bloc with MooseIDE-Visualization-Bloc), the test packages, and the tools: every other MooseIDE package.
+- The modules: the graphics libraries (stubs in the model), the two front-ends, each with its tests package (MooseIDE-Roassal and MooseIDE-Roassal-Tests; MooseIDE-Bloc, MooseIDE-Visualization-Bloc and MooseIDE-Bloc-Tests), the test packages, and the tools: every other MooseIDE package.
 
 ## Main API
 - `MiArchitectureModulesResource current`
@@ -37,6 +37,12 @@ MiArchitectureModulesResource class >> resources [
 ]
 
 { #category : 'modules' }
+MiArchitectureModulesResource >> allMoose [
+
+	^ modules at: #allMoose
+]
+
+{ #category : 'modules' }
 MiArchitectureModulesResource >> blocFrontEnd [
 
 	^ modules at: #blocFrontEnd
@@ -59,16 +65,17 @@ MiArchitectureModulesResource >> buildLibraryModules [
 
 { #category : 'building' }
 MiArchitectureModulesResource >> buildMooseIDEModules [
-	"The Bloc front-end includes MooseIDE-Visualization-Bloc, the drawing toolkit of the Bloc maps: only MooseIDE-Bloc uses it, and the baseline loads it only with the Bloc front-end"
+	"The Bloc front-end includes MooseIDE-Visualization-Bloc, the drawing toolkit of the Bloc maps: only MooseIDE-Bloc uses it, and the baseline loads it only with the Bloc front-end.
+	Each front-end includes its tests package (MooseIDE-Roassal-Tests, MooseIDE-Bloc-Tests)"
 
 	modules
-		at: #roassalFrontEnd put: (self module: 'Roassal front-end' packages: 'MooseIDE-Roassal') ;
-		at: #blocFrontEnd put: (self module: 'Bloc front-end' packages: 'MooseIDE-(Visualization-)?Bloc') ;
+		at: #roassalFrontEnd put: (self module: 'Roassal front-end' packages: 'MooseIDE-Roassal(-Tests)?') ;
+		at: #blocFrontEnd put: (self module: 'Bloc front-end' packages: 'MooseIDE-(Visualization-)?Bloc(-Tests)?') ;
 		at: #tests put: (self module: 'All tests' packages: 'MooseIDE-(.+-)?Tests') ;
 		at: #allMoose put: (self module: 'All of MooseIDE' packages: 'MooseIDE-.+') ;
 		at: #mooseTools put: (DCLModuleExplicit
-			fromBase: (modules at: #allMoose)
-			minus: { modules at: #roassalFrontEnd. modules at: #blocFrontEnd. modules at: #tests })
+			fromBase: self allMoose
+			minus: { self roassalFrontEnd. self blocFrontEnd. self tests })
 ]
 
 { #category : 'private' }
@@ -152,4 +159,10 @@ MiArchitectureModulesResource >> setUp [
 	self buildLibraryModules.
 	self buildMooseIDEModules
 
+]
+
+{ #category : 'modules' }
+MiArchitectureModulesResource >> tests [
+
+	^ modules at: #tests
 ]

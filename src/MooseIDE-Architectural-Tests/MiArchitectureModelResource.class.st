@@ -2,7 +2,7 @@
 I am the Famix model of the MooseIDE packages, built once per test run: importing them takes some 20 seconds.
 
 ## Collaborators & Context
-- `FamixStPharoImporterTask`: imports the MooseIDE-* packages of the image, but the one of the architecture rules (`#analysedPackageNames`). The library classes they use (Roassal, Bloc...) come in as stubs, with their package: that is enough to put them in modules.
+- `FamixStPharoImporterTask`: imports the MooseIDE-* packages of the image, tests included, but the Renraku architecture rules (`#analysedPackageNames`). The library classes they use (Roassal, Bloc...) come in as stubs, with their package: that is enough to put them in modules.
 - `MiArchitectureModulesResource`: my user (`#resources`), building the DCL modules on me.
 
 ## Assumptions & Invariants
@@ -25,12 +25,11 @@ Class {
 
 { #category : 'accessing' }
 MiArchitectureModelResource >> analysedPackageNames [
-	"The production packages of MooseIDE, not the test packages, nore the Reraku rules"
+	"The packages of MooseIDE, tests included, but the Renraku architecture rules"
 
 	^ (PackageOrganizer default packageNames select: [ :each |
 		   (each beginsWith: 'MooseIDE-')
-			   and: [ (each endsWith: '-Tests') not
-			   and: [ each ~= 'MooseIDE-Tests' and: [ (each beginsWith: 'MooseIDE-RenrakuArchitectureRules') not ] ] ] ]) asArray
+			   and: [ (each beginsWith: 'MooseIDE-RenrakuArchitectureRules') not ] ]) asArray
 ]
 
 { #category : 'accessing' }
