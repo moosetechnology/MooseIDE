@@ -3,7 +3,7 @@ I am the DCL modules of the architecture rules of MooseIDE, built once per test 
 
 ## Collaborators & Context
 - `MiArchitectureModelResource`: the model I build on (`#resources`); it holds no test package.
-- `DCLModuleExplicit`: my modules, made from a package regex (`#module:packages:`: the classes, their own methods and the extension methods of these packages) or from a module minus others (`#moduleFromBase:minus:`). DCL has no module on package names.
+- `DCLModuleExplicit`: my modules, made from a package regex (`#module:packages:`: the classes, their own methods and the extension methods of these packages) or from a module minus others (`DCLModuleExplicit class>>#fromBase:minus:`). DCL has no module on package names.
 - `MiArchitectureRulesTest`: my user, whose tests state DCL constraints between my modules.
 
 ## Assumptions & Invariants
@@ -65,7 +65,9 @@ MiArchitectureModulesResource >> buildMooseIDEModules [
 		at: #blocFrontEnd put: (self module: 'Bloc tools' packages: 'MooseIDE-Bloc') ;
 		at: #tests put: (self module: 'All tests' packages: 'MooseIDE-(.+-)?Tests') ;
 		at: #allMoose put: (self module: 'All of MooseIDE' packages: 'MooseIDE-.+') ;
-		at: #mooseTools put: (self moduleFromBase: #allMoose minus: #(roassalFrontEnd blocFrontEnd tests) )
+		at: #mooseTools put: (DCLModuleExplicit
+			fromBase: (modules at: #allMoose)
+			minus: { modules at: #roassalFrontEnd. modules at: #blocFrontEnd. modules at: #tests })
 ]
 
 { #category : 'private' }
@@ -113,22 +115,6 @@ MiArchitectureModulesResource >> module: moduleName packages: packagePattern [
 		  model: model;
 		  memberEntities: (self entitiesOfPackages: packagePattern);
 		  yourself
-]
-
-{ #category : 'building' }
-MiArchitectureModulesResource >> moduleFromBase: baseName minus: moduleCollection [
-
-	| entities |
-	entities := IdentitySet withAll: (self module: baseName) memberEntities.
-
-	moduleCollection do: [ :moduleName |
-		entities removeAll: (self module: moduleName) memberEntities
-	].
-
-	^DCLModuleExplicit new
-		name: baseName ;
-		model: model ;
-		memberEntities: entities
 ]
 
 { #category : 'modules' }
