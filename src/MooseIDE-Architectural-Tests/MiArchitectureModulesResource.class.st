@@ -49,15 +49,14 @@ MiArchitectureModulesResource >> buildMooseIDEModules [
 	modules
 		at: #roassalFrontEnd put: (self module: 'Roassal front-end' packages: 'MooseIDE-Roassal') ;
 		at: #blocFrontEnd put: (self module: 'Bloc tools' packages: 'MooseIDE-Bloc') ;
-		at: #tests put: (self module: 'All tests' packages: 'MooseIDE-.+-Tests') ;
+		at: #tests put: (self module: 'All tests' packages: 'MooseIDE-(.+-)?Tests') ;
 		at: #allMoose put: (self module: 'Bloc tools' packages: 'MooseIDE-.+') ;
 		at: #mooseTools put: (self moduleFromBase: #allMoose minus: #(roassalFrontEnd blocFrontEnd tests) )
-
 ]
 
 { #category : 'private' }
 MiArchitectureModulesResource >> entitiesOfPackages: packagePattern [
-	"The classes, their methods of the packages matching aRegepackagePpackagePattern
+	"The classes and their own methods of the packages matching packagePattern, with the extension methods of these packages: an extension method belongs to the package defining it, not to the package of its class.
 	Excluding the manifest"
 
 	| packageRegex packages entities |
@@ -72,7 +71,8 @@ MiArchitectureModulesResource >> entitiesOfPackages: packagePattern [
 		select: [ :clazz | (packages includes: clazz parentPackage) and: [ (self isManifest: clazz) not ] ]
 		thenDo: [ :clazz |
 			entities add: clazz.
-			entities addAll: clazz methods ].
+			entities addAll: (clazz methods reject: [ :method | method isExtension ]) ].
+	packages do: [ :pckg | entities addAll: pckg extensionMethods ].
 
 	^ entities
 ]
