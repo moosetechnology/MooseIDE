@@ -28,16 +28,13 @@ MiBulkAddJavaTraceRewriter >> insideInterval: c [
 	"if at start of method, insert trace"
 
 	| tracer |
-
 	super insideInterval: c.
 
 	tracer := 'System.out.println(">>> {1}");' format: { interval data mooseName }.
 
 	(searchStatmentBlock and: [ c = ${ ]) ifTrue: [
-		searchStatmentBlock := false.
-		stream
-			<< Smalltalk os lineEnding ;
-			<< tracer
-	].
-
+			searchStatmentBlock := false.
+			stream
+				<< OSPlatform current lineEnding;
+				<< tracer ]
 ]
