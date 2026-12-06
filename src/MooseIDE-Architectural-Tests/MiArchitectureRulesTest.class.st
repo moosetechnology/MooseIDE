@@ -127,7 +127,7 @@ MiArchitectureRulesTest >> testRoassalFrontendIgnoreBlocOne [
 	"The Roassal front-end (see #roassalFrontEnd module in `MiArchitectureModulesResource`) works without the Bloc front-end (see #blocFrontEnd module in `MiArchitectureModulesResource`): none of its classes or methods refers to a class of MooseIDE-Bloc or subclasses one, so that the Roassal front-end can load without the Bloc one.
 	Only references and inheritance are checked: invocations are not reliable in Smalltalk, a message send links to every method with that selector.
 	An extension method is in the module of the package defining it. The test classes of the Tests tag of each package are in its module too.
-	If failing, violations are found in the debugger"
+	If failing, #violations are found in the debugger"
 
 	self assertRule: (((self module: #roassalFrontEnd) cannot reference: (self module: #blocFrontEnd))
 		description: 'Roassal front-end references Bloc one').
