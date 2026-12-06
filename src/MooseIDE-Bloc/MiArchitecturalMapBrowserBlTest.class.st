@@ -1,5 +1,5 @@
 "
-The tests of the architectural map browser, run on its Bloc front-end (MiArchitecturalMapBrowserBl), plus the class opened for the architectural map by the front-end of the application (MiAbstractBrowser class>>#frontEndClass, MiFrontEnd, MiBlocFrontEnd).
+The tests of the architectural map browser, run on its Bloc front-end (MiArchitecturalMapBrowserBl).
 "
 Class {
 	#name : 'MiArchitecturalMapBrowserBlTest',
@@ -20,22 +20,6 @@ MiArchitecturalMapBrowserBlTest >> testAvailableLayoutsAreTheBlocOnes [
 
 	self assert: browser specModel availableLayouts equals: MiBlLayout availableLayouts.
 	browser specModel availableLayouts do: [ :each | self assert: each layoutName isString ]
-]
-
-{ #category : 'tests' }
-MiArchitecturalMapBrowserBlTest >> testFrontEndClassInBlocFrontEnd [
-	"The Bloc front-end opens me instead of the Roassal map, and opens me as myself"
-
-	self withFrontEnd: MiBlocFrontEnd new do: [
-			self assert: MiArchitecturalMapBrowser frontEndClass identicalTo: self browserClass.
-			self assert: self browserClass frontEndClass identicalTo: self browserClass ]
-]
-
-{ #category : 'tests' }
-MiArchitecturalMapBrowserBlTest >> testFrontEndClassInRoassalFrontEnd [
-	"The Roassal front-end opens the Roassal map"
-
-	self withFrontEnd: MiRoassalFrontEnd new do: [ self assert: MiArchitecturalMapBrowser frontEndClass identicalTo: MiArchitecturalMapBrowser ]
 ]
 
 { #category : 'tests' }
@@ -62,16 +46,4 @@ MiArchitecturalMapBrowserBlTest >> testMiSelectedItemWithSelection [
 MiArchitecturalMapBrowserBlTest >> testShowLoadingMessage [
 
 	self skip: 'No loading message in the Bloc map yet'
-]
-
-{ #category : 'running' }
-MiArchitecturalMapBrowserBlTest >> withFrontEnd: aFrontEnd do: aBlock [
-	"Run aBlock with aFrontEnd as the front-end of the application, then put back the previous one"
-
-	| app previous |
-	app := MiArchitecturalMapBrowser currentApplication.
-	previous := app frontEnd.
-	[
-		app frontEnd: aFrontEnd.
-		aBlock value ] ensure: [ app frontEnd: previous ]
 ]

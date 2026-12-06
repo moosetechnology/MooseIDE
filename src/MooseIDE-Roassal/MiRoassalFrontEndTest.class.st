@@ -21,13 +21,12 @@ Class {
 
 { #category : 'tests' }
 MiRoassalFrontEndTest >> testBrowserNamed [
-	"Each browser of mine is found under its name, and opens as itself"
+	"Each browser of mine is found under its name"
 
 	| frontEnd |
 	frontEnd := MiRoassalFrontEnd new.
 	frontEnd specificBrowserClasses do: [ :each |
-			self assert: (frontEnd browserNamed: each browserName) equals: each.
-			self assert: (frontEnd browserClassFor: each) equals: each ]
+			self assert: (frontEnd browserNamed: each browserName) equals: each ]
 ]
 
 { #category : 'tests' }
