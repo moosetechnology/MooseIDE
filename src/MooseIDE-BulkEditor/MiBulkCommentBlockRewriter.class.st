@@ -19,9 +19,9 @@ MiBulkCommentBlockRewriter >> beforeEol: c at: i [
 MiBulkCommentBlockRewriter >> endOfFile [
 	"if last interval finishes at end of file (without end-of-line), must add one new line"
 
-	self isWaitingForEol ifFalse: [ ^self ].
+	self isWaitingForEol ifFalse: [ ^ self ].
 
-	stream << Smalltalk os lineEnding.
+	stream << OSPlatform current lineEnding.
 	self executeNextLineAction
 ]
 
