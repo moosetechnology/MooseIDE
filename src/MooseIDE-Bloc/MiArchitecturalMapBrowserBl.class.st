@@ -1,15 +1,17 @@
 "
 I am a browser that displays an architectural map with Bloc and Toplo, as `MiArchitecturalMapBrowser` does with Roassal, on the same model (`MiArchitecturalMapModel`). I accept and follow collections of `MooseObject`s.
+Accepted entities: a Moose object (one entity or a group).
 
 ## Collaborators & Context
 - `MiBlMapBrowser`: my superclass, for the Bloc space, its theme, drawing the map in the UI process of the space, and the actions of the menu of the boxes.
 - `MiArchitecturalMapModel` (`specModel`): holds the entities and the settings. It calls me back (`#runVisualization` after a change of the settings) and asks me the layouts it can offer (`#availableMapLayouts`, `#defaultMapLayout`: `MiBlLayout` subclasses).
 - `MiArchiBlTreeBuilder` turns the model into a tree of nodes (`#buildTree`), and `MiArchiBlVisualization` (`view`) draws it with the layout of the model (`#newVisualizationOn:`).
-- I am a browser of the Bloc front-end (`MiBlocFrontEnd`), under the name of the Roassal map (`#menuLabel`, hence `#browserName`): with that front-end, the Moose menu offers me, and opening the Roassal map opens me:
+- I am a browser of the Bloc front-end (`MiBlocFrontEnd`), under the name of the Roassal map (`#menuLabel`, hence `#browserName`): with that front-end, the Moose menu offers me:
 	`MiApplication current frontEnd: MiBlocFrontEnd new`
 
 ## Assumptions & Invariants
 - The selection is made in the map (`MiArchiBlVisualization`), which tells me (`#selectedEntities:`); the model keeps it, and `#miSelectedItem` answers it from the model (empty when nothing is selected, as in the Roassal map). Each new drawing of the map starts with nothing selected. `#selectRelatedTo:` does nothing yet.
+- A double click on a box runs the double-click action of the settings on its entity (`#doubleClickOnEntity:`, `#availableDoubleClickActions`: inspect or propagate).
 
 ## Main API
 - `MiArchitecturalMapBrowserBl open`, or through the architectural map entry with the Bloc front-end.
@@ -71,9 +73,11 @@ MiArchitecturalMapBrowserBl class >> title [
 
 { #category : 'layouts' }
 MiArchitecturalMapBrowserBl >> availableDoubleClickActions [
-	"The Bloc map does nothing on a double click yet"
+	"What a double click on a box of the map can do (MiArchitecturalMapModel>>#availableDoubleClickActions): inspect or propagate the entity of the box, which is the context of the command (#doubleClickOnEntity:). Plain commands, so that the settings can be saved"
 
-	^ #(  )
+	^ {
+		  MiInspectShapeCommand new.
+		  MiPropagateShapeCommand new }
 ]
 
 { #category : 'layouts' }
@@ -101,6 +105,13 @@ MiArchitecturalMapBrowserBl >> canFollowEntity: aCollection [
 MiArchitecturalMapBrowserBl >> defaultMapLayout [
 
 	^ MiBlFlowLayout
+]
+
+{ #category : 'actions' }
+MiArchitecturalMapBrowserBl >> doubleClickOnEntity: anEntity [
+	"Asked by a double click on a box of the map: the model runs the double-click action of its settings on anEntity (MiArchitecturalMapModel>>#doubleClickActOn:)"
+
+	specModel doubleClickActOn: anEntity
 ]
 
 { #category : 'actions' }

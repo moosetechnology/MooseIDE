@@ -50,8 +50,8 @@ BaselineOfMooseIDE >> customProjectAttributes [
 BaselineOfMooseIDE >> defineArchitecturalRulesPackages: spec [
 
 	spec
-		package: 'MooseIDE-ArchitecturalRules' with: [ spec requires: #( 'MooseIDE-Core' ) ];
-		package: 'MooseIDE-ArchitecturalRules-Tests' with: [ spec requires: #( 'MooseIDE-ArchitecturalRules' 'MooseIDE-Roassal' 'MooseIDE-Tests' ) ]
+		package: 'MooseIDE-RenrakuArchitectureRules' with: [ spec requires: #( 'MooseIDE-Core' ) ];
+		package: 'MooseIDE-RenrakuArchitectureRules-Tests' with: [ spec requires: #( 'MooseIDE-RenrakuArchitectureRules' 'MooseIDE-Roassal' 'MooseIDE-Tests' ) ]
 ]
 
 { #category : 'dependencies' }
@@ -70,10 +70,10 @@ BaselineOfMooseIDE >> defineDependencies: spec [
 
 { #category : 'groups' }
 BaselineOfMooseIDE >> defineGroups: spec [
-	"RoassalFrontEnd and BlocFrontEnd (not Roassal and Bloc: Bloc is the name of a dependency) each load one front-end (MiRoassalFrontEnd, MiBlocFrontEnd) and the packages that do not need the other one.
-	The drawing code of each front-end, browsers and their tests included, is in its own package (MooseIDE-Roassal, MooseIDE-Bloc), one tag per tool; the models are shared (MooseIDE-<tool>).
-	For now BlocFrontEnd still loads MooseIDE-Roassal: the Bloc map tests are subclasses of the Roassal map tests. Roassal itself is loaded anyway (MooseIDE-Core requires RoassalExporters).
-	Most test packages need MooseIDE-Tests: they are in RoassalFrontEnd only."
+	"RoassalFrontEnd and BlocFrontEnd (not Roassal and Bloc: Bloc is the name of a dependency) each load one front-end (MiRoassalFrontEnd, MiBlocFrontEnd) and the packages that do not need the other one, without tests.
+	RoassalFrontEndWithTests and BlocFrontEndWithTests load the same with their tests: CommonTests, the tests that need no front-end, and the tests of the front-end.
+	The drawing code of each front-end, browsers included, is in its own package (MooseIDE-Roassal, MooseIDE-Bloc), one tag per tool, and its tests in another (MooseIDE-Roassal-Tests, MooseIDE-Bloc-Tests); the models are shared (MooseIDE-<tool>).
+	BlocFrontEnd does not load MooseIDE-Roassal: the tests of the browsers that both front-ends offer subclass front-end-free abstract tests of MooseIDE-Tests. Roassal itself is loaded anyway (MooseIDE-Core requires RoassalExporters)."
 
 	spec
 		group: 'CriticBrowser-Metamodel'
@@ -82,7 +82,7 @@ BaselineOfMooseIDE >> defineGroups: spec [
 			   'Famix-CriticBrowser-Generator' 'Famix-CriticBrowser-Tests' ) ;
 		group: 'bulkedit'
 		with: #( 'MooseIDE-BulkEditor' );
-		group: 'RoassalFrontEnd'
+		group: 'Common'
 		with: #(
 			'MooseIDE-Core'
 			'MooseIDE-Visualization'
@@ -104,65 +104,35 @@ BaselineOfMooseIDE >> defineGroups: spec [
 			'MooseIDE-ClassBlueprint'
 			'MooseIDE-Spotter'
 			'MooseIDE-Core-Reporter'
-			'MooseIDE-Spotter-Tests'
 			'MooseIDE-BulkEditor'
 			'MooseIDE-Github-Importer'
-			'MooseIDE-Github-Importer-Tests'
 			'Famix-CriticBrowser-Generator'
 			'Famix-CriticBrowser-ManualEntities'
 			'Famix-CriticBrowser-Entities'
-			'Famix-CriticBrowser-Tests'
 			'MooseIDE-CriticBrowser'
 			'MooseIDE-NewTools'
 			'MooseIDE-QueriesBrowser'
 			'MooseIDE-WelcomeBrowser'
-			'MooseIDE-ArchitecturalRules'
-			'MooseIDE-Roassal'
+			'MooseIDE-RenrakuArchitectureRules' );
+		group: 'CommonTests'
+		with: #(
 			'MooseIDE-Tests'
+			'MooseIDE-Spotter-Tests'
+			'MooseIDE-Github-Importer-Tests'
+			'Famix-CriticBrowser-Tests'
 			'MooseIDE-CriticBrowser-Tests'
 			'MooseIDE-DeadCode-Tests'
 			'MooseIDE-Tagging-Tests'
 			'MooseIDE-NewTools-Tests'
-			'MooseIDE-QueriesBrowser-Tests'
-			'MooseIDE-ArchitecturalRules-Tests' );
+			'MooseIDE-QueriesBrowser-Tests' );
+		group: 'RoassalFrontEnd'
+		with: #( 'Common' 'MooseIDE-Roassal' );
 		group: 'BlocFrontEnd'
-		with: #(
-			'MooseIDE-Core'
-			'MooseIDE-Visualization'
-			'MooseIDE-DeadCode'
-			'MooseIDE-DSM'
-			'MooseIDE-DistributionMap'
-			'MooseIDE-HeatMap'
-			'MooseIDE-AttributedText'
-			'MooseIDE-Famix'
-			'MooseIDE-Meta'
-			'MooseIDE-Tagging'
-			'MooseIDE-ArchitecturalMap'
-			'MooseIDE-CoUsageMap'
-			'MooseIDE-Export'
-			'MooseIDE-Duplication'
-			'MooseIDE-ButterflyMap'
-			'MooseIDE-QueriesDashboard'
-			'MooseIDE-LayerVisualization'
-			'MooseIDE-ClassBlueprint'
-			'MooseIDE-Spotter'
-			'MooseIDE-Core-Reporter'
-			'MooseIDE-Spotter-Tests'
-			'MooseIDE-BulkEditor'
-			'MooseIDE-Github-Importer'
-			'MooseIDE-Github-Importer-Tests'
-			'Famix-CriticBrowser-Generator'
-			'Famix-CriticBrowser-ManualEntities'
-			'Famix-CriticBrowser-Entities'
-			'Famix-CriticBrowser-Tests'
-			'MooseIDE-CriticBrowser'
-			'MooseIDE-NewTools'
-			'MooseIDE-QueriesBrowser'
-			'MooseIDE-WelcomeBrowser'
-			'MooseIDE-ArchitecturalRules'
-			'MooseIDE-Visualization-Bloc'
-			'MooseIDE-Bloc'
-			)
+		with: #( 'Common' 'MooseIDE-Visualization-Bloc' 'MooseIDE-Bloc' );
+		group: 'RoassalFrontEndWithTests'
+		with: #( 'RoassalFrontEnd' 'CommonTests' 'MooseIDE-Roassal-Tests' 'MooseIDE-RenrakuArchitectureRules-Tests' );
+		group: 'BlocFrontEndWithTests'
+		with: #( 'BlocFrontEnd' 'CommonTests' 'MooseIDE-Bloc-Tests' )
 ]
 
 { #category : 'packages' }
@@ -198,17 +168,19 @@ BaselineOfMooseIDE >> definePackages: spec [
 		package: 'MooseIDE-Roassal'
 		with: [
 			spec requires:
-					#( 'MooseIDE-Core' 'RoassalExporters' 'MooseIDE-Visualization' 'MooseIDE-NewTools' 'MooseIDE-Tests'
+					#( 'MooseIDE-Core' 'RoassalExporters' 'MooseIDE-Visualization' 'MooseIDE-NewTools'
 					   'MooseIDE-ArchitecturalMap' 'MooseIDE-ButterflyMap' 'MooseIDE-ClassBlueprint' 'MooseIDE-CoUsageMap'
 					   'MooseIDE-DistributionMap' 'MooseIDE-DSM' 'MooseIDE-HeatMap' 'MooseIDE-LayerVisualization'
 					   'MooseIDE-QueriesDashboard' 'MooseIDE-Famix' 'MooseIDE-Meta' ) ];
+		package: 'MooseIDE-Roassal-Tests' with: [ spec requires: #( 'MooseIDE-Roassal' 'MooseIDE-Tests' ) ];
 		package: 'MooseIDE-Visualization' with: [ spec requires: #( 'MooseIDE-Core' 'HierarchicalVisualizations' ) ];
 		package: 'MooseIDE-Meta' with: [ spec requires: #( 'MooseIDE-Core' 'MooseIDE-Famix' ) ];
 		package: 'MooseIDE-ArchitecturalMap' with: [ spec requires: #( 'MooseIDE-Core' 'MooseIDE-Tagging' ) ];
 		package: 'MooseIDE-Visualization-Bloc'
 		with: [ spec requires: #( 'MooseIDE-Core' 'MooseIDE-NewTools' 'Bloc' 'Toplo' ) ];
 		package: 'MooseIDE-Bloc'
-		with: [ spec requires: #( 'MooseIDE-Visualization-Bloc' 'MooseIDE-ArchitecturalMap' 'MooseIDE-ButterflyMap' 'MooseIDE-Roassal' ) ];
+		with: [ spec requires: #( 'MooseIDE-Visualization-Bloc' 'MooseIDE-ArchitecturalMap' 'MooseIDE-ButterflyMap' ) ];
+		package: 'MooseIDE-Bloc-Tests' with: [ spec requires: #( 'MooseIDE-Bloc' 'MooseIDE-Tests' ) ];
 		package: 'MooseIDE-DeadCode' with: [ spec requires: #( 'MooseIDE-Core' ) ];
 		package: 'MooseIDE-DeadCode-Tests' with: [ spec requires: #( 'MooseIDE-DeadCode' 'MooseIDE-Tests' ) ];
 		package: 'MooseIDE-DSM' with: [ spec requires: #( 'MooseIDE-Core' 'AIHierarchicalClustering' ) ];

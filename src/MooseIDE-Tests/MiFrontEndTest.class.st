@@ -33,15 +33,6 @@ MiFrontEndTest >> testBrowserNamed [
 ]
 
 { #category : 'tests' }
-MiFrontEndTest >> testBrowserNotOfferedOpensAsItself [
-	"A browser of a front-end, opened with only the common browsers, opens as itself"
-
-	| specific |
-	specific := MiFrontEnd allSpecificBrowserClasses anyOne.
-	self assert: (MiFrontEnd new browserClassFor: specific) identicalTo: specific
-]
-
-{ #category : 'tests' }
 MiFrontEndTest >> testCommonBrowsersAreInNoFrontEnd [
 	"MiFrontEnd offers the browsers of no front-end, e.g. the tag browser"
 

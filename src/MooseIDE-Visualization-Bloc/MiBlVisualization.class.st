@@ -134,6 +134,15 @@ MiBlVisualization >> backgroundFor: aNode [
 ]
 
 { #category : 'interactions' }
+MiBlVisualization >> beDoubleClickable: aBox [
+	"A double click on aBox asks the browser to act on the entity of its node (MiBlMapBrowser>>#doubleClickOnEntity:). It stops there: the boxes around do not get it"
+
+	aBox addEventHandlerOn: BlDoubleClickEvent do: [ :event |
+			event consume.
+			browser ifNotNil: [ browser doubleClickOnEntity: (self nodeOf: event currentTarget) entity ] ]
+]
+
+{ #category : 'interactions' }
 MiBlVisualization >> beDraggable: aBox [
 	"Dragging aBox moves it, and the other selected boxes if it is selected (#boxesMovedWith:), each within its parent (#move:by:), by the move of the mouse divided by the zoom, so they follow the mouse"
 
@@ -209,7 +218,7 @@ MiBlVisualization >> boxContaining: anElement [
 
 { #category : 'building' }
 MiBlVisualization >> boxForNode: aNode [
-	"The box of aNode: its label, then (when expanded) the container of the boxes of its children (#childrenContainerFor:). It knows its node (#nodeOf:), can be dragged (#beDraggable:) and selected (#beSelectable:), and has a context menu (#giveMenuTo:for:). A Toplo element, for the menu"
+	"The box of aNode: its label, then (when expanded) the container of the boxes of its children (#childrenContainerFor:). It knows its node (#nodeOf:), can be dragged (#beDraggable:), selected (#beSelectable:) and double-clicked (#beDoubleClickable:), and has a context menu (#giveMenuTo:for:). A Toplo element, for the menu"
 
 	| box |
 	box := ToElement new
@@ -226,6 +235,7 @@ MiBlVisualization >> boxForNode: aNode [
 	box userData at: #miBlNode put: aNode.
 	self beDraggable: box.
 	self beSelectable: box.
+	self beDoubleClickable: box.
 	self giveMenuTo: box for: aNode.
 	self keepRightClicksIn: box.
 	(aNode isExpanded and: [ aNode hasChildren ]) ifTrue: [ box addChild: (self childrenContainerFor: aNode) ].
