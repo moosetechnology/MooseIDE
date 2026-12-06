@@ -64,7 +64,7 @@ MiArchitectureModulesResource >> buildMooseIDEModules [
 		at: #roassalFrontEnd put: (self module: 'Roassal front-end' packages: 'MooseIDE-Roassal') ;
 		at: #blocFrontEnd put: (self module: 'Bloc tools' packages: 'MooseIDE-Bloc') ;
 		at: #tests put: (self module: 'All tests' packages: 'MooseIDE-(.+-)?Tests') ;
-		at: #allMoose put: (self module: 'Bloc tools' packages: 'MooseIDE-.+') ;
+		at: #allMoose put: (self module: 'All of MooseIDE' packages: 'MooseIDE-.+') ;
 		at: #mooseTools put: (self moduleFromBase: #allMoose minus: #(roassalFrontEnd blocFrontEnd tests) )
 ]
 
