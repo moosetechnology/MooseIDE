@@ -1,24 +1,38 @@
+"
+I am the tests of the Architectural map browser that do not depend on the front-end: the selection without selected shapes, the tags and the settings. I know no front-end: I use no Roassal or Bloc class.
+
+## Collaborators & Context
+- `MiAbstractBrowserTest`: the tests common to every browser.
+- My subclasses, one per front-end, give the browser (`#browserClass`) and the tests that depend on how the map is drawn: `MiArchitecturalMapBrowserRsTest` (Roassal, MooseIDE-Roassal) and `MiArchitecturalMapBrowserBlTest` (Bloc, MooseIDE-Bloc).
+
+## Assumptions & Invariants
+- Abstract (`#isAbstract`): `#browserClass` is a subclass responsibility.
+- `#setUp` creates three classes of a FamixSt model (entity1, entity2, entity3), the entities the tests give to the browser.
+
+## Main API
+- Subclass me for a new front-end and define `#browserClass`.
+"
 Class {
-	#name : 'MiArchitecturalMapBrowserTest',
+	#name : 'MiAbstractArchitecturalMapBrowserTest',
 	#superclass : 'MiAbstractBrowserTest',
 	#instVars : [
 		'entity1',
 		'entity2',
 		'entity3'
 	],
-	#category : 'MooseIDE-Roassal-ArchitecturalMap',
-	#package : 'MooseIDE-Roassal',
-	#tag : 'ArchitecturalMap'
+	#category : 'MooseIDE-Tests-Browsers',
+	#package : 'MooseIDE-Tests',
+	#tag : 'Browsers'
 }
 
-{ #category : 'running' }
-MiArchitecturalMapBrowserTest >> browserClass [
+{ #category : 'testing' }
+MiAbstractArchitecturalMapBrowserTest class >> isAbstract [
 
-	^ MiArchitecturalMapBrowser
+	^ self == MiAbstractArchitecturalMapBrowserTest
 ]
 
 { #category : 'running' }
-MiArchitecturalMapBrowserTest >> setUp [
+MiAbstractArchitecturalMapBrowserTest >> setUp [
 	| model |
 	super setUp.
 	
@@ -30,20 +44,7 @@ MiArchitecturalMapBrowserTest >> setUp [
 ]
 
 { #category : 'tests' }
-MiArchitecturalMapBrowserTest >> testMiSelectedItemWithSelection [
-	"returns selected entities"
-	| map |
-	map := browser visualization.
-	
-	browser followEntities: { entity1 . entity2 . entity3 }.
-	map canvas setSelectedShapes: (RSGroup with: (map shapeFromEntity: entity1) with:  (map shapeFromEntity: entity3) ).
-	
-	self assertCollection: browser miSelectedItem hasSameElements:   { entity1 . entity3 }.
-	
-]
-
-{ #category : 'tests' }
-MiArchitecturalMapBrowserTest >> testMiSelectedItemWithoutSelection [
+MiAbstractArchitecturalMapBrowserTest >> testMiSelectedItemWithoutSelection [
 	"miSelectedItem is empty, the actions work on all entities"
 
 	browser followEntities: {
@@ -59,7 +60,7 @@ MiArchitecturalMapBrowserTest >> testMiSelectedItemWithoutSelection [
 ]
 
 { #category : 'tests - tags' }
-MiArchitecturalMapBrowserTest >> testSelectedTagSetAndGet [
+MiAbstractArchitecturalMapBrowserTest >> testSelectedTagSetAndGet [
 	| tag |
 	tag := entity1 mooseModel tagNamed: 'aTag'.
 	browser followEntities: { entity1 . entity2 . entity3 }.
@@ -69,20 +70,20 @@ MiArchitecturalMapBrowserTest >> testSelectedTagSetAndGet [
 ]
 
 { #category : 'tests' }
-MiArchitecturalMapBrowserTest >> testSettingsAction [
+MiAbstractArchitecturalMapBrowserTest >> testSettingsAction [
 
 	self assert: browser hasSettings
 ]
 
 { #category : 'tests' }
-MiArchitecturalMapBrowserTest >> testSettingsAvailableLayouts [
+MiAbstractArchitecturalMapBrowserTest >> testSettingsAvailableLayouts [
 
 	self assert: browser specModel availableLayouts isNotEmpty.
 	self assert: (browser specModel availableLayouts includes: browser specModel layout)
 ]
 
 { #category : 'tests' }
-MiArchitecturalMapBrowserTest >> testSettingsCanBeSavedAsSTON [
+MiAbstractArchitecturalMapBrowserTest >> testSettingsCanBeSavedAsSTON [
 	"The Save button of the settings writes the configuration with STON.
 	It must only contain plain settings (no live browser, no blocks)."
 
@@ -92,13 +93,13 @@ MiArchitecturalMapBrowserTest >> testSettingsCanBeSavedAsSTON [
 ]
 
 { #category : 'tests' }
-MiArchitecturalMapBrowserTest >> testSettingsDefaultLayout [
+MiAbstractArchitecturalMapBrowserTest >> testSettingsDefaultLayout [
 
 	self assert: browser specModel layout equals: browser defaultMapLayout
 ]
 
 { #category : 'tests' }
-MiArchitecturalMapBrowserTest >> testSettingsKeepNoneChoiceAfterSaveAndLoad [
+MiAbstractArchitecturalMapBrowserTest >> testSettingsKeepNoneChoiceAfterSaveAndLoad [
 	"Choosing None for dependencies and tags must still be None after Save and Load,
 	even when the map has no dependency types or tags to choose from"
 
@@ -118,14 +119,4 @@ MiArchitecturalMapBrowserTest >> testSettingsKeepNoneChoiceAfterSaveAndLoad [
 		((MiAssociationTypesSettingPresenter on: loaded) instVarNamed: #noItemsButton) state.
 	self assert:
 		((MiTagsSettingPresenter on: loaded) instVarNamed: #noItemsButton) state
-]
-
-{ #category : 'tests' }
-MiArchitecturalMapBrowserTest >> testShowLoadingMessage [
-
-	| labels |
-	browser visualization showLoadingMessage.
-	labels := browser canvas shapes select: [ :shape | shape isKindOf: RSLabel ].
-	self assert: labels size equals: 1.
-	self assert: labels first text equals: 'Building visualization...'
 ]

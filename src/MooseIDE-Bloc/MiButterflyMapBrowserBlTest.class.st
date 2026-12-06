@@ -1,8 +1,8 @@
 "
-The tests of the butterfly map browser (`MiButterflyMapBrowserTest`), on its Bloc front-end (`MiButterflyMapBrowserBl`), plus the class opened by the front-end of the application (`MiFrontEnd`, `MiBlocFrontEnd`), the drawing of the followed entity, the selection, and Be central node.
+The tests of the butterfly map browser (`MiAbstractButterflyMapBrowserTest`), on its Bloc front-end (`MiButterflyMapBrowserBl`), plus the class opened by the front-end of the application (`MiFrontEnd`, `MiBlocFrontEnd`), the drawing of the followed entity, the selection, and Be central node.
 
 ## Collaborators & Context
-- `MiButterflyMapBrowserTest`: the tests of any butterfly map browser; I only change the browser class (`#browserClass`).
+- `MiAbstractButterflyMapBrowserTest`: the tests of any butterfly map browser; I only change the browser class (`#browserClass`).
 - The space of the browser: changes are drawn in its UI process, so the tests wait for it to settle (`BlSpace>>#deferAndSettle:`) before looking at the view.
 
 ## Assumptions & Invariants
@@ -13,7 +13,7 @@ The tests of the butterfly map browser (`MiButterflyMapBrowserTest`), on its Blo
 "
 Class {
 	#name : 'MiButterflyMapBrowserBlTest',
-	#superclass : 'MiButterflyMapBrowserTest',
+	#superclass : 'MiAbstractButterflyMapBrowserTest',
 	#category : 'MooseIDE-Bloc-ButterflyMap',
 	#package : 'MooseIDE-Bloc',
 	#tag : 'ButterflyMap'

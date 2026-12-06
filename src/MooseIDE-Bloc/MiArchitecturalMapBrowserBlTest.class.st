@@ -3,7 +3,7 @@ The tests of the architectural map browser, run on its Bloc front-end (MiArchite
 "
 Class {
 	#name : 'MiArchitecturalMapBrowserBlTest',
-	#superclass : 'MiArchitecturalMapBrowserTest',
+	#superclass : 'MiAbstractArchitecturalMapBrowserTest',
 	#category : 'MooseIDE-Bloc-ArchitecturalMap',
 	#package : 'MooseIDE-Bloc',
 	#tag : 'ArchitecturalMap'
