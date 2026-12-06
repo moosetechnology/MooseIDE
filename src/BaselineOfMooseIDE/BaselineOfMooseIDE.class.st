@@ -50,8 +50,8 @@ BaselineOfMooseIDE >> customProjectAttributes [
 BaselineOfMooseIDE >> defineArchitecturalRulesPackages: spec [
 
 	spec
-		package: 'MooseIDE-ArchitecturalRules' with: [ spec requires: #( 'MooseIDE-Core' ) ];
-		package: 'MooseIDE-ArchitecturalRules-Tests' with: [ spec requires: #( 'MooseIDE-ArchitecturalRules' 'MooseIDE-Roassal' 'MooseIDE-Tests' ) ]
+		package: 'MooseIDE-RenrakuArchitectureRules' with: [ spec requires: #( 'MooseIDE-Core' ) ];
+		package: 'MooseIDE-RenrakuArchitectureRules-Tests' with: [ spec requires: #( 'MooseIDE-RenrakuArchitectureRules' 'MooseIDE-Roassal' 'MooseIDE-Tests' ) ]
 ]
 
 { #category : 'dependencies' }
@@ -116,7 +116,7 @@ BaselineOfMooseIDE >> defineGroups: spec [
 			'MooseIDE-NewTools'
 			'MooseIDE-QueriesBrowser'
 			'MooseIDE-WelcomeBrowser'
-			'MooseIDE-ArchitecturalRules'
+			'MooseIDE-RenrakuArchitectureRules'
 			'MooseIDE-Roassal'
 			'MooseIDE-Tests'
 			'MooseIDE-CriticBrowser-Tests'
@@ -124,7 +124,7 @@ BaselineOfMooseIDE >> defineGroups: spec [
 			'MooseIDE-Tagging-Tests'
 			'MooseIDE-NewTools-Tests'
 			'MooseIDE-QueriesBrowser-Tests'
-			'MooseIDE-ArchitecturalRules-Tests' );
+			'MooseIDE-RenrakuArchitectureRules-Tests' );
 		group: 'BlocFrontEnd'
 		with: #(
 			'MooseIDE-Core'
@@ -159,7 +159,7 @@ BaselineOfMooseIDE >> defineGroups: spec [
 			'MooseIDE-NewTools'
 			'MooseIDE-QueriesBrowser'
 			'MooseIDE-WelcomeBrowser'
-			'MooseIDE-ArchitecturalRules'
+			'MooseIDE-RenrakuArchitectureRules'
 			'MooseIDE-Visualization-Bloc'
 			'MooseIDE-Bloc'
 			)
