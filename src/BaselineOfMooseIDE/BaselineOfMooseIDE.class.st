@@ -317,22 +317,6 @@ BaselineOfMooseIDE >> labelContractor: spec [
 ]
 
 { #category : 'dependencies' }
-BaselineOfMooseIDE >> microdown: spec [
-
-	spec for: #( #'pharo11.x' #'pharo10.x' ) do: [
-		spec
-			baseline: 'Microdown'
-			with: [
-			spec repository: 'github://pillar-markup/Microdown:master/src' ] ].
-
-	spec for: #( #'pharo12.x' ) do: [
-		spec
-			baseline: 'Microdown'
-			with: [
-			spec repository: 'github://pillar-markup/Microdown:Pharo12/src' ] ]
-]
-
-{ #category : 'dependencies' }
 BaselineOfMooseIDE >> pharoAIHierachicalClustering: spec [
 
 	spec
