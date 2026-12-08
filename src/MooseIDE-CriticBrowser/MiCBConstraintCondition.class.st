@@ -41,13 +41,14 @@ MiCBConstraintCondition >> constraint [
 { #category : 'accessing' }
 MiCBConstraintCondition >> constraint: aDCLConstraint [
 
-	constraint := aDCLConstraint
+	constraint := aDCLConstraint.
+	name := aDCLConstraint name
 ]
 
 { #category : 'accessing' }
 MiCBConstraintCondition >> name [
 
-	^ name ifNil: [ constraint name ]
+	^ name
 ]
 
 { #category : 'running' }
