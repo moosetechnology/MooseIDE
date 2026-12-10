@@ -54,7 +54,7 @@ MiBulkCommentBlockRewriterTest >> testRunLastLineNoEnd_eolCR [
 		assert: bulkRewriter stream contents
 		equals:
 			'l1__5' , String cr , 'l2_4' , String cr , '/* --- dead code removal ---' , OSPlatform current lineEnding , 'l3______10'
-			, OSPlatform current lineEnding , ' --- dead code removal --- */' , Smalltalk os lineEnding
+			, OSPlatform current lineEnding , ' --- dead code removal --- */' , OSPlatform current lineEnding
 ]
 
 { #category : 'tests' }
@@ -67,7 +67,7 @@ MiBulkCommentBlockRewriterTest >> testRunLastLineNoEnd_eolCRLF [
 		assert: bulkRewriter stream contents
 		equals:
 			'l1__5' , String crlf , 'l2_4' , String crlf , '/* --- dead code removal ---' , OSPlatform current lineEnding , 'l3______10'
-			, OSPlatform current lineEnding , ' --- dead code removal --- */' , Smalltalk os lineEnding
+			, OSPlatform current lineEnding , ' --- dead code removal --- */' , OSPlatform current lineEnding
 ]
 
 { #category : 'tests' }
@@ -80,7 +80,7 @@ MiBulkCommentBlockRewriterTest >> testRunLastLineNoEnd_eolLF [
 		assert: bulkRewriter stream contents
 		equals:
 			'l1__5' , String lf , 'l2_4' , String lf , '/* --- dead code removal ---' , OSPlatform current lineEnding , 'l3______10'
-			, OSPlatform current lineEnding , ' --- dead code removal --- */' , Smalltalk os lineEnding
+			, OSPlatform current lineEnding , ' --- dead code removal --- */' , OSPlatform current lineEnding
 ]
 
 { #category : 'tests' }
