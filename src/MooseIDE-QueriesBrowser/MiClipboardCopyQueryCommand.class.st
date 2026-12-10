@@ -1,5 +1,5 @@
 Class {
-	#name : 'MiClipBoardCopyQueryCommand',
+	#name : 'MiClipboardCopyQueryCommand',
 	#superclass : 'MiCommand',
 	#category : 'MooseIDE-QueriesBrowser-Commands',
 	#package : 'MooseIDE-QueriesBrowser',
@@ -7,25 +7,25 @@ Class {
 }
 
 { #category : 'default' }
-MiClipBoardCopyQueryCommand class >> defaultDescription [
+MiClipboardCopyQueryCommand class >> defaultDescription [
 
 	^ 'Copy query to clipboard'
 ]
 
 { #category : 'default' }
-MiClipBoardCopyQueryCommand class >> defaultIconName [
+MiClipboardCopyQueryCommand class >> defaultIconName [
 
 	^ #smallCopy
 ]
 
 { #category : 'default' }
-MiClipBoardCopyQueryCommand class >> defaultName [
+MiClipboardCopyQueryCommand class >> defaultName [
 
 	^ 'Copy query to clipboard'
 ]
 
 { #category : 'executing' }
-MiClipBoardCopyQueryCommand >> execute [
+MiClipboardCopyQueryCommand >> execute [
 
 	self application inform: 'Query code copied, use Cmd+V'.
 	Clipboard clipboardText: (String streamContents: [ :aStream | self context query storeWithParentsOn: aStream ])
