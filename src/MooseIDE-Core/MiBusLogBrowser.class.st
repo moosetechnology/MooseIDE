@@ -50,7 +50,7 @@ MiBusLogBrowser class >> forBus: aBus application: anApplication [
 ]
 
 { #category : 'commands' }
-MiBusLogBrowser class >> localToolbarCommandsGroupFor: aPresenter [
+MiBusLogBrowser class >> localToolbarCommandGroupFor: aPresenter [
 
 	^ CmCommandGroup forSpec
 		  register: (MiLoggerClearLogsCommand forSpecContext: aPresenter);
@@ -188,7 +188,7 @@ MiBusLogBrowser >> localToolbarCommandGroup [
 
 	^ localToolbarCommandGroup ifNil: [ 
 		  localToolbarCommandGroup := self class 
-			                              localToolbarCommandsGroupFor: self ]
+			                              localToolbarCommandGroupFor: self ]
 ]
 
 { #category : 'accessing' }
