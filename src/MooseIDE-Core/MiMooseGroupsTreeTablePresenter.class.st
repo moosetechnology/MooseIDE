@@ -24,7 +24,7 @@ MiMooseGroupsTreeTablePresenter class >> buildCommandsGroupWith: presenterInstan
 ]
 
 { #category : 'menu' }
-MiMooseGroupsTreeTablePresenter >> addExtensionMenugroupIn: aContextMenu [
+MiMooseGroupsTreeTablePresenter >> addExtensionMenuGroupIn: aContextMenu [
 
 	extensionMenuItems ifEmpty: [ ^ self ].
 
@@ -122,7 +122,7 @@ MiMooseGroupsTreeTablePresenter >> initializeContextMenu [
 		| menu |
 		menu := self rootCommandsGroup asMenuPresenter.
 		self addNodesManagementMenuGroupIn: menu.
-		self addExtensionMenugroupIn: menu.
+		self addExtensionMenuGroupIn: menu.
 		menu ].
 
 	extensionMenuItems := OrderedCollection new
