@@ -7,7 +7,7 @@ Use:
 2. Press the ""Run"" button
 3. The tool shows a list of duplicated code fragments
 4. Select a duplicated code fragment to see the duplicated sources (the duplication is greyed in the source code)
-Highlight: the Highlight mode is offered (#canHighlight answers true) but does nothing yet, as #highlightEntity: is not overridden. #highlightEntities: selects the duplicated fragments of the given entities.
+Highlight: the Highlight mode is offered (#canHighlight answers true) but does nothing yet, as #highlightEntities: is not overridden. #highlightEntities: selects the duplicated fragments of the given entities.
 Propagate: the selected entities or, if none, all the entities.
 
 Collaborators:

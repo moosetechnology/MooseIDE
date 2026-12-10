@@ -16,7 +16,7 @@ Invariants:
 
 Main API:
 - #runVisualization: (re)draw the visualization;
-- #highlightEntity:;
+- #highlightEntities:;
 - #exportVisualization, #exportToPNG, #exportToSVG, #exportToPDF;
 - #selectRelatedTo: hook, empty by default, specialized by visualizations.
 "
@@ -107,7 +107,7 @@ MiAbstractVisualizationBrowser >> hasVisualization [
 ]
 
 { #category : 'highlighting' }
-MiAbstractVisualizationBrowser >> highlightEntity: entities [
+MiAbstractVisualizationBrowser >> highlightEntities: entities [
 
 	mainPresenter highlightEntities: entities
 ]

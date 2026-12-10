@@ -31,7 +31,7 @@ Invariants:
 
 Main API:
 - class side: #open, #newModel, #mapClass;
-- #followEntities:, #canFollowEntities:, #highlightEntity:, #selected:.
+- #followEntities:, #canFollowEntities:, #highlightEntities:, #selected:.
 "
 Class {
 	#name : 'MiUMLBrowser',
@@ -114,9 +114,9 @@ MiUMLBrowser >> followEntities: aCollection [
 ]
 
 { #category : 'highlighting' }
-MiUMLBrowser >> highlightEntity: anEntity [
+MiUMLBrowser >> highlightEntities: entities [
 
-	mainPresenter highlightEntities: anEntity asCollection
+	mainPresenter highlightEntities: entities asCollection
 ]
 
 { #category : 'accessing' }

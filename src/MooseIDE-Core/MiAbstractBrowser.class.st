@@ -19,7 +19,7 @@ Main API, to override in concrete browsers:
 Instance side:
 - #canFollowEntities: which entities the browser accepts;
 - #followEntities: what to do with the collection of entities received in Follow mode (here: update the window title and pass them to the model with #entities:);
-- #canHighlight and #highlightEntity: the Highlight mode behavior;
+- #canHighlight and #highlightEntities: the Highlight mode behavior;
 - #miSelectedEntities: the entity (or entities) to propagate, usually asked to the model;
 - #canTagEntities, #canPropagate, #hasSettings: options of the toolbar.
 Class side:
@@ -476,7 +476,7 @@ MiAbstractBrowser >> canFollowEntities: entities [
 MiAbstractBrowser >> canHighlight [
 
 	"Override to retrun true if you want to give your browser a highlight behavior. 
-	This behavior should be define by overriding #highlightEntity:"
+	This behavior should be define by overriding #highlightEntities:"
 
 	^ false
 ]
@@ -563,7 +563,7 @@ MiAbstractBrowser >> hasVisualization [
 ]
 
 { #category : 'highlighting' }
-MiAbstractBrowser >> highlightEntity: anEntity [
+MiAbstractBrowser >> highlightEntities: entities [
 
 	"Override to add behavior on highlight. 
 	Don't forget to override #canHighlight to return true"

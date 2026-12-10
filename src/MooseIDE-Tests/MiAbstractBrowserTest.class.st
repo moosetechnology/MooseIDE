@@ -375,7 +375,7 @@ MiAbstractBrowserTest >> testHelpHasSomeInformation [
 ]
 
 { #category : 'tests - actions' }
-MiAbstractBrowserTest >> testHighlightEntity [
+MiAbstractBrowserTest >> testHighlightEntities [
 
 	browser privateReceivingMode: MiHighlightMode.
 	self mooseObjects do: [ :mooseObject |

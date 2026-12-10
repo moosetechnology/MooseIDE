@@ -14,5 +14,5 @@ Class {
 MiHighlightMode class >> browser: aBrowser actOnEntities: entities [
 
 	(aBrowser canFollowEntities: entities) ifFalse: [ ^ self ].
-	^ aBrowser highlightEntity: entities
+	^ aBrowser highlightEntities: entities
 ]
