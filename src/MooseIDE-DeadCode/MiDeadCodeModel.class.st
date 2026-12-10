@@ -194,9 +194,9 @@ MiDeadCodeModel >> miSelectedEntities [
 ]
 
 { #category : 'accessing' }
-MiDeadCodeModel >> miSelectedEntities: aCollection [
+MiDeadCodeModel >> miSelectedEntities: newSelectedDeadEntities [
 
-	selectedDeadEntities := aCollection 
+	selectedDeadEntities := newSelectedDeadEntities 
 ]
 
 { #category : 'actions' }

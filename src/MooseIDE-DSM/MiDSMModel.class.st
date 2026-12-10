@@ -50,10 +50,10 @@ MiDSMModel class >> defaultShouldShowSelfDependencies [
 ]
 
 { #category : 'testing' }
-MiDSMModel >> canFollowEntities: entities [
+MiDSMModel >> canFollowEntities: receivedEntities [
 
-	^ entities isCollection and: [ 
-		  entities allSatisfy: [ :a | 
+	^ receivedEntities isCollection and: [ 
+		  receivedEntities allSatisfy: [ :a | 
 			  a usesFamixTrait: TEntityMetaLevelDependency ] ].
 ]
 

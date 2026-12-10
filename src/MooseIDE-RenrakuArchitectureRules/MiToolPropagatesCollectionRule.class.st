@@ -164,12 +164,12 @@ MiToolPropagatesCollectionRule >> isCollectionNode: aNode in: aMethod [
 
 { #category : 'private' }
 MiToolPropagatesCollectionRule >> isCollectionVariable: aNode in: aMethod [
-	"A temporary or an instance variable is a collection if all the values assigned to it are. An argument is if its name says so (#collectionArgumentNameParts)"
+	"A temporary or an instance variable is a collection if all the values assigned to it are. An argument is if its name says so (#collectionArgumentNameParts, case ignored: entities, aGroup)"
 
 	| assignments |
 	aNode isArgumentVariable ifTrue: [
 		^ self collectionArgumentNameParts anySatisfy: [ :part |
-			  aNode name includesSubstring: part ] ].
+			  aNode name includesSubstring: part caseSensitive: false ] ].
 	(aNode isTempVariable or: [ aNode isInstanceVariable ]) ifFalse: [ ^ false ].
 	assignments := aNode isTempVariable
 		ifTrue: [ self assignmentsTo: aNode name in: { aMethod } ]

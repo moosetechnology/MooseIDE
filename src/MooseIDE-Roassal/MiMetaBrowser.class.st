@@ -109,9 +109,9 @@ MiMetaBrowser class >> title [
 ]
 
 { #category : 'testing' }
-MiMetaBrowser >> canFollowEntities: entities [
+MiMetaBrowser >> canFollowEntities: receivedEntities [
 
-	^ self isCollectionOfMooseObjects: entities
+	^ self isCollectionOfMooseObjects: receivedEntities
 ]
 
 { #category : 'actions' }
