@@ -13,16 +13,16 @@ MiExportBrowserTest >> browserClass [
 ]
 
 { #category : 'tests' }
-MiExportBrowserTest >> testMiSelectedItem [
+MiExportBrowserTest >> testMiSelectedEntities [
 
 	| entityToSelect |
-	self assert: browser miSelectedItem isEmpty.
+	self assert: browser miSelectedEntities isEmpty.
 
 	entityToSelect := FamixRepTestClass named: 'TestClass'.
 	browser followEntities: { entityToSelect }.
 
-	self assert: browser miSelectedItem size equals: 1.
-	self assert: browser miSelectedItem anyOne equals: entityToSelect
+	self assert: browser miSelectedEntities size equals: 1.
+	self assert: browser miSelectedEntities anyOne equals: entityToSelect
 ]
 
 { #category : 'tests - receiving' }
@@ -42,7 +42,7 @@ MiExportBrowserTest >> testPropagateToOtherBrowser [
 
 	self assert: otherBrowser isNotNil.
 	self
-		assertCollection: otherBrowser miSelectedItem
+		assertCollection: otherBrowser miSelectedEntities
 		hasSameElements: browser miSelectedItemToPropagate
 ]
 

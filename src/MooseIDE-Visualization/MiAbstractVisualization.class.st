@@ -71,7 +71,7 @@ MiAbstractVisualization >> initialize [
 ]
 
 { #category : 'accessing' }
-MiAbstractVisualization >> miSelectedItem [
+MiAbstractVisualization >> miSelectedEntities [
 
 	^ self canvas selectedShapes collect: [ :shape | self modelForShape: shape ]
 ]
@@ -128,7 +128,7 @@ MiAbstractVisualization >> showLoadingMessage [
 MiAbstractVisualization >> tellOwnerSelectionChangesOf: aCanvas [
 	"The canvas forgets its subscriptions when it is rebuilt, so I am called after each build"
 
-	aCanvas when: RSSelectionChangedEvent do: [ :event | owner selectedEntities: self miSelectedItem ] for: self
+	aCanvas when: RSSelectionChangedEvent do: [ :event | owner selectedEntities: self miSelectedEntities ] for: self
 ]
 
 { #category : 'highlighting' }

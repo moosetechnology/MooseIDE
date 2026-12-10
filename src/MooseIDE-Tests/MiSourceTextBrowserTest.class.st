@@ -296,15 +296,15 @@ code of aClass {
 ]
 
 { #category : 'tests' }
-MiSourceTextBrowserTest >> testMiSelectedItem [
+MiSourceTextBrowserTest >> testMiSelectedEntities [
 
 	| entity |
-	self assertEmpty: browser miSelectedItem.
+	self assertEmpty: browser miSelectedEntities.
 
 	entity := FamixStClass named: 'TestClass'.
 	browser followEntities: { entity }.
 
-	self assert: browser miSelectedItem asArray equals: { entity }
+	self assert: browser miSelectedEntities asArray equals: { entity }
 ]
 
 { #category : 'tests - tags' }

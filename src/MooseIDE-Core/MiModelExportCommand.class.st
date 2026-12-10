@@ -31,7 +31,7 @@ MiModelExportCommand class >> defaultName [
 
 { #category : 'executing' }
 MiModelExportCommand >> execute [
-	self exportModel: self context miSelectedItem
+	self exportModel: self context miSelectedEntities
 ]
 
 { #category : 'executing' }

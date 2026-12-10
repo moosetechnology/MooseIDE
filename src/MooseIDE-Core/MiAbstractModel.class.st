@@ -11,12 +11,12 @@ Collaborators:
 Invariants:
 - #entities (an instance variable, always a collection, initially an empty MooseGroup) holds the entities received by the browser: MiAbstractBrowser>>#followEntities: sets it with #entities:. Subclasses override #entities: to compute what they show, calling super;
 - #selectedEntities (an instance variable, always a collection, initially empty) holds the entities selected in the browser: the browser reports them with #selectedEntities:. Subclasses may override #selectedEntities: to react to the change, calling super;
-- subclasses must implement #miSelectedItem: only the selected entities, always a collection, empty when nothing is selected (typically #selectedEntities). It must NOT fall back to #entities;
-- #entitiesForActions is the one place of the fallback (architectural rule 10): the Inspect, Propagate and Tag actions work on #miSelectedItem, or on #entities when nothing is selected. A model whose received entities are not what its actions should default to (e.g. dead entities, result of a query) overrides #entitiesForActions, not #miSelectedItem;
+- subclasses must implement #miSelectedEntities: only the selected entities, always a collection, empty when nothing is selected (typically #selectedEntities). It must NOT fall back to #entities;
+- #entitiesForActions is the one place of the fallback (architectural rule 10): the Inspect, Propagate and Tag actions work on #miSelectedEntities, or on #entities when nothing is selected. A model whose received entities are not what its actions should default to (e.g. dead entities, result of a query) overrides #entitiesForActions, not #miSelectedEntities;
 - a model with settings answers true to #hasSettings and implements #initializeSettings, #defaultConfiguration, #currentConfiguration, #updateFromConfiguration: and #settingsPresenterExtent.
 
 Main API:
-- #browser:, #entities, #entities:, #selectedEntities, #selectedEntities:, #miSelectedItem, #entitiesForActions;
+- #browser:, #entities, #entities:, #selectedEntities, #selectedEntities:, #miSelectedEntities, #entitiesForActions;
 - #hasSettings, #openSettings;
 - #selectedTag, #selectedTag:, #tagSelectedEntities, #tagList;
 - #currentMooseModel, #currentApplication.
@@ -119,7 +119,7 @@ MiAbstractModel >> entities: aCollection [
 MiAbstractModel >> entitiesForActions [
 	"The entities the Inspect, Propagate and Tag actions work on: the selected entities, or all the received entities when none is selected. Always a collection"
 
-	^ self miSelectedItem ifEmpty: [ self entities ]
+	^ self miSelectedEntities ifEmpty: [ self entities ]
 ]
 
 { #category : 'testing' }
@@ -143,7 +143,7 @@ MiAbstractModel >> initializeSettings [
 ]
 
 { #category : 'accessing' }
-MiAbstractModel >> miSelectedItem [
+MiAbstractModel >> miSelectedEntities [
 
 	self subclassResponsibility
 ]

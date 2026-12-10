@@ -18,7 +18,7 @@ Collaborators:
 
 Invariants:
 - the window title shows the Moose model of the received entities.
-- #miSelectedItem is not overridden: it is delegated to my model, which holds the selection.
+- #miSelectedEntities is not overridden: it is delegated to my model, which holds the selection.
 
 Main API:
 - class side: #open, #newModel;

@@ -15,7 +15,7 @@ Invariants:
 
 Main API:
 - class side: #open, #newModel;
-- #followEntities:, #canFollowEntity:, #miSelectedItem;
+- #followEntities:, #canFollowEntity:, #miSelectedEntities;
 - #runAllRules, #runSelectedCondition, #deleteSelectedRule;
 - #exportRules, #importRules (and #exportRulesToStream:, #importRulesFromStream:).
 "
@@ -291,7 +291,7 @@ MiCriticBrowser >> initializeLists [
 
 	entitiesList := self newMooseGroupsTreeTable.
 	entitiesList whenSelectedItemChangedDo: [
-			specModel selectedEntities: entitiesList miSelectedItem.
+			specModel selectedEntities: entitiesList miSelectedEntities.
 			self updateToolbar ].
 
 	rules := self newTree.

@@ -13,12 +13,12 @@ Collaborators:
 Invariants:
 - my model has no state: each page has its own MiBusLogModel;
 - I do not follow entities myself (#canFollowEntity: answers false), do not tag entities and have no settings.
-- #miSelectedItem is not overridden: it is delegated to my model, which holds the selection.
+- #miSelectedEntities is not overridden: it is delegated to my model, which holds the selection.
 
 Main API:
 - class side: #open, #newModel;
 - #followBus:, #followBuses:;
-- #miSelectedItem, #selectedBusLogBrowser, #getSelectedPage, #updateToolbars.
+- #miSelectedEntities, #selectedBusLogBrowser, #getSelectedPage, #updateToolbars.
 "
 Class {
 	#name : 'MiLogsBrowser',

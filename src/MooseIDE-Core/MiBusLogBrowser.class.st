@@ -14,7 +14,7 @@ Collaborators:
 Invariants:
 - my model gets the logger before I receive the most recent entity of the bus, so the list can be filled;
 - I do not tag entities, have no settings and cannot edit buses.
-- #miSelectedItem is not overridden: it is delegated to my model, which holds the selection.
+- #miSelectedEntities is not overridden: it is delegated to my model, which holds the selection.
 
 Main API:
 - class side: #forBus:application:, #openForBus:application:, #newModel;

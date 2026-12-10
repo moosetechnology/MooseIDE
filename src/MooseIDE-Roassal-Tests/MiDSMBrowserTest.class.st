@@ -219,7 +219,7 @@ MiDSMBrowserTest >> testOpenDetailedDSM [
 		               (self makeGraphNode: parametricClass)
 		               -> (self makeGraphNode: otherClass).
 	self
-		assertCollection: detailedDSM specModel miSelectedItem
+		assertCollection: detailedDSM specModel miSelectedEntities
 		hasSameElements: {
 				methA.
 				methB }.

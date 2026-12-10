@@ -14,10 +14,10 @@ Collaborators:
 
 Invariants:
 - #entities: sorts the entities by name and adapts the configuration to them;
-- #miSelectedItem answers the selected entities or, if none, all the entities.
+- #miSelectedEntities answers the selected entities or, if none, all the entities.
 
 Main API:
-- #entities, #entities:, #miSelectedItem, #selectEntities:;
+- #entities, #entities:, #miSelectedEntities, #selectEntities:;
 - #highlightEntities: asks the browser to select the duplicated fragments of the given entities;
 - #findReplicas, #allReplicatedFragments, #rootFragments, #childrenFragments:, #fragmentsSelection:;
 - #numberOfEntities, #numberOfFragments, ...;
@@ -255,7 +255,7 @@ MiDuplicationModel >> isSelected: anEntity [
 ]
 
 { #category : 'accessing' }
-MiDuplicationModel >> miSelectedItem [
+MiDuplicationModel >> miSelectedEntities [
 
 	^ selectedEntities
 ]

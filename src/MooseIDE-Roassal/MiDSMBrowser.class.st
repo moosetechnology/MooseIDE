@@ -29,7 +29,7 @@ Invariants:
 
 Main API:
 - class side: #open, #newModel, #openWithX:withY:;
-- #followEntities:, #canFollowEntity:, #miSelectedItem;
+- #followEntities:, #canFollowEntity:, #miSelectedEntities;
 - #buildDSM, #showSCC:, #withX:withY:.
 "
 Class {

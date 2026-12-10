@@ -20,7 +20,7 @@ Invariants:
 
 Main API:
 - class side: #open, #newModel;
-- #followEntities:, #canFollowEntity:, #miSelectedItem, #highlightEntities:;
+- #followEntities:, #canFollowEntity:, #miSelectedEntities, #highlightEntities:;
 - #showEntities, #showReplicatedFragments:, #showSelectedClones:, #updateStatusBar.
 "
 Class {

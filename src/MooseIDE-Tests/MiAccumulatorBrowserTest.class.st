@@ -100,7 +100,7 @@ MiAccumulatorBrowserTest >> testFollowEntity [
 ]
 
 { #category : 'running' }
-MiAccumulatorBrowserTest >> testMiSelectedItemWithSelection [
+MiAccumulatorBrowserTest >> testMiSelectedEntitiesWithSelection [
 
 	| entities |
 	entities := self mooseObjects.
@@ -108,16 +108,16 @@ MiAccumulatorBrowserTest >> testMiSelectedItemWithSelection [
 	browser followEntities: entities.
 	browser specModel selectedEntities: { entities first }.
 
-	self assert: browser miSelectedItem size equals: 1.
+	self assert: browser miSelectedEntities size equals: 1.
 	self assert: browser miSelectedItemToPropagate size equals: 1
 ]
 
 { #category : 'running' }
-MiAccumulatorBrowserTest >> testMiSelectedItemWithoutSelection [
+MiAccumulatorBrowserTest >> testMiSelectedEntitiesWithoutSelection [
 
 	browser followEntities: self mooseObjects.
 
-	self assert: browser miSelectedItem isEmpty.
+	self assert: browser miSelectedEntities isEmpty.
 	self assert: browser miSelectedItemToPropagate size equals: 2
 ]
 

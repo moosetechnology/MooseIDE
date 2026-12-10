@@ -13,7 +13,7 @@ Collaborators:
 Invariants:
 - tagging is done in the browser itself, not through the toolbar (#canTagEntities answers false);
 - if the received entities have no Moose model, a message is shown.
-- #miSelectedItem is not overridden: it is delegated to my model, which holds the selection.
+- #miSelectedEntities is not overridden: it is delegated to my model, which holds the selection.
 
 Main API:
 - class side: #open, #newModel, #mostRecentModel;

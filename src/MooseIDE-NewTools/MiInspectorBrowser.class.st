@@ -12,7 +12,7 @@ Collaborators:
 Invariants:
 - receiving nil changes nothing;
 - I tell my model the entities of the last page of the inspector (#updateSelectionFromLastPage), which it propagates.
-- #miSelectedItem is not overridden: it is delegated to my model, which holds the selection.
+- #miSelectedEntities is not overridden: it is delegated to my model, which holds the selection.
 
 Main API:
 - class side: #open, #inspect:, #inspect:forBuses:, #newModel;

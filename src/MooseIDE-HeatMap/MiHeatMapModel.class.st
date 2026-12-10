@@ -10,10 +10,10 @@ Collaborators:
 Invariants:
 - the color block is a one-argument block (by default [ :entity | 1 ]); it is compiled from its source only when the settings are accepted, and an invalid source keeps the previous block;
 - #selectedEntities (inherited) is always a collection (empty by default);
-- #miSelectedItem answers #selectedEntities, or #entities when it is empty.
+- #miSelectedEntities answers #selectedEntities, or #entities when it is empty.
 
 Main API:
-- #entities, #entities:, #selectedEntities:, #miSelectedItem, #childrenFor:;
+- #entities, #entities:, #selectedEntities:, #miSelectedEntities, #childrenFor:;
 - #colorBlock, #colorBlockSource, #updateColorBlockFrom:, #startColor, #endColor;
 - settings: #hasSettings, #currentConfiguration, #updateFromConfiguration:.
 "
@@ -129,7 +129,7 @@ MiHeatMapModel >> initializeSettings [
 ]
 
 { #category : 'accessing' }
-MiHeatMapModel >> miSelectedItem [
+MiHeatMapModel >> miSelectedEntities [
 	"The entities selected in the map (empty when none is selected)"
 
 	^ selectedEntities

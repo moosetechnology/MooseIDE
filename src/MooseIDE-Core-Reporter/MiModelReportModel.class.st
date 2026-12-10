@@ -10,7 +10,7 @@ Collaborators:
 
 Invariants:
 - #entities: keeps the Moose model of the received entities and regenerates the report;
-- #entities answers the received entities, from which #mooseModel is taken; #miSelectedItem answers an empty collection.
+- #entities answers the received entities, from which #mooseModel is taken; #miSelectedEntities answers an empty collection.
 
 Main API:
 - #entities:, #updateReport, #document;
@@ -235,7 +235,7 @@ MiModelReportModel >> methodMembersStats: columns [
 ]
 
 { #category : 'accessing' }
-MiModelReportModel >> miSelectedItem [
+MiModelReportModel >> miSelectedEntities [
 	"The report selects nothing: the actions work on the received entities (see #entitiesForActions)"
 
 	^ #(  )

@@ -18,7 +18,7 @@ Invariants:
 
 Main API:
 - class side: #open, #newModel;
-- #followEntities:, #canFollowEntity:, #miSelectedItem, #selected:.
+- #followEntities:, #canFollowEntity:, #miSelectedEntities, #selected:.
 "
 Class {
 	#name : 'MiMetaBrowser',

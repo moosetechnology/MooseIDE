@@ -12,7 +12,7 @@ Collaborators:
 - MiApplication: knows all the opened browsers and buses.
 
 Invariants:
-- by convention, the model of MiXyzBrowser is MiXyzModel; it keeps the displayed entities (#entities) and the selected ones (#miSelectedItem);
+- by convention, the model of MiXyzBrowser is MiXyzModel; it keeps the displayed entities (#entities) and the selected ones (#miSelectedEntities);
 - I am abstract; a concrete browser must at least implement #canFollowEntity:; its #followEntities: overrides call super first;
 
 Main API, to override in concrete browsers:
@@ -20,7 +20,7 @@ Instance side:
 - #canFollowEntity: which entities the browser accepts;
 - #followEntities: what to do with the collection of entities received in Follow mode (here: update the window title and pass them to the model with #entities:);
 - #canHighlight and #highlightEntity: the Highlight mode behavior;
-- #miSelectedItem: the entity (or entities) to propagate, usually asked to the model;
+- #miSelectedEntities: the entity (or entities) to propagate, usually asked to the model;
 - #canTagEntities, #canPropagate, #hasSettings: options of the toolbar.
 Class side:
 - #newModel: the model of the browser;
@@ -611,10 +611,10 @@ MiAbstractBrowser >> isMiBrowser [
 ]
 
 { #category : 'accessing' }
-MiAbstractBrowser >> miSelectedItem [
+MiAbstractBrowser >> miSelectedEntities [
 	"The entities selected in the browser, to be propagated. Always a collection, empty when there is nothing to propagate"
 
-	^ specModel miSelectedItem
+	^ specModel miSelectedEntities
 ]
 
 { #category : 'accessing' }

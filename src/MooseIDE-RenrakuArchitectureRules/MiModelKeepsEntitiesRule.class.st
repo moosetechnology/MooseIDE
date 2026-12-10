@@ -1,7 +1,7 @@
 "
 I am the abstract superclass of the rules checking how every concrete MooseIDE model implements a selector of MiAbstractModel (#requiredSelector): by default, that it implements it when MiAbstractModel declares it as subclassResponsibility (the model keeps the selected entities); MiModelKeepsDisplayedEntitiesRule (the model keeps the displayed entities) checks instead that #entities is not overridden.
 
-Collaborators: MiAbstractModel; definitions inherited from MiAbstractArchitecturalRule; my subclasses MiModelKeepsDisplayedEntitiesRule (the model keeps the displayed entities, #entities) and MiModelKeepsSelectedEntitiesRule (the model keeps the selected entities, #miSelectedItem).
+Collaborators: MiAbstractModel; definitions inherited from MiAbstractArchitecturalRule; my subclasses MiModelKeepsDisplayedEntitiesRule (the model keeps the displayed entities, #entities) and MiModelKeepsSelectedEntitiesRule (the model keeps the selected entities, #miSelectedEntities).
 
 Invariants: I am abstract (class-side #isAbstract), so Renraku does not run me; abstract models and models with subclasses are exempt; only models inside the MiAbstractModel hierarchy are checked (the others are reported by MiModelInheritanceRule).
 

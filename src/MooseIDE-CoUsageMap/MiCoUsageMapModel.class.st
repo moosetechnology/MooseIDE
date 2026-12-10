@@ -10,10 +10,10 @@ Collaborators:
 
 Invariants:
 - #entities: replaces the container entities (#containerEntities answers #entities) and recomputes all the boxes;
-- #entities answers the container entities; #miSelectedItem answers a collection: the selected entity, or #entities when none is selected.
+- #entities answers the container entities; #miSelectedEntities answers a collection: the selected entity, or #entities when none is selected.
 
 Main API:
-- #entities:, #entities, #miSelectedItem, #selectedEntity:;
+- #entities:, #entities, #miSelectedEntities, #selectedEntity:;
 - #containerBoxes, #innerBoxes, #getBoxFor:;
 - #setTag:onInnerBox:, #removeTagOn:, #quickTaggingOn:, #changeTagsDuring:;
 - #refreshVisualization, #openSettings.
@@ -225,7 +225,7 @@ MiCoUsageMapModel >> largestTag: groupsByTag in: containerBox [
 ]
 
 { #category : 'accessing' }
-MiCoUsageMapModel >> miSelectedItem [
+MiCoUsageMapModel >> miSelectedEntities [
 	"The selected entity as a collection (empty when none is selected, nil being a designed value of selectedEntity)"
 
 	^ selectedEntity ifNil: [ #(  ) ] ifNotNil: [ :entity | { entity } ]

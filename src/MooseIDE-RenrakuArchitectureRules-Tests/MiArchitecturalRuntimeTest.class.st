@@ -289,7 +289,7 @@ MiArchitecturalRuntimeTest >> selectInVisualizationBrowser: aBrowser [
 		         detect: [ :each | each isLine not and: [ (map modelForShape: each) isMooseObject ] ]
 		         ifNone: [ self error: 'no shape of the canvas carries an entity' ].
 	map canvas setSelectedShapes: (RSGroup with: shape).
-	^ map miSelectedItem
+	^ map miSelectedEntities
 ]
 
 { #category : 'selecting' }

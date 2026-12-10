@@ -400,7 +400,7 @@ MiAbstractBrowserTest >> testPropagateToOtherBrowser [
 
 	self assert: otherBrowser isNotNil.
 	self
-		assertCollection: otherBrowser miSelectedItem
+		assertCollection: otherBrowser miSelectedEntities
 		hasSameElements: browser miSelectedItemToPropagate
 ]
 

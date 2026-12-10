@@ -10,10 +10,10 @@ Collaborators:
 
 Invariants:
 - #entities answers the entities list, which the browser table shows;
-- #miSelectedItem answers the entities list.
+- #miSelectedEntities answers the entities list.
 
 Main API:
-- #entities:, #entities (#entitiesList and #entitiesList: are their aliases), #clearEntities, #miSelectedItem;
+- #entities:, #entities (#entitiesList and #entitiesList: are their aliases), #clearEntities, #miSelectedEntities;
 - #columns, #addColumnForProperty:, #removeColumnForProperty:, #addColumnForQuery:withName:, #removeColumnForQueryNamed:, #clearColumns;
 - #comment:with:, #commentOf:;
 - #writeCSVOn:.
@@ -159,7 +159,7 @@ MiExportModel >> listEntityChanged [
 ]
 
 { #category : 'accessing' }
-MiExportModel >> miSelectedItem [
+MiExportModel >> miSelectedEntities [
 	"The entities shown in the table of the browser"
 
 	^ self entitiesList

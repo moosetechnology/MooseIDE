@@ -4,7 +4,7 @@ I present the queries associated with a model.
 Accepted entities: any Moose object; the Moose model is accessed from it.
 It looks for queries that could be applied on the model, using the subclasses of MiAbstractQueriesHolder: the first one that applies to the model provides its methods with the <query> pragma.
 Highlight: none.
-Propagate: nothing (#miSelectedItem answers nil).
+Propagate: nothing (#miSelectedEntities answers nil).
 
 Collaborators:
 - MiQueriesDashboardModel, my model, keeps the Moose model;

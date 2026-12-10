@@ -11,11 +11,11 @@ Collaborators:
 Invariants:
 - #entities answers the list of models;
 - #selected is the Moose model selected in the list (itself a collection of entities), or nil when none;
-- #miSelectedItem always answers a collection: the selected Moose model, or empty when none is selected.
+- #miSelectedEntities always answers a collection: the selected Moose model, or empty when none is selected.
 
 Main API:
 - #entities, #entities:, #updateMooseModelsList, #availableMooseModels;
-- #selected, #selected:, #selectedModel, #currentMooseModel, #miSelectedItem;
+- #selected, #selected:, #selectedModel, #currentMooseModel, #miSelectedEntities;
 - settings: #hasSettings, #modelImportIsAutomatic, #shouldCreateCache.
 "
 Class {
@@ -123,7 +123,7 @@ MiModelsModel >> initializeSettings [
 ]
 
 { #category : 'accessing' }
-MiModelsModel >> miSelectedItem [
+MiModelsModel >> miSelectedEntities [
 	"The selected Moose model, itself a collection of entities; empty when none is selected"
 
 	^ selected ifNil: [ #(  ) ]

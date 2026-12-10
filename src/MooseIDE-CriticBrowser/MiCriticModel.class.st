@@ -10,11 +10,11 @@ Collaborators:
 
 Invariants:
 - #entities: converts the received entities into a MooseGroup and resets the results;
-- #selectedEntities (#selectedEntities: wraps a single entity in a collection) holds the entities selected in the entities list (the browser reports them), and #miSelectedItem answers them, nothing else;
-- #violatingEntities answers the violating entities of the selected rule, or of all the rules when none is selected; #entitiesForActions answers them or, if empty, #miSelectedItem or, if empty, all #entities.
+- #selectedEntities (#selectedEntities: wraps a single entity in a collection) holds the entities selected in the entities list (the browser reports them), and #miSelectedEntities answers them, nothing else;
+- #violatingEntities answers the violating entities of the selected rule, or of all the rules when none is selected; #entitiesForActions answers them or, if empty, #miSelectedEntities or, if empty, all #entities.
 
 Main API:
-- #entities:, #entities, #miSelectedItem, #entitiesForActions;
+- #entities:, #entities, #miSelectedEntities, #entitiesForActions;
 - #addChildToRootContext:, #addChild:toContext:, #removeChild:fromContext:, #deleteRuleComponent:;
 - #run, #runCondition:, #resetResults;
 - #getAllViolations, #violationsOf:, #selectedRule, #selectedRule:.
@@ -100,7 +100,7 @@ MiCriticModel >> entities: aCollection [
 MiCriticModel >> entitiesForActions [
 	"The entities violating the selected rule (or any rule), else the entities selected in the list of entities, else all the received entities"
 
-	^ self violatingEntities ifEmpty: [ self miSelectedItem ifEmpty: [ self entities ] ]
+	^ self violatingEntities ifEmpty: [ self miSelectedEntities ifEmpty: [ self entities ] ]
 ]
 
 { #category : 'accessing' }
@@ -131,7 +131,7 @@ MiCriticModel >> initialize [
 ]
 
 { #category : 'accessing' }
-MiCriticModel >> miSelectedItem [
+MiCriticModel >> miSelectedEntities [
 	"The entities selected in the list of entities of the browser (empty when none is selected)"
 
 	^ selectedEntities

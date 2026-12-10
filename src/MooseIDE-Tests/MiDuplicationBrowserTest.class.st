@@ -211,7 +211,7 @@ MiDuplicationBrowserTest >> testFollowEntity [
 ]
 
 { #category : 'tests' }
-MiDuplicationBrowserTest >> testMiSelectedItem [
+MiDuplicationBrowserTest >> testMiSelectedEntities [
 
 	| entities |
 	entities := {
@@ -220,12 +220,12 @@ MiDuplicationBrowserTest >> testMiSelectedItem [
 
 	browser specModel entities: entities.
 
-	self assertEmpty: browser miSelectedItem.
+	self assertEmpty: browser miSelectedEntities.
 	self assert: browser specModel entitiesForActions size equals: 2.
 	self assert: browser canPropagate.
 
 	browser specModel selectEntities: entities.
-	self assert: browser miSelectedItem size equals: 2.
+	self assert: browser miSelectedEntities size equals: 2.
 	self assert: browser canPropagate
 ]
 

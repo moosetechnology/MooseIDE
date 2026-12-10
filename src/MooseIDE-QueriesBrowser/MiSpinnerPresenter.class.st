@@ -46,7 +46,7 @@ MiSpinnerPresenter >> initializeTextMorphPresenter [
 ]
 
 { #category : 'accessing' }
-MiSpinnerPresenter >> miSelectedItem [
+MiSpinnerPresenter >> miSelectedEntities [
 
 	^ MooseGroup new
 ]

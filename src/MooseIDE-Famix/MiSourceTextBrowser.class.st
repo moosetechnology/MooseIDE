@@ -13,7 +13,7 @@ Collaborators:
 
 Invariants:
 - one entity at a time: a new reception replaces the displayed entity.
-- #miSelectedItem is not overridden: it is delegated to my model, which holds the selection.
+- #miSelectedEntities is not overridden: it is delegated to my model, which holds the selection.
 
 Main API:
 - class side: #open, #newModel;

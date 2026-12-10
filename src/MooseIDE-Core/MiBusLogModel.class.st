@@ -10,12 +10,12 @@ Collaborators:
 Invariants:
 - #entities holds the entities last received from the bus (inherited); the logs hold everything propagated on it;
 - #logs and #selectedLogs answer empty collections until a logger is set or logs are selected;
-- #miSelectedItem answers the entities of the selected logs, collections flattened;
+- #miSelectedEntities answers the entities of the selected logs, collections flattened;
 - clearing or removing logs empties the selection.
 
 Main API:
 - #logger, #logger:, #logs;
-- #selectedLogs, #selectedLogs:, #miSelectedItem;
+- #selectedLogs, #selectedLogs:, #miSelectedEntities;
 - #clearLogs, #removeSelectedLogs.
 "
 Class {
@@ -41,7 +41,7 @@ MiBusLogModel >> clearLogs [
 MiBusLogModel >> entitiesForActions [
 	"The bus log works only on the entities of the selected logs: with no log selected, there is nothing to act on (its #entities are computed from all the logs, not received to be acted on)"
 
-	^ self miSelectedItem
+	^ self miSelectedEntities
 ]
 
 { #category : 'accessing' }
@@ -64,7 +64,7 @@ MiBusLogModel >> logs [
 ]
 
 { #category : 'accessing' }
-MiBusLogModel >> miSelectedItem [
+MiBusLogModel >> miSelectedEntities [
 	"The entities of the selected logs, collections flattened"
 
 	| flattened |

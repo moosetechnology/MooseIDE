@@ -16,7 +16,7 @@ Invariants:
 
 Main API:
 - class side: #open, #newModel;
-- #followEntities:, #canFollowEntity:, #miSelectedItem;
+- #followEntities:, #canFollowEntity:, #miSelectedEntities;
 - #selectQuery:, #selectedQuery, #rootQuery, #clearQueries, #updateSelectedQuery.
 "
 Class {

@@ -4,7 +4,7 @@ I am the abstract superclass of the MooseIDE browsers that show a visualization:
 I belong to the Roassal front-end (`#specificFrontEndClass`: `MiRoassalFrontEnd`), and my subclasses are in its Moose menu (`#isInMooseMenu`). They are in my package, MooseIDE-Roassal, one tag per tool.
 
 Highlight: the received entities are highlighted in the visualization.
-Selection: when the selection of the canvas changes, the visualization (MiAbstractVisualization) sends the selected entities to my #selectedEntities: (MiAbstractBrowser), which passes them to my model (#selectedEntities:, which the models that keep them specialize). What is propagated is answered by #miSelectedItem of the model.
+Selection: when the selection of the canvas changes, the visualization (MiAbstractVisualization) sends the selected entities to my #selectedEntities: (MiAbstractBrowser), which passes them to my model (#selectedEntities:, which the models that keep them specialize). What is propagated is answered by #miSelectedEntities of the model.
 
 Collaborators:
 - mainPresenter: the visualization, an instance of the class answered by the class-side #mapClass (a MiAbstractVisualization subclass), created with me as owner;
@@ -12,7 +12,7 @@ Collaborators:
 
 Invariants:
 - I am abstract (class-side #isAbstract), so I have no model of my own; concrete subclasses define the class-side #mapClass and #newModel;
-- the visualization answers #miSelectedItem (the entities of the selected shapes, possibly empty), #highlightEntities: and #run.
+- the visualization answers #miSelectedEntities (the entities of the selected shapes, possibly empty), #highlightEntities: and #run.
 
 Main API:
 - #runVisualization: (re)draw the visualization;

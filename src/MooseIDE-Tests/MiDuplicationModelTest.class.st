@@ -219,7 +219,7 @@ MiDuplicationModelTest >> testSelectedFragment [
 			method3 }.
 
 	model fragmentsSelection: { fragment2 }.
-	self assert: model miSelectedItem size equals: 2.
+	self assert: model miSelectedEntities size equals: 2.
 	self assert: (model isSelected: method1).
 	self assert: (model isSelected: method2).
 	self deny: (model isSelected: method3)

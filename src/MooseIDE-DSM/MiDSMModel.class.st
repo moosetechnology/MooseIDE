@@ -11,11 +11,11 @@ Collaborators:
 Invariants:
 - #entities: builds a square matrix (same entities on both axes); #withX:withY: builds a matrix with different entities on each axis;
 - I accept only collections whose entities all use TEntityMetaLevelDependency;
-- #entities answers the received entities (the union of both axes after #withX:withY:); #miSelectedItem answers the selected entities.
+- #entities answers the received entities (the union of both axes after #withX:withY:); #miSelectedEntities answers the selected entities.
 
 Main API:
 - #canFollowEntity:, #entities:, #withX:withY:;
-- #entities, #miSelectedItem, #selectedEntities:;
+- #entities, #miSelectedEntities, #selectedEntities:;
 - #orderedNodesX, #orderedNodesY, #colorForTuple:, #displayValueForTuple:;
 - #userActionOn:, #openDetailedDSMOn:;
 - settings: #hasSettings, #currentConfiguration, #updateFromConfiguration:.
@@ -227,7 +227,7 @@ MiDSMModel >> listTupleDependencies: tuple [
 ]
 
 { #category : 'accessing' }
-MiDSMModel >> miSelectedItem [
+MiDSMModel >> miSelectedEntities [
 
 	^selectedEntities
 ]

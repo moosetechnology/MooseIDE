@@ -1,5 +1,5 @@
 "
-I check at run time that the browser informs the model of any change in the selected entities, so that #miSelectedItem of the browser (answered by its model) follows what the user selects.
+I check at run time that the browser informs the model of any change in the selected entities, so that #miSelectedEntities of the browser (answered by its model) follows what the user selects.
 
 Purpose: on every tool, select one item in its selection widget and check that the model answers exactly the selected entity (for BusLog, the entities of the selected log; for Models, the selected Moose model; for Meta, the selected metamodel class).
 Collaborators: MiArchitecturalRuntimeTest (tool list, fixture, failure message, the selection helpers); each tool browser, reached through #instVarNamed: since the application has no accessor for its widgets.
@@ -26,7 +26,7 @@ MiBrowserPassesSelectionToModelTest >> checkTool: aBrowser [
 	| expected |
 	expected := self selectIn: aBrowser.
 	expected isEmpty ifTrue: [ ^ 'nothing was selected' ].
-	^ aBrowser miSelectedItem asArray = expected asArray
+	^ aBrowser miSelectedEntities asArray = expected asArray
 		  ifTrue: [ nil ]
 		  ifFalse: [ 'model selection unchanged' ]
 ]

@@ -21,7 +21,7 @@ MiDeadCodeBrowserResultColumn >> connectPresenters [
 
 	lstDeadMethods
 		whenModelChangedDo: [ :new :old :evt | lstDeadMethods unselectAll ] ;
-		whenSelectionChangedDo: [ self specModel miSelectedItems: lstDeadMethods selectedItems ].
+		whenSelectionChangedDo: [ self specModel miSelectedEntities: lstDeadMethods selectedItems ].
 
 	btnRun action: [ self specModel runComputation].
 

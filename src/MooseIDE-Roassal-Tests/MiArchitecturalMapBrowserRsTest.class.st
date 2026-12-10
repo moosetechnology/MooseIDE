@@ -13,7 +13,7 @@ MiArchitecturalMapBrowserRsTest >> browserClass [
 ]
 
 { #category : 'tests' }
-MiArchitecturalMapBrowserRsTest >> testMiSelectedItemWithSelection [
+MiArchitecturalMapBrowserRsTest >> testMiSelectedEntitiesWithSelection [
 	"returns selected entities"
 	| map |
 	map := browser visualization.
@@ -21,7 +21,7 @@ MiArchitecturalMapBrowserRsTest >> testMiSelectedItemWithSelection [
 	browser followEntities: { entity1 . entity2 . entity3 }.
 	map canvas setSelectedShapes: (RSGroup with: (map shapeFromEntity: entity1) with:  (map shapeFromEntity: entity3) ).
 	
-	self assertCollection: browser miSelectedItem hasSameElements:   { entity1 . entity3 }.
+	self assertCollection: browser miSelectedEntities hasSameElements:   { entity1 . entity3 }.
 	
 ]
 

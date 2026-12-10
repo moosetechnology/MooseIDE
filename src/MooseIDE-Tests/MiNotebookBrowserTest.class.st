@@ -24,7 +24,7 @@ MiNotebookBrowserTest >> testFollowEntity [
 
 	browser followEntities: { entity }.
 
-	self assert: browser miSelectedItem mockName equals: 'mooseModel'
+	self assert: browser miSelectedEntities mockName equals: 'mooseModel'
 ]
 
 { #category : 'tests - tags' }

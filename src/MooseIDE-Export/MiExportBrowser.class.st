@@ -16,7 +16,7 @@ Invariants:
 
 Main API:
 - class side: #open, #newModel;
-- #followEntities:, #canFollowEntity:, #miSelectedItem;
+- #followEntities:, #canFollowEntity:, #miSelectedEntities;
 - #updateTable, #exportEntitiesToCSV, #toggleCommentsColumn, #clearEntities.
 "
 Class {
@@ -295,7 +295,7 @@ MiExportBrowser >> propertiesListForPopover [
 				self specModel removeColumnForProperty: property.
 				self updateTable ].
 
-	list items: ((self specModel miSelectedItem flatCollectAsSet: [ :entity | entity metadescription allPrimitiveProperties ])
+	list items: ((self specModel miSelectedEntities flatCollectAsSet: [ :entity | entity metadescription allPrimitiveProperties ])
 		 , (self specModel columns reject: #isPropertyColumn) sorted:
 			 [ :property | self showsProperty: property ] descending , #name ascending).
 

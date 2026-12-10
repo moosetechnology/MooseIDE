@@ -58,25 +58,25 @@ MiLogsBrowserTest >> testCanTagEntities [
 ]
 
 { #category : 'tests' }
-MiLogsBrowserTest >> testMiSelectedItem [
+MiLogsBrowserTest >> testMiSelectedEntities [
 	"Test that when there is no selection, selectedItem is empty
 	 even after propagating something"
 
-	self assert: browser miSelectedItem isEmpty.
+	self assert: browser miSelectedEntities isEmpty.
 
 	self receiveEntityToSelect.
 
-	self assert: browser miSelectedItem isEmpty
+	self assert: browser miSelectedEntities isEmpty
 ]
 
 { #category : 'tests' }
-MiLogsBrowserTest >> testMiSelectedItemAfterSelection [
+MiLogsBrowserTest >> testMiSelectedEntitiesAfterSelection [
 	"Test that when there is a selection, the selectedItem contains it"
 
-	self assert: browser miSelectedItem isEmpty.
+	self assert: browser miSelectedEntities isEmpty.
 
 	self receiveEntityToSelect.
 	(browser getSelectedPage) activePresenter getDisplayedList clickAtIndex: 1.
 
-	self assertCollection: browser miSelectedItem hasSameElements: entityToSelect
+	self assertCollection: browser miSelectedEntities hasSameElements: entityToSelect
 ]

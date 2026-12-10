@@ -171,7 +171,7 @@ MiModelsBrowserTest >> testMiInspectCommand [
 	inspector := browser application browsers detect: [ :b |
 		             b class = MiInspectorBrowser ].
 
-	self assert: inspector miSelectedItem equals: newModel
+	self assert: inspector miSelectedEntities equals: newModel
 ]
 
 { #category : 'tests' }
@@ -190,19 +190,19 @@ MiModelsBrowserTest >> testMiInspectCommandWithoutStubFilter [
 	inspector := browser application browsers detect: [ :b |
 		             b class = MiInspectorBrowser ].
 
-	self assert: inspector miSelectedItem equals: newModel
+	self assert: inspector miSelectedEntities equals: newModel
 ]
 
 { #category : 'tests' }
-MiModelsBrowserTest >> testMiSelectedItem [
+MiModelsBrowserTest >> testMiSelectedEntities [
 
 	| newModel |
-	self assertEmpty: browser miSelectedItem.
+	self assertEmpty: browser miSelectedEntities.
 
 	newModel := self newModel: 'aModel'.
 	browser updateForNewModel: newModel.
 
-	self assert: browser miSelectedItem identicalTo: newModel
+	self assert: browser miSelectedEntities identicalTo: newModel
 ]
 
 { #category : 'tests' }

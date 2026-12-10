@@ -8,9 +8,9 @@ Collaborators:
 
 Invariants:
 - #entities answers the received entities; #currentType is one of them;
-- #miSelectedItem answers the current type itself, not a collection.
+- #miSelectedEntities answers the current type itself, not a collection.
 
-Main API: #currentType, #currentType:, #entities, #miSelectedItem.
+Main API: #currentType, #currentType:, #entities, #miSelectedEntities.
 "
 Class {
 	#name : 'MiClassBlueprintModel',
@@ -43,7 +43,7 @@ MiClassBlueprintModel >> entities: aCollection [
 ]
 
 { #category : 'accessing' }
-MiClassBlueprintModel >> miSelectedItem [
+MiClassBlueprintModel >> miSelectedEntities [
 
 	^ currentType ifNil: [ #(  ) ] ifNotNil: [ :type | { type } ]
 ]

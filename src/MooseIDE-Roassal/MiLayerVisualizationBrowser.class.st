@@ -4,7 +4,7 @@ I am a visualization that is used to partition a model into layers and show the 
 Accepted entities: a Moose object; the Moose model is accessed from it.
 The model that is propagated should have a description that specifies the structure of the visualization. This is done programmatically by subclassing MiLayerVisualizationModel.
 Highlight: none.
-Propagate: nothing (#miSelectedItem answers nil).
+Propagate: nothing (#miSelectedEntities answers nil).
 
 Collaborators:
 - MiLayerVisualizationModel: on each reception, I replace my model by an instance of the first of its subclasses that applies to the Moose model (MiLayerVisualizationModel class>>#findModelApplicableTo:);
