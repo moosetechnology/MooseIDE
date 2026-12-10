@@ -41,7 +41,7 @@ MiSourceTextBrowserTest >> testFollowEntityPassesOnToToolbar [
 	toolbar := Mock named: 'mock toolbar'.
 	toolbar stub newEntity will: [ wasCalled := true ].
 
-	browser toolBarExternalEditor: toolbar.
+	browser toolbarExternalEditor: toolbar.
 	
 	browser followEntities: { (FamixStClass named: 'TestClass') }.
 	self assert: wasCalled
@@ -337,7 +337,7 @@ MiSourceTextBrowserTest >> testShowNoSourceCodeMessage [
 { #category : 'tests - externalEditor' }
 MiSourceTextBrowserTest >> testToolbarAutoTransmit [
 	| toolbar editor entity received |
-	toolbar := browser toolBarExternalEditor.
+	toolbar := browser toolbarExternalEditor.
 	entity := FamixStClass named: 'TestClass'.
 	received := #nothing.
 
