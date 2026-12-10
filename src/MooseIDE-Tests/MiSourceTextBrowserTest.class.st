@@ -75,7 +75,7 @@ aClass >> aMethod()
 		
 	browser followEntities: { entity }.
 
-	displayedText := self textRenderer formatedText.
+	displayedText := self textRenderer formattedText.
 	self deny: displayedText unembellished.
 	self assert: (displayedText attributesAt: 30) isEmpty.
 	self deny: (displayedText attributesAt: 70) isEmpty.
@@ -99,7 +99,7 @@ MiSourceTextBrowserTest >> testHighlightChildWithIndexedFileAnchor [
 		
 	browser followEntities: { entity }.
 
-	displayedText := self textRenderer formatedText.
+	displayedText := self textRenderer formattedText.
 	self deny: displayedText unembellished.
 	self assert: (displayedText attributesAt: 20) isEmpty.
 	self deny: (displayedText attributesAt: 30) isEmpty.
@@ -124,7 +124,7 @@ MiSourceTextBrowserTest >> testHighlightChildWithNoAnchor [
 		
 	browser followEntities: { entity }.
 
-	displayedText := self textRenderer formatedText.
+	displayedText := self textRenderer formattedText.
 	self deny: displayedText unembellished.
 	self assert: (displayedText attributesAt: 20) isEmpty.
 	self assert: (displayedText attributesAt: 30) isEmpty.
@@ -148,7 +148,7 @@ MiSourceTextBrowserTest >> testHighlightJavaComment [
 
 	browser followEntities: { entity }.
 
-	displayedText := self textRenderer formatedText.
+	displayedText := self textRenderer formattedText.
 	self deny: displayedText unembellished.
 	self assert: (displayedText attributesAt: 15) isEmpty.
 	self deny: (displayedText attributesAt: 25) isEmpty.
@@ -170,7 +170,7 @@ MiSourceTextBrowserTest >> testHighlightJavaKeywords [
 
 	browser followEntities: { entity }.
 
-	displayedText := self textRenderer formatedText.
+	displayedText := self textRenderer formattedText.
 
 	self deny: displayedText unembellished.
 
@@ -193,7 +193,7 @@ MiSourceTextBrowserTest >> testHighlightNoAnchor [
 		
 	browser followEntities: { entity }.
 
-	displayedText := self textRenderer formatedText.
+	displayedText := self textRenderer formattedText.
 	self assert: displayedText equals: 'There is no source code to show for aClass'.
 	self deny: displayedText unembellished.
 	self deny: (displayedText attributesAt: (displayedText size)) isEmpty.
@@ -211,7 +211,7 @@ MiSourceTextBrowserTest >> testHighlightNoChild [
 		
 	browser followEntities: { entity }.
 
-	displayedText := self textRenderer formatedText.
+	displayedText := self textRenderer formattedText.
 	self deny: displayedText unembellished.
 	self assert: (displayedText attributesAt: 20) isEmpty.
 	self assert: (displayedText attributesAt: 30) isEmpty.
@@ -236,7 +236,7 @@ MiSourceTextBrowserTest >> testHighlightNoKeywordInComment [
 
 	browser followEntities: { entity }.
 
-	displayedText := self textRenderer formatedText.
+	displayedText := self textRenderer formattedText.
 
 	self assert: (displayedText attributesAt: 33) size equals: 1.
 	self assert: (displayedText attributesAt: 33) anyOne class equals: TextColor.
@@ -263,7 +263,7 @@ MiSourceTextBrowserTest >> testHighlightStComment [
 
 	browser followEntities: { entity }.
 
-	displayedText := self textRenderer formatedText.
+	displayedText := self textRenderer formattedText.
 	self deny: displayedText unembellished.
 	self assert: (displayedText attributesAt: 15) isEmpty.
 	self deny: (displayedText attributesAt: 25) isEmpty.
@@ -287,7 +287,7 @@ code of aClass {
 
 	browser followEntities: { entity }.
 
-	displayedText := self textRenderer formatedText.
+	displayedText := self textRenderer formattedText.
 	self deny: displayedText unembellished.
 	self assert: (displayedText attributesAt: 35) isEmpty.
 	self deny: (displayedText attributesAt: 20) isEmpty.
