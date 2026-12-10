@@ -17,5 +17,5 @@ MiSourceTextExternalEditorVSCode class >> editorName [
 { #category : 'file support' }
 MiSourceTextExternalEditorVSCode >> openFile: aFileReference [
 
-	MiExternalEditorOpenner open: aFileReference fullName using: 'code'
+	MiExternalEditorOpener open: aFileReference fullName using: 'code'
 ]

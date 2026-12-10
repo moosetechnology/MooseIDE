@@ -1,5 +1,5 @@
 Class {
-	#name : 'MiExternalEditorOpenner',
+	#name : 'MiExternalEditorOpener',
 	#superclass : 'OSPlatformVisitor',
 	#instVars : [
 		'command',
@@ -11,7 +11,7 @@ Class {
 }
 
 { #category : 'as yet unclassified' }
-MiExternalEditorOpenner class >> open: aPathString using: editorCommand [
+MiExternalEditorOpener class >> open: aPathString using: editorCommand [
 	self new
 		pathString: aPathString;
 		command: editorCommand;
@@ -19,36 +19,36 @@ MiExternalEditorOpenner class >> open: aPathString using: editorCommand [
 ]
 
 { #category : 'accessing' }
-MiExternalEditorOpenner >> command [
+MiExternalEditorOpener >> command [
 
 	^ command
 ]
 
 { #category : 'accessing' }
-MiExternalEditorOpenner >> command: anObject [
+MiExternalEditorOpener >> command: anObject [
 
 	command := anObject
 ]
 
 { #category : 'as yet unclassified' }
-MiExternalEditorOpenner >> open: aPathString using: editorCommand [
+MiExternalEditorOpener >> open: aPathString using: editorCommand [
 	self new
 ]
 
 { #category : 'accessing' }
-MiExternalEditorOpenner >> pathString [
+MiExternalEditorOpener >> pathString [
 
 	^ pathString
 ]
 
 { #category : 'accessing' }
-MiExternalEditorOpenner >> pathString: anObject [
+MiExternalEditorOpener >> pathString: anObject [
 
 	pathString := anObject
 ]
 
 { #category : 'private - ffi' }
-MiExternalEditorOpenner >> privShellExecute: lpOperation file: lpFile parameters: lpParameters directory: lpDirectory show: nShowCmd [
+MiExternalEditorOpener >> privShellExecute: lpOperation file: lpFile parameters: lpParameters directory: lpDirectory show: nShowCmd [
 	^ self ffiCall: #(
 			FFIConstantHandle ShellExecuteA(
      				int 0, "Operation is not associated with a window"
@@ -60,17 +60,17 @@ MiExternalEditorOpenner >> privShellExecute: lpOperation file: lpFile parameters
 ]
 
 { #category : 'private - ffi' }
-MiExternalEditorOpenner >> visitMacOS: aPlatform [
+MiExternalEditorOpener >> visitMacOS: aPlatform [
 	LibC runCommand: ('{1} "{2}" &' format: {command . pathString})
 ]
 
 { #category : 'private - ffi' }
-MiExternalEditorOpenner >> visitUnix: aPlatform [
+MiExternalEditorOpener >> visitUnix: aPlatform [
 	LibC runCommand: ('{1} "{2}" &' format: {command . pathString})
 ]
 
 { #category : 'private - ffi' }
-MiExternalEditorOpenner >> visitWindows: aPlatform [
+MiExternalEditorOpener >> visitWindows: aPlatform [
 
 	self
 		privShellExecute: 'open'
