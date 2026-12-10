@@ -1,5 +1,5 @@
 "
-Abstract calss for wrappers of container entities (eg. methods) and inner entities (eg. attributes)
+Abstract class for wrappers of container entities (eg. methods) and inner entities (eg. attributes)
 
 "
 Class {

@@ -1,12 +1,12 @@
 "
-An abstract class for heurisitcs identifying dead behavioural entities
+An abstract class for heuristics identifying dead behavioural entities
 
-An heurisitc can try to identifiy dead entities or identify not-dead entities (refuting dead entities)
+An heuristic can try to identify dead entities or identify not-dead entities (refuting dead entities)
 In the first case, #isDead: = true means the entity is dead, = false means 'undecided'
 In the second case, #isDead: = false means the entity is not dead, = true means 'undecided'
 
 
-A heurisitc has:
+A heuristic has:
 - a name
 - a description
 - #isDead: method that accept an entity and answers a boolean

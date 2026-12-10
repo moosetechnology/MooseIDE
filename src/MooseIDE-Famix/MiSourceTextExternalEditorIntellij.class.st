@@ -42,5 +42,5 @@ MiSourceTextExternalEditorIntellij class >> resetEditorCommand [
 { #category : 'file support' }
 MiSourceTextExternalEditorIntellij >> openFile: aFileReference [
 
-	MiExternalEditorOpenner open: aFileReference fullName using: self class editorCommand
+	MiExternalEditorOpener open: aFileReference fullName using: self class editorCommand
 ]

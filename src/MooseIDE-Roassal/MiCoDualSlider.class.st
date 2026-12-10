@@ -58,7 +58,7 @@ MiCoDualSlider >> highlight: evt [
 ]
 
 { #category : 'highlighting' }
-MiCoDualSlider >> hightlightInteraction [
+MiCoDualSlider >> highlightInteraction [
 	^ RSHighlightable new
 		when: RSHighlightEvent send: #highlight: to: self;
 		when: RSUnHighlightEvent send: #unhighlight: to: self;
@@ -150,7 +150,7 @@ MiCoDualSlider >> newButton [
 		start: 0 @ size / -2;
 		stop: 0 @ size / 2.
 	^ RSEllipse new
-		addInteraction: self hightlightInteraction;
+		addInteraction: self highlightInteraction;
 		withBorder;
 		color: paint;
 		size: size;

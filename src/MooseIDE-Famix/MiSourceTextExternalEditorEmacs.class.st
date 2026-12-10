@@ -16,5 +16,5 @@ MiSourceTextExternalEditorEmacs class >> editorName [
 
 { #category : 'file support' }
 MiSourceTextExternalEditorEmacs >> openFile: aFileReference [
-	MiExternalEditorOpenner open: aFileReference fullName using: 'emacs'
+	MiExternalEditorOpener open: aFileReference fullName using: 'emacs'
 ]

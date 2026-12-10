@@ -13,9 +13,9 @@ Class {
 	#traits : 'SpTActivable',
 	#classTraits : 'SpTActivable classTrait',
 	#instVars : [
-		'#formatedText',
 		'#selectedItem => ObservableSlot',
-		'#renderer'
+		'#renderer',
+		'#formattedText'
 	],
 	#category : 'MooseIDE-Famix-SourceText',
 	#package : 'MooseIDE-Famix',
@@ -52,7 +52,7 @@ MiSourceTextSpecRenderer >> applyErrorHighlight: aHighlight [
 MiSourceTextSpecRenderer >> applyHighlight: aHighlight markers: markers [
 
 	markers do: [ :marker |
-		formatedText
+		formattedText
 			addAttribute: marker
 			from: aHighlight from
 			to: aHighlight to
@@ -66,7 +66,7 @@ MiSourceTextSpecRenderer >> applyIdentifierHighlight: aHighlight [
 
 	self applyHighlight: aHighlight markers: self identifierMarkers.
 
-	formatedText
+	formattedText
 		addAttribute: (TextDoIt new actOnClickBlock: [ :ignored :event |
 					 (event isNotNil and: [ event controlKeyPressed ])
 						 ifTrue: [ aHighlight highlightedEntity inspect ]
@@ -95,7 +95,7 @@ MiSourceTextSpecRenderer >> browser [
 { #category : 'formatting' }
 MiSourceTextSpecRenderer >> clearFormatingFrom: start to: stop [
 
-	formatedText := formatedText copyReplaceFrom: start to: stop with: (formatedText copyFrom: start to: stop) asString
+	formattedText := formattedText copyReplaceFrom: start to: stop with: (formattedText copyFrom: start to: stop) asString
 ]
 
 { #category : 'accessing - markers' }
@@ -136,8 +136,8 @@ MiSourceTextSpecRenderer >> event: anEvent selectedEntity: anEntity [
 ]
 
 { #category : 'accessing' }
-MiSourceTextSpecRenderer >> formatedText [
-	^formatedText 
+MiSourceTextSpecRenderer >> formattedText [
+	^formattedText 
 ]
 
 { #category : 'accessing - markers' }
@@ -164,14 +164,14 @@ MiSourceTextSpecRenderer >> keywordMarkers [
 { #category : 'rendering' }
 MiSourceTextSpecRenderer >> renderText [
 
-	formatedText := renderer displayedText asText.
+	formattedText := renderer displayedText asText.
 
 	renderer highlights do: [ :hlght |
 			hlght hasInterval
 				ifTrue: [ hlght applyTo: self ] ].
 
 	self clearContent.
-	self text: formatedText
+	self text: formattedText
 ]
 
 { #category : 'rendering' }

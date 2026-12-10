@@ -26,7 +26,7 @@ MiQueryListItemPresenter class >> buildCommandsGroupWith: presenterInstance forR
 		register: 
 			(MiAddChildQueryCommand forSpecContext: presenterInstance);
 		register:
-			(MiClipBoardCopyQueryCommand forSpecContext: presenterInstance);
+			(MiClipboardCopyQueryCommand forSpecContext: presenterInstance);
 		register:
 			(MiCreateDynamicTagQueryCommand forSpecContext: presenterInstance);
 		register: 

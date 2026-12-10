@@ -203,7 +203,7 @@ MiDistributionMapModel >> miSelectedEntities [
 ]
 
 { #category : 'querying' }
-MiDistributionMapModel >> numberOfchildrenWithProperty: aProp forNode: node [
+MiDistributionMapModel >> numberOfChildrenWithProperty: aProp forNode: node [
 
 	^ (childrenQuery runOn: node asMooseGroup) count: [ :child |
 		  aProp isApplicableTo: child ]
@@ -221,7 +221,7 @@ MiDistributionMapModel >> orderOuterNodes: aCollectionOfNodes [
 					               with: node
 					               andAll: (tags collect: [ :aProp |
 							                self
-								                numberOfchildrenWithProperty: aProp
+								                numberOfChildrenWithProperty: aProp
 								                forNode: node ]) ]
 		               as: Array.
 

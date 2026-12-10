@@ -17,5 +17,5 @@ MiSourceTextExternalEditorVSCodium class >> editorName [
 { #category : 'file support' }
 MiSourceTextExternalEditorVSCodium >> openFile: aFileReference [
 
-	MiExternalEditorOpenner open: aFileReference fullName using: 'codium'
+	MiExternalEditorOpener open: aFileReference fullName using: 'codium'
 ]

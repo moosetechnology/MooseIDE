@@ -9,7 +9,7 @@ Control+click on an entity in the source text inspects it. The toolbar allows to
 Collaborators:
 - MiSourceTextModel, my model, keeps the displayed and selected entities, and its renderer (MiSourceTextRenderer) computes the text and its highlights;
 - textRenderer, an MiSourceTextSpecRenderer, which displays the text;
-- toolBarExternalEditor, an MiSourceTextToolBar, to choose and open an external editor.
+- toolbarExternalEditor, an MiSourceTextToolbar, to choose and open an external editor.
 
 Invariants:
 - one entity at a time: a new reception replaces the displayed entity.
@@ -24,8 +24,8 @@ Class {
 	#name : 'MiSourceTextBrowser',
 	#superclass : 'MiAbstractBrowser',
 	#instVars : [
-		'toolBarExternalEditor',
-		'textRenderer'
+		'textRenderer',
+		'toolbarExternalEditor'
 	],
 	#category : 'MooseIDE-Famix-SourceText',
 	#package : 'MooseIDE-Famix',
@@ -103,7 +103,7 @@ MiSourceTextBrowser >> defaultInputPort [
 MiSourceTextBrowser >> defaultLayout [
 
 	^ SpBoxLayout newVertical
-		  add: toolBarExternalEditor height: self class toolbarHeight;
+		  add: toolbarExternalEditor height: self class toolbarHeight;
 		  add: textRenderer expand: true;
 		  yourself
 ]
@@ -116,26 +116,26 @@ MiSourceTextBrowser >> editExternally: anExternalTool [
 { #category : 'private - testing' }
 MiSourceTextBrowser >> externalEditor [
 	"only for testing"
-	^toolBarExternalEditor externalEditor 
+	^toolbarExternalEditor externalEditor 
 ]
 
 { #category : 'private - testing' }
 MiSourceTextBrowser >> externalEditor: anObject [
 	"only for testing"
-	toolBarExternalEditor externalEditor: anObject
+	toolbarExternalEditor externalEditor: anObject
 ]
 
 { #category : 'actions' }
 MiSourceTextBrowser >> followEntities: aCollection [
 
 	super followEntities: aCollection.
-	toolBarExternalEditor newEntity
+	toolbarExternalEditor newEntity
 ]
 
 { #category : 'initialization' }
 MiSourceTextBrowser >> initializePresenters [
 
-	toolBarExternalEditor := self instantiate: MiSourceTextToolBar on: self.
+	toolbarExternalEditor := self instantiate: MiSourceTextToolbar on: self.
 
 	textRenderer := self instantiate: MiSourceTextSpecRenderer on: specModel renderer
 ]
@@ -149,13 +149,13 @@ MiSourceTextBrowser >> open [
 ]
 
 { #category : 'private - testing' }
-MiSourceTextBrowser >> toolBarExternalEditor [
+MiSourceTextBrowser >> toolbarExternalEditor [
 	"only for testing"
-	^toolBarExternalEditor
+	^toolbarExternalEditor
 ]
 
 { #category : 'private - testing' }
-MiSourceTextBrowser >> toolBarExternalEditor: anObject [
+MiSourceTextBrowser >> toolbarExternalEditor: anObject [
 	"only for testing"
-	toolBarExternalEditor := anObject
+	toolbarExternalEditor := anObject
 ]
