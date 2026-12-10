@@ -175,7 +175,7 @@ MiBusLogBrowser >> initializePresenters [
 	localToolbar fillWith: self localToolbarCommandGroup.
 
 	list
-		display: [ :log | log entity mooseName ];
+		display: [ :log | log entities mooseName ];
 		contextMenu: [ self menuCommandGroup asMenuPresenter ];
 		selectionMode: (SpMultipleSelectionMode on: list);
 		whenSelectionChangedDo: [

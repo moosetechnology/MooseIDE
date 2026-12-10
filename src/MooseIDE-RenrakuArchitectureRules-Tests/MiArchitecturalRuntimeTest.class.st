@@ -206,7 +206,7 @@ MiArchitecturalRuntimeTest >> selectInMiBusLogBrowser: aBrowser [
 	application miPropagate: aBrowser specModel entities.
 	list := aBrowser instVarNamed: 'list'.
 	list selectIndex: 1.
-	^ list selectedItem entity
+	^ list selectedItem entities
 ]
 
 { #category : 'selecting' }

@@ -5,7 +5,7 @@ Purpose: give access to the logs of one bus (the entities propagated on it) and 
 
 Collaborators:
 - browser: MiBusLogBrowser, which sets my logger when it follows its bus, and my selected logs when its list selection changes;
-- logger: the MiLogger of the bus, which holds the logs (MiSelectedEntityLog), the most recent first.
+- logger: the MiLogger of the bus, which holds the logs (MiSelectedEntitiesLog), the most recent first.
 
 Invariants:
 - #entities holds the entities last received from the bus (inherited); the logs hold everything propagated on it;
@@ -70,9 +70,9 @@ MiBusLogModel >> miSelectedEntities [
 	| flattened |
 	flattened := OrderedCollection new.
 	self selectedLogs do: [ :aLog |
-		aLog entity isCollection
-			ifTrue: [ flattened addAll: aLog entity ]
-			ifFalse: [ flattened add: aLog entity ] ].
+		aLog entities isCollection
+			ifTrue: [ flattened addAll: aLog entities ]
+			ifFalse: [ flattened add: aLog entities ] ].
 	^ flattened
 ]
 

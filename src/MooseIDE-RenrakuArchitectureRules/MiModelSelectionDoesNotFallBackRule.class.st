@@ -44,8 +44,10 @@ MiModelSelectionDoesNotFallBackRule >> basicCheck: aClass [
 
 { #category : 'testing' }
 MiModelSelectionDoesNotFallBackRule >> fallsBackToEntities: aMethod [
-	"True if the method reads the #entities instance variable or sends #entities"
+	"True if the method reads the model's own entities: the #entities instance variable, or #entities sent to self or super (the entities of another object, e.g. a log, do not count)"
 
 	^ aMethod ast allChildren anySatisfy: [ :node |
-		  (node isVariable and: [ node name = #entities ]) or: [ node isMessage and: [ node selector = #entities ] ] ]
+		  (node isVariable and: [ node isInstanceVariable and: [ node name = #entities ] ]) or: [
+			  node isMessage and: [
+				  node selector = #entities and: [ node receiver isSelfVariable or: [ node receiver isSuperVariable ] ] ] ] ]
 ]

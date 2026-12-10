@@ -57,8 +57,8 @@ MiLoggerTest >> testNewLogFor [
 
 	"Logging an entity --> log creation"
 	firstLog := logger newLogFor: entity.
-	self assert: firstLog class equals: MiSelectedEntityLog.
-	self assert: firstLog entity equals: entity.
+	self assert: firstLog class equals: MiSelectedEntitiesLog.
+	self assert: firstLog entities equals: entity.
 	self assertCollection: logger logs hasSameElements: {firstLog}.
 
 	"Logging the same entity --> returning the previous log"
@@ -69,8 +69,8 @@ MiLoggerTest >> testNewLogFor [
 	"Logging another entity --> new log"
 	group := MooseGroup new.
 	thirdLog := logger newLogFor: group.
-	self assert: thirdLog class equals: MiSelectedEntityLog.
-	self assert: thirdLog entity equals: group.
+	self assert: thirdLog class equals: MiSelectedEntitiesLog.
+	self assert: thirdLog entities equals: group.
 	self
 		assertCollection: logger logs
 		hasSameElements:
