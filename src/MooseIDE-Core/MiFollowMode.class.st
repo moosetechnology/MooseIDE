@@ -15,6 +15,6 @@ MiFollowMode class >> browser: aBrowser actOnEntities: entities [
 	"Nothing is followed for nil (a bus without entities yet); otherwise the buses carry collections of entities"
 
 	entities ifNil: [ ^ self ].
-	(aBrowser canFollowEntity: entities) ifFalse: [ ^ self ].
+	(aBrowser canFollowEntities: entities) ifFalse: [ ^ self ].
 	^ aBrowser followEntities: entities
 ]

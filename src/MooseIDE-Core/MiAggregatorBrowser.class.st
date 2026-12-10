@@ -15,7 +15,7 @@ Invariants:
 
 Main API:
 - class side: #open, #newModel;
-- #followEntities:, #canFollowEntity:, #miSelectedEntities;
+- #followEntities:, #canFollowEntities:, #miSelectedEntities;
 - #updateEntityList:, #updateStatusBar: called by the model.
 "
 Class {
@@ -80,9 +80,9 @@ MiAggregatorBrowser >> btnRemove [
 ]
 
 { #category : 'testing' }
-MiAggregatorBrowser >> canFollowEntity: aCollection [
+MiAggregatorBrowser >> canFollowEntities: entities [
 
-	^ self isCollectionOfMooseObjects: aCollection
+	^ self isCollectionOfMooseObjects: entities
 ]
 
 { #category : 'utilities' }

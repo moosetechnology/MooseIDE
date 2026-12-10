@@ -17,7 +17,7 @@ Invariants:
 
 Main API:
 - class side: #open, #newModel, #mostRecentModel;
-- #followEntities:, #canFollowEntity:;
+- #followEntities:, #canFollowEntities:;
 - #createTag, #editCurrentTag, #setTagTo:, #refreshTagList, #refreshDescriptionPage.
 "
 Class {
@@ -102,9 +102,9 @@ MiTagBrowser >> browserClosed [
 ]
 
 { #category : 'testing' }
-MiTagBrowser >> canFollowEntity: aCollection [
+MiTagBrowser >> canFollowEntities: entities [
 
-	^ self isCollectionOfMooseObjects: aCollection
+	^ self isCollectionOfMooseObjects: entities
 ]
 
 { #category : 'testing' }

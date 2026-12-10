@@ -1,11 +1,11 @@
 "
-I check that all tools must be able to receive a collection of entities from the buses. The #canFollowEntity: method of a browser (or of the model it delegates to) must accept a collection; tools expecting a single entity use #anyOne on it.
+I check that all tools must be able to receive a collection of entities from the buses. The #canFollowEntities: method of a browser (or of the model it delegates to) must accept a collection; tools expecting a single entity use #anyOne on it.
 
 Collaborators: MiAbstractArchitecturalRule (definitions of browsers and models, #isTool:); Renraku, which gives me each method (class-side #checksMethod).
 
 Invariants:
-- I am a static approximation, looking only at the messages sent to the argument of #canFollowEntity:. I report it when the argument receives a test that a collection does not satisfy (#singleEntitySelectors, e.g. #usesFamixTrait:, #isMooseEntity), or no message that a collection understands as such (#collectionAwareSelectors, e.g. #isCollection, #isMooseObject);
-- not reported: methods answering only literal booleans (a tool that accepts everything or nothing), methods passing the argument to another #canFollowEntity:, and subclassResponsibility;
+- I am a static approximation, looking only at the messages sent to the argument of #canFollowEntities:. I report it when the argument receives a test that a collection does not satisfy (#singleEntitySelectors, e.g. #usesFamixTrait:, #isMooseEntity), or no message that a collection understands as such (#collectionAwareSelectors, e.g. #isCollection, #isMooseObject);
+- not reported: methods answering only literal booleans (a tool that accepts everything or nothing), methods passing the argument to another #canFollowEntities:, and subclassResponsibility;
 - I do not check #followEntities: itself; a run-time test will be needed for an exact check.
 
 Main API: #basicCheck:, #shouldCheckMethod:, #selectorsSentTo:in:.
@@ -29,7 +29,7 @@ MiToolReceivesCollectionRule class >> checksMethod [
 
 { #category : 'accessing' }
 MiToolReceivesCollectionRule class >> rationale [
-	^ 'Tools always receive a collection of entities from the buses. #canFollowEntity: must accept a collection; tools expecting one entity use #anyOne on it. This is a static approximation: a #canFollowEntity: that tests its argument as a single entity is reported.'
+	^ 'Tools always receive a collection of entities from the buses. #canFollowEntities: must accept a collection; tools expecting one entity use #anyOne on it. This is a static approximation: a #canFollowEntities: that tests its argument as a single entity is reported.'
 ]
 
 { #category : 'accessing' }
@@ -86,9 +86,9 @@ MiToolReceivesCollectionRule >> delegates: aMethod argument: argName [
 
 { #category : 'accessing' }
 MiToolReceivesCollectionRule >> delegatingSelectors [
-	"Messages taking the received collection as argument and checking it: another #canFollowEntity:, or the test of MiAbstractBrowser that it holds Moose objects"
+	"Messages taking the received collection as argument and checking it: another #canFollowEntities:, or the test of MiAbstractBrowser that it holds Moose objects"
 
-	^ #( #canFollowEntity: #isCollectionOfMooseObjects: )
+	^ #( #canFollowEntities: #isCollectionOfMooseObjects: )
 ]
 
 { #category : 'private' }
@@ -104,7 +104,7 @@ MiToolReceivesCollectionRule >> selectorsSentTo: argName in: aMethod [
 { #category : 'testing' }
 MiToolReceivesCollectionRule >> shouldCheckMethod: aMethod [
 
-	^ aMethod selector = #canFollowEntity: and: [
+	^ aMethod selector = #canFollowEntities: and: [
 		  self isTool: aMethod methodClass ]
 ]
 

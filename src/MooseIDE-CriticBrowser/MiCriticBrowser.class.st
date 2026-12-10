@@ -15,7 +15,7 @@ Invariants:
 
 Main API:
 - class side: #open, #newModel;
-- #followEntities:, #canFollowEntity:, #miSelectedEntities;
+- #followEntities:, #canFollowEntities:, #miSelectedEntities;
 - #runAllRules, #runSelectedCondition, #deleteSelectedRule;
 - #exportRules, #importRules (and #exportRulesToStream:, #importRulesFromStream:).
 "
@@ -141,9 +141,9 @@ MiCriticBrowser >> browserClosed [
 ]
 
 { #category : 'testing' }
-MiCriticBrowser >> canFollowEntity: aCollection [
+MiCriticBrowser >> canFollowEntities: entities [
 
-	^ self isCollectionOfMooseObjects: aCollection
+	^ self isCollectionOfMooseObjects: entities
 ]
 
 { #category : 'layout' }

@@ -31,7 +31,7 @@ Invariants:
 
 Main API:
 - class side: #open, #newModel, #mapClass;
-- #followEntities:, #canFollowEntity:, #runVisualization.
+- #followEntities:, #canFollowEntities:, #runVisualization.
 "
 Class {
 	#name : 'MiSystemComplexityBrowser',
@@ -95,9 +95,9 @@ MiSystemComplexityBrowser >> buildVisualization [
 ]
 
 { #category : 'testing' }
-MiSystemComplexityBrowser >> canFollowEntity: aCollection [
+MiSystemComplexityBrowser >> canFollowEntities: entities [
 
-	^ self isCollectionOfMooseObjects: aCollection
+	^ self isCollectionOfMooseObjects: entities
 ]
 
 { #category : 'testing' }

@@ -118,7 +118,7 @@ MiBusLogBrowser >> canEditBuses [
 ]
 
 { #category : 'testing' }
-MiBusLogBrowser >> canFollowEntity: anObject [
+MiBusLogBrowser >> canFollowEntities: entities [
 
 	^ true
 ]

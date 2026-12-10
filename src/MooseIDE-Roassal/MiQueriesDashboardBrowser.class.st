@@ -16,7 +16,7 @@ Invariants:
 
 Main API:
 - class side: #open, #newModel;
-- #followEntities:, #canFollowEntity:;
+- #followEntities:, #canFollowEntities:;
 - #getQueries, #updatePresenters.
 "
 Class {
@@ -81,9 +81,9 @@ MiQueriesDashboardBrowser class >> title [
 ]
 
 { #category : 'testing' }
-MiQueriesDashboardBrowser >> canFollowEntity: aCollection [
+MiQueriesDashboardBrowser >> canFollowEntities: entities [
 
-	^ self isCollectionOfMooseObjects: aCollection
+	^ self isCollectionOfMooseObjects: entities
 ]
 
 { #category : 'actions' }

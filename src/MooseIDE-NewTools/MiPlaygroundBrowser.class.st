@@ -21,7 +21,7 @@ Invariants:
 
 Main API:
 - class side: #open, #newModel, #register;
-- #followEntities:, #canFollowEntity:;
+- #followEntities:, #canFollowEntities:;
 - #evaluateFirstPage, #miInspect.
 "
 Class {
@@ -129,7 +129,7 @@ MiPlaygroundBrowser class >> title [
 ]
 
 { #category : 'testing' }
-MiPlaygroundBrowser >> canFollowEntity: anObject [
+MiPlaygroundBrowser >> canFollowEntities: entities [
 
 	^ true
 ]

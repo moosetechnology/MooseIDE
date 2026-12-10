@@ -14,7 +14,7 @@ Invariants:
 - #entities answers the received entities (the union of both axes after #withX:withY:); #miSelectedEntities answers the selected entities.
 
 Main API:
-- #canFollowEntity:, #entities:, #withX:withY:;
+- #canFollowEntities:, #entities:, #withX:withY:;
 - #entities, #miSelectedEntities, #selectedEntities:;
 - #orderedNodesX, #orderedNodesY, #colorForTuple:, #displayValueForTuple:;
 - #userActionOn:, #openDetailedDSMOn:;
@@ -50,10 +50,10 @@ MiDSMModel class >> defaultShouldShowSelfDependencies [
 ]
 
 { #category : 'testing' }
-MiDSMModel >> canFollowEntity: anObject [
+MiDSMModel >> canFollowEntities: entities [
 
-	^ anObject isCollection and: [ 
-		  anObject allSatisfy: [ :a | 
+	^ entities isCollection and: [ 
+		  entities allSatisfy: [ :a | 
 			  a usesFamixTrait: TEntityMetaLevelDependency ] ].
 ]
 

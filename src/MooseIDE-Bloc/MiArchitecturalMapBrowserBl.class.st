@@ -96,9 +96,9 @@ MiArchitecturalMapBrowserBl >> buildTree [
 ]
 
 { #category : 'testing' }
-MiArchitecturalMapBrowserBl >> canFollowEntity: aCollection [
+MiArchitecturalMapBrowserBl >> canFollowEntities: entities [
 
-	^ self isCollectionOfMooseObjects: aCollection
+	^ self isCollectionOfMooseObjects: entities
 ]
 
 { #category : 'layouts' }

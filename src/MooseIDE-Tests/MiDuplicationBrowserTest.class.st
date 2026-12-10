@@ -174,14 +174,14 @@ MiDuplicationBrowserTest >> sourceCode: lineInterval [
 ]
 
 { #category : 'tests - actions' }
-MiDuplicationBrowserTest >> testCanFollowEntity [
+MiDuplicationBrowserTest >> testCanFollowEntities [
 
 	| entities |
 	entities := MooseGroup withAll: {
 		(self class: 'AClass' withSource: (1 to: 8)) .
 		(self method: 'aMethod' withSource: (1 to: 8)) }.
 
-	self assert: (browser canFollowEntity: entities)
+	self assert: (browser canFollowEntities: entities)
 
 ]
 
@@ -193,7 +193,7 @@ MiDuplicationBrowserTest >> testCannotFollowEntityNoSourceAnchor [
 		(self class: 'AClass') .
 		(self method: 'aMethod' withSource: (1 to: 8)) }.
 
-	self deny: (browser canFollowEntity: entities)
+	self deny: (browser canFollowEntities: entities)
 
 ]
 

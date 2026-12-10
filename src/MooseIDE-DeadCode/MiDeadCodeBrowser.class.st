@@ -22,7 +22,7 @@ Invariants:
 
 Main API:
 - class side: #open, #newModel;
-- #followEntities:, #canFollowEntity:;
+- #followEntities:, #canFollowEntities:;
 - #candidateEntities:, #updateChosenRules, #updateDeadEntities, #refactoringDone: called by the model.
 "
 Class {
@@ -88,10 +88,10 @@ MiDeadCodeBrowser class >> title [
 ]
 
 { #category : 'testing' }
-MiDeadCodeBrowser >> canFollowEntity: anObject [
+MiDeadCodeBrowser >> canFollowEntities: entities [
 
-	^anObject isCollection and:
-	[ anObject anySatisfy: [ :entity | entity usesFamixTrait: FamixTWithInvocations ] ]
+	^entities isCollection and:
+	[ entities anySatisfy: [ :entity | entity usesFamixTrait: FamixTWithInvocations ] ]
 ]
 
 { #category : 'layout' }

@@ -11,7 +11,7 @@ Collaborators:
 - the import dialog (#importFromFileUI).
 
 Invariants:
-- I do not follow entities (#canFollowEntity: answers false) and do not tag entities: I manipulate models, not entities.
+- I do not follow entities (#canFollowEntities: answers false) and do not tag entities: I manipulate models, not entities.
 
 Main API:
 - class side: #open, #newModel;
@@ -129,7 +129,7 @@ MiModelsBrowser >> browserClosed [
 ]
 
 { #category : 'testing' }
-MiModelsBrowser >> canFollowEntity: anObject [
+MiModelsBrowser >> canFollowEntities: entities [
 	^ false
 ]
 

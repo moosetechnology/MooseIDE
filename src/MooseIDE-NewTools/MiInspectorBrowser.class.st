@@ -16,7 +16,7 @@ Invariants:
 
 Main API:
 - class side: #open, #inspect:, #inspect:forBuses:, #newModel;
-- #followEntities:, #canFollowEntity:, #miInspector.
+- #followEntities:, #canFollowEntities:, #miInspector.
 "
 Class {
 	#name : 'MiInspectorBrowser',
@@ -98,7 +98,7 @@ MiInspectorBrowser class >> title [
 ]
 
 { #category : 'testing' }
-MiInspectorBrowser >> canFollowEntity: anEntity [
+MiInspectorBrowser >> canFollowEntities: entities [
 
 	"Returns true because all object can be inspected with this Midas inspector. It can be changed in future acording to new needs."
 

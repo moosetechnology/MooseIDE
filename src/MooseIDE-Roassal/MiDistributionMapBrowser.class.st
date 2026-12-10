@@ -1,7 +1,7 @@
 "
 I am a browser that displays a distribution map: how a property (shown by colors, using tags) is distributed over the children of the received entities.
 
-Accepted entities: a collection of Moose entities, preferably all of the same kind. An empty collection is accepted (entities can be propagated later). #canFollowEntity: never interacts with the user; the model asks for a confirmation (through #askConfirmation: of the browser) before receiving entities of different kinds, or too many entities, as the algorithm is in O(n^2). If the user declines, the previous entities are kept.
+Accepted entities: a collection of Moose entities, preferably all of the same kind. An empty collection is accepted (entities can be propagated later). #canFollowEntities: never interacts with the user; the model asks for a confirmation (through #askConfirmation: of the browser) before receiving entities of different kinds, or too many entities, as the algorithm is in O(n^2). If the user declines, the previous entities are kept.
 Highlight: the received entities, in the map.
 Propagate: the entities selected in the map or, if none, all the displayed entities.
 
@@ -30,7 +30,7 @@ Invariants:
 
 Main API:
 - class side: #open, #newModel, #mapClass;
-- #followEntities:, #canFollowEntity:, #runVisualization;
+- #followEntities:, #canFollowEntities:, #runVisualization;
 - #addDynamicTags:, #availableQueries, #askConfirmation: (asks the user, for my model).
 "
 Class {
@@ -113,10 +113,10 @@ MiDistributionMapBrowser >> browserClosed [
 ]
 
 { #category : 'testing' }
-MiDistributionMapBrowser >> canFollowEntity: aCollection [
-	"Only tells whether aCollection can be followed, without interacting with the user (the bus asks every open browser). The empty collection is accepted: this allows to open on it and to propagate entities later. Large or mixed collections are checked by my model when it receives them"
+MiDistributionMapBrowser >> canFollowEntities: entities [
+	"Only tells whether entities can be followed, without interacting with the user (the bus asks every open browser). The empty collection is accepted: this allows to open on it and to propagate entities later. Large or mixed collections are checked by my model when it receives them"
 
-	^ aCollection isCollection
+	^ entities isCollection
 ]
 
 { #category : 'testing' }

@@ -16,7 +16,7 @@ Invariants:
 
 Main API:
 - class side: #open;
-- #followEntities:, #canFollowEntity:, #runVisualization.
+- #followEntities:, #canFollowEntities:, #runVisualization.
 "
 Class {
 	#name : 'MiLayerVisualizationBrowser',
@@ -67,9 +67,9 @@ MiLayerVisualizationBrowser class >> title [
 ]
 
 { #category : 'testing' }
-MiLayerVisualizationBrowser >> canFollowEntity: aCollection [
+MiLayerVisualizationBrowser >> canFollowEntities: entities [
 
-	^ self isCollectionOfMooseObjects: aCollection
+	^ self isCollectionOfMooseObjects: entities
 ]
 
 { #category : 'layout' }

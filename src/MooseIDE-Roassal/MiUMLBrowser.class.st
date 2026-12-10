@@ -31,7 +31,7 @@ Invariants:
 
 Main API:
 - class side: #open, #newModel, #mapClass;
-- #followEntities:, #canFollowEntity:, #highlightEntity:, #selected:.
+- #followEntities:, #canFollowEntities:, #highlightEntity:, #selected:.
 "
 Class {
 	#name : 'MiUMLBrowser',
@@ -91,10 +91,10 @@ MiUMLBrowser class >> title [
 ]
 
 { #category : 'testing' }
-MiUMLBrowser >> canFollowEntity: aCollection [
+MiUMLBrowser >> canFollowEntities: entities [
 
-	^ (self isCollectionOfMooseObjects: aCollection) and: [
-		  aCollection asMooseSpecializedGroup isKindOf: FamixTypeGroup ]
+	^ (self isCollectionOfMooseObjects: entities) and: [
+		  entities asMooseSpecializedGroup isKindOf: FamixTypeGroup ]
 ]
 
 { #category : 'testing' }

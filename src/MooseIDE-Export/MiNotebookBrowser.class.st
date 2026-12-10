@@ -29,7 +29,7 @@ Invariants:
 
 Main API:
 - class side: #open, #newModel;
-- #followEntities:, #canFollowEntity:.
+- #followEntities:, #canFollowEntities:.
 "
 Class {
 	#name : 'MiNotebookBrowser',
@@ -92,7 +92,7 @@ MiNotebookBrowser class >> title [
 ]
 
 { #category : 'testing' }
-MiNotebookBrowser >> canFollowEntity: anObject [
+MiNotebookBrowser >> canFollowEntities: entities [
 
 	^ true
 ]

@@ -86,12 +86,12 @@ MiButterflyMapBrowserBl >> buildTree [
 ]
 
 { #category : 'testing' }
-MiButterflyMapBrowserBl >> canFollowEntity: someEntities [
+MiButterflyMapBrowserBl >> canFollowEntities: entities [
 	"As the Roassal butterfly map: I show one entity, anyOne of the received collection"
 
-	^ (self isCollectionOfMooseObjects: someEntities) and: [
-			  (someEntities isMooseObject and: [ someEntities isMooseModel ]) not and: [
-				  someEntities isNotEmpty and: [ someEntities anyOne isMooseEntity ] ] ]
+	^ (self isCollectionOfMooseObjects: entities) and: [
+			  (entities isMooseObject and: [ entities isMooseModel ]) not and: [
+				  entities isNotEmpty and: [ entities anyOne isMooseEntity ] ] ]
 ]
 
 { #category : 'actions' }

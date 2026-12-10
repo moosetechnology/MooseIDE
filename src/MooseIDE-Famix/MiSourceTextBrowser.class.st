@@ -17,7 +17,7 @@ Invariants:
 
 Main API:
 - class side: #open, #newModel;
-- #followEntities:, #canFollowEntity:;
+- #followEntities:, #canFollowEntities:;
 - #editExternally:, #externalEditor.
 "
 Class {
@@ -82,13 +82,13 @@ MiSourceTextBrowser class >> title [
 ]
 
 { #category : 'testing' }
-MiSourceTextBrowser >> canFollowEntity: someEntities [
+MiSourceTextBrowser >> canFollowEntities: entities [
 	"I show one entity: anyOne of the received collection"
 
-	^ (self isCollectionOfMooseObjects: someEntities) and: [
-		  (someEntities isMooseObject and: [ someEntities isMooseModel ]) not and: [
-			  someEntities isNotEmpty and: [
-				  someEntities anyOne usesFamixTrait: FamixTSourceEntity ] ] ]
+	^ (self isCollectionOfMooseObjects: entities) and: [
+		  (entities isMooseObject and: [ entities isMooseModel ]) not and: [
+			  entities isNotEmpty and: [
+				  entities anyOne usesFamixTrait: FamixTSourceEntity ] ] ]
 ]
 
 { #category : 'ports' }

@@ -20,7 +20,7 @@ Controls:
 - Double click on a cell to open a detailed DSM
 
 Collaborators:
-- MiDSMModel, my model, computes the matrix, the order of the entities and the colors of the cells; it decides which entities I accept (#canFollowEntity:);
+- MiDSMModel, my model, computes the matrix, the order of the entities and the colors of the cells; it decides which entities I accept (#canFollowEntities:);
 - MiDSMVisualization, the matrix itself, which shares my model.
 
 Invariants:
@@ -29,7 +29,7 @@ Invariants:
 
 Main API:
 - class side: #open, #newModel, #openWithX:withY:;
-- #followEntities:, #canFollowEntity:, #miSelectedEntities;
+- #followEntities:, #canFollowEntities:, #miSelectedEntities;
 - #buildDSM, #showSCC:, #withX:withY:.
 "
 Class {
@@ -114,9 +114,9 @@ MiDSMBrowser >> buildDSM [
 ]
 
 { #category : 'testing' }
-MiDSMBrowser >> canFollowEntity: anObject [
+MiDSMBrowser >> canFollowEntities: entities [
 
-	^ specModel canFollowEntity: anObject
+	^ specModel canFollowEntities: entities
 ]
 
 { #category : 'testing' }

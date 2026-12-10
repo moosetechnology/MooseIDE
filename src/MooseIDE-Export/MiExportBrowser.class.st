@@ -16,7 +16,7 @@ Invariants:
 
 Main API:
 - class side: #open, #newModel;
-- #followEntities:, #canFollowEntity:, #miSelectedEntities;
+- #followEntities:, #canFollowEntities:, #miSelectedEntities;
 - #updateTable, #exportEntitiesToCSV, #toggleCommentsColumn, #clearEntities.
 "
 Class {
@@ -97,7 +97,7 @@ MiExportBrowser >> addCommentsColumn [
 ]
 
 { #category : 'testing' }
-MiExportBrowser >> canFollowEntity: anObject [
+MiExportBrowser >> canFollowEntities: entities [
 
 	^ true
 ]

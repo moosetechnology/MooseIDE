@@ -13,11 +13,11 @@ Collaborators:
 
 Invariants:
 - by convention, the model of MiXyzBrowser is MiXyzModel; it keeps the displayed entities (#entities) and the selected ones (#miSelectedEntities);
-- I am abstract; a concrete browser must at least implement #canFollowEntity:; its #followEntities: overrides call super first;
+- I am abstract; a concrete browser must at least implement #canFollowEntities:; its #followEntities: overrides call super first;
 
 Main API, to override in concrete browsers:
 Instance side:
-- #canFollowEntity: which entities the browser accepts;
+- #canFollowEntities: which entities the browser accepts;
 - #followEntities: what to do with the collection of entities received in Follow mode (here: update the window title and pass them to the model with #entities:);
 - #canHighlight and #highlightEntity: the Highlight mode behavior;
 - #miSelectedEntities: the entity (or entities) to propagate, usually asked to the model;
@@ -465,9 +465,9 @@ MiAbstractBrowser >> canFollow [
 ]
 
 { #category : 'testing' }
-MiAbstractBrowser >> canFollowEntity: anObject [
+MiAbstractBrowser >> canFollowEntities: entities [
 
-	"whether the browser accepts to deal with anObject"
+	"whether the browser accepts to deal with entities"
 
 	self subclassResponsibility
 ]

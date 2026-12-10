@@ -1,7 +1,7 @@
 "
 I check at run time that every tool can receive a collection of entities (the rule MiToolReceivesCollectionRule only approximates it statically).
 
-Purpose: feed each tool directly (#followEntity:) with a collection of at least two entities it accepts (#canFollowEntity:), and check that it followed them without error and that its model's #entities holds them. The Models browser receives nothing: its model must hold the Moose models of the root.
+Purpose: feed each tool directly (#followEntity:) with a collection of at least two entities it accepts (#canFollowEntities:), and check that it followed them without error and that its model's #entities holds them. The Models browser receives nothing: its model must hold the Moose models of the root.
 Collaborators: MiArchitecturalRuntimeTest (tool list, fixture, feeding, failure message); each tool browser and its model.
 Invariants: every tool is either checked or listed in #exemptions with its reason; a tool accepting none of the fixture entities fails.
 Main API: #testRule (inherited), #exemptions, #checkTool:.

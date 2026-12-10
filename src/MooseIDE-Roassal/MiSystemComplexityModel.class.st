@@ -125,7 +125,7 @@ MiSystemComplexityModel >> availableMetrics [
 { #category : 'accessing' }
 MiSystemComplexityModel >> availableMetricsForEntities [
 	"entities are 
-		- MooseObjects (See MiSystemComplexityBrowser>>#canFollowEntity:) 
+		- MooseObjects (See MiSystemComplexityBrowser>>#canFollowEntities:) 
 		- returning true to #isClass (See MiSystemComplexityBrowser>>#followEntity:) 
 	i.e. instances of FamixXYZClass.
 	We still have to take an entity to get the correct metamodel for the metadescription"

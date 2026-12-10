@@ -12,7 +12,7 @@ Collaborators:
 
 Invariants:
 - my model has no state: each page has its own MiBusLogModel;
-- I do not follow entities myself (#canFollowEntity: answers false), do not tag entities and have no settings.
+- I do not follow entities myself (#canFollowEntities: answers false), do not tag entities and have no settings.
 - #miSelectedEntities is not overridden: it is delegated to my model, which holds the selection.
 
 Main API:
@@ -73,7 +73,7 @@ MiLogsBrowser class >> title [
 ]
 
 { #category : 'testing' }
-MiLogsBrowser >> canFollowEntity: anObject [
+MiLogsBrowser >> canFollowEntities: entities [
 
 	"Subpresenters are MiBrowsers. They are responsible for entities reception"
 
