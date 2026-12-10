@@ -155,11 +155,11 @@ Here, we thus have to restore the initial default bus as actual default."
 
 	"Default bus has received the entity"
 	self
-		assertCollection: defaultBus logger mostRecentEntity
+		assertCollection: defaultBus logger mostRecentEntities
 		hasSameElements: mooseModel entities.
 
 	"Other buses have not."
-	otherBuses do: [ :b | self assert: b logger mostRecentEntity isNil ]
+	otherBuses do: [ :b | self assert: b logger mostRecentEntities isNil ]
 ]
 
 { #category : 'tests dragNDrop' }

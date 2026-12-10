@@ -34,7 +34,7 @@ MiLogger >> logs: anObject [
 ]
 
 { #category : 'accessing' }
-MiLogger >> mostRecentEntity [
+MiLogger >> mostRecentEntities [
 	^ self mostRecentLog ifNotNil: [ :log | log entities ]
 ]
 
@@ -46,7 +46,7 @@ MiLogger >> mostRecentLog [
 { #category : 'api' }
 MiLogger >> newLogFor: entities [
 
-	^ self mostRecentEntity == entities
+	^ self mostRecentEntities == entities
 		  ifTrue: [ self mostRecentLog ]
 		  ifFalse: [ logs addFirst: (MiSelectedEntitiesLog entities: entities) ]
 ]

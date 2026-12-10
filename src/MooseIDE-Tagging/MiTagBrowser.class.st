@@ -68,7 +68,7 @@ MiTagBrowser class >> menuPriority [
 { #category : 'instance creation' }
 MiTagBrowser class >> mostRecentModel [
 
-	^ self currentApplication defaultBus logger mostRecentEntity
+	^ self currentApplication defaultBus logger mostRecentEntities
 		  ifNotNil: [ :entity | entity mooseModel ]
 		  ifNil: [ MooseModel new ]
 ]

@@ -34,12 +34,12 @@ MiLoggerTest >> testClean [
 ]
 
 { #category : 'tests' }
-MiLoggerTest >> testMostRecentEntity [
+MiLoggerTest >> testMostRecentEntities [
 	| entity |
-	self assert: logger mostRecentEntity equals: nil.
+	self assert: logger mostRecentEntities equals: nil.
 	entity := MooseEntity new.
 	logger newLogFor: entity.
-	self assert: logger mostRecentEntity equals: entity
+	self assert: logger mostRecentEntities equals: entity
 ]
 
 { #category : 'tests' }

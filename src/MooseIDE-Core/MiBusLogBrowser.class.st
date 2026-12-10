@@ -12,7 +12,7 @@ Collaborators:
 - MiLogsBrowser, which creates one of me per bus with the class-side #forBus:application:.
 
 Invariants:
-- my model gets the logger before I receive the most recent entity of the bus, so the list can be filled;
+- my model gets the logger before I receive the most recent entities of the bus, so the list can be filled;
 - I do not tag entities, have no settings and cannot edit buses.
 - #miSelectedEntities is not overridden: it is delegated to my model, which holds the selection.
 
@@ -138,7 +138,7 @@ MiBusLogBrowser >> clearLogs [
 
 { #category : 'buses' }
 MiBusLogBrowser >> followBus: aBus [
-	"The model needs the logger before super, which receives the most recent entity of the bus"
+	"The model needs the logger before super, which receives the most recent entities of the bus"
 
 	specModel logger: aBus logger.
 	super followBus: aBus

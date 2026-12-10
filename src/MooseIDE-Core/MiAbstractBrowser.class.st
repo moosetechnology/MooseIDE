@@ -520,7 +520,7 @@ MiAbstractBrowser >> followBus: aBus [
 	self buses add: aBus.
 	aBus registerBrowser: self.
 	self window ifNotNil: [ self updateBusButton ].
-	self receiveEntities: aBus logger mostRecentEntity.
+	self receiveEntities: aBus logger mostRecentEntities.
 	application defaultBus: aBus
 ]
 
