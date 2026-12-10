@@ -9,10 +9,10 @@ Collaborators:
 
 Invariants:
 - #selectedEntities (inherited) is always a collection (empty by default and after #unselectAll, done when new entities are received);
-- #miSelectedItem answers #selectedEntities, or all the displayed types when it is empty.
+- #miSelectedEntities answers #selectedEntities, or all the displayed types when it is empty.
 
 Main API:
-- #entities, #entities:, #selectedEntities, #selectedEntities:, #unselectAll, #miSelectedItem;
+- #entities, #entities:, #selectedEntities, #selectedEntities:, #unselectAll, #miSelectedEntities;
 - #showAttributes, #showAttributes:, #showMethods, #showMethods:;
 - settings: #hasSettings, #currentConfiguration, #updateFromConfiguration:.
 "
@@ -85,7 +85,7 @@ MiUMLModel >> initialize [
 ]
 
 { #category : 'accessing' }
-MiUMLModel >> miSelectedItem [
+MiUMLModel >> miSelectedEntities [
 	"The types selected in the diagram (empty when none is selected)"
 
 	^ selectedEntities

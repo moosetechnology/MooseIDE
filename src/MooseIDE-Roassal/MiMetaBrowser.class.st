@@ -18,7 +18,7 @@ Invariants:
 
 Main API:
 - class side: #open, #newModel;
-- #followEntities:, #canFollowEntity:, #miSelectedItem, #selected:.
+- #followEntities:, #canFollowEntities:, #miSelectedEntities, #selected:.
 "
 Class {
 	#name : 'MiMetaBrowser',
@@ -109,9 +109,9 @@ MiMetaBrowser class >> title [
 ]
 
 { #category : 'testing' }
-MiMetaBrowser >> canFollowEntity: aCollection [
+MiMetaBrowser >> canFollowEntities: receivedEntities [
 
-	^ self isCollectionOfMooseObjects: aCollection
+	^ self isCollectionOfMooseObjects: receivedEntities
 ]
 
 { #category : 'actions' }

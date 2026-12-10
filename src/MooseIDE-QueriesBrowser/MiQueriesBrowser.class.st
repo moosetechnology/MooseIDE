@@ -16,7 +16,7 @@ Invariants:
 
 Main API:
 - class side: #open, #newModel;
-- #followEntities:, #canFollowEntity:, #miSelectedItem;
+- #followEntities:, #canFollowEntities:, #miSelectedEntities;
 - #selectQuery:, #selectedQuery, #rootQuery, #clearQueries, #updateSelectedQuery.
 "
 Class {
@@ -96,10 +96,10 @@ MiQueriesBrowser >> browserClosed [
 ]
 
 { #category : 'testing' }
-MiQueriesBrowser >> canFollowEntity: aCollection [
+MiQueriesBrowser >> canFollowEntities: entities [
 
-	^ (self isCollectionOfMooseObjects: aCollection) and: [
-		  aCollection anySatisfy: [ :each | each isQueryable ] ]
+	^ (self isCollectionOfMooseObjects: entities) and: [
+		  entities anySatisfy: [ :each | each isQueryable ] ]
 ]
 
 { #category : 'testing' }

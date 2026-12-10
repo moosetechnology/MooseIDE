@@ -8,9 +8,9 @@ Collaborators:
 
 Invariants:
 - #entities answers the received Moose model (itself a collection of entities), whose files the browser displays;
-- #miSelectedItem answers #entities, always a collection (empty before any entity is received).
+- #miSelectedEntities answers #entities, always a collection (empty before any entity is received).
 
-Main API: #mooseModel, #mooseModel:, #fileReference, #fileReference:, #entities, #miSelectedItem.
+Main API: #mooseModel, #mooseModel:, #fileReference, #fileReference:, #entities, #miSelectedEntities.
 "
 Class {
 	#name : 'MiFilesModel',
@@ -43,7 +43,7 @@ MiFilesModel >> fileReference: anObject [
 ]
 
 { #category : 'accessing' }
-MiFilesModel >> miSelectedItem [
+MiFilesModel >> miSelectedEntities [
 	"Nothing is selected in the files browser: the actions work on all its entities (see #entitiesForActions)"
 
 	^ #(  )

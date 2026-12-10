@@ -31,7 +31,7 @@ Invariants:
 
 Main API:
 - class side: #open, #newModel, #mapClass;
-- #followEntities:, #canFollowEntity:, #runVisualization;
+- #followEntities:, #canFollowEntities:, #runVisualization;
 - #selectRelatedTo:.
 "
 Class {
@@ -110,9 +110,9 @@ MiArchitecturalMapBrowser >> availableMapLayouts [
 ]
 
 { #category : 'testing' }
-MiArchitecturalMapBrowser >> canFollowEntity: aCollection [
+MiArchitecturalMapBrowser >> canFollowEntities: entities [
 
-	^ self isCollectionOfMooseObjects: aCollection
+	^ self isCollectionOfMooseObjects: entities
 ]
 
 { #category : 'testing' }

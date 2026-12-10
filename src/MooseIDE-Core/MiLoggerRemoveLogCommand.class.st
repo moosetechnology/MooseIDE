@@ -21,11 +21,11 @@ MiLoggerRemoveLogCommand class >> defaultName [
 { #category : 'testing' }
 MiLoggerRemoveLogCommand >> canBeExecuted [
 
-	^ self context miSelectedItem isNotNil
+	^ self context miSelectedEntities isNotNil
 ]
 
 { #category : 'executing' }
 MiLoggerRemoveLogCommand >> execute [
 
-	^ self context removeSelectedLog
+	^ self context removeSelectedLogs
 ]

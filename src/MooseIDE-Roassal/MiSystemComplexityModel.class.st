@@ -9,10 +9,10 @@ Collaborators:
 
 Invariants:
 - #selectedEntities (inherited) is always a collection (empty by default), set by the browser through #selectedEntities: when the selection of the map changes;
-- #miSelectedItem answers #selectedEntities, or all the entities when it is empty.
+- #miSelectedEntities answers #selectedEntities, or all the entities when it is empty.
 
 Main API:
-- #entities, #entities:, #selectedEntities:, #miSelectedItem;
+- #entities, #entities:, #selectedEntities:, #miSelectedEntities;
 - #heightMetric, #widthMetric, #colorMetric, #availableMetrics, #availableMetricsForEntities;
 - settings: #hasSettings, #currentConfiguration, #updateFromConfiguration:.
 "
@@ -125,7 +125,7 @@ MiSystemComplexityModel >> availableMetrics [
 { #category : 'accessing' }
 MiSystemComplexityModel >> availableMetricsForEntities [
 	"entities are 
-		- MooseObjects (See MiSystemComplexityBrowser>>#canFollowEntity:) 
+		- MooseObjects (See MiSystemComplexityBrowser>>#canFollowEntities:) 
 		- returning true to #isClass (See MiSystemComplexityBrowser>>#followEntity:) 
 	i.e. instances of FamixXYZClass.
 	We still have to take an entity to get the correct metamodel for the metadescription"
@@ -229,7 +229,7 @@ MiSystemComplexityModel >> initializeSettings [
 ]
 
 { #category : 'accessing' }
-MiSystemComplexityModel >> miSelectedItem [
+MiSystemComplexityModel >> miSelectedEntities [
 	"The entities selected in the map (empty when none is selected)"
 
 	^ selectedEntities

@@ -23,21 +23,21 @@ MiUMLBrowserTest >> testCanTagEntities [
 ]
 
 { #category : 'tests' }
-MiUMLBrowserTest >> testMiSelectedItem [
-	"Without selection, miSelectedItem is empty and the actions work on all the entities"
+MiUMLBrowserTest >> testMiSelectedEntities [
+	"Without selection, miSelectedEntities is empty and the actions work on all the entities"
 
-	self assert: browser miSelectedItem isEmpty.
+	self assert: browser miSelectedEntities isEmpty.
 
 	entityToSelect := FamixStClass named: 'TestClass'.
 	browser followEntities: { entityToSelect }.
 
-	self assert: browser miSelectedItem isEmpty.
+	self assert: browser miSelectedEntities isEmpty.
 	self assert: browser specModel entitiesForActions size equals: 1.
 	self assert: browser specModel entitiesForActions anyOne equals: entityToSelect
 ]
 
 { #category : 'tests' }
-MiUMLBrowserTest >> testMiSelectedItemWithSelection [
+MiUMLBrowserTest >> testMiSelectedEntitiesWithSelection [
 	"returns selected entities"
 	| map entity1 entity2 entity3 |
 	entity1 := FamixStClass new name: 'class1' ; yourself.
@@ -49,7 +49,7 @@ MiUMLBrowserTest >> testMiSelectedItemWithSelection [
 	browser followEntities: { entity1 . entity2 . entity3 }.
 	map canvas setSelectedShapes: (RSGroup with: (map shapeFromEntity: entity1) with: (map shapeFromEntity: entity3)).
 	
-	self assertCollection: browser miSelectedItem hasSameElements:   { entity1 . entity3 }.
+	self assertCollection: browser miSelectedEntities hasSameElements:   { entity1 . entity3 }.
 ]
 
 { #category : 'tests' }

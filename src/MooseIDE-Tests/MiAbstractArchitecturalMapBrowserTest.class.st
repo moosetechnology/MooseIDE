@@ -44,15 +44,15 @@ MiAbstractArchitecturalMapBrowserTest >> setUp [
 ]
 
 { #category : 'tests' }
-MiAbstractArchitecturalMapBrowserTest >> testMiSelectedItemWithoutSelection [
-	"miSelectedItem is empty, the actions work on all entities"
+MiAbstractArchitecturalMapBrowserTest >> testMiSelectedEntitiesWithoutSelection [
+	"miSelectedEntities is empty, the actions work on all entities"
 
 	browser followEntities: {
 			entity1.
 			entity2.
 			entity3 }.
 
-	self assertEmpty: browser miSelectedItem.
+	self assertEmpty: browser miSelectedEntities.
 	self assertCollection: browser specModel entitiesForActions hasSameElements: {
 			entity1.
 			entity2.

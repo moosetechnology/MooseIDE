@@ -12,11 +12,11 @@ Collaborators:
 Invariants:
 - receiving nil changes nothing;
 - I tell my model the entities of the last page of the inspector (#updateSelectionFromLastPage), which it propagates.
-- #miSelectedItem is not overridden: it is delegated to my model, which holds the selection.
+- #miSelectedEntities is not overridden: it is delegated to my model, which holds the selection.
 
 Main API:
 - class side: #open, #inspect:, #inspect:forBuses:, #newModel;
-- #followEntities:, #canFollowEntity:, #miInspector.
+- #followEntities:, #canFollowEntities:, #miInspector.
 "
 Class {
 	#name : 'MiInspectorBrowser',
@@ -98,7 +98,7 @@ MiInspectorBrowser class >> title [
 ]
 
 { #category : 'testing' }
-MiInspectorBrowser >> canFollowEntity: anEntity [
+MiInspectorBrowser >> canFollowEntities: entities [
 
 	"Returns true because all object can be inspected with this Midas inspector. It can be changed in future acording to new needs."
 

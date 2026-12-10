@@ -17,11 +17,11 @@ Collaborators:
 Invariants:
 - I am registered as the #workspace tool of the image (class-side #register, done in #initialize), so I replace the Pharo playground;
 - I have no browser toolbar (class-side #shouldBuildToolbar answers false), do not tag entities and have no settings.
-- #miSelectedItem is not overridden: it is delegated to my model, which holds the selection.
+- #miSelectedEntities is not overridden: it is delegated to my model, which holds the selection.
 
 Main API:
 - class side: #open, #newModel, #register;
-- #followEntities:, #canFollowEntity:;
+- #followEntities:, #canFollowEntities:;
 - #evaluateFirstPage, #miInspect.
 "
 Class {
@@ -129,7 +129,7 @@ MiPlaygroundBrowser class >> title [
 ]
 
 { #category : 'testing' }
-MiPlaygroundBrowser >> canFollowEntity: anObject [
+MiPlaygroundBrowser >> canFollowEntities: entities [
 
 	^ true
 ]

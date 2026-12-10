@@ -23,7 +23,7 @@ MiArchitecturalMapBrowserBlTest >> testAvailableLayoutsAreTheBlocOnes [
 ]
 
 { #category : 'tests' }
-MiArchitecturalMapBrowserBlTest >> testMiSelectedItemWithSelection [
+MiArchitecturalMapBrowserBlTest >> testMiSelectedEntitiesWithSelection [
 	"returns selected entities: entity1 and entity3 selected in the map (through its visualization, in the UI process of its space)"
 
 	browser followEntities: {
@@ -37,7 +37,7 @@ MiArchitecturalMapBrowserBlTest >> testMiSelectedItemWithSelection [
 						 {
 							 entity1.
 							 entity3 } includes: each entity ]) ].
-	self assertCollection: browser miSelectedItem hasSameElements: {
+	self assertCollection: browser miSelectedEntities hasSameElements: {
 			entity1.
 			entity3 }
 ]

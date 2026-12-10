@@ -10,12 +10,12 @@ Collaborators:
 
 Invariants:
 - #entities answers the received entities; the map is centered on one of them (#currentEntity), which navigation in the map can change;
-- #miSelectedItem answers the entities selected in the map (#selectedEntities, kept by MiAbstractModel), else the central entity in a collection (empty when there is none).
+- #miSelectedEntities answers the entities selected in the map (#selectedEntities, kept by MiAbstractModel), else the central entity in a collection (empty when there is none).
 
 Main API:
 - #currentEntity, #currentEntity:;
 - #leftEntitiesFor:, #rightEntitiesFor:, #childrenFor:;
-- #entities, #miSelectedItem;
+- #entities, #miSelectedEntities;
 - settings: #hasSettings, #currentConfiguration, #updateFromConfiguration:.
 "
 Class {
@@ -100,7 +100,7 @@ MiButterflyMapModel >> leftEntitiesFor: anEntity [
 ]
 
 { #category : 'accessing' }
-MiButterflyMapModel >> miSelectedItem [
+MiButterflyMapModel >> miSelectedEntities [
 	"The entities selected in the map, else the central entity (in a collection, empty when there is none)"
 
 	selectedEntities ifNotEmpty: [ ^ selectedEntities ].

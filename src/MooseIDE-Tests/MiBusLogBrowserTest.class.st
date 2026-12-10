@@ -45,26 +45,26 @@ MiBusLogBrowserTest >> testCanTagEntities [
 ]
 
 { #category : 'tests' }
-MiBusLogBrowserTest >> testMiSelectedItem [
+MiBusLogBrowserTest >> testMiSelectedEntities [
 	" test that by default there are no selected items"
 
-	self assert: browser miSelectedItem isEmpty.
+	self assert: browser miSelectedEntities isEmpty.
 
 	self receiveEntityToSelect.
 
-	self assert: browser miSelectedItem isEmpty
+	self assert: browser miSelectedEntities isEmpty
 ]
 
 { #category : 'running' }
 MiBusLogBrowserTest >> testOpenOnLatestEntity [
 	"test that new browser opens on the last selected entity"
 
-	self assert: browser miSelectedItem isEmpty.
+	self assert: browser miSelectedEntities isEmpty.
 
 	self receiveEntityToSelect.
 
 	newBrowser := self browserClass openForTests: self application.
 	newBrowser getDisplayedList clickAtIndex: 1.
 
-	self assertCollection: newBrowser miSelectedItem hasSameElements: entityToSelect
+	self assertCollection: newBrowser miSelectedEntities hasSameElements: entityToSelect
 ]

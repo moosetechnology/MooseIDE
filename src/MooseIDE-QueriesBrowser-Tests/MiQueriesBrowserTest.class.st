@@ -63,7 +63,7 @@ MiQueriesBrowserTest >> setUp [
 
 	super setUp.
 	helper := FQTestsHelper new.
-	browser receiveEntity: helper classesAndMethods
+	browser receiveEntities: helper classesAndMethods
 ]
 
 { #category : 'tests' }

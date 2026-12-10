@@ -4,7 +4,7 @@ I present the queries associated with a model.
 Accepted entities: any Moose object; the Moose model is accessed from it.
 It looks for queries that could be applied on the model, using the subclasses of MiAbstractQueriesHolder: the first one that applies to the model provides its methods with the <query> pragma.
 Highlight: none.
-Propagate: nothing (#miSelectedItem answers nil).
+Propagate: nothing (#miSelectedEntities answers nil).
 
 Collaborators:
 - MiQueriesDashboardModel, my model, keeps the Moose model;
@@ -16,7 +16,7 @@ Invariants:
 
 Main API:
 - class side: #open, #newModel;
-- #followEntities:, #canFollowEntity:;
+- #followEntities:, #canFollowEntities:;
 - #getQueries, #updatePresenters.
 "
 Class {
@@ -81,9 +81,9 @@ MiQueriesDashboardBrowser class >> title [
 ]
 
 { #category : 'testing' }
-MiQueriesDashboardBrowser >> canFollowEntity: aCollection [
+MiQueriesDashboardBrowser >> canFollowEntities: entities [
 
-	^ self isCollectionOfMooseObjects: aCollection
+	^ self isCollectionOfMooseObjects: entities
 ]
 
 { #category : 'actions' }

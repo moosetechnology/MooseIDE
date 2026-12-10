@@ -9,9 +9,9 @@ Collaborators:
 
 Invariants:
 - I have no state besides the inherited #entities, which stays empty;
-- #miSelectedItem answers an empty collection when no page is selected.
+- #miSelectedEntities answers an empty collection when no page is selected.
 
-Main API: #miSelectedItem.
+Main API: #miSelectedEntities.
 "
 Class {
 	#name : 'MiLogsModel',
@@ -22,10 +22,10 @@ Class {
 }
 
 { #category : 'accessing' }
-MiLogsModel >> miSelectedItem [
+MiLogsModel >> miSelectedEntities [
 	"The selection of the bus log shown in the selected page"
 
 	^ browser selectedBusLogBrowser
 		  ifNil: [ #(  ) ]
-		  ifNotNil: [ :page | page miSelectedItem ]
+		  ifNotNil: [ :page | page miSelectedEntities ]
 ]

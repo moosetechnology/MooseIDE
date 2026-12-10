@@ -1,12 +1,12 @@
 "
-I check that all tools must propagate a collection of entities on the buses. The #miSelectedItem and #miSelectedItemToPropagate methods of browsers and models must answer a collection; tools expecting a single entity use #anyOne on it.
+I check that all tools must propagate a collection of entities on the buses. The #miSelectedEntities and #miSelectedItemToPropagate methods of browsers and models must answer a collection; tools expecting a single entity use #anyOne on it.
 
 Collaborators: MiAbstractArchitecturalRule (definitions of browsers and models, #isTool:, #modelNameFor:); Renraku, which gives me each method (class-side #checksMethod).
 
 Invariants:
 - I am a static approximation: an answered expression is accepted only if it is recognizably a collection:
   - a literal array or {...};
-  - a message known to answer a collection (#collectionSelectors, including delegation to #miSelectedItem, #entities and #mooseModel: a Moose model is itself a collection of entities);
+  - a message known to answer a collection (#collectionSelectors, including delegation to #miSelectedEntities, #entities and #mooseModel: a Moose model is itself a collection of entities);
   - the creation of an instance of one of #collectionClasses;
   - ifEmpty:/ifNil:ifNotNil: whose possible values all qualify;
   - a message to self, or to specModel in a browser, whose method answers a collection (followed recursively; #visited stops cycles);
@@ -39,7 +39,7 @@ MiToolPropagatesCollectionRule class >> checksMethod [
 
 { #category : 'accessing' }
 MiToolPropagatesCollectionRule class >> rationale [
-	^ 'Tools always propagate a collection of entities on the buses. #miSelectedItem and #miSelectedItemToPropagate must answer a collection (tools expecting one entity use #anyOne on it). This is a static approximation: a return value that is not recognizably a collection is reported.'
+	^ 'Tools always propagate a collection of entities on the buses. #miSelectedEntities and #miSelectedItemToPropagate must answer a collection (tools expecting one entity use #anyOne on it). This is a static approximation: a return value that is not recognizably a collection is reported.'
 ]
 
 { #category : 'accessing' }
@@ -81,7 +81,7 @@ MiToolPropagatesCollectionRule >> basicCheck: aMethod [
 
 { #category : 'accessing' }
 MiToolPropagatesCollectionRule >> checkedSelectors [
-	^ #( #miSelectedItem #miSelectedItemToPropagate )
+	^ #( #miSelectedEntities #miSelectedItemToPropagate )
 ]
 
 { #category : 'accessing' }
@@ -105,7 +105,7 @@ MiToolPropagatesCollectionRule >> collectionSelectors [
 	^ #( #collect: #select: #reject: #flatCollect: #collect:thenSelect: #select:thenCollect: #collect:thenReject: #reject:thenCollect: #copyWith: #copyWithout: #sorted #sorted: #specialize #intersection: #union: #difference: #asMooseGroup #asMooseSpecializedGroup #asArray #asOrderedCollection #asSet #asCollection
 	#items #selectedItems #entitiesTaggedWith:
 	#mooseModel #mooseModelOf: #result #propagatableEntitiesIn:
-	#miSelectedItem #miSelectedItemToPropagate #entities )
+	#miSelectedEntities #miSelectedItemToPropagate #entities )
 		  copyWith: #,
 ]
 
@@ -164,12 +164,12 @@ MiToolPropagatesCollectionRule >> isCollectionNode: aNode in: aMethod [
 
 { #category : 'private' }
 MiToolPropagatesCollectionRule >> isCollectionVariable: aNode in: aMethod [
-	"A temporary or an instance variable is a collection if all the values assigned to it are. An argument is if its name says so (#collectionArgumentNameParts)"
+	"A temporary or an instance variable is a collection if all the values assigned to it are. An argument is if its name says so (#collectionArgumentNameParts, case ignored: entities, aGroup)"
 
 	| assignments |
 	aNode isArgumentVariable ifTrue: [
 		^ self collectionArgumentNameParts anySatisfy: [ :part |
-			  aNode name includesSubstring: part ] ].
+			  aNode name includesSubstring: part caseSensitive: false ] ].
 	(aNode isTempVariable or: [ aNode isInstanceVariable ]) ifFalse: [ ^ false ].
 	assignments := aNode isTempVariable
 		ifTrue: [ self assignmentsTo: aNode name in: { aMethod } ]

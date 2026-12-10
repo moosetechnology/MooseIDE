@@ -31,7 +31,7 @@ Invariants:
 
 Main API:
 - class side: #open, #newModel, #mapClass;
-- #followEntities:, #canFollowEntity:, #run.
+- #followEntities:, #canFollowEntities:, #run.
 "
 Class {
 	#name : 'MiButterflyMapBrowser',
@@ -91,12 +91,12 @@ MiButterflyMapBrowser class >> title [
 ]
 
 { #category : 'testing' }
-MiButterflyMapBrowser >> canFollowEntity: someEntities [
+MiButterflyMapBrowser >> canFollowEntities: entities [
 	"I show one entity: anyOne of the received collection"
 
-	^ (self isCollectionOfMooseObjects: someEntities) and: [
-		  (someEntities isMooseObject and: [ someEntities isMooseModel ]) not and: [
-			  someEntities isNotEmpty and: [ someEntities anyOne isMooseEntity ] ] ]
+	^ (self isCollectionOfMooseObjects: entities) and: [
+		  (entities isMooseObject and: [ entities isMooseModel ]) not and: [
+			  entities isNotEmpty and: [ entities anyOne isMooseEntity ] ] ]
 ]
 
 { #category : 'brokerage' }

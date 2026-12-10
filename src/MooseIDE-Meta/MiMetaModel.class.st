@@ -9,9 +9,9 @@ Collaborators:
 Invariants:
 - #entities answers the received entities; the browser shows the metamodel of one of them;
 - #selectedEntities (inherited) is always a collection: empty until the browser selects a class, then holding it;
-- #miSelectedItem answers #selectedEntities.
+- #miSelectedEntities answers #selectedEntities.
 
-Main API: #selectedEntities, #selectedEntities:, #miSelectedItem, #entities, #entities:.
+Main API: #selectedEntities, #selectedEntities:, #miSelectedEntities, #entities, #entities:.
 "
 Class {
 	#name : 'MiMetaModel',
@@ -22,7 +22,7 @@ Class {
 }
 
 { #category : 'accessing' }
-MiMetaModel >> miSelectedItem [
+MiMetaModel >> miSelectedEntities [
 	"The selected class of the metamodel, as a collection (empty when none is selected)"
 
 	^ selectedEntities

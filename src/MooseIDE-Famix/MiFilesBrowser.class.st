@@ -14,7 +14,7 @@ Invariants:
 
 Main API:
 - class side: #open, #newModel;
-- #followEntities:, #canFollowEntity:, #miSelectedItem;
+- #followEntities:, #canFollowEntities:, #miSelectedEntities;
 - #selectFileReference:, #refresh.
 "
 Class {
@@ -79,12 +79,12 @@ MiFilesBrowser class >> title [
 ]
 
 { #category : 'testing' }
-MiFilesBrowser >> canFollowEntity: anObject [
+MiFilesBrowser >> canFollowEntities: entities [
 
-	^ anObject isMooseObject and: [ 
-		  anObject isMooseModel and: [ 
-			  anObject rootFolder isNotNil and: [ 
-				  anObject rootFolder asFileReference exists ] ] ]
+	^ entities isMooseObject and: [ 
+		  entities isMooseModel and: [ 
+			  entities rootFolder isNotNil and: [ 
+				  entities rootFolder asFileReference exists ] ] ]
 ]
 
 { #category : 'testing' }
@@ -128,7 +128,7 @@ MiFilesBrowser >> defaultLayout [
 
 { #category : 'actions' }
 MiFilesBrowser >> followEntities: aMooseModel [
-	"I only follow Moose models (see #canFollowEntity:)"
+	"I only follow Moose models (see #canFollowEntities:)"
 
 	super followEntities: aMooseModel.
 	self selectFileReference: specModel mooseModel rootFolder asFileReference.

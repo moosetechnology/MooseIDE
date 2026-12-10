@@ -29,7 +29,7 @@ MiCoUsageMapBrowserTest >> populateBrowser: anotherMooseModel [
 { #category : 'running' }
 MiCoUsageMapBrowserTest >> receiveEntityToSelect [
 
-	browser receiveEntity: entityToSelect asMooseGroup
+	browser receiveEntities: entityToSelect asMooseGroup
 ]
 
 { #category : 'running' }

@@ -11,10 +11,10 @@ Class {
 }
 
 { #category : 'action' }
-MiFollowMode class >> browser: aBrowser actOnEntity: aCollection [
+MiFollowMode class >> browser: aBrowser actOnEntities: entities [
 	"Nothing is followed for nil (a bus without entities yet); otherwise the buses carry collections of entities"
 
-	aCollection ifNil: [ ^ self ].
-	(aBrowser canFollowEntity: aCollection) ifFalse: [ ^ self ].
-	^ aBrowser followEntities: aCollection
+	entities ifNil: [ ^ self ].
+	(aBrowser canFollowEntities: entities) ifFalse: [ ^ self ].
+	^ aBrowser followEntities: entities
 ]

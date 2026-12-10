@@ -8,11 +8,11 @@ Collaborators:
 
 Invariants:
 - #entities holds each aggregated entity once, in the order received (an OrderedCollection);
-- #miSelectedItem answers the selected entities (synonym of #selectedEntities).
+- #miSelectedEntities answers the selected entities (synonym of #selectedEntities).
 
 Main API:
 - #entities: adds the received entities to the aggregated ones (not a plain setter);
-- #entities, #selectedEntities, #selectedEntities:, #miSelectedItem;
+- #entities, #selectedEntities, #selectedEntities:, #miSelectedEntities;
 - #removeSelectedEntities, #clearEntities;
 - #numberOfEntities, #numberOfSelectedEntities.
 "
@@ -56,7 +56,7 @@ MiAggregatorModel >> initialize [
 ]
 
 { #category : 'accessing' }
-MiAggregatorModel >> miSelectedItem [
+MiAggregatorModel >> miSelectedEntities [
 	"overriden, synonym of #selectedEntities"
 
 	^self selectedEntities

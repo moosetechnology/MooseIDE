@@ -13,11 +13,11 @@ Collaborators:
 Invariants:
 - tagging is done in the browser itself, not through the toolbar (#canTagEntities answers false);
 - if the received entities have no Moose model, a message is shown.
-- #miSelectedItem is not overridden: it is delegated to my model, which holds the selection.
+- #miSelectedEntities is not overridden: it is delegated to my model, which holds the selection.
 
 Main API:
 - class side: #open, #newModel, #mostRecentModel;
-- #followEntities:, #canFollowEntity:;
+- #followEntities:, #canFollowEntities:;
 - #createTag, #editCurrentTag, #setTagTo:, #refreshTagList, #refreshDescriptionPage.
 "
 Class {
@@ -68,7 +68,7 @@ MiTagBrowser class >> menuPriority [
 { #category : 'instance creation' }
 MiTagBrowser class >> mostRecentModel [
 
-	^ self currentApplication defaultBus logger mostRecentEntity
+	^ self currentApplication defaultBus logger mostRecentEntities
 		  ifNotNil: [ :entity | entity mooseModel ]
 		  ifNil: [ MooseModel new ]
 ]
@@ -102,9 +102,9 @@ MiTagBrowser >> browserClosed [
 ]
 
 { #category : 'testing' }
-MiTagBrowser >> canFollowEntity: aCollection [
+MiTagBrowser >> canFollowEntities: entities [
 
-	^ self isCollectionOfMooseObjects: aCollection
+	^ self isCollectionOfMooseObjects: entities
 ]
 
 { #category : 'testing' }

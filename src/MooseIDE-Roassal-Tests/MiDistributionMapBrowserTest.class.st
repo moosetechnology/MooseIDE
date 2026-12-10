@@ -15,7 +15,7 @@ MiDistributionMapBrowserTest >> browserClass [
 { #category : 'running' }
 MiDistributionMapBrowserTest >> receiveEntityToSelect [
 
-	browser receiveEntity: entityToSelect asMooseGroup
+	browser receiveEntities: entityToSelect asMooseGroup
 ]
 
 { #category : 'tests - tags' }

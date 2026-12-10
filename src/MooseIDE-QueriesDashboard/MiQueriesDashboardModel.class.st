@@ -10,7 +10,7 @@ Invariants:
 - my browser slot is not set (the browser does not call #browser:);
 - the queries slot is not used;
 - #entities answers the received entities, from which #mooseModel is taken;
-- #miSelectedItem answers an empty collection: nothing is selected, so the actions work on all the received entities (#entitiesForActions).
+- #miSelectedEntities answers an empty collection: nothing is selected, so the actions work on all the received entities (#entitiesForActions).
 
 Main API: #mooseModel, #mooseModel:, #entities.
 "
@@ -34,7 +34,7 @@ MiQueriesDashboardModel >> entities: aCollection [
 ]
 
 { #category : 'accessing' }
-MiQueriesDashboardModel >> miSelectedItem [
+MiQueriesDashboardModel >> miSelectedEntities [
 	"The queries dashboard propagates nothing"
 
 	^ #(  )

@@ -12,10 +12,10 @@ Collaborators:
 Invariants:
 - #runComputation applies the chosen rules, then the recursion (entities only called by dead entities are dead), and keeps only dead entities that are candidates;
 - receiving new entities clears the dead entities;
-- #entities answers the candidate entities; #miSelectedItem answers the selected dead entities (empty if none); #entitiesForActions answers them or, if none, all the dead entities.
+- #entities answers the candidate entities; #miSelectedEntities answers the selected dead entities (empty if none); #entitiesForActions answers them or, if none, all the dead entities.
 
 Main API:
-- #entities: (the candidate entities), #entities, #miSelectedItem, #entitiesForActions, #miSelectedItems:;
+- #entities: (the candidate entities), #entities, #miSelectedEntities, #entitiesForActions, #miSelectedEntitiess:;
 - #availableRules, #chooseRules:, #unchooseRules:, #clearChosenRules;
 - #runComputation, #deadEntities, #refactorCode;
 - settings: #hasSettings, #currentConfiguration, #updateFromConfiguration:.
@@ -133,7 +133,7 @@ MiDeadCodeModel >> entities: aCollection [
 MiDeadCodeModel >> entitiesForActions [
 	"The actions work on the selected dead entities or, when none is selected, on all the dead entities (not on the candidate entities, which are #entities)"
 
-	^ self miSelectedItem ifEmpty: [ deadEntities ]
+	^ self miSelectedEntities ifEmpty: [ deadEntities ]
 ]
 
 { #category : 'testing' }
@@ -187,16 +187,16 @@ MiDeadCodeModel >> isNewDead: anEntity [
 ]
 
 { #category : 'accessing' }
-MiDeadCodeModel >> miSelectedItem [
+MiDeadCodeModel >> miSelectedEntities [
 	"The selected dead entities (empty when none is selected)"
 
 	^ selectedDeadEntities
 ]
 
 { #category : 'accessing' }
-MiDeadCodeModel >> miSelectedItems: aCollection [
+MiDeadCodeModel >> miSelectedEntities: newSelectedDeadEntities [
 
-	selectedDeadEntities := aCollection 
+	selectedDeadEntities := newSelectedDeadEntities 
 ]
 
 { #category : 'actions' }

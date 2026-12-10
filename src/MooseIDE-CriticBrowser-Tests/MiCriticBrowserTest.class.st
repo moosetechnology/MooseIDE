@@ -201,7 +201,7 @@ MiCriticBrowserTest >> testEntitiesForActionsAreViolatingEntities [
 		run.
 	browser updateResultList: browser specModel getAllViolations.
 
-	self assert: browser miSelectedItem isEmpty.
+	self assert: browser miSelectedEntities isEmpty.
 	self assert: browser specModel entitiesForActions size equals: 1.
 	self assert: browser specModel entitiesForActions anyOne equals: entityStub
 ]
@@ -418,7 +418,7 @@ MiCriticBrowserTest >> testSingleEntitySelectedInEntitiesList [
 	tree selectItem: basicEntity.
 
 	self assert: browser specModel selectedEntities isCollection.
-	self assert: browser miSelectedItem asArray equals: { basicEntity }.
+	self assert: browser miSelectedEntities asArray equals: { basicEntity }.
 	self assert: browser specModel entitiesForActions asArray equals: { basicEntity }.
 	self assert: browser canPropagate
 ]

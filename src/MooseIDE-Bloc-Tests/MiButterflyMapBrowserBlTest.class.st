@@ -63,7 +63,7 @@ MiButterflyMapBrowserBlTest >> testFollowEntityDrawsTheMap [
 ]
 
 { #category : 'tests' }
-MiButterflyMapBrowserBlTest >> testMiSelectedItemWithSelection [
+MiButterflyMapBrowserBlTest >> testMiSelectedEntitiesWithSelection [
 	"The entities selected in the map"
 
 	| model central client |
@@ -85,11 +85,11 @@ MiButterflyMapBrowserBlTest >> testMiSelectedItemWithSelection [
 			| view |
 			view := browser view.
 			view selectNodes: { ((view boxes collect: [ :each | view nodeOf: each ]) detect: [ :each | each entity == client ]) } ].
-	self assert: browser miSelectedItem asArray equals: { client }
+	self assert: browser miSelectedEntities asArray equals: { client }
 ]
 
 { #category : 'tests' }
-MiButterflyMapBrowserBlTest >> testMiSelectedItemWithoutSelection [
+MiButterflyMapBrowserBlTest >> testMiSelectedEntitiesWithoutSelection [
 	"The central entity"
 
 	| entity |
@@ -99,5 +99,5 @@ MiButterflyMapBrowserBlTest >> testMiSelectedItemWithoutSelection [
 		          yourself.
 	browser followEntities: { entity }.
 	browser space deferAndSettle: [ ].
-	self assert: browser miSelectedItem asArray equals: { entity }
+	self assert: browser miSelectedEntities asArray equals: { entity }
 ]

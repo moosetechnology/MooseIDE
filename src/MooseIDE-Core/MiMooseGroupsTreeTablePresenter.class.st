@@ -147,7 +147,7 @@ MiMooseGroupsTreeTablePresenter >> miPropagate [
 ]
 
 { #category : 'accessing' }
-MiMooseGroupsTreeTablePresenter >> miSelectedItem [
+MiMooseGroupsTreeTablePresenter >> miSelectedEntities [
 
 	^ self selectedItem ifNil: [ MooseGroup new ]
 ]

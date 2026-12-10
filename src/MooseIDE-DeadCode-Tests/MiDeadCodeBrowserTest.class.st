@@ -134,7 +134,7 @@ MiDeadCodeBrowserTest >> testAllDeadEntitiesAreMiSelected [
 			FamixStMethod new }.
 	browser updateDeadEntities.
 
-	self assert: browser miSelectedItem size equals: 0.
+	self assert: browser miSelectedEntities size equals: 0.
 	self assert: browser specModel entitiesForActions size equals: 2
 ]
 
@@ -309,7 +309,7 @@ MiDeadCodeBrowserTest >> testInitializeOfferedRuleTree [
 MiDeadCodeBrowserTest >> testOnlySelectedDeadEntitiesAreMiSelected [
 	"If one entity is selected in result column, only this one is miSelected"
 
-	self assert: browser miSelectedItem size equals: 0.
+	self assert: browser miSelectedEntities size equals: 0.
 
 	browser specModel deadEntities addAll: {
 			FamixStMethod new.
@@ -318,7 +318,7 @@ MiDeadCodeBrowserTest >> testOnlySelectedDeadEntitiesAreMiSelected [
 
 	self browserDeadEntitiesListPresenter selectIndex: 1.
 
-	self assert: browser miSelectedItem size equals: 1.
+	self assert: browser miSelectedEntities size equals: 1.
 	self assert: browser specModel entitiesForActions size equals: 1
 ]
 

@@ -10,10 +10,10 @@ Collaborators:
 Invariants:
 - setting #entities: recomputes the root nodes and the default settings;
 - #selectedEntities (inherited) is always a collection (empty by default), set by the browser through #selectedEntities: when the selection of the map changes;
-- #miSelectedItem answers #selectedEntities, or all the displayed entities when it is empty.
+- #miSelectedEntities answers #selectedEntities, or all the displayed entities when it is empty.
 
 Main API:
-- #entities, #entities:, #selectedEntities:, #miSelectedItem;
+- #entities, #entities:, #selectedEntities:, #miSelectedEntities;
 - #rootNodes, #childrenFor:, #tags, #associationTypes;
 - #doubleClickActOn:, #selectRelatedTo:;
 - settings: #hasSettings, #currentConfiguration, #updateFromConfiguration:.
@@ -354,7 +354,7 @@ MiArchitecturalMapModel >> layout [
 ]
 
 { #category : 'accessing' }
-MiArchitecturalMapModel >> miSelectedItem [
+MiArchitecturalMapModel >> miSelectedEntities [
 	"The entities selected in the map (empty when none is selected)"
 
 	^ selectedEntities

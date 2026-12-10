@@ -16,7 +16,7 @@ Invariants:
 
 Main API:
 - class side: #open, #newModel;
-- #followEntities:, #canFollowEntity:;
+- #followEntities:, #canFollowEntities:;
 - #generatedReport:, #rawReport, #saveRawReport, #exportReportToHTML, #exportReportToPDF.
 "
 Class {
@@ -79,11 +79,11 @@ MiModelReportBrowser >> btnToolbarRefresh [
 ]
 
 { #category : 'testing' }
-MiModelReportBrowser >> canFollowEntity: aCollection [
+MiModelReportBrowser >> canFollowEntities: entities [
 	"Entities of a non-empty Moose model, or such a Moose model"
 
-	^ (self isCollectionOfMooseObjects: aCollection) and: [
-		  (MiAbstractModel mooseModelOf: aCollection)
+	^ (self isCollectionOfMooseObjects: entities) and: [
+		  (MiAbstractModel mooseModelOf: entities)
 			  ifNil: [ false ]
 			  ifNotNil: [ :model | model isNotEmpty ] ]
 ]

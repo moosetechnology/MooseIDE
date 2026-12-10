@@ -63,7 +63,7 @@ MiBulkAddJavaTraceRewriterTest >> testRunTwoMethods_eolCR [
 		assert: bulkRewriter stream contents
 		equals:
 			'class AClazz {' , String cr , '	void blah() {' , OSPlatform current lineEnding , 'System.out.println(">>> blah");' , String cr
-			, '		// inside method' , String cr , '	}' , String cr , ' void next()' , String cr , '	{' , Smalltalk os lineEnding
+			, '		// inside method' , String cr , '	}' , String cr , ' void next()' , String cr , '	{' , OSPlatform current lineEnding
 			, 'System.out.println(">>> next"); }' , String cr , '}'
 ]
 
@@ -81,7 +81,7 @@ MiBulkAddJavaTraceRewriterTest >> testRunTwoMethods_eolLF [
 		assert: bulkRewriter stream contents
 		equals:
 			'class AClazz {' , String cr , '	void blah() {' , OSPlatform current lineEnding , 'System.out.println(">>> blah");' , String cr
-			, '		// inside method' , String cr , '	}' , String cr , ' void next()' , String cr , '	{' , Smalltalk os lineEnding
+			, '		// inside method' , String cr , '	}' , String cr , ' void next()' , String cr , '	{' , OSPlatform current lineEnding
 			, 'System.out.println(">>> next"); }' , String cr , '}'
 ]
 

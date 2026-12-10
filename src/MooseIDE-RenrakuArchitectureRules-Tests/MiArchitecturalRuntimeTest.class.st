@@ -145,7 +145,7 @@ MiArchitecturalRuntimeTest >> openOn: aBrowserClass [
 
 { #category : 'accessing' }
 MiArchitecturalRuntimeTest >> preferredKinds [
-	"For the tools whose #canFollowEntity: accepts more than they usefully display: the kind of entity (a selector of the entities) they receive first"
+	"For the tools whose #canFollowEntities: accepts more than they usefully display: the kind of entity (a selector of the entities) they receive first"
 
 	^ { (#MiCoUsageMapBrowser -> #isMethod) } asDictionary
 ]
@@ -154,7 +154,7 @@ MiArchitecturalRuntimeTest >> preferredKinds [
 MiArchitecturalRuntimeTest >> receivedEntitiesFor: aBrowser [
 	"The first collection of the fixture that aBrowser accepts, nil when it accepts none"
 
-	^ (self candidateEntitiesFor: aBrowser) detect: [ :each | aBrowser canFollowEntity: each ] ifNone: [ nil ]
+	^ (self candidateEntitiesFor: aBrowser) detect: [ :each | aBrowser canFollowEntities: each ] ifNone: [ nil ]
 ]
 
 { #category : 'accessing' }
@@ -206,7 +206,7 @@ MiArchitecturalRuntimeTest >> selectInMiBusLogBrowser: aBrowser [
 	application miPropagate: aBrowser specModel entities.
 	list := aBrowser instVarNamed: 'list'.
 	list selectIndex: 1.
-	^ list selectedItem entity
+	^ list selectedItem entities
 ]
 
 { #category : 'selecting' }
@@ -289,7 +289,7 @@ MiArchitecturalRuntimeTest >> selectInVisualizationBrowser: aBrowser [
 		         detect: [ :each | each isLine not and: [ (map modelForShape: each) isMooseObject ] ]
 		         ifNone: [ self error: 'no shape of the canvas carries an entity' ].
 	map canvas setSelectedShapes: (RSGroup with: shape).
-	^ map miSelectedItem
+	^ map miSelectedEntities
 ]
 
 { #category : 'selecting' }

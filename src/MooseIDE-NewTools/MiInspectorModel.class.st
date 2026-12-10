@@ -8,9 +8,9 @@ Collaborators:
 
 Invariants:
 - #entities answers the received entities; #entity is the inspected object: the entity of a one-element collection, the collection otherwise (a Moose model as itself);
-- #miSelectedItem answers #selectedEntities, which the browser sets (#updateSelectionFromLastPage) to the entities of the object shown in the last page of the inspector; #entitiesForActions is the same (no fallback to the received entities).
+- #miSelectedEntities answers #selectedEntities, which the browser sets (#updateSelectionFromLastPage) to the entities of the object shown in the last page of the inspector; #entitiesForActions is the same (no fallback to the received entities).
 
-Main API: #entity, #entity:, #entities, #miSelectedItem.
+Main API: #entity, #entity:, #entities, #miSelectedEntities.
 "
 Class {
 	#name : 'MiInspectorModel',
@@ -37,7 +37,7 @@ MiInspectorModel >> entities: aCollection [
 MiInspectorModel >> entitiesForActions [
 	"The inspector acts only on the object of its last page: when it holds no Moose entity, there is nothing to act on, whatever the received entities"
 
-	^ self miSelectedItem
+	^ self miSelectedEntities
 ]
 
 { #category : 'accessing' }
@@ -53,7 +53,7 @@ MiInspectorModel >> entity: anObject [
 ]
 
 { #category : 'accessing' }
-MiInspectorModel >> miSelectedItem [
+MiInspectorModel >> miSelectedEntities [
 	"The entities of the object shown in the last page of the inspector: the browser keeps #selectedEntities up to date (MiInspectorBrowser>>#updateSelectionFromLastPage)"
 
 	^ selectedEntities

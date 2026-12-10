@@ -10,11 +10,11 @@ Collaborators:
 
 Invariants:
 - displaying an entity (#displayedEntity:) also makes it the selected entity;
-- #entities answers the received entities, the source of one of them is shown; #miSelectedItem answers the selected entity in a collection (empty when there is none).
+- #entities answers the received entities, the source of one of them is shown; #miSelectedEntities answers the selected entity in a collection (empty when there is none).
 
 Main API:
 - #displayedEntity:, #selectedEntity, #selectedEntity:, #event:selectedEntity: (control+click inspects);
-- #entities, #miSelectedItem, #renderer;
+- #entities, #miSelectedEntities, #renderer;
 - settings: #hasSettings, #shouldHighlightChildren:.
 "
 Class {
@@ -108,7 +108,7 @@ MiSourceTextModel >> initializeSettings [
 ]
 
 { #category : 'accessing' }
-MiSourceTextModel >> miSelectedItem [
+MiSourceTextModel >> miSelectedEntities [
 
 	^ entity
 		  ifNil: [ #(  ) ]

@@ -11,11 +11,11 @@ Collaborators:
 - the import dialog (#importFromFileUI).
 
 Invariants:
-- I do not follow entities (#canFollowEntity: answers false) and do not tag entities: I manipulate models, not entities.
+- I do not follow entities (#canFollowEntities: answers false) and do not tag entities: I manipulate models, not entities.
 
 Main API:
 - class side: #open, #newModel;
-- #miSelectedItem, #miSelectedItemToPropagate;
+- #miSelectedEntities, #miSelectedItemToPropagate;
 - #updateList, #importFromFileUI, #handleDropFile:.
 "
 Class {
@@ -129,7 +129,7 @@ MiModelsBrowser >> browserClosed [
 ]
 
 { #category : 'testing' }
-MiModelsBrowser >> canFollowEntity: anObject [
+MiModelsBrowser >> canFollowEntities: entities [
 	^ false
 ]
 
@@ -137,7 +137,7 @@ MiModelsBrowser >> canFollowEntity: anObject [
 MiModelsBrowser >> canPropagate [
 	"Not based on #entitiesForActions, which copies the whole selected model to reject its stubs each time the toolbar is updated"
 
-	^ specModel miSelectedItem isNotEmpty
+	^ specModel miSelectedEntities isNotEmpty
 ]
 
 { #category : 'testing' }
@@ -235,7 +235,7 @@ MiModelsBrowser >> listOfMooseModels: aList [
 MiModelsBrowser >> miInspect [
 	"Inspects the selected Moose model itself, stubs included, whatever the filter of stubs used when propagating"
 
-	MiInspectorBrowser inspect: specModel miSelectedItem mooseInterestingEntity forBuses: buses
+	MiInspectorBrowser inspect: specModel miSelectedEntities mooseInterestingEntity forBuses: buses
 ]
 
 { #category : 'accessing - tests' }

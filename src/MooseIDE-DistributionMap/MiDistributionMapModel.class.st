@@ -11,10 +11,10 @@ Collaborators:
 Invariants:
 - #selectedEntities (inherited) is always a collection (empty by default);
 - #entities: keeps the previous entities when the user declines a large or mixed-kind collection (empty is always accepted);
-- #miSelectedItem answers #selectedEntities, or #entities when it is empty.
+- #miSelectedEntities answers #selectedEntities, or #entities when it is empty.
 
 Main API:
-- #entities, #entities:, #selectedEntities:, #miSelectedItem;
+- #entities, #entities:, #selectedEntities:, #miSelectedEntities;
 - #childrenFor:, #tagFor:, #colorFor:, #orderOuterNodes:;
 - #tooManyEntities;
 - settings: #hasSettings, #currentConfiguration, #updateFromConfiguration:.
@@ -196,7 +196,7 @@ Are you sure you want to continue ?
 ]
 
 { #category : 'accessing' }
-MiDistributionMapModel >> miSelectedItem [
+MiDistributionMapModel >> miSelectedEntities [
 	"The entities selected in the map (empty when none is selected)"
 
 	^ selectedEntities

@@ -29,7 +29,7 @@ Invariants:
 
 Main API:
 - class side: #open, #newModel, #mapClass;
-- #followEntities:, #canFollowEntity:, #runVisualization.
+- #followEntities:, #canFollowEntities:, #runVisualization.
 "
 Class {
 	#name : 'MiHeatMapBrowser',
@@ -84,14 +84,14 @@ MiHeatMapBrowser >> browserClosed [
 ]
 
 { #category : 'testing' }
-MiHeatMapBrowser >> canFollowEntity: aCollection [
-	"Deliberately simpler than MiDistributionMapBrowser>>canFollowEntity: -- this browser has
+MiHeatMapBrowser >> canFollowEntities: entities [
+	"Deliberately simpler than MiDistributionMapBrowser>>canFollowEntities: -- this browser has
 	 no O(n^2) seriation algorithm (heat map coloring is a single O(n) linear-scale pass), and
 	 no homogeneous-type requirement (the color block is evaluated per-entity independently,
 	 with per-entity error recovery in MiHeatMapBuilder>>colorValueFor:), so neither of
 	 MiDistributionMapBrowser's two confirm-dialogs applies."
 
-	^ aCollection isCollection
+	^ entities isCollection
 ]
 
 { #category : 'testing' }

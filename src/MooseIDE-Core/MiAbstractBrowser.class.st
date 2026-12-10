@@ -8,19 +8,19 @@ My toolbar offers:
 
 Collaborators:
 - the model (MVC sense, not Moose model), a subclass of MiAbstractModel, in slot specModel. The class-side #newModel creates it, and #setModelBeforeInitialization: attaches it and tells it its browser;
-- MiBus: the buses I follow (#followBus:, #unfollowBus:). #receiveEntity: dispatches a received entity according to the receiving mode (MiFollowMode, MiFreezeMode, MiHighlightMode);
+- MiBus: the buses I follow (#followBus:, #unfollowBus:). #receiveEntities: dispatches a received entity according to the receiving mode (MiFollowMode, MiFreezeMode, MiHighlightMode);
 - MiApplication: knows all the opened browsers and buses.
 
 Invariants:
-- by convention, the model of MiXyzBrowser is MiXyzModel; it keeps the displayed entities (#entities) and the selected ones (#miSelectedItem);
-- I am abstract; a concrete browser must at least implement #canFollowEntity:; its #followEntities: overrides call super first;
+- by convention, the model of MiXyzBrowser is MiXyzModel; it keeps the displayed entities (#entities) and the selected ones (#miSelectedEntities);
+- I am abstract; a concrete browser must at least implement #canFollowEntities:; its #followEntities: overrides call super first;
 
 Main API, to override in concrete browsers:
 Instance side:
-- #canFollowEntity: which entities the browser accepts;
+- #canFollowEntities: which entities the browser accepts;
 - #followEntities: what to do with the collection of entities received in Follow mode (here: update the window title and pass them to the model with #entities:);
-- #canHighlight and #highlightEntity: the Highlight mode behavior;
-- #miSelectedItem: the entity (or entities) to propagate, usually asked to the model;
+- #canHighlight and #highlightEntities: the Highlight mode behavior;
+- #miSelectedEntities: the entity (or entities) to propagate, usually asked to the model;
 - #canTagEntities, #canPropagate, #hasSettings: options of the toolbar.
 Class side:
 - #newModel: the model of the browser;
@@ -369,7 +369,7 @@ MiAbstractBrowser class >> openOnEntities: anEntity [
 
 	^self openRunning: [ :browser |
 		browser
-			receiveEntity: anEntity;
+			receiveEntities: anEntity;
 			beFrozen;
 			followBus: self currentApplication defaultBus
 	]
@@ -465,9 +465,9 @@ MiAbstractBrowser >> canFollow [
 ]
 
 { #category : 'testing' }
-MiAbstractBrowser >> canFollowEntity: anObject [
+MiAbstractBrowser >> canFollowEntities: entities [
 
-	"whether the browser accepts to deal with anObject"
+	"whether the browser accepts to deal with entities"
 
 	self subclassResponsibility
 ]
@@ -476,7 +476,7 @@ MiAbstractBrowser >> canFollowEntity: anObject [
 MiAbstractBrowser >> canHighlight [
 
 	"Override to retrun true if you want to give your browser a highlight behavior. 
-	This behavior should be define by overriding #highlightEntity:"
+	This behavior should be define by overriding #highlightEntities:"
 
 	^ false
 ]
@@ -520,7 +520,7 @@ MiAbstractBrowser >> followBus: aBus [
 	self buses add: aBus.
 	aBus registerBrowser: self.
 	self window ifNotNil: [ self updateBusButton ].
-	self receiveEntity: aBus logger mostRecentEntity.
+	self receiveEntities: aBus logger mostRecentEntities.
 	application defaultBus: aBus
 ]
 
@@ -563,7 +563,7 @@ MiAbstractBrowser >> hasVisualization [
 ]
 
 { #category : 'highlighting' }
-MiAbstractBrowser >> highlightEntity: anEntity [
+MiAbstractBrowser >> highlightEntities: entities [
 
 	"Override to add behavior on highlight. 
 	Don't forget to override #canHighlight to return true"
@@ -611,10 +611,10 @@ MiAbstractBrowser >> isMiBrowser [
 ]
 
 { #category : 'accessing' }
-MiAbstractBrowser >> miSelectedItem [
+MiAbstractBrowser >> miSelectedEntities [
 	"The entities selected in the browser, to be propagated. Always a collection, empty when there is nothing to propagate"
 
-	^ specModel miSelectedItem
+	^ specModel miSelectedEntities
 ]
 
 { #category : 'accessing' }
@@ -666,13 +666,13 @@ MiAbstractBrowser >> propagateToOtherBrowser: browserClass [
 ]
 
 { #category : 'private - accessing' }
-MiAbstractBrowser >> receiveEntity: anEntity [
+MiAbstractBrowser >> receiveEntities: entities [
 
-	"Entry point to receiving an entity used by MiApplication.
-	This method is called when an entity has been propagated on a bus I listen.
+	"Entry point to receiving entities used by MiApplication.
+	This method is called when entities have been propagated on a bus I listen.
 	See MiBus>>#globallySelect:"
 
-	receivingMode browser: self actOnEntity: anEntity.
+	receivingMode browser: self actOnEntities: entities.
 	self updateToolbar
 ]
 

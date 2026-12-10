@@ -27,7 +27,7 @@ MiQueriesListPresenterTest >> setUp [
 
 	helper := FQTestsHelper new.
 	browser := MiQueriesBrowser openForTests: self application.
-	browser receiveEntity: helper classesAndMethods.
+	browser receiveEntities: helper classesAndMethods.
 	presenter := browser presenterAt: #queriesListPresenter
 ]
 

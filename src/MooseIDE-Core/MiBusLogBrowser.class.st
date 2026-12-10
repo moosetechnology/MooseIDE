@@ -12,14 +12,14 @@ Collaborators:
 - MiLogsBrowser, which creates one of me per bus with the class-side #forBus:application:.
 
 Invariants:
-- my model gets the logger before I receive the most recent entity of the bus, so the list can be filled;
+- my model gets the logger before I receive the most recent entities of the bus, so the list can be filled;
 - I do not tag entities, have no settings and cannot edit buses.
-- #miSelectedItem is not overridden: it is delegated to my model, which holds the selection.
+- #miSelectedEntities is not overridden: it is delegated to my model, which holds the selection.
 
 Main API:
 - class side: #forBus:application:, #openForBus:application:, #newModel;
 - #followEntities: refreshes the list;
-- #clearLogs, #removeSelectedLog, #updateList.
+- #clearLogs, #removeSelectedLogs, #updateList.
 "
 Class {
 	#name : 'MiBusLogBrowser',
@@ -118,7 +118,7 @@ MiBusLogBrowser >> canEditBuses [
 ]
 
 { #category : 'testing' }
-MiBusLogBrowser >> canFollowEntity: anObject [
+MiBusLogBrowser >> canFollowEntities: entities [
 
 	^ true
 ]
@@ -138,7 +138,7 @@ MiBusLogBrowser >> clearLogs [
 
 { #category : 'buses' }
 MiBusLogBrowser >> followBus: aBus [
-	"The model needs the logger before super, which receives the most recent entity of the bus"
+	"The model needs the logger before super, which receives the most recent entities of the bus"
 
 	specModel logger: aBus logger.
 	super followBus: aBus
@@ -175,7 +175,7 @@ MiBusLogBrowser >> initializePresenters [
 	localToolbar fillWith: self localToolbarCommandGroup.
 
 	list
-		display: [ :log | log entity mooseName ];
+		display: [ :log | log entities mooseName ];
 		contextMenu: [ self menuCommandGroup asMenuPresenter ];
 		selectionMode: (SpMultipleSelectionMode on: list);
 		whenSelectionChangedDo: [
@@ -204,7 +204,7 @@ MiBusLogBrowser >> menuCommandGroup [
 ]
 
 { #category : 'actions' }
-MiBusLogBrowser >> removeSelectedLog [
+MiBusLogBrowser >> removeSelectedLogs [
 
 	specModel removeSelectedLogs.
 	self updateList

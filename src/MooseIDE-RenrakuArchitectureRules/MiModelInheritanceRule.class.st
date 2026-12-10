@@ -13,7 +13,7 @@ Class {
 
 { #category : 'accessing' }
 MiModelInheritanceRule class >> rationale [
-	^ 'All MooseIDE models (classes named Mi*Model in a MooseIDE-* package) must inherit from MiAbstractModel, which defines the protocol for the displayed (#entities) and selected (#miSelectedItem) entities.'
+	^ 'All MooseIDE models (classes named Mi*Model in a MooseIDE-* package) must inherit from MiAbstractModel, which defines the protocol for the displayed (#entities) and selected (#miSelectedEntities) entities.'
 ]
 
 { #category : 'accessing' }

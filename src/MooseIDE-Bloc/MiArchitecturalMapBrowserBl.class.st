@@ -10,7 +10,7 @@ Accepted entities: a Moose object (one entity or a group).
 	`MiApplication current frontEnd: MiBlocFrontEnd new`
 
 ## Assumptions & Invariants
-- The selection is made in the map (`MiArchiBlVisualization`), which tells me (`#selectedEntities:`); the model keeps it, and `#miSelectedItem` answers it from the model (empty when nothing is selected, as in the Roassal map). Each new drawing of the map starts with nothing selected. `#selectRelatedTo:` does nothing yet.
+- The selection is made in the map (`MiArchiBlVisualization`), which tells me (`#selectedEntities:`); the model keeps it, and `#miSelectedEntities` answers it from the model (empty when nothing is selected, as in the Roassal map). Each new drawing of the map starts with nothing selected. `#selectRelatedTo:` does nothing yet.
 - A double click on a box runs the double-click action of the settings on its entity (`#doubleClickOnEntity:`, `#availableDoubleClickActions`: inspect or propagate).
 
 ## Main API
@@ -96,9 +96,9 @@ MiArchitecturalMapBrowserBl >> buildTree [
 ]
 
 { #category : 'testing' }
-MiArchitecturalMapBrowserBl >> canFollowEntity: aCollection [
+MiArchitecturalMapBrowserBl >> canFollowEntities: entities [
 
-	^ self isCollectionOfMooseObjects: aCollection
+	^ self isCollectionOfMooseObjects: entities
 ]
 
 { #category : 'layouts' }

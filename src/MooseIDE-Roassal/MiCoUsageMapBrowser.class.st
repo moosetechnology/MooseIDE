@@ -31,7 +31,7 @@ Invariants:
 
 Main API:
 - class side: #open, #newModel, #mapClass;
-- #followEntities:, #canFollowEntity:, #refresh, #update.
+- #followEntities:, #canFollowEntities:, #refresh, #update.
 "
 Class {
 	#name : 'MiCoUsageMapBrowser',
@@ -92,11 +92,11 @@ MiCoUsageMapBrowser >> browserClosed [
 ]
 
 { #category : 'testing' }
-MiCoUsageMapBrowser >> canFollowEntity: aCollection [
+MiCoUsageMapBrowser >> canFollowEntities: entities [
 	"The received entities are the containers of the map; a whole Moose model is not followed"
 
-	^ (self isCollectionOfMooseObjects: aCollection) and: [
-		  (aCollection isMooseObject and: [ aCollection isMooseModel ]) not ]
+	^ (self isCollectionOfMooseObjects: entities) and: [
+		  (entities isMooseObject and: [ entities isMooseModel ]) not ]
 ]
 
 { #category : 'testing' }

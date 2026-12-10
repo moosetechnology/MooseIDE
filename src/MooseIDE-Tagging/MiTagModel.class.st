@@ -11,10 +11,10 @@ Collaborators:
 Invariants:
 - the Moose model is taken from the received entities when not set explicitly;
 - #entities answers an empty collection until entities are received;
-- #miSelectedItem answers the entities tagged with the current tag (empty when there is none); with none, the actions work on all the received entities (#entitiesForActions).
+- #miSelectedEntities answers the entities tagged with the current tag (empty when there is none); with none, the actions work on all the received entities (#entitiesForActions).
 
 Main API:
-- #entities, #entities:, #mooseModel, #mooseModel:, #miSelectedItem;
+- #entities, #entities:, #mooseModel, #mooseModel:, #miSelectedEntities;
 - #currentTag, #currentTag:, #currentCategory, #currentCategory:, #allTags, #allCategories;
 - #createTag:description:color:category:, #createDynamicTag:description:color:category:query:, #editCurrentTag:description:color:category:, #deleteCurrentTag, #deleteCurrentCategory;
 - #setTagTo:, #untagEntity:, #entitiesTaggedWithCurrentTag.
@@ -250,7 +250,7 @@ MiTagModel >> initialize [
 ]
 
 { #category : 'accessing' }
-MiTagModel >> miSelectedItem [
+MiTagModel >> miSelectedEntities [
 
 	^ self entitiesTaggedWithCurrentTag
 ]

@@ -174,14 +174,14 @@ MiDuplicationBrowserTest >> sourceCode: lineInterval [
 ]
 
 { #category : 'tests - actions' }
-MiDuplicationBrowserTest >> testCanFollowEntity [
+MiDuplicationBrowserTest >> testCanFollowEntities [
 
 	| entities |
 	entities := MooseGroup withAll: {
 		(self class: 'AClass' withSource: (1 to: 8)) .
 		(self method: 'aMethod' withSource: (1 to: 8)) }.
 
-	self assert: (browser canFollowEntity: entities)
+	self assert: (browser canFollowEntities: entities)
 
 ]
 
@@ -193,7 +193,7 @@ MiDuplicationBrowserTest >> testCannotFollowEntityNoSourceAnchor [
 		(self class: 'AClass') .
 		(self method: 'aMethod' withSource: (1 to: 8)) }.
 
-	self deny: (browser canFollowEntity: entities)
+	self deny: (browser canFollowEntities: entities)
 
 ]
 
@@ -211,7 +211,7 @@ MiDuplicationBrowserTest >> testFollowEntity [
 ]
 
 { #category : 'tests' }
-MiDuplicationBrowserTest >> testMiSelectedItem [
+MiDuplicationBrowserTest >> testMiSelectedEntities [
 
 	| entities |
 	entities := {
@@ -220,12 +220,12 @@ MiDuplicationBrowserTest >> testMiSelectedItem [
 
 	browser specModel entities: entities.
 
-	self assertEmpty: browser miSelectedItem.
+	self assertEmpty: browser miSelectedEntities.
 	self assert: browser specModel entitiesForActions size equals: 2.
 	self assert: browser canPropagate.
 
 	browser specModel selectEntities: entities.
-	self assert: browser miSelectedItem size equals: 2.
+	self assert: browser miSelectedEntities size equals: 2.
 	self assert: browser canPropagate
 ]
 

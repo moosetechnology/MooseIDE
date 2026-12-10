@@ -11,9 +11,7 @@ Class {
 }
 
 { #category : 'action' }
-MiFreezeMode class >> browser: aBrowser actOnEntity: anEntity [
+MiFreezeMode class >> browser: aBrowser actOnEntities: entities [
 
 	"Do nothing"
-
-	
 ]

@@ -7,10 +7,10 @@ Collaborators:
 - browser: MiNotebookBrowser, which sets the Moose model of the entity it receives.
 
 Invariants:
-- #entities answers the received entities; #miSelectedItem answers their Moose model (itself a collection of entities);
+- #entities answers the received entities; #miSelectedEntities answers their Moose model (itself a collection of entities);
 - only the mooseModel slot is used; the other slots (textEditedSource, needToUpdate, micDocument, cellList, context, generatedDocument) are not used by any method.
 
-Main API: #mooseModel:, #entities, #miSelectedItem.
+Main API: #mooseModel:, #entities, #miSelectedEntities.
 "
 Class {
 	#name : 'MiNotebookModel',
@@ -37,7 +37,7 @@ MiNotebookModel >> entities: aCollection [
 ]
 
 { #category : 'accessing' }
-MiNotebookModel >> miSelectedItem [
+MiNotebookModel >> miSelectedEntities [
 	"The Moose model of the notebook, itself a collection of entities"
 
 	^ mooseModel ifNil: [ #(  ) ]

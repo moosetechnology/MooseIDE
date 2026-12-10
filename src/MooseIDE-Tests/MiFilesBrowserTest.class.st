@@ -26,10 +26,10 @@ MiFilesBrowserTest >> testCanTagEntities [
 ]
 
 { #category : 'tests' }
-MiFilesBrowserTest >> testMiSelectedItem [
+MiFilesBrowserTest >> testMiSelectedEntities [
 	"Nothing is selected in the files browser: the actions work on all its entities"
 
 	self receiveEntityToSelect.
-	self assertEmpty: browser miSelectedItem.
+	self assertEmpty: browser miSelectedEntities.
 	self assert: browser specModel entitiesForActions equals: entityToSelect
 ]

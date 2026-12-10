@@ -10,7 +10,7 @@ Class {
 }
 
 { #category : 'action' }
-MiBrowserReceivingMode class >> browser: aBrowser actOnEntity: anEntity [
+MiBrowserReceivingMode class >> browser: aBrowser actOnEntities: entities [
 
 	self subclassResponsibility
 ]
