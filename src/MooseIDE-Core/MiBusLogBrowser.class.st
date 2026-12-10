@@ -19,7 +19,7 @@ Invariants:
 Main API:
 - class side: #forBus:application:, #openForBus:application:, #newModel;
 - #followEntities: refreshes the list;
-- #clearLogs, #removeSelectedLog, #updateList.
+- #clearLogs, #removeSelectedLogs, #updateList.
 "
 Class {
 	#name : 'MiBusLogBrowser',
@@ -204,7 +204,7 @@ MiBusLogBrowser >> menuCommandGroup [
 ]
 
 { #category : 'actions' }
-MiBusLogBrowser >> removeSelectedLog [
+MiBusLogBrowser >> removeSelectedLogs [
 
 	specModel removeSelectedLogs.
 	self updateList

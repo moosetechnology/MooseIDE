@@ -27,5 +27,5 @@ MiLoggerRemoveLogCommand >> canBeExecuted [
 { #category : 'executing' }
 MiLoggerRemoveLogCommand >> execute [
 
-	^ self context removeSelectedLog
+	^ self context removeSelectedLogs
 ]
