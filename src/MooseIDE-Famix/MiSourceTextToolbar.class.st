@@ -4,7 +4,7 @@ A spec presenter for the toolbar of external editors
 It looks for availableMiSourceTextExternalEditors, offer the choice to the user and can send the code of the displayed entity (in the browser) to this external editor, either on demand or automatically
 "
 Class {
-	#name : 'MiSourceTextToolBar',
+	#name : 'MiSourceTextToolbar',
 	#superclass : 'SpPresenter',
 	#instVars : [
 		'btnSend',
@@ -20,38 +20,38 @@ Class {
 }
 
 { #category : 'accessing' }
-MiSourceTextToolBar >> autoTransmit [
+MiSourceTextToolbar >> autoTransmit [
 	^autoTransmit
 ]
 
 { #category : 'accessing' }
-MiSourceTextToolBar >> autoTransmit: aBoolean [
+MiSourceTextToolbar >> autoTransmit: aBoolean [
 	autoTransmit := aBoolean 
 ]
 
 { #category : 'action' }
-MiSourceTextToolBar >> editExternally [
+MiSourceTextToolbar >> editExternally [
 	sourceTextBrowser editExternally: self externalEditor
 ]
 
 { #category : 'accessing' }
-MiSourceTextToolBar >> externalEditor [
+MiSourceTextToolbar >> externalEditor [
 	^externalEditor
 ]
 
 { #category : 'accessing' }
-MiSourceTextToolBar >> externalEditor: aMiSourceTextExternalEditor [
+MiSourceTextToolbar >> externalEditor: aMiSourceTextExternalEditor [
 	externalEditor := aMiSourceTextExternalEditor 
 ]
 
 { #category : 'initialization' }
-MiSourceTextToolBar >> initialize [
+MiSourceTextToolbar >> initialize [
 	super initialize.
 	self autoTransmit: false.
 ]
 
 { #category : 'initialization' }
-MiSourceTextToolBar >> initializeLayout [
+MiSourceTextToolbar >> initializeLayout [
 
 	self layout: (SpBoxLayout newLeftToRight
 		spacing: 5 ;
@@ -62,7 +62,7 @@ MiSourceTextToolBar >> initializeLayout [
 ]
 
 { #category : 'initialization' }
-MiSourceTextToolBar >> initializePresenters [
+MiSourceTextToolbar >> initializePresenters [
 
 	btnSend := self newButton 
 		label: 'External Editor' ;
@@ -88,11 +88,11 @@ MiSourceTextToolBar >> initializePresenters [
 ]
 
 { #category : 'action' }
-MiSourceTextToolBar >> newEntity [
+MiSourceTextToolbar >> newEntity [
 	self autoTransmit ifTrue: [ self editExternally ]
 ]
 
 { #category : 'initialization' }
-MiSourceTextToolBar >> setModelBeforeInitialization: aSourceTextBrowser [
+MiSourceTextToolbar >> setModelBeforeInitialization: aSourceTextBrowser [
 	sourceTextBrowser := aSourceTextBrowser 
 ]

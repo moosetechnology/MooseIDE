@@ -9,7 +9,7 @@ Control+click on an entity in the source text inspects it. The toolbar allows to
 Collaborators:
 - MiSourceTextModel, my model, keeps the displayed and selected entities, and its renderer (MiSourceTextRenderer) computes the text and its highlights;
 - textRenderer, an MiSourceTextSpecRenderer, which displays the text;
-- toolBarExternalEditor, an MiSourceTextToolBar, to choose and open an external editor.
+- toolBarExternalEditor, an MiSourceTextToolbar, to choose and open an external editor.
 
 Invariants:
 - one entity at a time: a new reception replaces the displayed entity.
@@ -135,7 +135,7 @@ MiSourceTextBrowser >> followEntities: aCollection [
 { #category : 'initialization' }
 MiSourceTextBrowser >> initializePresenters [
 
-	toolBarExternalEditor := self instantiate: MiSourceTextToolBar on: self.
+	toolBarExternalEditor := self instantiate: MiSourceTextToolbar on: self.
 
 	textRenderer := self instantiate: MiSourceTextSpecRenderer on: specModel renderer
 ]
