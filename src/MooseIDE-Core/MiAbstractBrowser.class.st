@@ -8,7 +8,7 @@ My toolbar offers:
 
 Collaborators:
 - the model (MVC sense, not Moose model), a subclass of MiAbstractModel, in slot specModel. The class-side #newModel creates it, and #setModelBeforeInitialization: attaches it and tells it its browser;
-- MiBus: the buses I follow (#followBus:, #unfollowBus:). #receiveEntity: dispatches a received entity according to the receiving mode (MiFollowMode, MiFreezeMode, MiHighlightMode);
+- MiBus: the buses I follow (#followBus:, #unfollowBus:). #receiveEntities: dispatches a received entity according to the receiving mode (MiFollowMode, MiFreezeMode, MiHighlightMode);
 - MiApplication: knows all the opened browsers and buses.
 
 Invariants:
@@ -369,7 +369,7 @@ MiAbstractBrowser class >> openOnEntities: anEntity [
 
 	^self openRunning: [ :browser |
 		browser
-			receiveEntity: anEntity;
+			receiveEntities: anEntity;
 			beFrozen;
 			followBus: self currentApplication defaultBus
 	]
@@ -520,7 +520,7 @@ MiAbstractBrowser >> followBus: aBus [
 	self buses add: aBus.
 	aBus registerBrowser: self.
 	self window ifNotNil: [ self updateBusButton ].
-	self receiveEntity: aBus logger mostRecentEntity.
+	self receiveEntities: aBus logger mostRecentEntity.
 	application defaultBus: aBus
 ]
 
@@ -666,13 +666,13 @@ MiAbstractBrowser >> propagateToOtherBrowser: browserClass [
 ]
 
 { #category : 'private - accessing' }
-MiAbstractBrowser >> receiveEntity: anEntity [
+MiAbstractBrowser >> receiveEntities: entities [
 
-	"Entry point to receiving an entity used by MiApplication.
-	This method is called when an entity has been propagated on a bus I listen.
+	"Entry point to receiving entities used by MiApplication.
+	This method is called when entities have been propagated on a bus I listen.
 	See MiBus>>#globallySelect:"
 
-	receivingMode browser: self actOnEntity: anEntity.
+	receivingMode browser: self actOnEntity: entities.
 	self updateToolbar
 ]
 

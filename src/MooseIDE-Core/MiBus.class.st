@@ -66,7 +66,7 @@ MiBus >> printOn: aStream [
 
 { #category : 'actions' }
 MiBus >> refreshBrowsersWith: anEntity [
-	self browsers do: [ :browser | browser receiveEntity: anEntity ]
+	self browsers do: [ :browser | browser receiveEntities: anEntity ]
 ]
 
 { #category : 'actions' }

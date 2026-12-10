@@ -328,7 +328,7 @@ MiSourceTextBrowserTest >> testSettingsAction [
 { #category : 'tests' }
 MiSourceTextBrowserTest >> testShowNoSourceCodeMessage [
 
-	browser receiveEntity: { FamixStClass named: 'TestClass' }.
+	browser receiveEntities: { FamixStClass named: 'TestClass' }.
 	self
 		assert: browser specModel renderer displayedText
 		equals: 'There is no source code to show for TestClass'

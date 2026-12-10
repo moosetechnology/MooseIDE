@@ -19,7 +19,7 @@ MiClipboardCopyCommandTest >> setUp [
 
 	helper := FQTestsHelper new.
 	browser := MiQueriesBrowser openForTests: self application.
-	browser receiveEntity: helper classesAndMethods.
+	browser receiveEntities: helper classesAndMethods.
 	parentPresenter := browser
 		                   instantiate: MiQueriesListPresenter
 		                   on: browser.

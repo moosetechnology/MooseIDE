@@ -27,7 +27,7 @@ MiHeatMapBrowserTest >> outerNodes [
 { #category : 'running' }
 MiHeatMapBrowserTest >> receiveEntityToSelect [
 
-	browser receiveEntity: entityToSelect asMooseGroup
+	browser receiveEntities: entityToSelect asMooseGroup
 ]
 
 { #category : 'tests' }

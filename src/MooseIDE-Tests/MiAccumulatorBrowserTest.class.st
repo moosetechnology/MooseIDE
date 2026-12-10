@@ -86,7 +86,7 @@ MiAccumulatorBrowserTest >> testFollowBusTriggersSelectEntity [
 	self application miPropagate: propagatedEntity.
 
 	browser followBus: self bus.
-	browser should receive receiveEntity: propagatedEntity
+	browser should receive receiveEntities: propagatedEntity
 ]
 
 { #category : 'running' }

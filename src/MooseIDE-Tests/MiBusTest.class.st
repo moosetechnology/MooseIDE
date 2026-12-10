@@ -43,7 +43,7 @@ MiBusTest >> testGloballySelect [
 
 	bus globallySelect: entity.
 	self assert: bus logger mostRecentEntity identicalTo: entity.
-	browser should receive receiveEntity: entity.
+	browser should receive receiveEntities: entity.
 ]
 
 { #category : 'tests' }

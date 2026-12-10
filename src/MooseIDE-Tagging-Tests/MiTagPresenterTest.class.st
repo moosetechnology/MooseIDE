@@ -63,7 +63,7 @@ MiTagPresenterTest >> setUp [
 	  browser := MiTagBrowser
 		             newApplication: self application
 		             model: MiTagModel new.
-	  browser receiveEntity: mooseModel.
+	  browser receiveEntities: mooseModel.
 	  presenter := self presenterOwner
 		               instantiate: self presenterClass
 		               on: browser specModel

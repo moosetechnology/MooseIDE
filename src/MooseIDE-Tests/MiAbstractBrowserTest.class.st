@@ -93,7 +93,7 @@ MiAbstractBrowserTest >> populateBrowser: mooseModel [
 { #category : 'running' }
 MiAbstractBrowserTest >> receiveEntityToSelect [
 
-	browser receiveEntity: entityToSelect
+	browser receiveEntities: entityToSelect
 ]
 
 { #category : 'running' }
@@ -269,7 +269,7 @@ MiAbstractBrowserTest >> testDoNotPropagateWhenReceivingInFollowMode [
 
 	browser privateReceivingMode: MiFollowMode.
 	self mooseObjects do: [ :object | 
-		browser receiveEntity: object.
+		browser receiveEntities: object.
 		self assertEmpty: self bus logger logs ]
 ]
 
@@ -278,7 +278,7 @@ MiAbstractBrowserTest >> testDoNotPropagateWhenReceivingInFreezeMode [
 
 	browser privateReceivingMode: MiFreezeMode.
 	self mooseObjects do: [ :object | 
-		browser receiveEntity: object.
+		browser receiveEntities: object.
 		self assertEmpty: self bus logger logs ]
 ]
 
@@ -287,7 +287,7 @@ MiAbstractBrowserTest >> testDoNotPropagateWhenReceivingInHighlightMode [
 
 	browser privateReceivingMode: MiHighlightMode.
 	self mooseObjects do: [ :object | 
-		browser receiveEntity: object.
+		browser receiveEntities: object.
 		self assertEmpty: self bus logger logs ]
 ]
 
@@ -328,7 +328,7 @@ MiAbstractBrowserTest >> testFollowBusTriggersSelectEntity [
 	self application miPropagate: propagatedEntities.
 
 	browser followBus: self bus.
-	browser should receive receiveEntity: propagatedEntities
+	browser should receive receiveEntities: propagatedEntities
 ]
 
 { #category : 'tests - actions' }
