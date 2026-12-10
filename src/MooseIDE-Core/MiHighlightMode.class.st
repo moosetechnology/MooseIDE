@@ -11,8 +11,8 @@ Class {
 }
 
 { #category : 'action' }
-MiHighlightMode class >> browser: aBrowser actOnEntity: anEntity [
+MiHighlightMode class >> browser: aBrowser actOnEntities: entities [
 
-	(aBrowser canFollowEntity: anEntity) ifFalse: [ ^ self ].
-	^ aBrowser highlightEntity: anEntity
+	(aBrowser canFollowEntity: entities) ifFalse: [ ^ self ].
+	^ aBrowser highlightEntity: entities
 ]

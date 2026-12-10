@@ -672,7 +672,7 @@ MiAbstractBrowser >> receiveEntities: entities [
 	This method is called when entities have been propagated on a bus I listen.
 	See MiBus>>#globallySelect:"
 
-	receivingMode browser: self actOnEntity: entities.
+	receivingMode browser: self actOnEntities: entities.
 	self updateToolbar
 ]
 
