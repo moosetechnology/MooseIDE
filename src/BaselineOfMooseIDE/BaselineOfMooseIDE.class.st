@@ -296,10 +296,7 @@ BaselineOfMooseIDE >> interactiveNotebook: spec [
 { #category : 'dependencies' }
 BaselineOfMooseIDE >> labelContractor: spec [
 
-	spec
-		baseline: 'LabelContractor'
-		with: [ 
-		spec repository: 'github://moosetechnology/LabelContractor/src' ]
+	spec baseline: 'LabelContractor' with: [ spec repository: 'github://moosetechnology/LabelContractor:v1.0.1/src' ]
 ]
 
 { #category : 'dependencies' }
