@@ -305,10 +305,7 @@ BaselineOfMooseIDE >> labelContractor: spec [
 { #category : 'dependencies' }
 BaselineOfMooseIDE >> pharoAIHierachicalClustering: spec [
 
-	spec
-		baseline: 'AIHierarchicalClustering'
-		with: [ 
-		spec repository: 'github://pharo-ai/hierarchical-clustering/src' ]
+	spec baseline: 'AIHierarchicalClustering' with: [ spec repository: 'github://pharo-ai/hierarchical-clustering:v1.0.0/src' ]
 ]
 
 { #category : 'actions' }
