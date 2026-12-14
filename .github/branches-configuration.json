@@ -1,6 +1,5 @@
 {
   "master": {
-    "moose-version": "Moose13",
-    "release-tag": "v2.0.7"
+    "moose-version": "Moose13"
   }
 }
