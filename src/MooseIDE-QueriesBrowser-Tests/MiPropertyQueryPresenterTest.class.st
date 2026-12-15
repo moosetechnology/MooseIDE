@@ -48,7 +48,7 @@ MiPropertyQueryPresenterTest >> testNoAvailableProperties [
 	self resetPresenterWithEntities: helper noEntities.
 	self
 		assert: self propertyDropList class
-		identicalTo: NoPossibleQueryPresenter
+		identicalTo: MiNoPossibleQueryPresenter
 ]
 
 { #category : 'tests' }
@@ -64,7 +64,7 @@ MiPropertyQueryPresenterTest >> testPresentersOnImpossibleQuery [
 
 	self
 		assert: self propertyDropList class
-		identicalTo: NoPossibleQueryPresenter
+		identicalTo: MiNoPossibleQueryPresenter
 ]
 
 { #category : 'tests' }

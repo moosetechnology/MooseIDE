@@ -66,7 +66,7 @@ MiTaggedEntityQueryPresenterTest >> testPresentersOnImpossibleQuery [
 	self resetPresenterWithEntities: helper noEntities.
 	self
 		assert: self tagList class
-		identicalTo: NoPossibleQueryPresenter
+		identicalTo: MiNoPossibleQueryPresenter
 ]
 
 { #category : 'tests' }

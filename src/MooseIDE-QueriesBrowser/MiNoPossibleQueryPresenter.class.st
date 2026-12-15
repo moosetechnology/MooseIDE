@@ -2,7 +2,7 @@
 I am a presenter that only shows the message 'No property available' when a invalid query is created in a `MiQueryConfigurationPresenter`
 "
 Class {
-	#name : 'NoPossibleQueryPresenter',
+	#name : 'MiNoPossibleQueryPresenter',
 	#superclass : 'MiPresenter',
 	#instVars : [
 		'textToDisplay',
@@ -16,7 +16,7 @@ Class {
 }
 
 { #category : 'initialization' }
-NoPossibleQueryPresenter >> initializeLayout [
+MiNoPossibleQueryPresenter >> initializeLayout [
 
 	self layout: (SpBoxLayout newHorizontal
 			 add: (SpBoxLayout newVertical
@@ -29,7 +29,7 @@ NoPossibleQueryPresenter >> initializeLayout [
 ]
 
 { #category : 'initialization' }
-NoPossibleQueryPresenter >> initializePresenters [
+MiNoPossibleQueryPresenter >> initializePresenters [
 
 	label := self newLabel
 		         label: textToDisplay;
@@ -40,17 +40,17 @@ NoPossibleQueryPresenter >> initializePresenters [
 ]
 
 { #category : 'testing' }
-NoPossibleQueryPresenter >> isImpossibleQueryPresenter [
+MiNoPossibleQueryPresenter >> isImpossibleQueryPresenter [
 
 	^ true
 ]
 
 { #category : 'accessing model' }
-NoPossibleQueryPresenter >> setModelBeforeInitialization: aString [
+MiNoPossibleQueryPresenter >> setModelBeforeInitialization: aString [
 	textToDisplay := 'No ' , aString , ' available'
 ]
 
 { #category : 'api' }
-NoPossibleQueryPresenter >> startWithSelection [
+MiNoPossibleQueryPresenter >> startWithSelection [
 	
 ]

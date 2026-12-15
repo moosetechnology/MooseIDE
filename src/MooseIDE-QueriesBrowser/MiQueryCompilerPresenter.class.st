@@ -2,7 +2,7 @@
 I am used in the manual query condigurator presenter. I have a code presenter in which you can enter some valid query code that I will compile an return the object
 "
 Class {
-	#name : 'QueryCompilerPresenter',
+	#name : 'MiQueryCompilerPresenter',
 	#superclass : 'MiPresenter',
 	#instVars : [
 		'submitButton',
@@ -16,13 +16,13 @@ Class {
 }
 
 { #category : 'initialization' }
-QueryCompilerPresenter >> initialExtent [
+MiQueryCompilerPresenter >> initialExtent [
 
 	^ 350 @ 200
 ]
 
 { #category : 'initialization' }
-QueryCompilerPresenter >> initializeButtons [
+MiQueryCompilerPresenter >> initializeButtons [
 
 	submitButton := self newButton.
 	submitButton
@@ -36,7 +36,7 @@ QueryCompilerPresenter >> initializeButtons [
 ]
 
 { #category : 'initialization' }
-QueryCompilerPresenter >> initializeCoder [
+MiQueryCompilerPresenter >> initializeCoder [
 
 	codePresenter := self newCode.
 	codePresenter
@@ -46,7 +46,7 @@ QueryCompilerPresenter >> initializeCoder [
 ]
 
 { #category : 'initialization' }
-QueryCompilerPresenter >> initializeLayout [
+MiQueryCompilerPresenter >> initializeLayout [
 
 	| tempLayout |
 	tempLayout := SpBoxLayout newTopToBottom
@@ -68,7 +68,7 @@ QueryCompilerPresenter >> initializeLayout [
 ]
 
 { #category : 'initialization' }
-QueryCompilerPresenter >> initializePresenters [
+MiQueryCompilerPresenter >> initializePresenters [
 
 	self initializeButtons.
 	self initializeCoder.
@@ -76,7 +76,7 @@ QueryCompilerPresenter >> initializePresenters [
 ]
 
 { #category : 'as yet unclassified' }
-QueryCompilerPresenter >> selectBlockBehavior [
+MiQueryCompilerPresenter >> selectBlockBehavior [
 	"Select the comment so we can start coding immediately by replacing it with the expected behavior."
 
 	codePresenter
@@ -85,13 +85,13 @@ QueryCompilerPresenter >> selectBlockBehavior [
 ]
 
 { #category : 'accessing - model' }
-QueryCompilerPresenter >> setModelBeforeInitialization: aModel [
+MiQueryCompilerPresenter >> setModelBeforeInitialization: aModel [
 
 	configurationPresenter := aModel
 ]
 
 { #category : 'compiling' }
-QueryCompilerPresenter >> updateConfigurationPresenter [
+MiQueryCompilerPresenter >> updateConfigurationPresenter [
 
 	| compiledBlock currentScript |
 	currentScript := configurationPresenter query script.
