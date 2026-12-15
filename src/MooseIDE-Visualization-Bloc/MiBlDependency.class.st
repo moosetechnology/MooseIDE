@@ -2,9 +2,9 @@
 I am a dependency of a map drawn with Bloc: from a `source` node to a `target` node (`MiBlNode`), with the associations behind it.
 
 ## Collaborators & Context
-- The tree builder of a map creates me. `MiArchiBlTreeBuilder` does it in two forms: `#dependencies` gives one dependency per association between two entities of the map (`#association:`). `#visibleDependencies` gives one dependency per pair of visible nodes, with all the associations between their descendants (`#associations:`).
-- `MiArchiBlVisualization>>#updateLines`: draws a line for each visible dependency, between the boxes of my source and target.
-- The associations are usually Famix associations (e.g. as answered by `MiArchitecturalMapModel>>#getDependenciesFor:`); a map can also have dependencies with none (`MiButterflyBlTree`: an empty collection).
+- The tree builder of a map creates me. `MiBlArchiTreeBuilder` does it in two forms: `#dependencies` gives one dependency per association between two entities of the map (`#association:`). `#visibleDependencies` gives one dependency per pair of visible nodes, with all the associations between their descendants (`#associations:`).
+- `MiBlArchiVisualization>>#updateLines`: draws a line for each visible dependency, between the boxes of my source and target.
+- The associations are usually Famix associations (e.g. as answered by `MiArchitecturalMapModel>>#getDependenciesFor:`); a map can also have dependencies with none (`MiBlButterflyTree`: an empty collection).
 
 ## Assumptions & Invariants
 - `source` and `target` are nodes of the same tree. A visible dependency never goes from a node to itself.

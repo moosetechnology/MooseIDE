@@ -3,7 +3,7 @@ I am the tests of the Architectural map browser that do not depend on the front-
 
 ## Collaborators & Context
 - `MiAbstractBrowserTest`: the tests common to every browser.
-- My subclasses, one per front-end, give the browser (`#browserClass`) and the tests that depend on how the map is drawn: `MiArchitecturalMapBrowserRsTest` (Roassal, MooseIDE-Roassal) and `MiArchitecturalMapBrowserBlTest` (Bloc, MooseIDE-Bloc).
+- My subclasses, one per front-end, give the browser (`#browserClass`) and the tests that depend on how the map is drawn: `MiArchitecturalMapBrowserRsTest` (Roassal, MooseIDE-Roassal) and `MiBlArchitecturalMapBrowserTest` (Bloc, MooseIDE-Bloc).
 
 ## Assumptions & Invariants
 - Abstract (`#isAbstract`): `#browserClass` is a subclass responsibility.

@@ -3,8 +3,8 @@ I am the common fixture of the tests of the Bloc architectural map: a Famix mode
 
 ## Collaborators & Context
 - `MiAbstractApplicationTest`: installs a `MiTestApplication` for the duration of each test.
-- `MiArchitecturalMapModel` and its Bloc browser (`#blocMapModel`), `MiArchiBlTreeBuilder` (`#tree`).
-- Subclasses: `MiArchitecturalMapTreeBlTest` (the tree) and `MiArchiBlVisualizationTest` (its drawing).
+- `MiArchitecturalMapModel` and its Bloc browser (`#blocMapModel`), `MiBlArchiTreeBuilder` (`#tree`).
+- Subclasses: `MiBlArchitecturalMapTreeTest` (the tree) and `MiBlArchiVisualizationTest` (its drawing).
 
 ## Assumptions & Invariants
 - I am abstract (`#isAbstract`): I hold no tests.
@@ -13,12 +13,12 @@ I am the common fixture of the tests of the Bloc architectural map: a Famix mode
 
 ## Main API
 - `#blocMapModel`: a map model of the two packages, on a Bloc browser whose space is closed at the end of the test.
-- `#tree`: a `MiArchiBlTreeBuilder` built from the Bloc browser's map model.
+- `#tree`: a `MiBlArchiTreeBuilder` built from the Bloc browser's map model.
 - `#tagNamed:color:on:`: a new `FamixTag` of the model, on an entity.
 - `#treeWithTags:`: like `#tree`, with these tags shown (set through the map settings configuration, custom tags mode).
 "
 Class {
-	#name : 'MiArchitecturalMapBlAbstractTest',
+	#name : 'MiBlAbstractArchitecturalMapTest',
 	#superclass : 'MiAbstractApplicationTest',
 	#instVars : [
 		'package1',
@@ -34,18 +34,18 @@ Class {
 }
 
 { #category : 'testing' }
-MiArchitecturalMapBlAbstractTest class >> isAbstract [
+MiBlAbstractArchitecturalMapTest class >> isAbstract [
 
-	^ self == MiArchitecturalMapBlAbstractTest
+	^ self == MiBlAbstractArchitecturalMapTest
 ]
 
 { #category : 'running' }
-MiArchitecturalMapBlAbstractTest >> blocMapModel [
+MiBlAbstractArchitecturalMapTest >> blocMapModel [
 	"A map model of the two packages, with its Bloc browser (the model asks it its layouts). The browser is never opened, but its Bloc space is (SpBlSpaceInMorphPresenter shows it at once, and only the deletion of its window closes it): #tearDown closes it"
 
 	| mapModel |
-	mapModel := MiArchitecturalMapBrowserBl newModel.
-	MiArchitecturalMapBrowserBl on: mapModel.
+	mapModel := MiBlArchitecturalMapBrowser newModel.
+	MiBlArchitecturalMapBrowser on: mapModel.
 	mapModel entities: {
 			package1.
 			package2 } asMooseGroup.
@@ -54,7 +54,7 @@ MiArchitecturalMapBlAbstractTest >> blocMapModel [
 ]
 
 { #category : 'running' }
-MiArchitecturalMapBlAbstractTest >> setUp [
+MiBlAbstractArchitecturalMapTest >> setUp [
 
 	| model |
 	super setUp.
@@ -94,7 +94,7 @@ MiArchitecturalMapBlAbstractTest >> setUp [
 ]
 
 { #category : 'running' }
-MiArchitecturalMapBlAbstractTest >> tagNamed: aString color: aColor on: anEntity [
+MiBlAbstractArchitecturalMapTest >> tagNamed: aString color: aColor on: anEntity [
 	"A new tag of the model, on anEntity"
 
 	| tag |
@@ -108,7 +108,7 @@ MiArchitecturalMapBlAbstractTest >> tagNamed: aString color: aColor on: anEntity
 ]
 
 { #category : 'running' }
-MiArchitecturalMapBlAbstractTest >> tearDown [
+MiBlAbstractArchitecturalMapTest >> tearDown [
 	"Close the Bloc spaces of the browsers made by #blocMapModel: left open, they keep running in the background, and Toplo errors there (skins, focus) fail later tests"
 
 	blocBrowsers do: [ :each | each space close ].
@@ -116,16 +116,16 @@ MiArchitecturalMapBlAbstractTest >> tearDown [
 ]
 
 { #category : 'running' }
-MiArchitecturalMapBlAbstractTest >> tree [
+MiBlAbstractArchitecturalMapTest >> tree [
 
-	^ MiArchiBlTreeBuilder new
+	^ MiBlArchiTreeBuilder new
 		  mapModel: self blocMapModel;
 		  build;
 		  yourself
 ]
 
 { #category : 'running' }
-MiArchitecturalMapBlAbstractTest >> treeWithTags: someTags [
+MiBlAbstractArchitecturalMapTest >> treeWithTags: someTags [
 	"The tree of the Bloc browser's map model when someTags are shown (set as in the map settings: custom tags)"
 
 	| mapModel |
@@ -134,7 +134,7 @@ MiArchitecturalMapBlAbstractTest >> treeWithTags: someTags [
 			 tagsMode: #custom;
 			 tags: someTags;
 			 yourself).
-	^ MiArchiBlTreeBuilder new
+	^ MiBlArchiTreeBuilder new
 		  mapModel: mapModel;
 		  build;
 		  yourself

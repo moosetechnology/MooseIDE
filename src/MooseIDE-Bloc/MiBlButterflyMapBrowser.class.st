@@ -5,7 +5,7 @@ Accepted entities: a Moose entity, which becomes the central entity.
 ## Collaborators & Context
 - `MiBlAbstractMapBrowser`: my superclass, for the Bloc space, its theme, drawing the map in the UI process of the space, and the actions of the menu of the boxes.
 - `MiButterflyMapModel` (`specModel`): holds the central entity and the queries of the settings (children, clients, providers). Receiving entities (`#followEntities:`) sets the central entity; changing it, or the settings, makes the model call me back (`#runVisualization`).
-- `MiButterflyBlTree` turns the model into the butterfly (`#buildTree`), and `MiButterflyBlVisualization` (`view`) draws it (`#newVisualizationOn:`).
+- `MiBlButterflyTree` turns the model into the butterfly (`#buildTree`), and `MiBlButterflyVisualization` (`view`) draws it (`#newVisualizationOn:`).
 - I am a browser of the Bloc front-end (`MiBlocFrontEnd`), under the name of the Roassal map (`#menuLabel`, hence `#browserName`): with that front-end, the Moose menu offers me:
 	`MiApplication current frontEnd: MiBlocFrontEnd new`
 
@@ -14,12 +14,12 @@ Accepted entities: a Moose entity, which becomes the central entity.
 - Be central node, in the menu of a box, makes its entity the central one (`#centralEntity:`): the whole map is built and drawn again.
 
 ## Main API
-- `MiButterflyMapBrowserBl open`, or through the butterfly map entry with the Bloc front-end.
+- `MiBlButterflyMapBrowser open`, or through the butterfly map entry with the Bloc front-end.
 - `#followEntities:`: show the butterfly map of one of the entities. `#centralEntity:`: the map of another entity, from the map.
 - The rest comes from `MiBlAbstractMapBrowser`.
 "
 Class {
-	#name : 'MiButterflyMapBrowserBl',
+	#name : 'MiBlButterflyMapBrowser',
 	#superclass : 'MiBlAbstractMapBrowser',
 	#category : 'MooseIDE-Bloc-ButterflyMap',
 	#package : 'MooseIDE-Bloc',
@@ -27,66 +27,66 @@ Class {
 }
 
 { #category : 'accessing' }
-MiButterflyMapBrowserBl class >> defaultPreferredExtent [
+MiBlButterflyMapBrowser class >> defaultPreferredExtent [
 
 	^ 850 @ 520
 ]
 
 { #category : 'world menu' }
-MiButterflyMapBrowserBl class >> menuIconName [
+MiBlButterflyMapBrowser class >> menuIconName [
 
 	^ #mooseButterfly
 ]
 
 { #category : 'world menu' }
-MiButterflyMapBrowserBl class >> menuItem [
+MiBlButterflyMapBrowser class >> menuItem [
 
-	^ #MiButterflyMapBrowserBl
+	^ #MiBlButterflyMapBrowser
 ]
 
 { #category : 'world menu' }
-MiButterflyMapBrowserBl class >> menuLabel [
+MiBlButterflyMapBrowser class >> menuLabel [
 	"The name of the Roassal version (#browserName): the Bloc front-end offers me in its place"
 
 	^ 'Butterfly map'
 ]
 
 { #category : 'world menu' }
-MiButterflyMapBrowserBl class >> menuPriority [
+MiBlButterflyMapBrowser class >> menuPriority [
 
 	^ self menuVisualizationToolsPriority + 2
 ]
 
 { #category : 'instance creation' }
-MiButterflyMapBrowserBl class >> newModel [
+MiBlButterflyMapBrowser class >> newModel [
 
 	^ MiButterflyMapModel new
 ]
 
 { #category : 'instance creation' }
-MiButterflyMapBrowserBl class >> open [
+MiBlButterflyMapBrowser class >> open [
 
 	<script>
 	^ super open
 ]
 
 { #category : 'specs' }
-MiButterflyMapBrowserBl class >> title [
+MiBlButterflyMapBrowser class >> title [
 
 	^ 'Butterfly map (Bloc)'
 ]
 
 { #category : 'building' }
-MiButterflyMapBrowserBl >> buildTree [
+MiBlButterflyMapBrowser >> buildTree [
 
-	^ MiButterflyBlTree new
+	^ MiBlButterflyTree new
 		  mapModel: specModel;
 		  build;
 		  yourself
 ]
 
 { #category : 'testing' }
-MiButterflyMapBrowserBl >> canFollowEntities: entities [
+MiBlButterflyMapBrowser >> canFollowEntities: entities [
 	"As the Roassal butterfly map: I show one entity, anyOne of the received collection"
 
 	^ (self isCollectionOfMooseObjects: entities) and: [
@@ -95,22 +95,22 @@ MiButterflyMapBrowserBl >> canFollowEntities: entities [
 ]
 
 { #category : 'actions' }
-MiButterflyMapBrowserBl >> centralEntity: anEntity [
+MiBlButterflyMapBrowser >> centralEntity: anEntity [
 	"Asked by the menu of a box of the map (Be central node): draw the map of anEntity instead (MiButterflyMapModel>>#currentEntity: sends #runVisualization)"
 
 	specModel currentEntity: anEntity
 ]
 
 { #category : 'brokerage' }
-MiButterflyMapBrowserBl >> itemsFor: aClass [
+MiBlButterflyMapBrowser >> itemsFor: aClass [
 
 	^ self application itemsFor: aClass
 ]
 
 { #category : 'building' }
-MiButterflyMapBrowserBl >> newVisualizationOn: aTree [
+MiBlButterflyMapBrowser >> newVisualizationOn: aTree [
 
-	^ MiButterflyBlVisualization new
+	^ MiBlButterflyVisualization new
 		  tree: aTree;
 		  yourself
 ]

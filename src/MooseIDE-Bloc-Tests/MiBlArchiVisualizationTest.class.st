@@ -1,9 +1,9 @@
 "
-I test `MiArchiBlVisualization`, the Bloc drawing of the architectural map: its element tree, the boxes of the nodes, their styling, the lines of the dependencies, and the zoom and pan with the mouse.
+I test `MiBlArchiVisualization`, the Bloc drawing of the architectural map: its element tree, the boxes of the nodes, their styling, the lines of the dependencies, and the zoom and pan with the mouse.
 
 ## Collaborators & Context
-- `MiArchitecturalMapBlAbstractTest`: the fixture (two packages, Class1 inheriting from Class2 and Class3) and `#tree`.
-- `MiArchiBlTreeBuilder`, `MiBlNode`: the tree drawn. Expanding nodes (`#isExpanded:`) before drawing chooses what is shown.
+- `MiBlAbstractArchitecturalMapTest`: the fixture (two packages, Class1 inheriting from Class2 and Class3) and `#tree`.
+- `MiBlArchiTreeBuilder`, `MiBlNode`: the tree drawn. Expanding nodes (`#isExpanded:`) before drawing chooses what is shown.
 - `BlSpace` (`space`) on the headless host (`BlHeadlessHost`), as in the Bloc guide TestingInteractions (github.com/pharo-graphics/Bloc, doc/). Its root, with a `ToRawTheme`, is the `tokenSource`.
 
 ## Assumptions & Invariants
@@ -19,8 +19,8 @@ I test `MiArchiBlVisualization`, the Bloc drawing of the architectural map: its 
 - `#mouse:at:`, `#drag:from:to:`: mouse events sent to the space, as its host does, so that it makes drag events.
 "
 Class {
-	#name : 'MiArchiBlVisualizationTest',
-	#superclass : 'MiArchitecturalMapBlAbstractTest',
+	#name : 'MiBlArchiVisualizationTest',
+	#superclass : 'MiBlAbstractArchitecturalMapTest',
 	#instVars : [
 		'space'
 	],
@@ -30,7 +30,7 @@ Class {
 }
 
 { #category : 'running' }
-MiArchiBlVisualizationTest >> assertPoint: aPoint isOnBorderOf: anElement [
+MiBlArchiVisualizationTest >> assertPoint: aPoint isOnBorderOf: anElement [
 	"aPoint is in space coordinates. The bounds are copied as a Rectangle: Bloc's cached bounds are changed in place by #expandBy:"
 
 	| bounds |
@@ -44,7 +44,7 @@ MiArchiBlVisualizationTest >> assertPoint: aPoint isOnBorderOf: anElement [
 ]
 
 { #category : 'running' }
-MiArchiBlVisualizationTest >> box: aBox hasHaloIn: aVisualization [
+MiBlArchiVisualizationTest >> box: aBox hasHaloIn: aVisualization [
 	"A halo of a box is a translucent yellow ring, 3 pixels wide, around it, in the halos layer (same bounds, drawn outside them)"
 
 	^ aVisualization halosLayer children anySatisfy: [ :each |
@@ -53,7 +53,7 @@ MiArchiBlVisualizationTest >> box: aBox hasHaloIn: aVisualization [
 ]
 
 { #category : 'running' }
-MiArchiBlVisualizationTest >> box: aBox hasSelectionRingIn: aVisualization [
+MiBlArchiVisualizationTest >> box: aBox hasSelectionRingIn: aVisualization [
 	"The mark of a selected box is a light brown ring, 3 pixels wide, around it, in the selection layer (same bounds, drawn outside them)"
 
 	^ aVisualization selectionLayer children anySatisfy: [ :each |
@@ -62,13 +62,13 @@ MiArchiBlVisualizationTest >> box: aBox hasSelectionRingIn: aVisualization [
 ]
 
 { #category : 'running' }
-MiArchiBlVisualizationTest >> boxOf: anEntity in: aVisualization [
+MiBlArchiVisualizationTest >> boxOf: anEntity in: aVisualization [
 
 	^ aVisualization boxes detect: [ :each | (aVisualization nodeOf: each) entity == anEntity ] ifNone: [ nil ]
 ]
 
 { #category : 'running' }
-MiArchiBlVisualizationTest >> choose: aLabel in: aMenu [
+MiBlArchiVisualizationTest >> choose: aLabel in: aMenu [
 	"Click (primary press and release, in one go) the item of aMenu labelled aLabel, where it is drawn, through the space"
 
 	| item |
@@ -81,14 +81,14 @@ MiArchiBlVisualizationTest >> choose: aLabel in: aMenu [
 ]
 
 { #category : 'running' }
-MiArchiBlVisualizationTest >> click: aBox [
+MiBlArchiVisualizationTest >> click: aBox [
 	"A click (primary press and release, in one go) on the label of aBox, through the space"
 
 	self clickAt: aBox children first boundsInSpace center
 ]
 
 { #category : 'running' }
-MiArchiBlVisualizationTest >> clickAt: aPoint [
+MiBlArchiVisualizationTest >> clickAt: aPoint [
 	"A click (primary press and release, in one go) at aPoint, through the space"
 
 	self
@@ -99,7 +99,7 @@ MiArchiBlVisualizationTest >> clickAt: aPoint [
 ]
 
 { #category : 'running' }
-MiArchiBlVisualizationTest >> drag: aVisualization from: startPoint to: endPoint [
+MiBlArchiVisualizationTest >> drag: aVisualization from: startPoint to: endPoint [
 	"Press the primary button at startPoint, move to endPoint and release it there, through the space (so as drag events when the move is longer than the drag threshold of Bloc, a few pixels)"
 
 	self mouse: BlMouseDownEvent primary at: startPoint.
@@ -108,7 +108,7 @@ MiArchiBlVisualizationTest >> drag: aVisualization from: startPoint to: endPoint
 ]
 
 { #category : 'running' }
-MiArchiBlVisualizationTest >> expandedTree [
+MiBlArchiVisualizationTest >> expandedTree [
 	"The tree with both packages expanded"
 
 	| tree |
@@ -118,7 +118,7 @@ MiArchiBlVisualizationTest >> expandedTree [
 ]
 
 { #category : 'running' }
-MiArchiBlVisualizationTest >> fire: anEvent at: aPoint on: aVisualization [
+MiBlArchiVisualizationTest >> fire: anEvent at: aPoint on: aVisualization [
 	"Fire anEvent at aPoint (space coordinates) on the element under that point (as the mouse does: lines and halos ignore the mouse), or on the viewport when there is none, and wait for the space to settle. The event bubbles up to the viewport of aVisualization. The screen position is made different on purpose: the code must use #position"
 
 	anEvent
@@ -129,13 +129,13 @@ MiArchiBlVisualizationTest >> fire: anEvent at: aPoint on: aVisualization [
 ]
 
 { #category : 'running' }
-MiArchiBlVisualizationTest >> labelsOf: aMenu [
+MiBlArchiVisualizationTest >> labelsOf: aMenu [
 
 	^ aMenu items collect: [ :each | each labelText asString ]
 ]
 
 { #category : 'running' }
-MiArchiBlVisualizationTest >> layOut: aVisualization [
+MiBlArchiVisualizationTest >> layOut: aVisualization [
 	"Add the viewport of aVisualization to the space and wait until the space has settled: the layout is done and the lines are drawn"
 
 	space deferAndSettle: [ space root addChild: aVisualization viewport ].
@@ -143,7 +143,7 @@ MiArchiBlVisualizationTest >> layOut: aVisualization [
 ]
 
 { #category : 'running' }
-MiArchiBlVisualizationTest >> line: aLine hasHaloIn: aVisualization [
+MiBlArchiVisualizationTest >> line: aLine hasHaloIn: aVisualization [
 	"A halo of a line is a translucent yellow stroke, along the same segment, 3 pixels wide, drawn under the lines"
 
 	^ aVisualization halosLayer children anySatisfy: [ :each |
@@ -154,7 +154,7 @@ MiArchiBlVisualizationTest >> line: aLine hasHaloIn: aVisualization [
 ]
 
 { #category : 'running' }
-MiArchiBlVisualizationTest >> lineFrom: sourceEntity to: targetEntity in: aVisualization [
+MiBlArchiVisualizationTest >> lineFrom: sourceEntity to: targetEntity in: aVisualization [
 
 	^ aVisualization linesLayer children detect: [ :each |
 			  | dependency |
@@ -163,7 +163,7 @@ MiArchiBlVisualizationTest >> lineFrom: sourceEntity to: targetEntity in: aVisua
 ]
 
 { #category : 'running' }
-MiArchiBlVisualizationTest >> menuLabelsOf: aBox [
+MiBlArchiVisualizationTest >> menuLabelsOf: aBox [
 	"The labels of the menu of aBox, opened by a right click then closed (Toplo does not open the menu of a box again while it is opened)"
 
 	| menu labels |
@@ -174,7 +174,7 @@ MiArchiBlVisualizationTest >> menuLabelsOf: aBox [
 ]
 
 { #category : 'running' }
-MiArchiBlVisualizationTest >> mouse: anEvent at: aPoint [
+MiBlArchiVisualizationTest >> mouse: anEvent at: aPoint [
 	"Send anEvent (a mouse down, move or up) at aPoint (space coordinates) to the space, as its host does, and wait for the space to settle. The space picks the element under aPoint, and turns a press followed by moves into drag events (as in BlMouseProcessingTest). The screen position is made different on purpose: the code must use #position"
 
 	self mouseAll: { anEvent } at: aPoint.
@@ -182,7 +182,7 @@ MiArchiBlVisualizationTest >> mouse: anEvent at: aPoint [
 ]
 
 { #category : 'running' }
-MiArchiBlVisualizationTest >> mouseAll: someEvents at: aPoint [
+MiBlArchiVisualizationTest >> mouseAll: someEvents at: aPoint [
 	"Send someEvents one after the other at aPoint, without waiting in between, then wait for the space to settle (see #mouse:at:)"
 
 	someEvents do: [ :each |
@@ -196,7 +196,7 @@ MiArchiBlVisualizationTest >> mouseAll: someEvents at: aPoint [
 ]
 
 { #category : 'running' }
-MiArchiBlVisualizationTest >> mouseOver: aBox [
+MiBlArchiVisualizationTest >> mouseOver: aBox [
 	"The mouse comes over aBox: the event bubbles up from it, as with a real mouse"
 
 	space deferAndSettle: [
@@ -207,7 +207,7 @@ MiArchiBlVisualizationTest >> mouseOver: aBox [
 ]
 
 { #category : 'running' }
-MiArchiBlVisualizationTest >> pairsOfLinesIn: aVisualization [
+MiBlArchiVisualizationTest >> pairsOfLinesIn: aVisualization [
 	"The (source entity -> target entity) of each line drawn"
 
 	^ aVisualization linesLayer children
@@ -219,23 +219,23 @@ MiArchiBlVisualizationTest >> pairsOfLinesIn: aVisualization [
 ]
 
 { #category : 'running' }
-MiArchiBlVisualizationTest >> recordingVisualizationOf: aTree [
-	"A visualization of aTree laid out in the space, with a MiArchiBlBrowserFixture as browser (#browser)"
+MiBlArchiVisualizationTest >> recordingVisualizationOf: aTree [
+	"A visualization of aTree laid out in the space, with a MiBlArchiBrowserFixture as browser (#browser)"
 
 	^ self layOut: ((self visualizationOf: aTree)
-			   browser: MiArchiBlBrowserFixture new;
+			   browser: MiBlArchiBrowserFixture new;
 			   yourself)
 ]
 
 { #category : 'running' }
-MiArchiBlVisualizationTest >> rightClick: aBox [
+MiBlArchiVisualizationTest >> rightClick: aBox [
 	"Right click on the label of aBox (not over a child box). Answer the context menu it opened, nil if none"
 
 	^ self rightClickAt: aBox children first boundsInSpace center menuOf: aBox
 ]
 
 { #category : 'running' }
-MiArchiBlVisualizationTest >> rightClickAt: aPoint menuOf: anElement [
+MiBlArchiVisualizationTest >> rightClickAt: aPoint menuOf: anElement [
 	"Press and release the secondary button at aPoint (space coordinates), through the space, as a quick right click does. Answer the context menu of anElement, nil if none is opened.
 	Both are sent in one go: Toplo closes a menu released more than 300 ms after it popped up (a press held, then released), and settling the space between the two may take that long"
 
@@ -248,7 +248,7 @@ MiArchiBlVisualizationTest >> rightClickAt: aPoint menuOf: anElement [
 ]
 
 { #category : 'running' }
-MiArchiBlVisualizationTest >> setUp [
+MiBlArchiVisualizationTest >> setUp [
 	"A space on the headless host, opened and settled, as in the Bloc guide on testing"
 
 	super setUp.
@@ -262,7 +262,7 @@ MiArchiBlVisualizationTest >> setUp [
 ]
 
 { #category : 'running' }
-MiArchiBlVisualizationTest >> shiftClick: aBox [
+MiBlArchiVisualizationTest >> shiftClick: aBox [
 	"A click with the shift key pressed on the label of aBox, through the space"
 
 	| events |
@@ -279,7 +279,7 @@ MiArchiBlVisualizationTest >> shiftClick: aBox [
 ]
 
 { #category : 'running' }
-MiArchiBlVisualizationTest >> tearDown [
+MiBlArchiVisualizationTest >> tearDown [
 
 	space
 		close;
@@ -288,7 +288,7 @@ MiArchiBlVisualizationTest >> tearDown [
 ]
 
 { #category : 'tests' }
-MiArchiBlVisualizationTest >> testBoxKnowsItsNode [
+MiBlArchiVisualizationTest >> testBoxKnowsItsNode [
 	"Each box drawn knows its node, and the visualization finds the box of a node"
 
 	| visualization |
@@ -298,7 +298,7 @@ MiArchiBlVisualizationTest >> testBoxKnowsItsNode [
 ]
 
 { #category : 'tests' }
-MiArchiBlVisualizationTest >> testBoxLabelIsNodeName [
+MiBlArchiVisualizationTest >> testBoxLabelIsNodeName [
 
 	| visualization |
 	visualization := self visualizationOf: self expandedTree.
@@ -307,7 +307,7 @@ MiArchiBlVisualizationTest >> testBoxLabelIsNodeName [
 ]
 
 { #category : 'tests' }
-MiArchiBlVisualizationTest >> testBoxesForChildrenWhenExpanded [
+MiBlArchiVisualizationTest >> testBoxesForChildrenWhenExpanded [
 
 	| visualization nested |
 	visualization := self visualizationOf: self expandedTree.
@@ -320,7 +320,7 @@ MiArchiBlVisualizationTest >> testBoxesForChildrenWhenExpanded [
 ]
 
 { #category : 'tests - boxes' }
-MiArchiBlVisualizationTest >> testChildrenOfExpandedBoxFormASquareGrid [
+MiBlArchiVisualizationTest >> testChildrenOfExpandedBoxFormASquareGrid [
 	"With Class4 and Class5 added, package2 has 4 classes: shown in 2 rows of 2 (Class2 Class3, then Class4 Class5), not in one long line"
 
 	| class4 class5 visualization tree origins |
@@ -350,7 +350,7 @@ MiArchiBlVisualizationTest >> testChildrenOfExpandedBoxFormASquareGrid [
 ]
 
 { #category : 'tests - expand' }
-MiArchiBlVisualizationTest >> testChooseCollapseHidesChildren [
+MiBlArchiVisualizationTest >> testChooseCollapseHidesChildren [
 	"In the expanded tree, Collapse on package2 removes the boxes of Class2 and Class3; the dependencies of Class1 now end on package2"
 
 	| visualization |
@@ -362,7 +362,7 @@ MiArchiBlVisualizationTest >> testChooseCollapseHidesChildren [
 ]
 
 { #category : 'tests - expand' }
-MiArchiBlVisualizationTest >> testChooseExpandMovesLinesToChildren [
+MiBlArchiVisualizationTest >> testChooseExpandMovesLinesToChildren [
 	"After Expand on package1, the dependency to package2 starts from Class1, on the border of its box"
 
 	| visualization line |
@@ -374,7 +374,7 @@ MiArchiBlVisualizationTest >> testChooseExpandMovesLinesToChildren [
 ]
 
 { #category : 'tests - expand' }
-MiArchiBlVisualizationTest >> testChooseExpandShowsChildrenInTheBox [
+MiBlArchiVisualizationTest >> testChooseExpandShowsChildrenInTheBox [
 	"Expand in the menu of package1 draws the box of Class1 in the box of package1"
 
 	| visualization class1Box |
@@ -386,11 +386,11 @@ MiArchiBlVisualizationTest >> testChooseExpandShowsChildrenInTheBox [
 ]
 
 { #category : 'tests - menu' }
-MiArchiBlVisualizationTest >> testChooseInspectAsksBrowser [
+MiBlArchiVisualizationTest >> testChooseInspectAsksBrowser [
 	"Inspect in the menu of Class1 (a box without children) asks the browser to inspect Class1"
 
 	| visualization browser |
-	browser := MiArchiBlBrowserFixture new.
+	browser := MiBlArchiBrowserFixture new.
 	visualization := (self visualizationOf: self expandedTree)
 		                 browser: browser;
 		                 yourself.
@@ -400,11 +400,11 @@ MiArchiBlVisualizationTest >> testChooseInspectAsksBrowser [
 ]
 
 { #category : 'tests - menu' }
-MiArchiBlVisualizationTest >> testChoosePropagateAsksBrowser [
+MiBlArchiVisualizationTest >> testChoosePropagateAsksBrowser [
 	"Propagate in the menu of package2 asks the browser to propagate package2"
 
 	| visualization browser |
-	browser := MiArchiBlBrowserFixture new.
+	browser := MiBlArchiBrowserFixture new.
 	visualization := (self visualizationOf: self tree)
 		                 browser: browser;
 		                 yourself.
@@ -414,11 +414,11 @@ MiArchiBlVisualizationTest >> testChoosePropagateAsksBrowser [
 ]
 
 { #category : 'tests - boxes' }
-MiArchiBlVisualizationTest >> testCircularLayoutKeepsBoxesInside [
+MiBlArchiVisualizationTest >> testCircularLayoutKeepsBoxesInside [
 	"On the circle, the leftmost and rightmost boxes are inside the layer of the boxes (which clips them), not half out"
 
 	| visualization layerBounds |
-	visualization := MiArchiBlVisualization new
+	visualization := MiBlArchiVisualization new
 		                 tree: self tree;
 		                 layoutClass: MiBlCircularLayout;
 		                 tokenSource: space root;
@@ -429,7 +429,7 @@ MiArchiBlVisualizationTest >> testCircularLayoutKeepsBoxesInside [
 ]
 
 { #category : 'tests - boxes' }
-MiArchiBlVisualizationTest >> testCircularLayoutMakesRoomForExpandedBox [
+MiBlArchiVisualizationTest >> testCircularLayoutMakesRoomForExpandedBox [
 	"Six packages on the circle; package2 has six classes and is expanded from its menu: it becomes much bigger, and no two packages overlap"
 
 	| model mapModel tree visualization roots |
@@ -448,11 +448,11 @@ MiArchiBlVisualizationTest >> testCircularLayoutMakesRoomForExpandedBox [
 					  name: each;
 					  mooseModel: model;
 					  yourself ])) asMooseGroup.
-	tree := MiArchiBlTreeBuilder new
+	tree := MiBlArchiTreeBuilder new
 		        mapModel: mapModel;
 		        build;
 		        yourself.
-	visualization := self layOut: (MiArchiBlVisualization new
+	visualization := self layOut: (MiBlArchiVisualization new
 			                  tree: tree;
 			                  layoutClass: MiBlCircularLayout;
 			                  tokenSource: space root;
@@ -464,7 +464,7 @@ MiArchiBlVisualizationTest >> testCircularLayoutMakesRoomForExpandedBox [
 ]
 
 { #category : 'tests - selection' }
-MiArchiBlVisualizationTest >> testClickBackgroundClearsSelection [
+MiBlArchiVisualizationTest >> testClickBackgroundClearsSelection [
 	"package1 selected, then a click on the background: nothing selected"
 
 	| visualization |
@@ -475,7 +475,7 @@ MiArchiBlVisualizationTest >> testClickBackgroundClearsSelection [
 ]
 
 { #category : 'tests - selection' }
-MiArchiBlVisualizationTest >> testClickSelectsBox [
+MiBlArchiVisualizationTest >> testClickSelectsBox [
 	"A click on package1 selects it: the browser is told package1 is selected"
 
 	| visualization |
@@ -485,7 +485,7 @@ MiArchiBlVisualizationTest >> testClickSelectsBox [
 ]
 
 { #category : 'tests - selection' }
-MiArchiBlVisualizationTest >> testCollapseUnselectsHiddenChildren [
+MiBlArchiVisualizationTest >> testCollapseUnselectsHiddenChildren [
 	"Expanded tree: Class2 and package1 selected, then package2 collapsed: Class2 has no box any more, it leaves the selection; package1 stays selected"
 
 	| visualization |
@@ -498,7 +498,7 @@ MiArchiBlVisualizationTest >> testCollapseUnselectsHiddenChildren [
 ]
 
 { #category : 'tests' }
-MiArchiBlVisualizationTest >> testDashedBorderForNodeWithChildren [
+MiBlArchiVisualizationTest >> testDashedBorderForNodeWithChildren [
 
 	| visualization |
 	visualization := self visualizationOf: self expandedTree.
@@ -508,11 +508,11 @@ MiArchiBlVisualizationTest >> testDashedBorderForNodeWithChildren [
 ]
 
 { #category : 'tests - menu' }
-MiArchiBlVisualizationTest >> testDoubleClickAsksBrowser [
+MiBlArchiVisualizationTest >> testDoubleClickAsksBrowser [
 	"A double click on Class1 asks the browser to act on Class1"
 
 	| visualization browser |
-	browser := MiArchiBlBrowserFixture new.
+	browser := MiBlArchiBrowserFixture new.
 	visualization := (self visualizationOf: self expandedTree)
 		                 browser: browser;
 		                 yourself.
@@ -526,7 +526,7 @@ MiArchiBlVisualizationTest >> testDoubleClickAsksBrowser [
 ]
 
 { #category : 'tests - moving' }
-MiArchiBlVisualizationTest >> testDragBoxLeavesOtherBoxesInPlace [
+MiBlArchiVisualizationTest >> testDragBoxLeavesOtherBoxesInPlace [
 	"The layout of the map is replaced by explicit positions: package2 stays where it was"
 
 	| visualization before start |
@@ -538,7 +538,7 @@ MiArchiBlVisualizationTest >> testDragBoxLeavesOtherBoxesInPlace [
 ]
 
 { #category : 'tests - moving' }
-MiArchiBlVisualizationTest >> testDragBoxMovesIt [
+MiBlArchiVisualizationTest >> testDragBoxMovesIt [
 	"Pressing on package1 and dragging moves its box by the same amount, and does not pan the map"
 
 	| visualization box before start |
@@ -552,7 +552,7 @@ MiArchiBlVisualizationTest >> testDragBoxMovesIt [
 ]
 
 { #category : 'tests - moving' }
-MiArchiBlVisualizationTest >> testDragBoxMovesItsLines [
+MiBlArchiVisualizationTest >> testDragBoxMovesItsLines [
 	"The line from package1 starts on the border of package1 where it is now"
 
 	| visualization start line |
@@ -565,7 +565,7 @@ MiArchiBlVisualizationTest >> testDragBoxMovesItsLines [
 ]
 
 { #category : 'tests - moving' }
-MiArchiBlVisualizationTest >> testDragBoxUnderZoomFollowsTheMouse [
+MiBlArchiVisualizationTest >> testDragBoxUnderZoomFollowsTheMouse [
 	"Zoomed in, the box moves on screen by what the mouse moved (not by that amount times the zoom)"
 
 	| visualization box before start |
@@ -579,7 +579,7 @@ MiArchiBlVisualizationTest >> testDragBoxUnderZoomFollowsTheMouse [
 ]
 
 { #category : 'tests - selection' }
-MiArchiBlVisualizationTest >> testDragDoesNotSelect [
+MiBlArchiVisualizationTest >> testDragDoesNotSelect [
 	"Dragging package1 moves it, and selects nothing"
 
 	| visualization start |
@@ -590,7 +590,7 @@ MiArchiBlVisualizationTest >> testDragDoesNotSelect [
 ]
 
 { #category : 'tests - moving' }
-MiArchiBlVisualizationTest >> testDragNestedBoxGrowsItsParent [
+MiBlArchiVisualizationTest >> testDragNestedBoxGrowsItsParent [
 	"Expanded: Class3 (the rightmost class of package2) dragged 80 pixels to the right makes package2 80 pixels wider and still contains it; Class2 stays in place"
 
 	| visualization package2Box class2Bounds width start |
@@ -607,7 +607,7 @@ MiArchiBlVisualizationTest >> testDragNestedBoxGrowsItsParent [
 ]
 
 { #category : 'tests - moving' }
-MiArchiBlVisualizationTest >> testDragNestedBoxStopsAtLeftAndTopOfItsParent [
+MiBlArchiVisualizationTest >> testDragNestedBoxStopsAtLeftAndTopOfItsParent [
 	"Expanded: Class2 (the leftmost class of package2) dragged far to the left and up stays inside package2"
 
 	| visualization package2Box start |
@@ -620,7 +620,7 @@ MiArchiBlVisualizationTest >> testDragNestedBoxStopsAtLeftAndTopOfItsParent [
 ]
 
 { #category : 'tests - moving' }
-MiArchiBlVisualizationTest >> testDragParentBoxMovesItsChildren [
+MiBlArchiVisualizationTest >> testDragParentBoxMovesItsChildren [
 	"Expanded: dragging package2 by its label moves Class2 and Class3 with it"
 
 	| visualization class2Origin start |
@@ -632,7 +632,7 @@ MiArchiBlVisualizationTest >> testDragParentBoxMovesItsChildren [
 ]
 
 { #category : 'tests - moving' }
-MiArchiBlVisualizationTest >> testDragSelectedBoxMovesAllSelected [
+MiBlArchiVisualizationTest >> testDragSelectedBoxMovesAllSelected [
 	"package1 and package2 selected: dragging package1 moves both by the same amount"
 
 	| visualization package1Origin package2Origin start |
@@ -648,7 +648,7 @@ MiArchiBlVisualizationTest >> testDragSelectedBoxMovesAllSelected [
 ]
 
 { #category : 'tests - moving' }
-MiArchiBlVisualizationTest >> testDragSelectedBoxMovesNestedSelectedBoxOnce [
+MiBlArchiVisualizationTest >> testDragSelectedBoxMovesNestedSelectedBoxOnce [
 	"Expanded tree, package2 and its Class2 selected: dragging package2 moves Class2 with it, once (not again by itself in package2)"
 
 	| visualization class2Origin start |
@@ -662,7 +662,7 @@ MiArchiBlVisualizationTest >> testDragSelectedBoxMovesNestedSelectedBoxOnce [
 ]
 
 { #category : 'tests - moving' }
-MiArchiBlVisualizationTest >> testDragUnselectedBoxMovesItAlone [
+MiBlArchiVisualizationTest >> testDragUnselectedBoxMovesItAlone [
 	"package2 selected: dragging package1 (not selected) moves package1 only"
 
 	| visualization package2Origin start |
@@ -675,7 +675,7 @@ MiArchiBlVisualizationTest >> testDragUnselectedBoxMovesItAlone [
 ]
 
 { #category : 'tests - highlight' }
-MiArchiBlVisualizationTest >> testDraggedBoxIsHighlightedAtRelease [
+MiBlArchiVisualizationTest >> testDraggedBoxIsHighlightedAtRelease [
 	"The mouse was over package1, then package2 is dragged: at the release the mouse is over package2, so the line from package1 has a halo where it is now, and package1 gets the ring"
 
 	| visualization start |
@@ -689,7 +689,7 @@ MiArchiBlVisualizationTest >> testDraggedBoxIsHighlightedAtRelease [
 ]
 
 { #category : 'tests - expand' }
-MiArchiBlVisualizationTest >> testExpandKeepsBoxesMovedByHand [
+MiBlArchiVisualizationTest >> testExpandKeepsBoxesMovedByHand [
 	"package2 dragged down, then expanded: package2 stays where it was dropped, package1 too, and the layer of the boxes grows to contain the bigger package2"
 
 	| visualization start package1Origin package2Origin package2Box |
@@ -706,7 +706,7 @@ MiArchiBlVisualizationTest >> testExpandKeepsBoxesMovedByHand [
 ]
 
 { #category : 'tests - selection' }
-MiArchiBlVisualizationTest >> testExpandKeepsSelection [
+MiBlArchiVisualizationTest >> testExpandKeepsSelection [
 	"package2 selected, then expanded: still selected, with its ring around its bigger box"
 
 	| visualization |
@@ -718,7 +718,7 @@ MiArchiBlVisualizationTest >> testExpandKeepsSelection [
 ]
 
 { #category : 'tests - links' }
-MiArchiBlVisualizationTest >> testHideAllThenShowAllLinks [
+MiBlArchiVisualizationTest >> testHideAllThenShowAllLinks [
 	"Expanded tree: Hide all links on Class2 removes its line from Class1, Class1 to Class3 stays; Show all links brings it back"
 
 	| visualization |
@@ -732,7 +732,7 @@ MiArchiBlVisualizationTest >> testHideAllThenShowAllLinks [
 ]
 
 { #category : 'tests - links' }
-MiArchiBlVisualizationTest >> testHideIncomingLinksRemovesLinesToTheBox [
+MiBlArchiVisualizationTest >> testHideIncomingLinksRemovesLinesToTheBox [
 	"Hide incoming links on package2 removes the line from package1"
 
 	| visualization |
@@ -742,7 +742,7 @@ MiArchiBlVisualizationTest >> testHideIncomingLinksRemovesLinesToTheBox [
 ]
 
 { #category : 'tests - links' }
-MiArchiBlVisualizationTest >> testHideOutgoingLinksRemovesLinesOnly [
+MiBlArchiVisualizationTest >> testHideOutgoingLinksRemovesLinesOnly [
 	"Hide outgoing links on package1 removes its line to package2, and moves no box"
 
 	| visualization bounds |
@@ -754,7 +754,7 @@ MiArchiBlVisualizationTest >> testHideOutgoingLinksRemovesLinesOnly [
 ]
 
 { #category : 'tests - highlight' }
-MiArchiBlVisualizationTest >> testHighlightedLineKeepsItsLook [
+MiBlArchiVisualizationTest >> testHighlightedLineKeepsItsLook [
 	"The halo is added under the line: the line and its arrow head keep their color and width"
 
 	| visualization line border headBackground |
@@ -768,7 +768,7 @@ MiArchiBlVisualizationTest >> testHighlightedLineKeepsItsLook [
 ]
 
 { #category : 'tests' }
-MiArchiBlVisualizationTest >> testLineEndsAreOnBoxBorders [
+MiBlArchiVisualizationTest >> testLineEndsAreOnBoxBorders [
 	"Lines go from border to border, so that the arrow head is visible"
 
 	| visualization line |
@@ -779,7 +779,7 @@ MiArchiBlVisualizationTest >> testLineEndsAreOnBoxBorders [
 ]
 
 { #category : 'tests' }
-MiArchiBlVisualizationTest >> testLineEndsWithArrowHeadOnTarget [
+MiBlArchiVisualizationTest >> testLineEndsWithArrowHeadOnTarget [
 	"The head is a triangle whose tip is the end of the line, on the target box"
 
 	| visualization line head |
@@ -793,7 +793,7 @@ MiArchiBlVisualizationTest >> testLineEndsWithArrowHeadOnTarget [
 ]
 
 { #category : 'tests' }
-MiArchiBlVisualizationTest >> testLinesFollowBoxesThatMove [
+MiBlArchiVisualizationTest >> testLinesFollowBoxesThatMove [
 	"When the boxes move after the first drawing, the lines are drawn again"
 
 	| visualization box2 line |
@@ -806,7 +806,7 @@ MiArchiBlVisualizationTest >> testLinesFollowBoxesThatMove [
 ]
 
 { #category : 'tests' }
-MiArchiBlVisualizationTest >> testLinesNotRedrawnWhenBoxesDidNotMove [
+MiBlArchiVisualizationTest >> testLinesNotRedrawnWhenBoxesDidNotMove [
 
 	| visualization lines |
 	visualization := self layOut: (self visualizationOf: self tree).
@@ -816,7 +816,7 @@ MiArchiBlVisualizationTest >> testLinesNotRedrawnWhenBoxesDidNotMove [
 ]
 
 { #category : 'tests - links' }
-MiArchiBlVisualizationTest >> testLinkItemsOnlyThoseThatChangeSomething [
+MiBlArchiVisualizationTest >> testLinkItemsOnlyThoseThatChangeSomething [
 	"package1 has an outgoing link and no incoming one, nothing hidden: Hide outgoing links and Hide all links, no incoming item, no Show item"
 
 	| visualization labels |
@@ -828,7 +828,7 @@ MiArchiBlVisualizationTest >> testLinkItemsOnlyThoseThatChangeSomething [
 ]
 
 { #category : 'tests - menu' }
-MiArchiBlVisualizationTest >> testMenuOfBackground [
+MiBlArchiVisualizationTest >> testMenuOfBackground [
 	"A right click on the background opens a menu with Relayout all; a right click on a box opens the menu of the box only"
 
 	| visualization menu |
@@ -841,7 +841,7 @@ MiArchiBlVisualizationTest >> testMenuOfBackground [
 ]
 
 { #category : 'tests - menu' }
-MiArchiBlVisualizationTest >> testMenuOfBoxes [
+MiBlArchiVisualizationTest >> testMenuOfBoxes [
 	"The whole menus, in order. package2 expanded: package2 has no links drawn to its own box (they go to its classes); Class2 has an incoming link. package1 collapsed: no Relayout children"
 
 	| visualization |
@@ -859,7 +859,7 @@ MiArchiBlVisualizationTest >> testMenuOfBoxes [
 ]
 
 { #category : 'tests - highlight' }
-MiArchiBlVisualizationTest >> testMouseLeavingTheMapRemovesHighlight [
+MiBlArchiVisualizationTest >> testMouseLeavingTheMapRemovesHighlight [
 	"Over package1, then the mouse leaves the whole map (leave events are sent to the viewport itself, they do not bubble)"
 
 	| visualization |
@@ -874,7 +874,7 @@ MiArchiBlVisualizationTest >> testMouseLeavingTheMapRemovesHighlight [
 ]
 
 { #category : 'tests - highlight' }
-MiArchiBlVisualizationTest >> testMouseOverBackgroundRemovesHighlight [
+MiBlArchiVisualizationTest >> testMouseOverBackgroundRemovesHighlight [
 	"Over package1, then over the background: no halo left"
 
 	| visualization |
@@ -885,7 +885,7 @@ MiArchiBlVisualizationTest >> testMouseOverBackgroundRemovesHighlight [
 ]
 
 { #category : 'tests - highlight' }
-MiArchiBlVisualizationTest >> testMouseOverBoxHighlightsIncomingLine [
+MiBlArchiVisualizationTest >> testMouseOverBoxHighlightsIncomingLine [
 	"package1 depends on package2: with the mouse over package2, the line from package1 has a halo too"
 
 	| visualization |
@@ -895,7 +895,7 @@ MiArchiBlVisualizationTest >> testMouseOverBoxHighlightsIncomingLine [
 ]
 
 { #category : 'tests - highlight' }
-MiArchiBlVisualizationTest >> testMouseOverBoxHighlightsOutgoingLine [
+MiBlArchiVisualizationTest >> testMouseOverBoxHighlightsOutgoingLine [
 	"package1 depends on package2: with the mouse over package1, the line to package2 has a halo"
 
 	| visualization |
@@ -905,7 +905,7 @@ MiArchiBlVisualizationTest >> testMouseOverBoxHighlightsOutgoingLine [
 ]
 
 { #category : 'tests - highlight' }
-MiArchiBlVisualizationTest >> testMouseOverBoxHighlightsRemoteBoxes [
+MiBlArchiVisualizationTest >> testMouseOverBoxHighlightsRemoteBoxes [
 	"With the mouse over package1, package2 (at the other end of its dependency) has a yellow ring around it and keeps its border, both ways"
 
 	| visualization box2Border |
@@ -920,7 +920,7 @@ MiArchiBlVisualizationTest >> testMouseOverBoxHighlightsRemoteBoxes [
 ]
 
 { #category : 'tests - highlight' }
-MiArchiBlVisualizationTest >> testMouseOverNestedBoxHighlightsItsOwnDependencies [
+MiBlArchiVisualizationTest >> testMouseOverNestedBoxHighlightsItsOwnDependencies [
 	"Expanded packages: the mouse over the label of Class2 (inside package2) highlights Class1 -> Class2, not Class1 -> Class3"
 
 	| visualization |
@@ -931,7 +931,7 @@ MiArchiBlVisualizationTest >> testMouseOverNestedBoxHighlightsItsOwnDependencies
 ]
 
 { #category : 'tests' }
-MiArchiBlVisualizationTest >> testMoveWithoutPressDoesNotPan [
+MiBlArchiVisualizationTest >> testMoveWithoutPressDoesNotPan [
 
 	| visualization |
 	visualization := self layOut: (self visualizationOf: self tree).
@@ -940,7 +940,7 @@ MiArchiBlVisualizationTest >> testMoveWithoutPressDoesNotPan [
 ]
 
 { #category : 'tests - moving' }
-MiArchiBlVisualizationTest >> testMovingAfterReleaseMovesNothing [
+MiBlArchiVisualizationTest >> testMovingAfterReleaseMovesNothing [
 	"package1 dragged and released: moving the mouse afterwards, button up, neither moves it nor pans"
 
 	| visualization box start dropped |
@@ -955,7 +955,7 @@ MiArchiBlVisualizationTest >> testMovingAfterReleaseMovesNothing [
 ]
 
 { #category : 'tests' }
-MiArchiBlVisualizationTest >> testOneBoxPerRootWhenCollapsed [
+MiBlArchiVisualizationTest >> testOneBoxPerRootWhenCollapsed [
 
 	| visualization |
 	visualization := self visualizationOf: self tree.
@@ -966,7 +966,7 @@ MiArchiBlVisualizationTest >> testOneBoxPerRootWhenCollapsed [
 ]
 
 { #category : 'tests' }
-MiArchiBlVisualizationTest >> testOneLineWhenCollapsed [
+MiBlArchiVisualizationTest >> testOneLineWhenCollapsed [
 	"Collapsed packages stand for their classes: one line from package1 to package2"
 
 	| visualization |
@@ -975,7 +975,7 @@ MiArchiBlVisualizationTest >> testOneLineWhenCollapsed [
 ]
 
 { #category : 'tests' }
-MiArchiBlVisualizationTest >> testPan [
+MiBlArchiVisualizationTest >> testPan [
 	"Dragging moves the map by the same amount, and the boxes with it"
 
 	| visualization box before |
@@ -988,7 +988,7 @@ MiArchiBlVisualizationTest >> testPan [
 ]
 
 { #category : 'tests - lines' }
-MiArchiBlVisualizationTest >> testPanDoesNotRedrawLines [
+MiBlArchiVisualizationTest >> testPanDoesNotRedrawLines [
 	"The lines are in the canvas, which the pan moves as a whole: they stay the same elements"
 
 	| visualization line |
@@ -999,7 +999,7 @@ MiArchiBlVisualizationTest >> testPanDoesNotRedrawLines [
 ]
 
 { #category : 'tests - menu' }
-MiArchiBlVisualizationTest >> testRelayoutAllPutsBoxesBack [
+MiBlArchiVisualizationTest >> testRelayoutAllPutsBoxesBack [
 	"Expanded tree: package1 and Class3 dragged; Relayout all, from the menu of the background, puts them back where the layouts put them"
 
 	| visualization package1Origin class3Origin start |
@@ -1016,7 +1016,7 @@ MiArchiBlVisualizationTest >> testRelayoutAllPutsBoxesBack [
 ]
 
 { #category : 'tests - menu' }
-MiArchiBlVisualizationTest >> testRelayoutChildrenPutsThemBackInTheGrid [
+MiBlArchiVisualizationTest >> testRelayoutChildrenPutsThemBackInTheGrid [
 	"Expanded tree: Class3 dragged to the right (package2 grows), then Relayout children on package2: Class3 is back where the grid put it, package2 back to its size and where it was"
 
 	| visualization class3Origin package2Bounds start |
@@ -1031,7 +1031,7 @@ MiArchiBlVisualizationTest >> testRelayoutChildrenPutsThemBackInTheGrid [
 ]
 
 { #category : 'tests - expand' }
-MiArchiBlVisualizationTest >> testRightClickCollapsedBoxOffersExpand [
+MiBlArchiVisualizationTest >> testRightClickCollapsedBoxOffersExpand [
 	"package1 has a child and is collapsed: its menu starts with Expand"
 
 	| visualization menu |
@@ -1043,7 +1043,7 @@ MiArchiBlVisualizationTest >> testRightClickCollapsedBoxOffersExpand [
 ]
 
 { #category : 'tests - expand' }
-MiArchiBlVisualizationTest >> testRightClickExpandedBoxOffersCollapse [
+MiBlArchiVisualizationTest >> testRightClickExpandedBoxOffersCollapse [
 	"In the expanded tree, package2 shows its classes: its menu starts with Collapse"
 
 	| visualization menu |
@@ -1054,7 +1054,7 @@ MiArchiBlVisualizationTest >> testRightClickExpandedBoxOffersCollapse [
 ]
 
 { #category : 'tests - menu' }
-MiArchiBlVisualizationTest >> testRightClickNestedBoxOpensOnlyItsMenu [
+MiBlArchiVisualizationTest >> testRightClickNestedBoxOpensOnlyItsMenu [
 	"Class1 has no children: its menu has no Expand nor Collapse, and the menu of package1 around it does not open"
 
 	| visualization labels |
@@ -1066,7 +1066,7 @@ MiArchiBlVisualizationTest >> testRightClickNestedBoxOpensOnlyItsMenu [
 ]
 
 { #category : 'tests - selection' }
-MiArchiBlVisualizationTest >> testSelectedBoxHasRingThatFollowsIt [
+MiBlArchiVisualizationTest >> testSelectedBoxHasRingThatFollowsIt [
 	"package1 clicked: a light brown ring around it, none around package2; package1 dragged: the ring is around it where it is now"
 
 	| visualization start |
@@ -1080,7 +1080,7 @@ MiArchiBlVisualizationTest >> testSelectedBoxHasRingThatFollowsIt [
 ]
 
 { #category : 'tests - selection' }
-MiArchiBlVisualizationTest >> testShiftClickAddsAndRemoves [
+MiBlArchiVisualizationTest >> testShiftClickAddsAndRemoves [
 	"package1 clicked, package2 shift-clicked: both selected; package1 shift-clicked again: only package2"
 
 	| visualization |
@@ -1097,7 +1097,7 @@ MiArchiBlVisualizationTest >> testShiftClickAddsAndRemoves [
 ]
 
 { #category : 'tests - links' }
-MiArchiBlVisualizationTest >> testShowOutgoingLinksBringsThemBack [
+MiBlArchiVisualizationTest >> testShowOutgoingLinksBringsThemBack [
 	"Once hidden, the outgoing links of package1 are offered to be shown again (and not hidden again); Show outgoing links draws the line to package2 again"
 
 	| visualization labels |
@@ -1112,21 +1112,21 @@ MiArchiBlVisualizationTest >> testShowOutgoingLinksBringsThemBack [
 ]
 
 { #category : 'tests' }
-MiArchiBlVisualizationTest >> testTagBoxHasTagColor [
+MiBlArchiVisualizationTest >> testTagBoxHasTagColor [
 	"A tag node has its color as background, an entity node the background token of the theme"
 
 	| visualization |
 	visualization := self visualizationOf: self tree.
 	self
-		assert: (visualization backgroundFor: (MiArchiBlTagNode new
+		assert: (visualization backgroundFor: (MiBlArchiTagNode new
 					  color: Color red;
 					  yourself))
 		equals: Color red.
-	self assert: (visualization backgroundFor: MiArchiBlEntityNode new) equals: (space root valueOfTokenNamed: #'color-bg-container')
+	self assert: (visualization backgroundFor: MiBlArchiEntityNode new) equals: (space root valueOfTokenNamed: #'color-bg-container')
 ]
 
 { #category : 'tests' }
-MiArchiBlVisualizationTest >> testTagBoxIsDrawnWithTagColor [
+MiBlArchiVisualizationTest >> testTagBoxIsDrawnWithTagColor [
 	"In a map with a tag, the box of the tag is filled with its color, its entity boxes with the theme's background"
 
 	| tag visualization |
@@ -1139,7 +1139,7 @@ MiArchiBlVisualizationTest >> testTagBoxIsDrawnWithTagColor [
 ]
 
 { #category : 'tests' }
-MiArchiBlVisualizationTest >> testTwoLinesWhenExpanded [
+MiBlArchiVisualizationTest >> testTwoLinesWhenExpanded [
 	"From Class1 to each of its superclasses"
 
 	| visualization |
@@ -1150,7 +1150,7 @@ MiArchiBlVisualizationTest >> testTwoLinesWhenExpanded [
 ]
 
 { #category : 'tests' }
-MiArchiBlVisualizationTest >> testViewportFillsParent [
+MiBlArchiVisualizationTest >> testViewportFillsParent [
 
 	| constraints |
 	constraints := (self visualizationOf: self tree) viewport constraints.
@@ -1159,7 +1159,7 @@ MiArchiBlVisualizationTest >> testViewportFillsParent [
 ]
 
 { #category : 'tests' }
-MiArchiBlVisualizationTest >> testViewportIsBuiltOnce [
+MiBlArchiVisualizationTest >> testViewportIsBuiltOnce [
 
 	| visualization |
 	visualization := self visualizationOf: self tree.
@@ -1167,11 +1167,11 @@ MiArchiBlVisualizationTest >> testViewportIsBuiltOnce [
 ]
 
 { #category : 'tests' }
-MiArchiBlVisualizationTest >> testViewportWithoutLayoutClassFails [
+MiBlArchiVisualizationTest >> testViewportWithoutLayoutClassFails [
 	"There is no default layout: the browser always gives one"
 
 	| visualization |
-	visualization := MiArchiBlVisualization new
+	visualization := MiBlArchiVisualization new
 		                 tree: self tree;
 		                 tokenSource: space root;
 		                 yourself.
@@ -1179,7 +1179,7 @@ MiArchiBlVisualizationTest >> testViewportWithoutLayoutClassFails [
 ]
 
 { #category : 'tests' }
-MiArchiBlVisualizationTest >> testZoomAroundCursor [
+MiBlArchiVisualizationTest >> testZoomAroundCursor [
 	"With the cursor on the center of a box, zooming leaves that center under the cursor, and makes the box larger"
 
 	| visualization box center width |
@@ -1193,7 +1193,7 @@ MiArchiBlVisualizationTest >> testZoomAroundCursor [
 ]
 
 { #category : 'tests - lines' }
-MiArchiBlVisualizationTest >> testZoomDoesNotRedrawLines [
+MiBlArchiVisualizationTest >> testZoomDoesNotRedrawLines [
 	"The lines are in the canvas, which the zoom scales as a whole: they stay the same elements"
 
 	| visualization line |
@@ -1204,7 +1204,7 @@ MiArchiBlVisualizationTest >> testZoomDoesNotRedrawLines [
 ]
 
 { #category : 'tests' }
-MiArchiBlVisualizationTest >> testZoomInAndOut [
+MiBlArchiVisualizationTest >> testZoomInAndOut [
 
 	| visualization event |
 	visualization := self layOut: (self visualizationOf: self tree).
@@ -1217,7 +1217,7 @@ MiArchiBlVisualizationTest >> testZoomInAndOut [
 ]
 
 { #category : 'tests' }
-MiArchiBlVisualizationTest >> testZoomIsBounded [
+MiBlArchiVisualizationTest >> testZoomIsBounded [
 
 	| visualization |
 	visualization := self layOut: (self visualizationOf: self tree).
@@ -1236,9 +1236,9 @@ MiArchiBlVisualizationTest >> testZoomIsBounded [
 ]
 
 { #category : 'running' }
-MiArchiBlVisualizationTest >> visualizationOf: aTree [
+MiBlArchiVisualizationTest >> visualizationOf: aTree [
 
-	^ MiArchiBlVisualization new
+	^ MiBlArchiVisualization new
 		  tree: aTree;
 		  layoutClass: MiBlFlowLayout;
 		  tokenSource: space root;
@@ -1246,7 +1246,7 @@ MiArchiBlVisualizationTest >> visualizationOf: aTree [
 ]
 
 { #category : 'running' }
-MiArchiBlVisualizationTest >> wheel: anInteger at: aPoint on: aVisualization [
+MiBlArchiVisualizationTest >> wheel: anInteger at: aPoint on: aVisualization [
 	"anInteger > 0: wheel up (zoom in), < 0: wheel down"
 
 	^ self fire: (BlMouseWheelEvent new vector: (BlVector x: 0 y: anInteger)) at: aPoint on: aVisualization

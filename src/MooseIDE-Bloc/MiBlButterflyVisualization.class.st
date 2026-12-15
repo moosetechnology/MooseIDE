@@ -1,10 +1,10 @@
 "
-I draw with Bloc and Toplo the butterfly map of a `MiButterflyBlTree`: the central node in the middle, its clients in columns on the left, its providers in columns on the right, one column per level. Boxes, arrows, pan and zoom, drag, selection, highlight and the common menu items come from `MiBlVisualization`.
+I draw with Bloc and Toplo the butterfly map of a `MiBlButterflyTree`: the central node in the middle, its clients in columns on the left, its providers in columns on the right, one column per level. Boxes, arrows, pan and zoom, drag, selection, highlight and the common menu items come from `MiBlVisualization`.
 
 ## Collaborators & Context
-- `MiButterflyBlTree` (`tree`): gives the levels (`#leftLevels`, `#rightLevels`) and the dependencies, and changes when my menus ask (`#addLevel`, `#removeLevel`, `#addDependenciesOf:`, `#removeDependenciesOf:`, `#remove:`).
-- `MiButterflyMapBrowserBl` (`browser`): creates me (`#newVisualizationOn:`), and draws the map of another entity for Be central node (`#centralEntity:`).
-- `MiButterflyBlNode`: a node of the butterfly has a box in a column; the nodes inside it are drawn inside its box, as in any map.
+- `MiBlButterflyTree` (`tree`): gives the levels (`#leftLevels`, `#rightLevels`) and the dependencies, and changes when my menus ask (`#addLevel`, `#removeLevel`, `#addDependenciesOf:`, `#removeDependenciesOf:`, `#remove:`).
+- `MiBlButterflyMapBrowser` (`browser`): creates me (`#newVisualizationOn:`), and draws the map of another entity for Be central node (`#centralEntity:`).
+- `MiBlButterflyNode`: a node of the butterfly has a box in a column; the nodes inside it are drawn inside its box, as in any map.
 
 ## Assumptions & Invariants
 - Columns, from left to right: the left levels from the outermost one, the central node, the right levels (`#fillBoxesLayer`). They are centered vertically and `#columnSpacing` apart; in a column the boxes are one under the other, aligned towards the center (right on the left side, left on the right side).
@@ -14,12 +14,12 @@ I draw with Bloc and Toplo the butterfly map of a `MiButterflyBlTree`: the centr
 - Highlight: as in any map, and the other boxes of the same entity get a halo too.
 
 ## Main API
-- `MiButterflyBlVisualization new tree: aButterflyTree; tokenSource: aSpaceRoot; browser: aBrowser; yourself`, then `#viewport` (see `MiBlVisualization`).
+- `MiBlButterflyVisualization new tree: aButterflyTree; tokenSource: aSpaceRoot; browser: aBrowser; yourself`, then `#viewport` (see `MiBlVisualization`).
 - `#addLevel`, `#removeLevel`, `#addDependenciesOf:`, `#removeDependenciesOf:`, `#remove:`: change the butterfly and draw it again, as the menus do.
 - `#zoomToFit` (from `MiBlVisualization`).
 "
 Class {
-	#name : 'MiButterflyBlVisualization',
+	#name : 'MiBlButterflyVisualization',
 	#superclass : 'MiBlVisualization',
 	#category : 'MooseIDE-Bloc-ButterflyMap',
 	#package : 'MooseIDE-Bloc',
@@ -27,21 +27,21 @@ Class {
 }
 
 { #category : 'changing' }
-MiButterflyBlVisualization >> addDependenciesOf: aNode [
+MiBlButterflyVisualization >> addDependenciesOf: aNode [
 
 	tree addDependenciesOf: aNode.
 	self treeChanged
 ]
 
 { #category : 'changing' }
-MiButterflyBlVisualization >> addLevel [
+MiBlButterflyVisualization >> addLevel [
 
 	tree addLevel.
 	self treeChanged
 ]
 
 { #category : 'building' }
-MiButterflyBlVisualization >> columnOf: someNodes alignedRight: aBoolean [
+MiBlButterflyVisualization >> columnOf: someNodes alignedRight: aBoolean [
 	"A column of the boxes of someNodes, one under the other, centered vertically. Aligned right on the left side (towards the center), left on the right side. Not a box: a plain element, frozen like any container when one of its boxes is moved"
 
 	| column |
@@ -59,14 +59,14 @@ MiButterflyBlVisualization >> columnOf: someNodes alignedRight: aBoolean [
 ]
 
 { #category : 'styling' }
-MiButterflyBlVisualization >> columnSpacing [
+MiBlButterflyVisualization >> columnSpacing [
 	"The horizontal space between two columns: room for the arrows"
 
 	^ 120
 ]
 
 { #category : 'building' }
-MiButterflyBlVisualization >> fillBoxesLayer [
+MiBlButterflyVisualization >> fillBoxesLayer [
 	"The columns of the butterfly, side by side and centered vertically: the left levels from the outermost one, the central node, then the right levels. Each column but the first is #columnSpacing away from the previous one (a margin: the cell spacing of a Bloc linear layout also goes before the first child and after the last). Nothing without a central node"
 
 	| columns |
@@ -84,7 +84,7 @@ MiButterflyBlVisualization >> fillBoxesLayer [
 ]
 
 { #category : 'highlight' }
-MiButterflyBlVisualization >> highlight: aNodeOrNil [
+MiBlButterflyVisualization >> highlight: aNodeOrNil [
 	"As any map (the dependencies of the node, and the boxes at their other end), and also the other boxes of the same entity: an entity can be in several places of a butterfly. nil: nothing highlighted"
 
 	super highlight: aNodeOrNil.
@@ -98,28 +98,28 @@ MiButterflyBlVisualization >> highlight: aNodeOrNil [
 ]
 
 { #category : 'changing' }
-MiButterflyBlVisualization >> remove: aNode [
+MiBlButterflyVisualization >> remove: aNode [
 
 	tree remove: aNode.
 	self treeChanged
 ]
 
 { #category : 'changing' }
-MiButterflyBlVisualization >> removeDependenciesOf: aNode [
+MiBlButterflyVisualization >> removeDependenciesOf: aNode [
 
 	tree removeDependenciesOf: aNode.
 	self treeChanged
 ]
 
 { #category : 'changing' }
-MiButterflyBlVisualization >> removeLevel [
+MiBlButterflyVisualization >> removeLevel [
 
 	tree removeLevel.
 	self treeChanged
 ]
 
 { #category : 'menu' }
-MiButterflyBlVisualization >> specificItemsFor: aNode [
+MiBlButterflyVisualization >> specificItemsFor: aNode [
 	"For a node of the butterfly (not one inside a box), the items that would change something: Add dependencies (ask the model for its clients or providers), Remove dependencies (the nodes added for it), Remove node and Be central node (not for the central node). Be central node asks the browser to draw the map of its entity"
 
 	| items |
@@ -135,7 +135,7 @@ MiButterflyBlVisualization >> specificItemsFor: aNode [
 ]
 
 { #category : 'changing' }
-MiButterflyBlVisualization >> treeChanged [
+MiBlButterflyVisualization >> treeChanged [
 	"The butterfly changed (a level, or nodes, added or removed): draw all the boxes again, and drop from the selection the nodes no longer drawn"
 
 	self relayoutAll.
@@ -143,7 +143,7 @@ MiButterflyBlVisualization >> treeChanged [
 ]
 
 { #category : 'menu' }
-MiButterflyBlVisualization >> viewportMenuItems [
+MiBlButterflyVisualization >> viewportMenuItems [
 	"Relayout all, then Add level, Remove external level (if there is more than one level), Zoom to fit"
 
 	| items |

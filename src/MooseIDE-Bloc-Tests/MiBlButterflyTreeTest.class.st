@@ -1,8 +1,8 @@
 "
-I test `MiButterflyBlTree`, the butterfly of the Bloc butterfly map: the central node, the levels on each side, the nodes inside a box, the dependencies, and the changes the menus make (add or remove a level, the dependencies of a node, a node).
+I test `MiBlButterflyTree`, the butterfly of the Bloc butterfly map: the central node, the levels on each side, the nodes inside a box, the dependencies, and the changes the menus make (add or remove a level, the dependencies of a node, a node).
 
 ## Collaborators & Context
-- `MiButterflyBlAbstractTest`: the fixture (Center, two clients, a client of both clients, a provider) and `#tree`.
+- `MiBlAbstractButterflyTest`: the fixture (Center, two clients, a client of both clients, a provider) and `#tree`.
 
 ## Assumptions & Invariants
 - Each test builds its own tree: nothing is shared between tests.
@@ -11,15 +11,15 @@ I test `MiButterflyBlTree`, the butterfly of the Bloc butterfly map: the central
 - The tests only.
 "
 Class {
-	#name : 'MiButterflyBlTreeTest',
-	#superclass : 'MiButterflyBlAbstractTest',
+	#name : 'MiBlButterflyTreeTest',
+	#superclass : 'MiBlAbstractButterflyTest',
 	#category : 'MooseIDE-Bloc-Tests-ButterflyMap',
 	#package : 'MooseIDE-Bloc-Tests',
 	#tag : 'ButterflyMap'
 }
 
 { #category : 'tests' }
-MiButterflyBlTreeTest >> testAddDependenciesOfANode [
+MiBlButterflyTreeTest >> testAddDependenciesOfANode [
 	"Only Client1 gets its clients; it can not get them again"
 
 	| tree node |
@@ -33,7 +33,7 @@ MiButterflyBlTreeTest >> testAddDependenciesOfANode [
 ]
 
 { #category : 'tests' }
-MiButterflyBlTreeTest >> testAddLevel [
+MiBlButterflyTreeTest >> testAddLevel [
 	"The clients of the clients: ClientOfClients, once for each client. Provider has no provider: the right side does not grow"
 
 	| tree |
@@ -48,7 +48,7 @@ MiButterflyBlTreeTest >> testAddLevel [
 ]
 
 { #category : 'tests' }
-MiButterflyBlTreeTest >> testCentralNode [
+MiBlButterflyTreeTest >> testCentralNode [
 
 	| tree |
 	tree := self tree.
@@ -58,13 +58,13 @@ MiButterflyBlTreeTest >> testCentralNode [
 ]
 
 { #category : 'tests' }
-MiButterflyBlTreeTest >> testCentralNodeHasItsDependencies [
+MiBlButterflyTreeTest >> testCentralNodeHasItsDependencies [
 
 	self deny: (self tree in: [ :tree | tree canAddDependenciesOf: tree central ])
 ]
 
 { #category : 'tests' }
-MiButterflyBlTreeTest >> testFirstLevel [
+MiBlButterflyTreeTest >> testFirstLevel [
 	"Built with one level on each side: the clients of Center on the left, sorted by name, its provider on the right"
 
 	| tree |
@@ -81,12 +81,12 @@ MiButterflyBlTreeTest >> testFirstLevel [
 ]
 
 { #category : 'tests' }
-MiButterflyBlTreeTest >> testNoCentralEntity [
+MiBlButterflyTreeTest >> testNoCentralEntity [
 
 	| tree mapModel |
 	mapModel := self mapModel.
 	mapModel instVarNamed: #currentEntity put: nil.
-	tree := MiButterflyBlTree new
+	tree := MiBlButterflyTree new
 		        mapModel: mapModel;
 		        build;
 		        yourself.
@@ -96,7 +96,7 @@ MiButterflyBlTreeTest >> testNoCentralEntity [
 ]
 
 { #category : 'tests' }
-MiButterflyBlTreeTest >> testNodesInsideABox [
+MiBlButterflyTreeTest >> testNodesInsideABox [
 	"The methods of Center are nodes inside its box: sorted, collapsed, not in the butterfly"
 
 	| central |
@@ -107,7 +107,7 @@ MiButterflyBlTreeTest >> testNodesInsideABox [
 ]
 
 { #category : 'tests' }
-MiButterflyBlTreeTest >> testRemoveCentralNodeDoesNothing [
+MiBlButterflyTreeTest >> testRemoveCentralNodeDoesNothing [
 
 	| tree |
 	tree := self tree.
@@ -117,7 +117,7 @@ MiButterflyBlTreeTest >> testRemoveCentralNodeDoesNothing [
 ]
 
 { #category : 'tests' }
-MiButterflyBlTreeTest >> testRemoveDependenciesOfANode [
+MiBlButterflyTreeTest >> testRemoveDependenciesOfANode [
 
 	| tree |
 	tree := self tree.
@@ -128,7 +128,7 @@ MiButterflyBlTreeTest >> testRemoveDependenciesOfANode [
 ]
 
 { #category : 'tests' }
-MiButterflyBlTreeTest >> testRemoveLevel [
+MiBlButterflyTreeTest >> testRemoveLevel [
 
 	| tree |
 	tree := self tree.
@@ -141,7 +141,7 @@ MiButterflyBlTreeTest >> testRemoveLevel [
 ]
 
 { #category : 'tests' }
-MiButterflyBlTreeTest >> testRemoveLevelKeepsTheFirstLevel [
+MiBlButterflyTreeTest >> testRemoveLevelKeepsTheFirstLevel [
 
 	| tree |
 	tree := self tree.
@@ -153,7 +153,7 @@ MiButterflyBlTreeTest >> testRemoveLevelKeepsTheFirstLevel [
 ]
 
 { #category : 'tests' }
-MiButterflyBlTreeTest >> testRemoveNode [
+MiBlButterflyTreeTest >> testRemoveNode [
 	"Client1 goes, with the node added after it"
 
 	| tree |
@@ -165,7 +165,7 @@ MiButterflyBlTreeTest >> testRemoveNode [
 ]
 
 { #category : 'tests' }
-MiButterflyBlTreeTest >> testRoots [
+MiBlButterflyTreeTest >> testRoots [
 
 	| tree |
 	tree := self tree.
@@ -177,7 +177,7 @@ MiButterflyBlTreeTest >> testRoots [
 ]
 
 { #category : 'tests' }
-MiButterflyBlTreeTest >> testVisibleDependencies [
+MiBlButterflyTreeTest >> testVisibleDependencies [
 	"From left to right: each client depends on Center, Center on its provider"
 
 	| pairs |

@@ -1,8 +1,8 @@
 "
-I test `MiButterflyBlVisualization`, the Bloc drawing of the butterfly map: the columns and their alignment, the boxes and lines, the menus of the boxes and of the background, the changes made from them, the highlight of the boxes of the same entity, and zoom to fit.
+I test `MiBlButterflyVisualization`, the Bloc drawing of the butterfly map: the columns and their alignment, the boxes and lines, the menus of the boxes and of the background, the changes made from them, the highlight of the boxes of the same entity, and zoom to fit.
 
 ## Collaborators & Context
-- `MiButterflyBlAbstractTest`: the fixture and `#tree`.
+- `MiBlAbstractButterflyTest`: the fixture and `#tree`.
 - `BlSpace` (`space`) on the headless host (`BlHeadlessHost`), as in the Bloc guide on testing. Its root, with a `ToRawTheme`, is the `tokenSource`.
 
 ## Assumptions & Invariants
@@ -15,8 +15,8 @@ I test `MiButterflyBlVisualization`, the Bloc drawing of the butterfly map: the 
 - `#boundsOf:in:`, `#menuOf:in:`, `#labelsOf:`: what the tests look at.
 "
 Class {
-	#name : 'MiButterflyBlVisualizationTest',
-	#superclass : 'MiButterflyBlAbstractTest',
+	#name : 'MiBlButterflyVisualizationTest',
+	#superclass : 'MiBlAbstractButterflyTest',
 	#instVars : [
 		'space'
 	],
@@ -26,34 +26,34 @@ Class {
 }
 
 { #category : 'running' }
-MiButterflyBlVisualizationTest >> boundsOf: anEntity in: aVisualization [
+MiBlButterflyVisualizationTest >> boundsOf: anEntity in: aVisualization [
 	"The bounds in the space of the first box of anEntity"
 
 	^ (aVisualization boxes detect: [ :each | (aVisualization nodeOf: each) entity == anEntity ]) boundsInSpace asRectangle
 ]
 
 { #category : 'running' }
-MiButterflyBlVisualizationTest >> do: aBlock [
+MiBlButterflyVisualizationTest >> do: aBlock [
 	"Run aBlock in the UI process of the space, then wait for the space to settle"
 
 	space deferAndSettle: aBlock
 ]
 
 { #category : 'running' }
-MiButterflyBlVisualizationTest >> labelsOf: someMenuItems [
+MiBlButterflyVisualizationTest >> labelsOf: someMenuItems [
 
 	^ someMenuItems collect: [ :each | each labelText asString ] as: Array
 ]
 
 { #category : 'running' }
-MiButterflyBlVisualizationTest >> menuOf: anEntity in: aVisualization [
+MiBlButterflyVisualizationTest >> menuOf: anEntity in: aVisualization [
 
 	^ self labelsOf: (aVisualization menuItemsFor:
 			   (aVisualization nodeOf: (aVisualization boxes detect: [ :each | (aVisualization nodeOf: each) entity == anEntity ])))
 ]
 
 { #category : 'running' }
-MiButterflyBlVisualizationTest >> setUp [
+MiBlButterflyVisualizationTest >> setUp [
 	"A space on the headless host, opened and settled, as in the Bloc guide on testing"
 
 	super setUp.
@@ -67,7 +67,7 @@ MiButterflyBlVisualizationTest >> setUp [
 ]
 
 { #category : 'running' }
-MiButterflyBlVisualizationTest >> tearDown [
+MiBlButterflyVisualizationTest >> tearDown [
 
 	space
 		close;
@@ -76,7 +76,7 @@ MiButterflyBlVisualizationTest >> tearDown [
 ]
 
 { #category : 'tests' }
-MiButterflyBlVisualizationTest >> testAddLevelDrawsANewColumn [
+MiBlButterflyVisualizationTest >> testAddLevelDrawsANewColumn [
 	"A new column on the left, with ClientOfClients twice, and their lines"
 
 	| visualization |
@@ -87,7 +87,7 @@ MiButterflyBlVisualizationTest >> testAddLevelDrawsANewColumn [
 ]
 
 { #category : 'tests' }
-MiButterflyBlVisualizationTest >> testColumnsCenteredVertically [
+MiBlButterflyVisualizationTest >> testColumnsCenteredVertically [
 	"Center is in the middle of the column of its two clients"
 
 	| visualization clients |
@@ -97,7 +97,7 @@ MiButterflyBlVisualizationTest >> testColumnsCenteredVertically [
 ]
 
 { #category : 'tests' }
-MiButterflyBlVisualizationTest >> testColumnsFromLeftToRight [
+MiBlButterflyVisualizationTest >> testColumnsFromLeftToRight [
 	"The clients, then Center, then the provider"
 
 	| visualization |
@@ -107,7 +107,7 @@ MiButterflyBlVisualizationTest >> testColumnsFromLeftToRight [
 ]
 
 { #category : 'tests' }
-MiButterflyBlVisualizationTest >> testHighlightTheOtherBoxesOfTheSameEntity [
+MiBlButterflyVisualizationTest >> testHighlightTheOtherBoxesOfTheSameEntity [
 	"Highlighting one node of ClientOfClients puts a halo on its other box too"
 
 	| tree visualization nodes |
@@ -121,7 +121,7 @@ MiButterflyBlVisualizationTest >> testHighlightTheOtherBoxesOfTheSameEntity [
 ]
 
 { #category : 'tests' }
-MiButterflyBlVisualizationTest >> testLeftColumnAlignedTowardsTheCenter [
+MiBlButterflyVisualizationTest >> testLeftColumnAlignedTowardsTheCenter [
 	"Client1 and Client2 are one under the other, their right edges together"
 
 	| visualization one two |
@@ -133,7 +133,7 @@ MiButterflyBlVisualizationTest >> testLeftColumnAlignedTowardsTheCenter [
 ]
 
 { #category : 'tests' }
-MiButterflyBlVisualizationTest >> testMenuOfABoxInsideABox [
+MiBlButterflyVisualizationTest >> testMenuOfABoxInsideABox [
 	"A method inside the box of Center: only the common items"
 
 	| tree visualization method labels |
@@ -148,7 +148,7 @@ MiButterflyBlVisualizationTest >> testMenuOfABoxInsideABox [
 ]
 
 { #category : 'tests' }
-MiButterflyBlVisualizationTest >> testMenuOfAClient [
+MiBlButterflyVisualizationTest >> testMenuOfAClient [
 
 	| labels |
 	labels := self menuOf: client1 in: (self visualizationOf: self tree).
@@ -159,7 +159,7 @@ MiButterflyBlVisualizationTest >> testMenuOfAClient [
 ]
 
 { #category : 'tests' }
-MiButterflyBlVisualizationTest >> testMenuOfTheBackground [
+MiBlButterflyVisualizationTest >> testMenuOfTheBackground [
 
 	| visualization |
 	visualization := self visualizationOf: self tree.
@@ -171,7 +171,7 @@ MiButterflyBlVisualizationTest >> testMenuOfTheBackground [
 ]
 
 { #category : 'tests' }
-MiButterflyBlVisualizationTest >> testMenuOfTheCentralNode [
+MiBlButterflyVisualizationTest >> testMenuOfTheCentralNode [
 	"It has methods (Expand), its dependencies are there, it can not be removed nor be made central"
 
 	| labels |
@@ -185,7 +185,7 @@ MiButterflyBlVisualizationTest >> testMenuOfTheCentralNode [
 ]
 
 { #category : 'tests' }
-MiButterflyBlVisualizationTest >> testOneBoxPerNodeOfTheButterfly [
+MiBlButterflyVisualizationTest >> testOneBoxPerNodeOfTheButterfly [
 
 	| visualization |
 	visualization := self visualizationOf: self tree.
@@ -198,13 +198,13 @@ MiButterflyBlVisualizationTest >> testOneBoxPerNodeOfTheButterfly [
 ]
 
 { #category : 'tests' }
-MiButterflyBlVisualizationTest >> testOneLinePerDependency [
+MiBlButterflyVisualizationTest >> testOneLinePerDependency [
 
 	self assert: (self visualizationOf: self tree) linesLayer children size equals: 3
 ]
 
 { #category : 'tests' }
-MiButterflyBlVisualizationTest >> testOuterLevelOnTheLeft [
+MiBlButterflyVisualizationTest >> testOuterLevelOnTheLeft [
 
 	| tree visualization |
 	tree := self tree.
@@ -214,7 +214,7 @@ MiButterflyBlVisualizationTest >> testOuterLevelOnTheLeft [
 ]
 
 { #category : 'tests' }
-MiButterflyBlVisualizationTest >> testRemoveNodeLeavesTheSelection [
+MiBlButterflyVisualizationTest >> testRemoveNodeLeavesTheSelection [
 
 	| visualization node |
 	visualization := self visualizationOf: self tree.
@@ -227,7 +227,7 @@ MiButterflyBlVisualizationTest >> testRemoveNodeLeavesTheSelection [
 ]
 
 { #category : 'tests' }
-MiButterflyBlVisualizationTest >> testZoomToFit [
+MiBlButterflyVisualizationTest >> testZoomToFit [
 	"The whole map in the viewport, touching two of its sides"
 
 	| tree visualization canvas viewport |
@@ -244,11 +244,11 @@ MiButterflyBlVisualizationTest >> testZoomToFit [
 ]
 
 { #category : 'running' }
-MiButterflyBlVisualizationTest >> visualizationOf: aTree [
+MiBlButterflyVisualizationTest >> visualizationOf: aTree [
 	"The visualization of aTree, its viewport in the space, the space settled: the layout is done and the lines are drawn"
 
 	| visualization |
-	visualization := MiButterflyBlVisualization new
+	visualization := MiBlButterflyVisualization new
 		                 tree: aTree;
 		                 tokenSource: space root;
 		                 yourself.

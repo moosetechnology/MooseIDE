@@ -193,7 +193,13 @@ MiArchitecturalRuntimeTest >> selectInMiAggregatorBrowser: aBrowser [
 ]
 
 { #category : 'selecting' }
-MiArchitecturalRuntimeTest >> selectInMiArchitecturalMapBrowserBl: aBrowser [
+MiArchitecturalRuntimeTest >> selectInMiBlArchitecturalMapBrowser: aBrowser [
+
+	^ self selectInBlocMapBrowser: aBrowser
+]
+
+{ #category : 'selecting' }
+MiArchitecturalRuntimeTest >> selectInMiBlButterflyMapBrowser: aBrowser [
 
 	^ self selectInBlocMapBrowser: aBrowser
 ]
@@ -207,12 +213,6 @@ MiArchitecturalRuntimeTest >> selectInMiBusLogBrowser: aBrowser [
 	list := aBrowser instVarNamed: 'list'.
 	list selectIndex: 1.
 	^ list selectedItem entities
-]
-
-{ #category : 'selecting' }
-MiArchitecturalRuntimeTest >> selectInMiButterflyMapBrowserBl: aBrowser [
-
-	^ self selectInBlocMapBrowser: aBrowser
 ]
 
 { #category : 'selecting' }

@@ -1,10 +1,10 @@
 "
-I stand for the browser of a `MiArchiBlVisualization` in its tests: I record what the visualization asks its browser, instead of doing it (no inspector opened, nothing propagated on a bus).
+I stand for the browser of a `MiBlArchiVisualization` in its tests: I record what the visualization asks its browser, instead of doing it (no inspector opened, nothing propagated on a bus).
 
 ## Collaborators & Context
-- `MiArchiBlVisualization`: tells its browser the selected entities, asks it to inspect or propagate the entity of a node, from the menu of its box, and to act on it on a double click.
-- `MiArchitecturalMapBrowserBl`: the real browser, which I replace. I answer the same messages.
-- `MiArchiBlVisualizationTest`: gives me to the visualization (`#browser:`) and checks my `#requests`.
+- `MiBlArchiVisualization`: tells its browser the selected entities, asks it to inspect or propagate the entity of a node, from the menu of its box, and to act on it on a double click.
+- `MiBlArchitecturalMapBrowser`: the real browser, which I replace. I answer the same messages.
+- `MiBlArchiVisualizationTest`: gives me to the visualization (`#browser:`) and checks my `#requests`.
 
 ## Assumptions & Invariants
 - `requests` keeps the requests in the order received, as associations: action symbol -> entity (`#inspect -> anEntity`, `#propagate -> anEntity`, `#doubleClick -> anEntity`, `#select -> anArrayOfEntities`).
@@ -14,7 +14,7 @@ I stand for the browser of a `MiArchiBlVisualization` in its tests: I record wha
 - `#requests`.
 "
 Class {
-	#name : 'MiArchiBlBrowserFixture',
+	#name : 'MiBlArchiBrowserFixture',
 	#superclass : 'Object',
 	#instVars : [
 		'requests'
@@ -25,38 +25,38 @@ Class {
 }
 
 { #category : 'actions' }
-MiArchiBlBrowserFixture >> doubleClickOnEntity: anEntity [
+MiBlArchiBrowserFixture >> doubleClickOnEntity: anEntity [
 
 	requests add: #doubleClick -> anEntity
 ]
 
 { #category : 'initialization' }
-MiArchiBlBrowserFixture >> initialize [
+MiBlArchiBrowserFixture >> initialize [
 
 	super initialize.
 	requests := OrderedCollection new
 ]
 
 { #category : 'actions' }
-MiArchiBlBrowserFixture >> inspectEntity: anEntity [
+MiBlArchiBrowserFixture >> inspectEntity: anEntity [
 
 	requests add: #inspect -> anEntity
 ]
 
 { #category : 'actions' }
-MiArchiBlBrowserFixture >> propagateEntity: anEntity [
+MiBlArchiBrowserFixture >> propagateEntity: anEntity [
 
 	requests add: #propagate -> anEntity
 ]
 
 { #category : 'accessing' }
-MiArchiBlBrowserFixture >> requests [
+MiBlArchiBrowserFixture >> requests [
 
 	^ requests
 ]
 
 { #category : 'actions' }
-MiArchiBlBrowserFixture >> selectedEntities: someEntities [
+MiBlArchiBrowserFixture >> selectedEntities: someEntities [
 
 	requests add: #select -> someEntities asArray
 ]

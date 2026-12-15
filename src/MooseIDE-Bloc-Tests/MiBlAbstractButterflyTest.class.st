@@ -3,8 +3,8 @@ I am the common fixture of the tests of the Bloc butterfly map: a Famix model wh
 
 ## Collaborators & Context
 - `MiAbstractApplicationTest`: installs a `MiTestApplication` for the duration of each test.
-- `MiButterflyMapModel` (`#mapModel`), with a `Mock` browser; `MiButterflyBlTree` (`#tree`).
-- Subclasses: `MiButterflyBlTreeTest` (the butterfly) and `MiButterflyBlVisualizationTest` (its drawing).
+- `MiButterflyMapModel` (`#mapModel`), with a `Mock` browser; `MiBlButterflyTree` (`#tree`).
+- Subclasses: `MiBlButterflyTreeTest` (the butterfly) and `MiBlButterflyVisualizationTest` (its drawing).
 
 ## Assumptions & Invariants
 - I am abstract (`#isAbstract`): I hold no tests.
@@ -17,7 +17,7 @@ I am the common fixture of the tests of the Bloc butterfly map: a Famix model wh
 - `#entitiesOf:` nodes: their entities. `#nodeOf:in:` an entity and a tree: its first node.
 "
 Class {
-	#name : 'MiButterflyBlAbstractTest',
+	#name : 'MiBlAbstractButterflyTest',
 	#superclass : 'MiAbstractApplicationTest',
 	#instVars : [
 		'model',
@@ -33,13 +33,13 @@ Class {
 }
 
 { #category : 'testing' }
-MiButterflyBlAbstractTest class >> isAbstract [
+MiBlAbstractButterflyTest class >> isAbstract [
 
-	^ self == MiButterflyBlAbstractTest
+	^ self == MiBlAbstractButterflyTest
 ]
 
 { #category : 'running' }
-MiButterflyBlAbstractTest >> classNamed: aString in: aPackage [
+MiBlAbstractButterflyTest >> classNamed: aString in: aPackage [
 
 	^ FamixStClass new
 		  name: aString;
@@ -49,13 +49,13 @@ MiButterflyBlAbstractTest >> classNamed: aString in: aPackage [
 ]
 
 { #category : 'running' }
-MiButterflyBlAbstractTest >> entitiesOf: someNodes [
+MiBlAbstractButterflyTest >> entitiesOf: someNodes [
 
 	^ someNodes collect: [ :each | each entity ] as: Array
 ]
 
 { #category : 'running' }
-MiButterflyBlAbstractTest >> inherit: aSubclass from: aSuperclass [
+MiBlAbstractButterflyTest >> inherit: aSubclass from: aSuperclass [
 
 	FamixStInheritance new
 		subclass: aSubclass;
@@ -64,7 +64,7 @@ MiButterflyBlAbstractTest >> inherit: aSubclass from: aSuperclass [
 ]
 
 { #category : 'running' }
-MiButterflyBlAbstractTest >> mapModel [
+MiBlAbstractButterflyTest >> mapModel [
 	"A butterfly model centered on Center, with the queries of the application, and a stub browser (setting the central entity asks the browser to draw the map)"
 
 	| browser mapModel |
@@ -78,14 +78,14 @@ MiButterflyBlAbstractTest >> mapModel [
 ]
 
 { #category : 'running' }
-MiButterflyBlAbstractTest >> nodeOf: anEntity in: aTree [
+MiBlAbstractButterflyTest >> nodeOf: anEntity in: aTree [
 	"The first node of anEntity in the butterfly of aTree"
 
 	^ aTree roots detect: [ :each | each entity == anEntity ]
 ]
 
 { #category : 'running' }
-MiButterflyBlAbstractTest >> setUp [
+MiBlAbstractButterflyTest >> setUp [
 
 	| package |
 	super setUp.
@@ -112,9 +112,9 @@ MiButterflyBlAbstractTest >> setUp [
 ]
 
 { #category : 'running' }
-MiButterflyBlAbstractTest >> tree [
+MiBlAbstractButterflyTest >> tree [
 
-	^ MiButterflyBlTree new
+	^ MiBlButterflyTree new
 		  mapModel: self mapModel;
 		  build;
 		  yourself
