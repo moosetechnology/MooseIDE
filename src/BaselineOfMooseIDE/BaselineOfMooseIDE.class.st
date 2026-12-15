@@ -79,21 +79,18 @@ BaselineOfMooseIDE >> defineDependencies: spec [
 
 { #category : 'groups' }
 BaselineOfMooseIDE >> defineGroups: spec [
-	"RoassalFrontEnd and BlocFrontEnd (not Roassal and Bloc: Bloc is the name of a dependency) each load one front-end (MiRoassalFrontEnd, MiBlocFrontEnd) and the packages that do not need the other one, without tests.
-	RoassalFrontEndWithTests and BlocFrontEndWithTests load the same with their tests: CommonTests, the tests that need no front-end, and the tests of the front-end.
-	The drawing code of each front-end, browsers included, is in its own package (MooseIDE-Roassal, MooseIDE-Bloc), one tag per tool, and its tests in another (MooseIDE-Roassal-Tests, MooseIDE-Bloc-Tests); the models are shared (MooseIDE-<tool>).
-	BlocFrontEnd does not load MooseIDE-Roassal: the tests of the browsers that both front-ends offer subclass front-end-free abstract tests of MooseIDE-Tests. Roassal itself is loaded anyway (MooseIDE-Core requires RoassalExporters).
-	LayerVisualization is loaded by no other group: the layer visualization no longer works, its model, browser and drawing code are kept apart in MooseIDE-LayerVisualization."
 
 	spec
+		group: 'default'
+		  with: #( 'Common' 'CommonTests' 'RoassalFrontEnd' 'MooseIDE-Roassal-Tests' 'MooseIDE-RenrakuArchitectureRules-Tests'
+			   'BlocFrontEnd' 'MooseIDE-Bloc-Tests' );
 		group: 'CriticBrowser-Metamodel'
-		with:
+		  with:
 			#( 'Famix-CriticBrowser-Entities' 'Famix-CriticBrowser-ManualEntities'
 			   'Famix-CriticBrowser-Generator' 'Famix-CriticBrowser-Tests' ) ;
-		group: 'bulkedit'
-		with: #( 'MooseIDE-BulkEditor' );
+		group: 'bulkedit' with: #( 'MooseIDE-BulkEditor' );
 		group: 'Common'
-		with: #(
+		  with: #(
 			'MooseIDE-Core'
 			'MooseIDE-Visualization'
 			'MooseIDE-DeadCode'
@@ -124,7 +121,7 @@ BaselineOfMooseIDE >> defineGroups: spec [
 			'MooseIDE-WelcomeBrowser'
 			'MooseIDE-RenrakuArchitectureRules' );
 		group: 'CommonTests'
-		with: #(
+		  with: #(
 			'MooseIDE-Tests'
 			'MooseIDE-Spotter-Tests'
 			'MooseIDE-Github-Importer-Tests'
@@ -138,15 +135,15 @@ BaselineOfMooseIDE >> defineGroups: spec [
 			'MooseIDE-Duplication-Tests'
 			'MooseIDE-Architectural-Tests' );
 		group: 'RoassalFrontEnd'
-		with: #( 'Common' 'MooseIDE-Roassal' );
+		  with: #( 'MooseIDE-Roassal' );
 		group: 'BlocFrontEnd'
-		with: #( 'Common' 'MooseIDE-Visualization-Bloc' 'MooseIDE-Bloc' );
+		  with: #( 'MooseIDE-Visualization-Bloc' 'MooseIDE-Bloc' );
 		group: 'RoassalFrontEndWithTests'
-		with: #( 'RoassalFrontEnd' 'CommonTests' 'MooseIDE-Roassal-Tests' 'MooseIDE-RenrakuArchitectureRules-Tests' );
+		  with: #( 'RoassalFrontEnd' 'MooseIDE-Roassal-Tests' 'MooseIDE-RenrakuArchitectureRules-Tests' );
 		group: 'LayerVisualization'
-		with: #( 'RoassalFrontEnd' 'MooseIDE-LayerVisualization' );
+		  with: #( 'RoassalFrontEnd' 'MooseIDE-LayerVisualization' );
 		group: 'BlocFrontEndWithTests'
-		with: #( 'BlocFrontEnd' 'CommonTests' 'MooseIDE-Bloc-Tests' )
+		  with: #( 'BlocFrontEnd' 'MooseIDE-Bloc-Tests' )
 ]
 
 { #category : 'packages' }
