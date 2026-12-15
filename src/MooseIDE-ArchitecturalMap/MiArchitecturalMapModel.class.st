@@ -1,10 +1,10 @@
 "
-I am the model of the architectural map browsers: MiArchitecturalMapBrowser (Roassal, in MooseIDE-Roassal, tag ArchitecturalMap) and MiArchitecturalMapBrowserBl (Bloc). I do not depend on their graphics libraries.
+I am the model of the architectural map browsers: MiArchitecturalMapBrowser (Roassal, in MooseIDE-Roassal, tag ArchitecturalMap) and MiBlArchitecturalMapBrowser (Bloc). I do not depend on their graphics libraries.
 
 Purpose: hold the entities to display in the architectural map and compute what the map shows: the root nodes (the entities that are not children of another displayed entity), the children of each node (#childrenFor:, using a children query), the virtual entities, the tags and the associations to draw.
 
 Collaborators:
-- browser: MiArchitecturalMapBrowser or MiArchitecturalMapBrowserBl. It gives the layouts and the double-click actions I offer (#availableDoubleClickActions: the Roassal shape commands, none for the Bloc map, so the default double-click action may be nil);
+- browser: MiArchitecturalMapBrowser or MiBlArchitecturalMapBrowser. It gives the layouts and the double-click actions I offer (#availableDoubleClickActions: the Roassal shape commands, none for the Bloc map, so the default double-click action may be nil);
 - the settings (MiAbstractSettingsConfiguration): children query, association types, tags, layout, double-click action, hiding of the received entities and of megamorphic invocations, weighted links, directories as root nodes. Their default values are on my class side.
 
 Invariants:

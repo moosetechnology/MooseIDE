@@ -4,7 +4,7 @@ I am a command run on an element of a map: a double click on it runs the command
 ## Collaborators & Context
 - `MiCommand`: my superclass; the element is my `context`.
 - `browser`: the browser of the map, set before I run.
-- The element depends on the front-end: a Roassal shape (`MiArchitecturalMapBrowser`), or the entity of a box (`MiArchitecturalMapBrowserBl`).
+- The element depends on the front-end: a Roassal shape (`MiArchitecturalMapBrowser`), or the entity of a box (`MiBlArchitecturalMapBrowser`).
 - Subclasses: `MiInspectShapeCommand`, `MiPropagateShapeCommand` (any element understanding `#miInspect`, `#miPropagateOn:`), `MiExpandCollapseShapeCommand` (Roassal shapes only, in MooseIDE-Visualization).
 
 ## Assumptions & Invariants

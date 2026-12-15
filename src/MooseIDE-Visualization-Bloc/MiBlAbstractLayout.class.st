@@ -2,9 +2,9 @@
 I am the abstract superclass of the layouts that arrange the root nodes of a Bloc map. A layout sets the Bloc layout and the size constraints of the element holding the root boxes.
 
 ## Collaborators & Context
-- `MiArchitecturalMapBrowserBl` (the only map that offers a choice of layouts): offers my subclasses to its model (`#availableMapLayouts`, which answers `MiBlAbstractLayout class>>#availableLayouts`, and `#defaultMapLayout`).
+- `MiBlArchitecturalMapBrowser` (the only map that offers a choice of layouts): offers my subclasses to its model (`#availableMapLayouts`, which answers `MiBlAbstractLayout class>>#availableLayouts`, and `#defaultMapLayout`).
 - `MiArchitecturalMapModel` / its settings: keep the chosen class (`#layout`) and show `#layoutName` and `#layoutDescription` in the settings.
-- `MiArchiBlVisualization>>#fillBoxesLayer`: creates an instance of the chosen class and sends it `#applyOn:topElementsCount:`.
+- `MiBlArchiVisualization>>#fillBoxesLayer`: creates an instance of the chosen class and sends it `#applyOn:topElementsCount:`.
 - Subclasses: `MiBlFlowLayout`, `MiBlGridLayout`, `MiBlLinearLayout`, `MiBlCircularLayout`. They use Bloc and Toplo layouts.
 
 ## Assumptions & Invariants
@@ -27,7 +27,7 @@ Class {
 
 { #category : 'accessing' }
 MiBlAbstractLayout class >> availableLayouts [
-	"The layouts offered in the settings of a map, e.g. MiArchitecturalMapBrowserBl>>availableMapLayouts"
+	"The layouts offered in the settings of a map, e.g. MiBlArchitecturalMapBrowser>>availableMapLayouts"
 
 	^ {
 		  MiBlFlowLayout.
@@ -59,7 +59,7 @@ MiBlAbstractLayout class >> layoutName [
 { #category : 'layout' }
 MiBlAbstractLayout >> applyOn: anElement topElementsCount: anInteger [
 	"Lay out the root nodes of the map.
-	anElement is the element that will hold one child element per root node (boxesLayer in MiArchiBlVisualization>>#buildBoxesLayer). Set its Bloc layout (e.g. a BlGridLayout) and its size constraints (e.g. fitContent).
+	anElement is the element that will hold one child element per root node (boxesLayer in MiBlArchiVisualization>>#buildBoxesLayer). Set its Bloc layout (e.g. a BlGridLayout) and its size constraints (e.g. fitContent).
 	anInteger is the number of root nodes. It is given because this method is called before the children are added to anElement, so they cannot be counted there. Some layouts need it, e.g. MiBlGridLayout uses it to choose its number of columns."
 
 	self subclassResponsibility

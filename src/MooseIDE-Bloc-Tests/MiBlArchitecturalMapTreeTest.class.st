@@ -1,8 +1,8 @@
 "
-I test the tree of the Bloc architectural map (`MiArchiBlTreeBuilder`): its roots, the children of the nodes, the dependencies between entities, and the dependencies lifted to the visible nodes.
+I test the tree of the Bloc architectural map (`MiBlArchiTreeBuilder`): its roots, the children of the nodes, the dependencies between entities, and the dependencies lifted to the visible nodes.
 
 ## Collaborators & Context
-- `MiArchitecturalMapBlAbstractTest`: the fixture (package1 holding Class1, package2 holding Class2 and Class3, Class1 inheriting from both) and `#tree`.
+- `MiBlAbstractArchitecturalMapTest`: the fixture (package1 holding Class1, package2 holding Class2 and Class3, Class1 inheriting from both) and `#tree`.
 - `MiBlNode` (`#visibleNode`, `#isExpanded:`), `MiBlDependency`.
 
 ## Assumptions & Invariants
@@ -12,21 +12,21 @@ I test the tree of the Bloc architectural map (`MiArchiBlTreeBuilder`): its root
 - `#pairsOf:` dependencies: their (source entity -> target entity) pairs, as a set.
 "
 Class {
-	#name : 'MiArchitecturalMapTreeBlTest',
-	#superclass : 'MiArchitecturalMapBlAbstractTest',
+	#name : 'MiBlArchitecturalMapTreeTest',
+	#superclass : 'MiBlAbstractArchitecturalMapTest',
 	#category : 'MooseIDE-Bloc-Tests-ArchitecturalMap',
 	#package : 'MooseIDE-Bloc-Tests',
 	#tag : 'ArchitecturalMap'
 }
 
 { #category : 'running' }
-MiArchitecturalMapTreeBlTest >> pairsOf: aCollectionOfDependencies [
+MiBlArchitecturalMapTreeTest >> pairsOf: aCollectionOfDependencies [
 
 	^ aCollectionOfDependencies collect: [ :each | each source entity -> each target entity ] as: Set
 ]
 
 { #category : 'tests' }
-MiArchitecturalMapTreeBlTest >> testChildren [
+MiBlArchitecturalMapTreeTest >> testChildren [
 
 	| roots |
 	roots := self tree roots.
@@ -38,7 +38,7 @@ MiArchitecturalMapTreeBlTest >> testChildren [
 ]
 
 { #category : 'tests' }
-MiArchitecturalMapTreeBlTest >> testDependencies [
+MiBlArchitecturalMapTreeTest >> testDependencies [
 	"Between entities: the inheritances, from the subclass to the superclass"
 
 	self assert: (self pairsOf: self tree dependencies) equals: {
@@ -47,25 +47,25 @@ MiArchitecturalMapTreeBlTest >> testDependencies [
 ]
 
 { #category : 'tests' }
-MiArchitecturalMapTreeBlTest >> testNoTagNodeWithoutTags [
+MiBlArchitecturalMapTreeTest >> testNoTagNodeWithoutTags [
 
 	self tree roots do: [ :each | self deny: each isTag ]
 ]
 
 { #category : 'tests' }
-MiArchitecturalMapTreeBlTest >> testNodeKinds [
+MiBlArchitecturalMapTreeTest >> testNodeKinds [
 	"The packages and classes of the fixture are entity nodes"
 
 	| roots |
 	roots := self tree roots.
-	roots do: [ :each | self assert: each class equals: MiArchiBlEntityNode ].
+	roots do: [ :each | self assert: each class equals: MiBlArchiEntityNode ].
 	roots second children do: [ :each |
-		self assert: each class equals: MiArchiBlEntityNode.
+		self assert: each class equals: MiBlArchiEntityNode.
 		self deny: each isTag ]
 ]
 
 { #category : 'tests' }
-MiArchitecturalMapTreeBlTest >> testRoots [
+MiBlArchitecturalMapTreeTest >> testRoots [
 
 	self assert: (self tree roots collect: #entity as: Array) equals: {
 			package1.
@@ -73,13 +73,13 @@ MiArchitecturalMapTreeBlTest >> testRoots [
 ]
 
 { #category : 'tests' }
-MiArchitecturalMapTreeBlTest >> testTagNode [
+MiBlArchitecturalMapTreeTest >> testTagNode [
 	"A shown tag is a root, before the entities, with its name and color"
 
 	| tag tagNode |
 	tag := self tagNamed: 'core' color: Color red on: class2.
 	tagNode := (self treeWithTags: { tag }) roots first.
-	self assert: tagNode class identicalTo: MiArchiBlTagNode.
+	self assert: tagNode class identicalTo: MiBlArchiTagNode.
 	self assert: tagNode isTag.
 	self assert: tagNode entity identicalTo: tag.
 	self assert: tagNode name equals: 'core'.
@@ -88,7 +88,7 @@ MiArchitecturalMapTreeBlTest >> testTagNode [
 ]
 
 { #category : 'tests' }
-MiArchitecturalMapTreeBlTest >> testTaggedEntityIsUnderItsTag [
+MiBlArchitecturalMapTreeTest >> testTaggedEntityIsUnderItsTag [
 	"A tagged entity is shown once: under its tag, labelled with its owner, and no longer under its package"
 
 	| tree tagNode package2Node |
@@ -96,14 +96,14 @@ MiArchitecturalMapTreeBlTest >> testTaggedEntityIsUnderItsTag [
 	tagNode := tree roots first.
 	package2Node := tree roots detect: [ :each | each entity == package2 ].
 	self assert: (tagNode children collect: #entity as: Array) equals: { class2 }.
-	self assert: tagNode children first class identicalTo: MiArchiBlEntityNode.
+	self assert: tagNode children first class identicalTo: MiBlArchiEntityNode.
 	self assert: tagNode children first name equals: 'package2.Class2'.
 	self assert: tagNode children first parent identicalTo: tagNode.
 	self assert: (package2Node children collect: #entity as: Array) equals: { class3 }
 ]
 
 { #category : 'tests' }
-MiArchitecturalMapTreeBlTest >> testVisibleDependenciesCollapsed [
+MiBlArchitecturalMapTreeTest >> testVisibleDependenciesCollapsed [
 	"Collapsed packages stand for their classes: one dependency with both inheritances"
 
 	| visible |
@@ -113,7 +113,7 @@ MiArchitecturalMapTreeBlTest >> testVisibleDependenciesCollapsed [
 ]
 
 { #category : 'tests' }
-MiArchitecturalMapTreeBlTest >> testVisibleDependenciesExpanded [
+MiBlArchitecturalMapTreeTest >> testVisibleDependenciesExpanded [
 
 	| tree |
 	tree := self tree.
@@ -124,7 +124,7 @@ MiArchitecturalMapTreeBlTest >> testVisibleDependenciesExpanded [
 ]
 
 { #category : 'tests' }
-MiArchitecturalMapTreeBlTest >> testVisibleDependenciesToTag [
+MiBlArchitecturalMapTreeTest >> testVisibleDependenciesToTag [
 	"Collapsed, the tag stands for its tagged entity: class1 -> class2 becomes package1 -> tag"
 
 	| tag tree |
@@ -136,7 +136,7 @@ MiArchitecturalMapTreeBlTest >> testVisibleDependenciesToTag [
 ]
 
 { #category : 'tests' }
-MiArchitecturalMapTreeBlTest >> testVisibleNode [
+MiBlArchitecturalMapTreeTest >> testVisibleNode [
 
 	| tree classNode |
 	tree := self tree.

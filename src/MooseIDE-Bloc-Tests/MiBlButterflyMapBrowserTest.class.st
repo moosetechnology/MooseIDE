@@ -1,5 +1,5 @@
 "
-The tests of the butterfly map browser (`MiAbstractButterflyMapBrowserTest`), on its Bloc front-end (`MiButterflyMapBrowserBl`), plus the drawing of the followed entity, the selection, and Be central node.
+The tests of the butterfly map browser (`MiAbstractButterflyMapBrowserTest`), on its Bloc front-end (`MiBlButterflyMapBrowser`), plus the drawing of the followed entity, the selection, and Be central node.
 
 ## Collaborators & Context
 - `MiAbstractButterflyMapBrowserTest`: the tests of any butterfly map browser; I only change the browser class (`#browserClass`).
@@ -9,7 +9,7 @@ The tests of the butterfly map browser (`MiAbstractButterflyMapBrowserTest`), on
 - The tests only.
 "
 Class {
-	#name : 'MiButterflyMapBrowserBlTest',
+	#name : 'MiBlButterflyMapBrowserTest',
 	#superclass : 'MiAbstractButterflyMapBrowserTest',
 	#category : 'MooseIDE-Bloc-Tests-ButterflyMap',
 	#package : 'MooseIDE-Bloc-Tests',
@@ -17,13 +17,13 @@ Class {
 }
 
 { #category : 'running' }
-MiButterflyMapBrowserBlTest >> browserClass [
+MiBlButterflyMapBrowserTest >> browserClass [
 
-	^ MiButterflyMapBrowserBl
+	^ MiBlButterflyMapBrowser
 ]
 
 { #category : 'tests' }
-MiButterflyMapBrowserBlTest >> testBeCentralNode [
+MiBlButterflyMapBrowserTest >> testBeCentralNode [
 	"The browser draws the map of the entity of the node instead"
 
 	| model central client view |
@@ -49,7 +49,7 @@ MiButterflyMapBrowserBlTest >> testBeCentralNode [
 ]
 
 { #category : 'tests' }
-MiButterflyMapBrowserBlTest >> testFollowEntityDrawsTheMap [
+MiBlButterflyMapBrowserTest >> testFollowEntityDrawsTheMap [
 	"The central entity gets a box, in the UI process of the space"
 
 	| entity |
@@ -63,7 +63,7 @@ MiButterflyMapBrowserBlTest >> testFollowEntityDrawsTheMap [
 ]
 
 { #category : 'tests' }
-MiButterflyMapBrowserBlTest >> testMiSelectedEntitiesWithSelection [
+MiBlButterflyMapBrowserTest >> testMiSelectedEntitiesWithSelection [
 	"The entities selected in the map"
 
 	| model central client |
@@ -89,7 +89,7 @@ MiButterflyMapBrowserBlTest >> testMiSelectedEntitiesWithSelection [
 ]
 
 { #category : 'tests' }
-MiButterflyMapBrowserBlTest >> testMiSelectedEntitiesWithoutSelection [
+MiBlButterflyMapBrowserTest >> testMiSelectedEntitiesWithoutSelection [
 	"The central entity"
 
 	| entity |

@@ -1,8 +1,8 @@
 "
-The tests of the architectural map browser, run on its Bloc front-end (MiArchitecturalMapBrowserBl).
+The tests of the architectural map browser, run on its Bloc front-end (MiBlArchitecturalMapBrowser).
 "
 Class {
-	#name : 'MiArchitecturalMapBrowserBlTest',
+	#name : 'MiBlArchitecturalMapBrowserTest',
 	#superclass : 'MiAbstractArchitecturalMapBrowserTest',
 	#category : 'MooseIDE-Bloc-Tests-ArchitecturalMap',
 	#package : 'MooseIDE-Bloc-Tests',
@@ -10,20 +10,20 @@ Class {
 }
 
 { #category : 'running' }
-MiArchitecturalMapBrowserBlTest >> browserClass [
+MiBlArchitecturalMapBrowserTest >> browserClass [
 
-	^ MiArchitecturalMapBrowserBl
+	^ MiBlArchitecturalMapBrowser
 ]
 
 { #category : 'tests' }
-MiArchitecturalMapBrowserBlTest >> testAvailableLayoutsAreTheBlocOnes [
+MiBlArchitecturalMapBrowserTest >> testAvailableLayoutsAreTheBlocOnes [
 
 	self assert: browser specModel availableLayouts equals: MiBlAbstractLayout availableLayouts.
 	browser specModel availableLayouts do: [ :each | self assert: each layoutName isString ]
 ]
 
 { #category : 'tests' }
-MiArchitecturalMapBrowserBlTest >> testMiSelectedEntitiesWithSelection [
+MiBlArchitecturalMapBrowserTest >> testMiSelectedEntitiesWithSelection [
 	"returns selected entities: entity1 and entity3 selected in the map (through its visualization, in the UI process of its space)"
 
 	browser followEntities: {
@@ -43,7 +43,7 @@ MiArchitecturalMapBrowserBlTest >> testMiSelectedEntitiesWithSelection [
 ]
 
 { #category : 'tests' }
-MiArchitecturalMapBrowserBlTest >> testShowLoadingMessage [
+MiBlArchitecturalMapBrowserTest >> testShowLoadingMessage [
 
 	self skip: 'No loading message in the Bloc map yet'
 ]

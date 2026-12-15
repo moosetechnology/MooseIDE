@@ -2,10 +2,10 @@
 I am the abstract superclass of the nodes of a map drawn with Bloc. A node stands for a model object, and I hold what all nodes share: their place in the tree, their label, and whether their children are shown.
 
 ## Collaborators & Context
-- Subclasses, one per kind of map: `MiArchiBlEntityNode` (a Moose entity) and `MiArchiBlTagNode` (a `FamixTag`, with its color) for the architectural map; `MiButterflyBlNode` for the butterfly map.
-- The tree builder of each map creates the nodes and sets their name and children (e.g. `MiArchiBlTreeBuilder`, `#nodeForEntity:`, `#nodeForTag:`).
+- Subclasses, one per kind of map: `MiBlArchiEntityNode` (a Moose entity) and `MiBlArchiTagNode` (a `FamixTag`, with its color) for the architectural map; `MiBlButterflyNode` for the butterfly map.
+- The tree builder of each map creates the nodes and sets their name and children (e.g. `MiBlArchiTreeBuilder`, `#nodeForEntity:`, `#nodeForTag:`).
 - `MiBlDependency`: links two nodes. A tree builder lifts the dependencies to the nodes shown with `#visibleNode`.
-- `MiArchiBlVisualization`: draws a box for each node (`#boxForNode:`). It shows the label, uses `#color` as background (the theme's when nil), gives a dashed border to a node with children, and draws the children's boxes inside only when the node is expanded.
+- `MiBlArchiVisualization`: draws a box for each node (`#boxForNode:`). It shows the label, uses `#color` as background (the theme's when nil), gives a dashed border to a node with children, and draws the children's boxes inside only when the node is expanded.
 
 ## Assumptions & Invariants
 - I am abstract (`#isAbstract`): use a subclass. `#color` is nil (the theme's) and `#isTag` false (`Object>>#isTag`) unless a subclass says otherwise.
@@ -15,7 +15,7 @@ I am the abstract superclass of the nodes of a map drawn with Bloc. A node stand
 - No thread safety: the nodes are built by a tree builder, then read by the visualization in the Bloc UI process.
 
 ## Main API
-- Creation is through a subclass: `MiArchiBlEntityNode new entity: anEntity; name: aString; children: someNodes; yourself`
+- Creation is through a subclass: `MiBlArchiEntityNode new entity: anEntity; name: aString; children: someNodes; yourself`
 - `#entity`, `#name`, `#parent`, `#children`, `#hasChildren`
 - `#color`, `#isTag`: for the drawing.
 - `#isExpanded`, `#isExpanded:`: whether the children are shown.

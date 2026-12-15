@@ -66,7 +66,11 @@ MiAbstractArchitecturalRule >> isTool: aClass [
 
 { #category : 'accessing' }
 MiAbstractArchitecturalRule >> modelNameFor: aBrowserClass [
-	"By convention, the model of MiXyzBrowser is MiXyzModel"
+	"By convention, the model of MiXyzBrowser is MiXyzModel.
+	A model is shared by the front-ends: the model of the Bloc browser MiBlXyzBrowser is MiXyzModel too"
 
-	^ ((aBrowserClass name allButLast: 'Browser' size) , 'Model') asSymbol
+	| toolName |
+	toolName := aBrowserClass name allButLast: 'Browser' size.
+	(toolName matchesRegex: 'MiBl[A-Z].*') ifTrue: [ toolName := 'Mi' , (toolName allButFirst: 'MiBl' size) ].
+	^ (toolName , 'Model') asSymbol
 ]

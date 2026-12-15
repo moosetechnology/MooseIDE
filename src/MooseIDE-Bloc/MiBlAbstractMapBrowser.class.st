@@ -2,7 +2,7 @@
 I am the abstract superclass of the MooseIDE browsers that draw a map with Bloc and Toplo (`MiBlVisualization`). I hold what they share: the Bloc space embedded in Spec, its Toplo theme, and drawing a new map each time the model changes, in the UI process of the space.
 
 ## Collaborators & Context
-- Subclasses: `MiArchitecturalMapBrowserBl`, `MiButterflyMapBrowserBl`. Each is the Bloc version of a Roassal browser, on the same model and under the same name (`#browserName`, class side): the Bloc front-end (`MiBlocFrontEnd`, my `#specificFrontEndClass`) offers it instead.
+- Subclasses: `MiBlArchitecturalMapBrowser`, `MiBlButterflyMapBrowser`. Each is the Bloc version of a Roassal browser, on the same model and under the same name (`#browserName`, class side): the Bloc front-end (`MiBlocFrontEnd`, my `#specificFrontEndClass`) offers it instead.
 - `SpBlSpaceInMorphPresenter` (`mapPresenter`): embeds the Bloc space of the map in Spec. I give the space a Toplo theme, light or dark like the Pharo theme (`#toploTheme`).
 - The visualization (`view`, a `MiBlVisualization` subclass made by `#newVisualizationOn:`): I am its browser. It tells me the selected entities (`MiAbstractBrowser>>#selectedEntities:`, kept by my model), and the menu of a box asks me to inspect (`MiInspectorBrowser`) or propagate (on my buses) the entity of its node.
 - `MiAbstractBrowser`: I am a MooseIDE browser (bus, follow / receive entities, selection in the model). My subclasses are in the Moose menu (`#isInMooseMenu`) when the Bloc front-end is in use.
@@ -136,7 +136,7 @@ MiBlAbstractMapBrowser >> toploTheme [
 
 { #category : 'accessing' }
 MiBlAbstractMapBrowser >> view [
-	"The MiArchiBlVisualization shown, nil before the first entities"
+	"The MiBlArchiVisualization shown, nil before the first entities"
 
 	^ view
 ]

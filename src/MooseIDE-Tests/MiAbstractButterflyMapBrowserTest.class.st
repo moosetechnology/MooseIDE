@@ -3,7 +3,7 @@ I am the tests of the Butterfly map browser that do not depend on the front-end:
 
 ## Collaborators & Context
 - `MiAbstractBrowserTest`: the tests common to every browser.
-- My subclasses, one per front-end, give the browser (`#browserClass`) and the tests that depend on how the map is drawn: `MiButterflyMapBrowserRsTest` (Roassal, MooseIDE-Roassal) and `MiButterflyMapBrowserBlTest` (Bloc, MooseIDE-Bloc).
+- My subclasses, one per front-end, give the browser (`#browserClass`) and the tests that depend on how the map is drawn: `MiButterflyMapBrowserRsTest` (Roassal, MooseIDE-Roassal) and `MiBlButterflyMapBrowserTest` (Bloc, MooseIDE-Bloc).
 
 ## Assumptions & Invariants
 - Abstract (`#isAbstract`): `#browserClass` is a subclass responsibility.
