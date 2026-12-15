@@ -9,7 +9,7 @@ FQTypeQuery types: {
 ```
 "
 Class {
-	#name : 'QueryCodePresenter',
+	#name : 'MiQueryCodePresenter',
 	#superclass : 'MiPresenter',
 	#instVars : [
 		'code'
@@ -20,7 +20,7 @@ Class {
 }
 
 { #category : 'action' }
-QueryCodePresenter >> acceptQueryCode: aCode [
+MiQueryCodePresenter >> acceptQueryCode: aCode [
 
 	| query |
 	query := [ FQAbstractQuery readFrom: aCode ]
@@ -32,13 +32,13 @@ QueryCodePresenter >> acceptQueryCode: aCode [
 ]
 
 { #category : 'initialization' }
-QueryCodePresenter >> defaultComment [
+MiQueryCodePresenter >> defaultComment [
 
 	^ '"Query code"'
 ]
 
 { #category : 'action' }
-QueryCodePresenter >> informWrongCode [
+MiQueryCodePresenter >> informWrongCode [
 
 	| message |
 	message := 'This code does not build a query. 
@@ -51,7 +51,7 @@ Click to get current query code.'.
 ]
 
 { #category : 'initialization' }
-QueryCodePresenter >> initializeCode [
+MiQueryCodePresenter >> initializeCode [
 
 	code := self newCode
 		withoutSyntaxHighlight;
@@ -63,7 +63,7 @@ QueryCodePresenter >> initializeCode [
 ]
 
 { #category : 'initialization' }
-QueryCodePresenter >> initializeLayout [
+MiQueryCodePresenter >> initializeLayout [
 
 	self layout: (SpBoxLayout newVertical
 		add: code;
@@ -71,14 +71,14 @@ QueryCodePresenter >> initializeLayout [
 ]
 
 { #category : 'initialization' }
-QueryCodePresenter >> initializePresenters [
+MiQueryCodePresenter >> initializePresenters [
 
 	self initializeCode.
 	self initializeLayout
 ]
 
 { #category : 'initialization' }
-QueryCodePresenter >> queryCodeComment: aQueryScript [
+MiQueryCodePresenter >> queryCodeComment: aQueryScript [
 
 	^ '"To execute this query on your input, copy this script:
 ({1}) executeOn: yourInput
@@ -86,7 +86,7 @@ QueryCodePresenter >> queryCodeComment: aQueryScript [
 ]
 
 { #category : 'initialization' }
-QueryCodePresenter >> updateForQuery: aQuery [
+MiQueryCodePresenter >> updateForQuery: aQuery [
 
 	| text |
 

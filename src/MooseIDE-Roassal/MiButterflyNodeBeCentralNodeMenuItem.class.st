@@ -1,5 +1,5 @@
 Class {
-	#name : 'MiButterflyNodeBeCentralNode',
+	#name : 'MiButterflyNodeBeCentralNodeMenuItem',
 	#superclass : 'MiButterflyNodeMenuItem',
 	#category : 'MooseIDE-Roassal-ButterflyMap',
 	#package : 'MooseIDE-Roassal',
@@ -7,7 +7,7 @@ Class {
 }
 
 { #category : 'testing' }
-MiButterflyNodeBeCentralNode >> canBeExecuted [
+MiButterflyNodeBeCentralNodeMenuItem >> canBeExecuted [
 	"HMenuBuilder pre-filters items for group/separator purposes before #visualization: is
 	 set (only set right before #buildOn: is sent, further down the same pipeline); answer
 	 true when it isn't set yet so the item survives that pre-pass, since #buildOn: re-checks
@@ -19,20 +19,20 @@ MiButterflyNodeBeCentralNode >> canBeExecuted [
 ]
 
 { #category : 'execution' }
-MiButterflyNodeBeCentralNode >> execute [
+MiButterflyNodeBeCentralNodeMenuItem >> execute [
 
 	visualization mapModel currentEntity: shape model rawModel.
 	visualization mapModel browser visualization run
 ]
 
 { #category : 'accessing' }
-MiButterflyNodeBeCentralNode >> group [ 
+MiButterflyNodeBeCentralNodeMenuItem >> group [ 
 
 	^ 4
 ]
 
 { #category : 'accessing' }
-MiButterflyNodeBeCentralNode >> label [
+MiButterflyNodeBeCentralNodeMenuItem >> label [
 
 	^ 'Be central node'
 ]

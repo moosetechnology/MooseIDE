@@ -4,7 +4,7 @@ I am a class that holds the information of the tree of a query. Tree means all t
 I am used to help the sorting of the queries.
 "
 Class {
-	#name : 'TreeQueryHolder',
+	#name : 'MiTreeQueryHolder',
 	#superclass : 'Object',
 	#instVars : [
 		'tree',
@@ -16,7 +16,7 @@ Class {
 }
 
 { #category : 'instance creation' }
-TreeQueryHolder class >> tree: aCollection index: anIndex [
+MiTreeQueryHolder class >> tree: aCollection index: anIndex [
 
 	^ self new
 		tree: aCollection;
@@ -25,31 +25,31 @@ TreeQueryHolder class >> tree: aCollection index: anIndex [
 ]
 
 { #category : 'adding' }
-TreeQueryHolder >> addQuery: aQuery [
+MiTreeQueryHolder >> addQuery: aQuery [
 
 	^ tree add: aQuery
 ]
 
 { #category : 'accessing' }
-TreeQueryHolder >> index [
+MiTreeQueryHolder >> index [
 
 	^ index
 ]
 
 { #category : 'accessing' }
-TreeQueryHolder >> index: anObject [
+MiTreeQueryHolder >> index: anObject [
 
 	index := anObject
 ]
 
 { #category : 'accessing' }
-TreeQueryHolder >> tree [
+MiTreeQueryHolder >> tree [
 
 	^ tree
 ]
 
 { #category : 'accessing' }
-TreeQueryHolder >> tree: anObject [
+MiTreeQueryHolder >> tree: anObject [
 
 	tree := anObject
 ]

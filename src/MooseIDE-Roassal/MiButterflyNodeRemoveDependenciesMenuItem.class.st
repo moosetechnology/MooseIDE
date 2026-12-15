@@ -1,5 +1,5 @@
 Class {
-	#name : 'MiButterflyNodeRemoveDependencies',
+	#name : 'MiButterflyNodeRemoveDependenciesMenuItem',
 	#superclass : 'MiButterflyNodeMenuItem',
 	#category : 'MooseIDE-Roassal-ButterflyMap',
 	#package : 'MooseIDE-Roassal',
@@ -7,19 +7,19 @@ Class {
 }
 
 { #category : 'execution' }
-MiButterflyNodeRemoveDependencies >> execute [
+MiButterflyNodeRemoveDependenciesMenuItem >> execute [
 
 	visualization removeNodesFor: shape
 ]
 
 { #category : 'accessing' }
-MiButterflyNodeRemoveDependencies >> group [
+MiButterflyNodeRemoveDependenciesMenuItem >> group [
 
 	^ 3
 ]
 
 { #category : 'accessing' }
-MiButterflyNodeRemoveDependencies >> label [
+MiButterflyNodeRemoveDependenciesMenuItem >> label [
 
 	^ 'Remove dependencies'
 ]

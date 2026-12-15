@@ -57,7 +57,7 @@ MiRelationQueryPresenterTest >> testPresentersOnImpossibleQuery [
 	self resetPresenterWithEntities: helper noEntities.
 	self
 		assert: self relationsList class
-		identicalTo: NoPossibleQueryPresenter
+		identicalTo: MiNoPossibleQueryPresenter
 ]
 
 { #category : 'tests' }

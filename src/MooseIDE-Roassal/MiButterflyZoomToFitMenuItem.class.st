@@ -1,5 +1,5 @@
 Class {
-	#name : 'MiButterflyZoomToFit',
+	#name : 'MiButterflyZoomToFitMenuItem',
 	#superclass : 'MiButterflyCanvasMenuItem',
 	#category : 'MooseIDE-Roassal-ButterflyMap',
 	#package : 'MooseIDE-Roassal',
@@ -7,19 +7,19 @@ Class {
 }
 
 { #category : 'execution' }
-MiButterflyZoomToFit >> execute [
+MiButterflyZoomToFitMenuItem >> execute [
 
 	visualization container zoomToFit
 ]
 
 { #category : 'accessing' }
-MiButterflyZoomToFit >> group [
+MiButterflyZoomToFitMenuItem >> group [
 
 	^ 1
 ]
 
 { #category : 'accessing' }
-MiButterflyZoomToFit >> label [
+MiButterflyZoomToFitMenuItem >> label [
 
 	^ 'ZoomToFit'
 ]

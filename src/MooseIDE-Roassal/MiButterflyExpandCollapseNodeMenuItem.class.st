@@ -1,5 +1,5 @@
 Class {
-	#name : 'MiButterflyExpandCollapseNode',
+	#name : 'MiButterflyExpandCollapseNodeMenuItem',
 	#superclass : 'MiButterflyNodeMenuItem',
 	#category : 'MooseIDE-Roassal-ButterflyMap',
 	#package : 'MooseIDE-Roassal',
@@ -7,28 +7,28 @@ Class {
 }
 
 { #category : 'testing' }
-MiButterflyExpandCollapseNode >> canBeExecuted [
+MiButterflyExpandCollapseNodeMenuItem >> canBeExecuted [
 	^ shape model children isNotEmpty
 ]
 
 { #category : 'accessing' }
-MiButterflyExpandCollapseNode >> label [
+MiButterflyExpandCollapseNodeMenuItem >> label [
 	^ shape model isExpanded
 		ifTrue: [ 'Collapse' ]
 		ifFalse: [ 'Expand' ]
 ]
 
 { #category : 'accessing' }
-MiButterflyExpandCollapseNode >> order [
+MiButterflyExpandCollapseNodeMenuItem >> order [
 	^ 0
 ]
 
 { #category : 'accessing' }
-MiButterflyExpandCollapseNode >> selector [
+MiButterflyExpandCollapseNodeMenuItem >> selector [
 	^ #expandCollapse
 ]
 
 { #category : 'accessing' }
-MiButterflyExpandCollapseNode >> target [
+MiButterflyExpandCollapseNodeMenuItem >> target [
 	^ shape model
 ]

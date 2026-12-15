@@ -187,7 +187,7 @@ MiQueriesBrowser >> initializeQueriesListPresenter [
 { #category : 'initialization' }
 MiQueriesBrowser >> initializeQueryCodePresenter [
 
-	queryCodePresenter := self instantiate: QueryCodePresenter
+	queryCodePresenter := self instantiate: MiQueryCodePresenter
 ]
 
 { #category : 'initialization' }

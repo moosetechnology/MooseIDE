@@ -1,5 +1,5 @@
 Class {
-	#name : 'MiButterflyNodeAddDependencies',
+	#name : 'MiButterflyNodeAddDependenciesMenuItem',
 	#superclass : 'MiButterflyNodeMenuItem',
 	#category : 'MooseIDE-Roassal-ButterflyMap',
 	#package : 'MooseIDE-Roassal',
@@ -7,19 +7,19 @@ Class {
 }
 
 { #category : 'execution' }
-MiButterflyNodeAddDependencies >> execute [
+MiButterflyNodeAddDependenciesMenuItem >> execute [
 
 	visualization addNodesFor: shape
 ]
 
 { #category : 'accessing' }
-MiButterflyNodeAddDependencies >> group [
+MiButterflyNodeAddDependenciesMenuItem >> group [
 
 	^ 3
 ]
 
 { #category : 'accessing' }
-MiButterflyNodeAddDependencies >> label [
+MiButterflyNodeAddDependenciesMenuItem >> label [
 
 	^ 'Add dependencies'
 ]

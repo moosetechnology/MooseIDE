@@ -90,7 +90,7 @@ MiNavigationQueryPresenterTest >> testPresentersOnImpossibleQuery [
 		equals: SpDropListPresenter.
 	self
 		assert: self associationsButton class
-		identicalTo: NoPossibleQueryPresenter
+		identicalTo: MiNoPossibleQueryPresenter
 ]
 
 { #category : 'tests' }

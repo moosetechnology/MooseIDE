@@ -1,5 +1,5 @@
 Class {
-	#name : 'MiButterflyNodeRemove',
+	#name : 'MiButterflyNodeRemoveMenuItem',
 	#superclass : 'MiButterflyNodeMenuItem',
 	#category : 'MooseIDE-Roassal-ButterflyMap',
 	#package : 'MooseIDE-Roassal',
@@ -7,14 +7,14 @@ Class {
 }
 
 { #category : 'execution' }
-MiButterflyNodeRemove >> execute [
+MiButterflyNodeRemoveMenuItem >> execute [
 
 	visualization removeNode: shape
 	
 ]
 
 { #category : 'accessing' }
-MiButterflyNodeRemove >> label [
+MiButterflyNodeRemoveMenuItem >> label [
 
 	^ 'Remove node'
 ]
