@@ -166,21 +166,6 @@ MiAbstractBrowser class >> buildMenuItemIn: aBuilder [
 		  yourself
 ]
 
-{ #category : 'world menu' }
-MiAbstractBrowser class >> buildMenuItemIn: aBuilder action: aBlock [
-	"Method used in subclasses"
-
-	^ (aBuilder item: self menuItem)
-		  parent: self menuParent;
-		  label: self menuLabel;
-		  icon: self menuIcon;
-		  help: self helpMessage;
-		  order: self menuPriority;
-		  action: aBlock;
-		  keyText: self keyText;
-		  yourself
-]
-
 { #category : 'accessing' }
 MiAbstractBrowser class >> defaultPreferredExtent [
 
@@ -332,17 +317,11 @@ MiAbstractBrowser class >> new [
 	^ self on: self newModel
 ]
 
-{ #category : 'world menu' }
-MiAbstractBrowser class >> newBrowser: aBrowserClass [
-
-	aBrowserClass open
-]
-
 { #category : 'instance creation' }
 MiAbstractBrowser class >> newModel [
 	"Override to return a model (in the MVC sense) for your browser"
 
-	^ nil
+	self subclassResponsibility 
 ]
 
 { #category : 'world menu' }
