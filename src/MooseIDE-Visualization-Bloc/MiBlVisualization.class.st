@@ -135,7 +135,7 @@ MiBlVisualization >> backgroundFor: aNode [
 
 { #category : 'interactions' }
 MiBlVisualization >> beDoubleClickable: aBox [
-	"A double click on aBox asks the browser to act on the entity of its node (MiBlMapBrowser>>#doubleClickOnEntity:). It stops there: the boxes around do not get it"
+	"A double click on aBox asks the browser to act on the entity of its node (MiBlAbstractMapBrowser>>#doubleClickOnEntity:). It stops there: the boxes around do not get it"
 
 	aBox addEventHandlerOn: BlDoubleClickEvent do: [ :event |
 			event consume.

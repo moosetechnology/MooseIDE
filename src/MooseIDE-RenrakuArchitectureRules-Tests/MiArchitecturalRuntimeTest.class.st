@@ -173,7 +173,7 @@ MiArchitecturalRuntimeTest >> selectIn: aBrowser [
 
 { #category : 'selecting' }
 MiArchitecturalRuntimeTest >> selectInBlocMapBrowser: aBrowser [
-	"The Bloc maps draw in the UI process of their space (MiBlMapBrowser>>#showTree:): wait for the drawing, then select there the first box, as a click does, and answer its entity"
+	"The Bloc maps draw in the UI process of their space (MiBlAbstractMapBrowser>>#showTree:): wait for the drawing, then select there the first box, as a click does, and answer its entity"
 
 	| view node |
 	aBrowser space deferAndSettle: [ ].

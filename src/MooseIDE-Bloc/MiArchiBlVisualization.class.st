@@ -1,9 +1,9 @@
 "
-I draw with Bloc and Toplo the architectural map built by a `MiArchiBlTreeBuilder`: the root boxes are laid out by the layout chosen in the settings of the map (a `MiBlLayout` subclass). All the rest (boxes, arrows, pan and zoom, drag, selection, highlight, menus) comes from `MiBlVisualization`.
+I draw with Bloc and Toplo the architectural map built by a `MiArchiBlTreeBuilder`: the root boxes are laid out by the layout chosen in the settings of the map (a `MiBlAbstractLayout` subclass). All the rest (boxes, arrows, pan and zoom, drag, selection, highlight, menus) comes from `MiBlVisualization`.
 
 ## Collaborators & Context
 - `MiArchitecturalMapBrowserBl>>#showTree:` creates me, with the tree builder and the layout of its model (`MiArchitecturalMapModel>>#layout`, by default `MiArchitecturalMapBrowserBl>>#defaultMapLayout`).
-- `MiBlLayout` subclasses (`layoutClass`): place the root boxes in the boxes layer (`#fillBoxesLayer`).
+- `MiBlAbstractLayout` subclasses (`layoutClass`): place the root boxes in the boxes layer (`#fillBoxesLayer`).
 
 ## Assumptions & Invariants
 - `layoutClass` must be set before `#viewport` is first sent, like the tree and the token source (see `MiBlVisualization`). There is no default layout.
@@ -33,7 +33,7 @@ MiArchiBlVisualization >> fillBoxesLayer [
 
 { #category : 'accessing' }
 MiArchiBlVisualization >> layoutClass: aLayoutClass [
-	"A subclass of MiBlLayout (required before #viewport)"
+	"A subclass of MiBlAbstractLayout (required before #viewport)"
 
 	layoutClass := aLayoutClass
 ]

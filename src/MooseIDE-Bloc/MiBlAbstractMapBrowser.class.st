@@ -21,7 +21,7 @@ I am the abstract superclass of the MooseIDE browsers that draw a map with Bloc 
 - `#space`, `#view`: the Bloc space and the visualization shown.
 "
 Class {
-	#name : 'MiBlMapBrowser',
+	#name : 'MiBlAbstractMapBrowser',
 	#superclass : 'MiAbstractBrowser',
 	#instVars : [
 		'mapPresenter',
@@ -33,37 +33,37 @@ Class {
 }
 
 { #category : 'testing' }
-MiBlMapBrowser class >> isAbstract [
+MiBlAbstractMapBrowser class >> isAbstract [
 
-	^ self == MiBlMapBrowser
+	^ self == MiBlAbstractMapBrowser
 ]
 
 { #category : 'world menu' }
-MiBlMapBrowser class >> isInMooseMenu [
+MiBlAbstractMapBrowser class >> isInMooseMenu [
 
 	^ true
 ]
 
 { #category : 'front-end' }
-MiBlMapBrowser class >> specificFrontEndClass [
+MiBlAbstractMapBrowser class >> specificFrontEndClass [
 
 	^ MiBlocFrontEnd
 ]
 
 { #category : 'building' }
-MiBlMapBrowser >> buildTree [
+MiBlAbstractMapBrowser >> buildTree [
 	"Answer the tree of the map, built from the model. Sent in the calling process, not in the UI process of the space (#runVisualization)"
 
 	^ self subclassResponsibility
 ]
 
 { #category : 'actions' }
-MiBlMapBrowser >> doubleClickOnEntity: anEntity [
+MiBlAbstractMapBrowser >> doubleClickOnEntity: anEntity [
 	"Asked by a double click on a box of the map. Nothing by default: a map whose model has a double-click setting carries it out"
 ]
 
 { #category : 'initialization' }
-MiBlMapBrowser >> initializePresenters [
+MiBlAbstractMapBrowser >> initializePresenters [
 	"The theme is given to the space in its own process (BlSpace>>#defer:): its pulse loop already runs, and installing the theme adds event handlers to the root that the loop may use at once (a focus event reached the skin state generator of the root before it knew its element: 'isEnabled sent to nil'). Deferred blocks run in order, so the theme is there before the map is drawn (#runVisualization defers too)"
 
 	super initializePresenters.
@@ -75,28 +75,28 @@ MiBlMapBrowser >> initializePresenters [
 ]
 
 { #category : 'actions' }
-MiBlMapBrowser >> inspectEntity: anEntity [
+MiBlAbstractMapBrowser >> inspectEntity: anEntity [
 	"Asked by the menu of a box of the map"
 
 	MiInspectorBrowser inspect: anEntity
 ]
 
 { #category : 'building' }
-MiBlMapBrowser >> newVisualizationOn: aTree [
+MiBlAbstractMapBrowser >> newVisualizationOn: aTree [
 	"Answer a new visualization (a MiBlVisualization subclass) of aTree. #showTree: then gives it its token source and its browser"
 
 	^ self subclassResponsibility
 ]
 
 { #category : 'actions' }
-MiBlMapBrowser >> propagateEntity: anEntity [
+MiBlAbstractMapBrowser >> propagateEntity: anEntity [
 	"Asked by the menu of a box of the map: propagate anEntity on my buses, as the other maps do, without receiving it back. MooseObject>>#miPropagateOn: sends it as a collection, as the buses expect"
 
 	self freezeDuring: [ anEntity miPropagateOn: self buses ]
 ]
 
 { #category : 'actions' }
-MiBlMapBrowser >> runVisualization [
+MiBlAbstractMapBrowser >> runVisualization [
 	"Build the tree from the model here (#buildTree), then show it in the UI process of the Bloc space: an element in an opened space must only be changed there (#defer:)"
 
 	| tree |
@@ -105,7 +105,7 @@ MiBlMapBrowser >> runVisualization [
 ]
 
 { #category : 'building' }
-MiBlMapBrowser >> showTree: aTree [
+MiBlAbstractMapBrowser >> showTree: aTree [
 	"A new drawing of the map, in the UI process of the space: it replaces the whole previous one. Nothing is selected in it, so the selection of the model is cleared (MiAbstractBrowser>>#selectedEntities:)"
 
 	| root |
@@ -120,13 +120,13 @@ MiBlMapBrowser >> showTree: aTree [
 ]
 
 { #category : 'accessing' }
-MiBlMapBrowser >> space [
+MiBlAbstractMapBrowser >> space [
 
 	^ mapPresenter space
 ]
 
 { #category : 'styling' }
-MiBlMapBrowser >> toploTheme [
+MiBlAbstractMapBrowser >> toploTheme [
 	"A Toplo theme light or dark as the Pharo one"
 
 	^ Smalltalk ui theme backgroundColor luminance < 0.5
@@ -135,7 +135,7 @@ MiBlMapBrowser >> toploTheme [
 ]
 
 { #category : 'accessing' }
-MiBlMapBrowser >> view [
+MiBlAbstractMapBrowser >> view [
 	"The MiArchiBlVisualization shown, nil before the first entities"
 
 	^ view
