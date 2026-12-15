@@ -1,5 +1,5 @@
 Class {
-	#name : 'ButterflyNodeTest',
+	#name : 'MiButterflyNodeTest',
 	#superclass : 'MiAbstractApplicationTest',
 	#instVars : [
 		'randomGenerator',
@@ -11,17 +11,17 @@ Class {
 }
 
 { #category : 'running' }
-ButterflyNodeTest >> randomNumber [
+MiButterflyNodeTest >> randomNumber [
 
 	^ (randomGenerator next * 10) asInteger + 1
 ]
 
 { #category : 'running' }
-ButterflyNodeTest >> setUp [
+MiButterflyNodeTest >> setUp [
 
 	super setUp.
 	randomGenerator := Random seed: 4815162342.
-	butterflyNode := ButterflyNode new
+	butterflyNode := MiButterflyNode new
 		                 entity: Mock new;
 		                 yourself.
 	butterflyNode childrenBlock: [ :e |
@@ -32,10 +32,10 @@ ButterflyNodeTest >> setUp [
 ]
 
 { #category : 'tests' }
-ButterflyNodeTest >> testAddChild [
+MiButterflyNodeTest >> testAddChild [
 
 	| aBNode |
-	aBNode := ButterflyNode new
+	aBNode := MiButterflyNode new
 		          entity: Mock new;
 		          yourself.
 	butterflyNode add: aBNode.
@@ -44,7 +44,7 @@ ButterflyNodeTest >> testAddChild [
 ]
 
 { #category : 'tests' }
-ButterflyNodeTest >> testAddLevel [
+MiButterflyNodeTest >> testAddLevel [
 
 	self assert: butterflyNode depth equals: 0.
 	butterflyNode addLevel.
@@ -53,7 +53,7 @@ ButterflyNodeTest >> testAddLevel [
 ]
 
 { #category : 'tests' }
-ButterflyNodeTest >> testLayers [
+MiButterflyNodeTest >> testLayers [
 
 	| numberOfLevels layers |
 	numberOfLevels := 5.
@@ -65,10 +65,10 @@ ButterflyNodeTest >> testLayers [
 ]
 
 { #category : 'tests' }
-ButterflyNodeTest >> testRemoveChild [
+MiButterflyNodeTest >> testRemoveChild [
 
 	| aBNode |
-	aBNode := ButterflyNode new
+	aBNode := MiButterflyNode new
 		          entity: Mock new;
 		          yourself.
 	butterflyNode add: aBNode.
@@ -78,7 +78,7 @@ ButterflyNodeTest >> testRemoveChild [
 ]
 
 { #category : 'tests' }
-ButterflyNodeTest >> testRemoveLevel [
+MiButterflyNodeTest >> testRemoveLevel [
 
 	butterflyNode addLevel.
 	self assert: butterflyNode depth equals: 1.
@@ -87,10 +87,10 @@ ButterflyNodeTest >> testRemoveLevel [
 ]
 
 { #category : 'tests' }
-ButterflyNodeTest >> testRemoveNode [
+MiButterflyNodeTest >> testRemoveNode [
 
 	| aBNode |
-	aBNode := ButterflyNode new
+	aBNode := MiButterflyNode new
 		          entity: Mock new;
 		          yourself.
 	butterflyNode add: aBNode.

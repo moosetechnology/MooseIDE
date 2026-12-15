@@ -45,7 +45,7 @@ MiButterflyMapBuilder >> buildButterflyNodes [
 	node := centralNode rawModel.
 	centralNode color: (Color fromHexString: '4EC8B0').
 	centralShape := (self shapeFor: centralNode) sparent: self container.
-	butterfly := ButterflyTree new
+	butterfly := MiButterflyTree new
 		             root: centralShape;
 		             yourself.
 

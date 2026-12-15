@@ -1,5 +1,5 @@
 Class {
-	#name : 'ButterflyNode',
+	#name : 'MiButterflyNode',
 	#superclass : 'Object',
 	#instVars : [
 		'children',
@@ -13,7 +13,7 @@ Class {
 }
 
 { #category : 'adding' }
-ButterflyNode >> add: aBNode [
+MiButterflyNode >> add: aBNode [
 
 	children add: aBNode.
 	aBNode parent: self.
@@ -21,38 +21,38 @@ ButterflyNode >> add: aBNode [
 ]
 
 { #category : 'adding' }
-ButterflyNode >> addLevel [
+MiButterflyNode >> addLevel [
 
 	children do: #addLevel.
 	self generateChildren
 ]
 
 { #category : 'accessing' }
-ButterflyNode >> children [
+MiButterflyNode >> children [
 
 	^ children
 ]
 
 { #category : 'accessing' }
-ButterflyNode >> children: anObject [
+MiButterflyNode >> children: anObject [
 
 	children := anObject
 ]
 
 { #category : 'accessing' }
-ButterflyNode >> childrenBlock [
+MiButterflyNode >> childrenBlock [
 
 	^ childrenBlock
 ]
 
 { #category : 'accessing' }
-ButterflyNode >> childrenBlock: anObject [
+MiButterflyNode >> childrenBlock: anObject [
 
 	childrenBlock := anObject
 ]
 
 { #category : 'accessing' }
-ButterflyNode >> depth [
+MiButterflyNode >> depth [
 
 	| q source depth i j |
 	depth := 0.
@@ -74,19 +74,19 @@ ButterflyNode >> depth [
 ]
 
 { #category : 'accessing' }
-ButterflyNode >> entity [
+MiButterflyNode >> entity [
 
 	^ entity
 ]
 
 { #category : 'accessing' }
-ButterflyNode >> entity: anObject [
+MiButterflyNode >> entity: anObject [
 
 	entity := anObject
 ]
 
 { #category : 'adding' }
-ButterflyNode >> generateChildren [
+MiButterflyNode >> generateChildren [
 
 	children ifNotEmpty: [ ^ children ].
 	(childrenBlock value: entity) do: [ :e | 
@@ -97,7 +97,7 @@ ButterflyNode >> generateChildren [
 ]
 
 { #category : 'adding' }
-ButterflyNode >> generateChildrenFor: anEntity [
+MiButterflyNode >> generateChildrenFor: anEntity [
 
 	anEntity = entity
 		ifTrue: [ self generateChildren ]
@@ -105,7 +105,7 @@ ButterflyNode >> generateChildrenFor: anEntity [
 ]
 
 { #category : 'initialization' }
-ButterflyNode >> initialize [ 
+MiButterflyNode >> initialize [ 
 
 	super initialize.
 	children := OrderedCollection new.
@@ -113,7 +113,7 @@ ButterflyNode >> initialize [
 ]
 
 { #category : 'accessing' }
-ButterflyNode >> layers [
+MiButterflyNode >> layers [
 
 	"Return all levels of this tree, exept current node. Return a collection of collections."
 
@@ -142,26 +142,26 @@ ButterflyNode >> layers [
 ]
 
 { #category : 'accessing' }
-ButterflyNode >> level [
+MiButterflyNode >> level [
 
 	parent ifNil: [ ^ 0 ].
 	^ parent level + 1
 ]
 
 { #category : 'accessing' }
-ButterflyNode >> parent [
+MiButterflyNode >> parent [
 
 	^ parent
 ]
 
 { #category : 'accessing' }
-ButterflyNode >> parent: anObject [
+MiButterflyNode >> parent: anObject [
 
 	parent := anObject
 ]
 
 { #category : 'removing' }
-ButterflyNode >> remove [
+MiButterflyNode >> remove [
 
 	parent ifNil: [ ^ self ].
 	parent remove: self.
@@ -172,19 +172,19 @@ ButterflyNode >> remove [
 ]
 
 { #category : 'removing' }
-ButterflyNode >> remove: aBNode [
+MiButterflyNode >> remove: aBNode [
 
 	children remove: aBNode
 ]
 
 { #category : 'removing' }
-ButterflyNode >> removeChildren [
+MiButterflyNode >> removeChildren [
 
 	children copy do: #remove
 ]
 
 { #category : 'removing' }
-ButterflyNode >> removeChildrenFor: anEntity [
+MiButterflyNode >> removeChildrenFor: anEntity [
 
 	anEntity = entity
 		ifTrue: [ self removeChildren ]
@@ -192,13 +192,13 @@ ButterflyNode >> removeChildrenFor: anEntity [
 ]
 
 { #category : 'removing' }
-ButterflyNode >> removeLevel [
+MiButterflyNode >> removeLevel [
 
 	self removeLevel: self root depth
 ]
 
 { #category : 'removing' }
-ButterflyNode >> removeLevel: anInteger [
+MiButterflyNode >> removeLevel: anInteger [
 
 	self level = anInteger
 		ifTrue: [ self remove ]
@@ -206,7 +206,7 @@ ButterflyNode >> removeLevel: anInteger [
 ]
 
 { #category : 'removing' }
-ButterflyNode >> removeSubNode: anEntity [
+MiButterflyNode >> removeSubNode: anEntity [
 
 	anEntity = entity
 		ifTrue: [ self remove ]
@@ -214,7 +214,7 @@ ButterflyNode >> removeSubNode: anEntity [
 ]
 
 { #category : 'accessing' }
-ButterflyNode >> root [
+MiButterflyNode >> root [
 
 	parent ifNil: [ ^ self ].
 	^ parent root

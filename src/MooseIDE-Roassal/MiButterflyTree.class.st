@@ -1,5 +1,5 @@
 Class {
-	#name : 'ButterflyTree',
+	#name : 'MiButterflyTree',
 	#superclass : 'Object',
 	#instVars : [
 		'root',
@@ -14,7 +14,7 @@ Class {
 }
 
 { #category : 'adding' }
-ButterflyTree >> addLevel [
+MiButterflyTree >> addLevel [
 
 	(root isNil or: [ lBlock isNil or: [ rBlock isNil ] ]) ifTrue: [ 
 		^ self ].
@@ -23,60 +23,60 @@ ButterflyTree >> addLevel [
 ]
 
 { #category : 'adding' }
-ButterflyTree >> generateChildrenFor: aShape [
+MiButterflyTree >> generateChildrenFor: aShape [
 
 	leftTree generateChildrenFor: aShape.
 	rightTree generateChildrenFor: aShape
 ]
 
 { #category : 'accessing' }
-ButterflyTree >> lBlock [
+MiButterflyTree >> lBlock [
 
 	^ lBlock
 ]
 
 { #category : 'accessing' }
-ButterflyTree >> lBlock: anObject [
+MiButterflyTree >> lBlock: anObject [
 
 	lBlock := anObject.
 	leftTree childrenBlock: lBlock
 ]
 
 { #category : 'accessing' }
-ButterflyTree >> leftTree [
+MiButterflyTree >> leftTree [
 
 	^ leftTree
 ]
 
 { #category : 'accessing' }
-ButterflyTree >> rBlock [
+MiButterflyTree >> rBlock [
 
 	^ rBlock
 ]
 
 { #category : 'accessing' }
-ButterflyTree >> rBlock: anObject [
+MiButterflyTree >> rBlock: anObject [
 
 	rBlock := anObject.
 	rightTree childrenBlock: rBlock
 ]
 
 { #category : 'removing' }
-ButterflyTree >> remove: anEntity [
+MiButterflyTree >> remove: anEntity [
 
 	leftTree removeSubNode: anEntity.
 	rightTree removeSubNode: anEntity 
 ]
 
 { #category : 'removing' }
-ButterflyTree >> removeChildrenFor: aShape [
+MiButterflyTree >> removeChildrenFor: aShape [
 
 	leftTree removeChildrenFor: aShape.
 	rightTree removeChildrenFor: aShape
 ]
 
 { #category : 'removing' }
-ButterflyTree >> removeLevel [
+MiButterflyTree >> removeLevel [
 
 	| maxLevel |
 	maxLevel := leftTree depth max: rightTree depth.
@@ -87,27 +87,27 @@ ButterflyTree >> removeLevel [
 ]
 
 { #category : 'accessing' }
-ButterflyTree >> rightTree [
+MiButterflyTree >> rightTree [
 
 	^ rightTree
 ]
 
 { #category : 'accessing' }
-ButterflyTree >> root [
+MiButterflyTree >> root [
 
 	^ root
 ]
 
 { #category : 'accessing' }
-ButterflyTree >> root: anObject [
+MiButterflyTree >> root: anObject [
 
-	root := ButterflyNode new
+	root := MiButterflyNode new
 		        entity: anObject;
 		        yourself.
-	(rightTree := ButterflyNode new)
+	(rightTree := MiButterflyNode new)
 		entity: root entity;
 		childrenBlock: rBlock.
-	(leftTree := ButterflyNode new)
+	(leftTree := MiButterflyNode new)
 		entity: root entity;
 		childrenBlock: lBlock.
 ]
