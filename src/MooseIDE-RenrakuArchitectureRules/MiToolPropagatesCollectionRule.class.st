@@ -208,9 +208,7 @@ MiToolPropagatesCollectionRule >> receiverClassOf: aNode in: aMethod [
 	aNode receiver isVariable ifFalse: [ ^ nil ].
 	aNode receiver isSelfVariable ifTrue: [ ^ aMethod methodClass ].
 	(aNode receiver name = #specModel and: [ self isBrowser: aMethod methodClass ]) ifFalse: [ ^ nil ].
-	^ self class environment
-		  at: (self modelNameFor: aMethod methodClass)
-		  ifAbsent: [ nil ]
+	^ self modelClassFor: aMethod methodClass
 ]
 
 { #category : 'private' }

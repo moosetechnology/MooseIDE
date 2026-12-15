@@ -65,12 +65,12 @@ MiAbstractArchitecturalRule >> isTool: aClass [
 ]
 
 { #category : 'accessing' }
-MiAbstractArchitecturalRule >> modelNameFor: aBrowserClass [
-	"By convention, the model of MiXyzBrowser is MiXyzModel.
-	A model is shared by the front-ends: the model of the Bloc browser MiBlXyzBrowser is MiXyzModel too"
+MiAbstractArchitecturalRule >> modelClassFor: aBrowserClass [
+	"The class of the model aBrowserClass creates, read from the source of its class-side #newModel, which is ^ MiXyzModel new.
+	Nil when the browser inherits the default #newModel of MiAbstractBrowser: it has no model"
 
-	| toolName |
-	toolName := aBrowserClass name allButLast: 'Browser' size.
-	(toolName matchesRegex: 'MiBl[A-Z].*') ifTrue: [ toolName := 'Mi' , (toolName allButFirst: 'MiBl' size) ].
-	^ (toolName , 'Model') asSymbol
+	| newModel |
+	newModel := aBrowserClass class lookupSelector: #newModel.
+	newModel methodClass = MiAbstractBrowser class ifTrue: [ ^ nil ].
+	^ newModel ast statements last value receiver binding value
 ]
