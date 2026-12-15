@@ -82,7 +82,8 @@ BaselineOfMooseIDE >> defineGroups: spec [
 	"RoassalFrontEnd and BlocFrontEnd (not Roassal and Bloc: Bloc is the name of a dependency) each load one front-end (MiRoassalFrontEnd, MiBlocFrontEnd) and the packages that do not need the other one, without tests.
 	RoassalFrontEndWithTests and BlocFrontEndWithTests load the same with their tests: CommonTests, the tests that need no front-end, and the tests of the front-end.
 	The drawing code of each front-end, browsers included, is in its own package (MooseIDE-Roassal, MooseIDE-Bloc), one tag per tool, and its tests in another (MooseIDE-Roassal-Tests, MooseIDE-Bloc-Tests); the models are shared (MooseIDE-<tool>).
-	BlocFrontEnd does not load MooseIDE-Roassal: the tests of the browsers that both front-ends offer subclass front-end-free abstract tests of MooseIDE-Tests. Roassal itself is loaded anyway (MooseIDE-Core requires RoassalExporters)."
+	BlocFrontEnd does not load MooseIDE-Roassal: the tests of the browsers that both front-ends offer subclass front-end-free abstract tests of MooseIDE-Tests. Roassal itself is loaded anyway (MooseIDE-Core requires RoassalExporters).
+	LayerVisualization is loaded by no other group: the layer visualization no longer works, its model, browser and drawing code are kept apart in MooseIDE-LayerVisualization."
 
 	spec
 		group: 'CriticBrowser-Metamodel'
@@ -109,7 +110,6 @@ BaselineOfMooseIDE >> defineGroups: spec [
 			'MooseIDE-Duplication'
 			'MooseIDE-ButterflyMap'
 			'MooseIDE-QueriesDashboard'
-			'MooseIDE-LayerVisualization'
 			'MooseIDE-ClassBlueprint'
 			'MooseIDE-Spotter'
 			'MooseIDE-Core-Reporter'
@@ -143,6 +143,8 @@ BaselineOfMooseIDE >> defineGroups: spec [
 		with: #( 'Common' 'MooseIDE-Visualization-Bloc' 'MooseIDE-Bloc' );
 		group: 'RoassalFrontEndWithTests'
 		with: #( 'RoassalFrontEnd' 'CommonTests' 'MooseIDE-Roassal-Tests' 'MooseIDE-RenrakuArchitectureRules-Tests' );
+		group: 'LayerVisualization'
+		with: #( 'RoassalFrontEnd' 'MooseIDE-LayerVisualization' );
 		group: 'BlocFrontEndWithTests'
 		with: #( 'BlocFrontEnd' 'CommonTests' 'MooseIDE-Bloc-Tests' )
 ]
@@ -182,7 +184,7 @@ BaselineOfMooseIDE >> definePackages: spec [
 			spec requires:
 					#( 'MooseIDE-Core' 'RoassalExporters' 'MooseIDE-Visualization' 'MooseIDE-NewTools'
 					   'MooseIDE-ArchitecturalMap' 'MooseIDE-ButterflyMap' 'MooseIDE-ClassBlueprint' 'MooseIDE-CoUsageMap'
-					   'MooseIDE-DistributionMap' 'MooseIDE-DSM' 'MooseIDE-HeatMap' 'MooseIDE-LayerVisualization'
+					   'MooseIDE-DistributionMap' 'MooseIDE-DSM' 'MooseIDE-HeatMap'
 					   'MooseIDE-QueriesDashboard' 'MooseIDE-Famix' 'MooseIDE-Meta' ) ];
 		package: 'MooseIDE-Roassal-Tests' with: [ spec requires: #( 'MooseIDE-Roassal' 'MooseIDE-Tests' ) ];
 		package: 'MooseIDE-Visualization' with: [ spec requires: #( 'MooseIDE-Core' 'HierarchicalVisualizations' ) ];
@@ -214,7 +216,7 @@ BaselineOfMooseIDE >> definePackages: spec [
 		package: 'MooseIDE-Duplication-Tests' with: [ spec requires: #( 'MooseIDE-Duplication' ) ];
 		package: 'MooseIDE-ButterflyMap' with: [ spec requires: #( 'MooseIDE-Core' ) ];
 		package: 'MooseIDE-QueriesDashboard' with: [ spec requires: #( 'MooseIDE-Core' ) ];
-		package: 'MooseIDE-LayerVisualization' with: [ spec requires: #( 'MooseIDE-Core' 'MooseIDE-QueriesDashboard' ) ];
+		package: 'MooseIDE-LayerVisualization' with: [ spec requires: #( 'MooseIDE-Roassal' 'MooseIDE-QueriesDashboard' ) ];
 		package: 'MooseIDE-ClassBlueprint' with: [ spec requires: #( 'MooseIDE-Core' 'ClassBlueprint' ) ];
 		package: 'MooseIDE-Spotter';
 		package: 'MooseIDE-Core-Reporter' with: [ spec requires: #( 'MooseIDE-Core' ) ];

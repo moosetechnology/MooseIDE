@@ -24,9 +24,9 @@ Class {
 	#instVars : [
 		'visualization'
 	],
-	#category : 'MooseIDE-Roassal-LayerVisualization',
-	#package : 'MooseIDE-Roassal',
-	#tag : 'LayerVisualization'
+	#category : 'MooseIDE-LayerVisualization-Browser',
+	#package : 'MooseIDE-LayerVisualization',
+	#tag : 'Browser'
 }
 
 { #category : 'accessing' }
