@@ -111,6 +111,12 @@ MiBusLogBrowser class >> propagateCommandFor: presenter [
 	^ propagateOnThisBus
 ]
 
+{ #category : 'specs' }
+MiBusLogBrowser class >> title [ 
+
+	^'Bus log'
+]
+
 { #category : 'testing' }
 MiBusLogBrowser >> canEditBuses [
 

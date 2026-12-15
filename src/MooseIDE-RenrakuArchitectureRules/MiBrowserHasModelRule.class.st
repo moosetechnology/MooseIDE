@@ -29,7 +29,6 @@ MiBrowserHasModelRule class >> uniqueIdentifierName [
 
 { #category : 'running' }
 MiBrowserHasModelRule >> basicCheck: aClass [
-	^ (self isBrowser: aClass) and: [
-		  aClass isAbstract not and: [
-			  (self class environment includesKey: (self modelNameFor: aClass)) not ] ]
+
+	^ (self isBrowser: aClass) and: [ aClass isAbstract not and: [ (self modelClassFor: aClass) isNil ] ]
 ]

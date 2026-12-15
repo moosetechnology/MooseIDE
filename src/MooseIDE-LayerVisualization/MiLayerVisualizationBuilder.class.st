@@ -7,9 +7,9 @@ Class {
 		'highlightShapes',
 		'colorScale'
 	],
-	#category : 'MooseIDE-Roassal-LayerVisualization',
-	#package : 'MooseIDE-Roassal',
-	#tag : 'LayerVisualization'
+	#category : 'MooseIDE-LayerVisualization-Visualization',
+	#package : 'MooseIDE-LayerVisualization',
+	#tag : 'Visualization'
 }
 
 { #category : 'building' }
