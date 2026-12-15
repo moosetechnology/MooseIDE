@@ -3,7 +3,7 @@ I am a browser that displays a butterfly map with Bloc and Toplo, as `MiButterfl
 Accepted entities: a Moose entity, which becomes the central entity.
 
 ## Collaborators & Context
-- `MiBlMapBrowser`: my superclass, for the Bloc space, its theme, drawing the map in the UI process of the space, and the actions of the menu of the boxes.
+- `MiBlAbstractMapBrowser`: my superclass, for the Bloc space, its theme, drawing the map in the UI process of the space, and the actions of the menu of the boxes.
 - `MiButterflyMapModel` (`specModel`): holds the central entity and the queries of the settings (children, clients, providers). Receiving entities (`#followEntities:`) sets the central entity; changing it, or the settings, makes the model call me back (`#runVisualization`).
 - `MiButterflyBlTree` turns the model into the butterfly (`#buildTree`), and `MiButterflyBlVisualization` (`view`) draws it (`#newVisualizationOn:`).
 - I am a browser of the Bloc front-end (`MiBlocFrontEnd`), under the name of the Roassal map (`#menuLabel`, hence `#browserName`): with that front-end, the Moose menu offers me:
@@ -16,11 +16,11 @@ Accepted entities: a Moose entity, which becomes the central entity.
 ## Main API
 - `MiButterflyMapBrowserBl open`, or through the butterfly map entry with the Bloc front-end.
 - `#followEntities:`: show the butterfly map of one of the entities. `#centralEntity:`: the map of another entity, from the map.
-- The rest comes from `MiBlMapBrowser`.
+- The rest comes from `MiBlAbstractMapBrowser`.
 "
 Class {
 	#name : 'MiButterflyMapBrowserBl',
-	#superclass : 'MiBlMapBrowser',
+	#superclass : 'MiBlAbstractMapBrowser',
 	#category : 'MooseIDE-Bloc-ButterflyMap',
 	#package : 'MooseIDE-Bloc',
 	#tag : 'ButterflyMap'

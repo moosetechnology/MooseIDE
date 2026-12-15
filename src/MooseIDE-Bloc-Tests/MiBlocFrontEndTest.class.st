@@ -42,7 +42,7 @@ MiBlocFrontEndTest >> testOffersItsBrowsersAndTheCommonOnes [
 { #category : 'tests' }
 MiBlocFrontEndTest >> testOffersOnlyBlocBrowsers [
 
-	MiBlocFrontEnd new specificBrowserClasses do: [ :each | self assert: (each inheritsFrom: MiBlMapBrowser) ]
+	MiBlocFrontEnd new specificBrowserClasses do: [ :each | self assert: (each inheritsFrom: MiBlAbstractMapBrowser) ]
 ]
 
 { #category : 'tests' }

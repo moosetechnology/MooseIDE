@@ -7,7 +7,7 @@ I am a front-end of MooseIDE: the set of browsers it offers, each under its name
 - `MiAbstractBrowser` (class side): `#specificFrontEndClass`, the front-end a browser belongs to (nil when common); `#browserName`, the name a browser is offered under (its menu label by default); `#isInMooseMenu`; `#browsersMenuOn:`, the Moose menu, made of my `#menuBrowserClasses`.
 
 ## Assumptions & Invariants
-- Each browser declares its own front-end (`#specificFrontEndClass`, usually inherited from an abstract browser of the front-end: `MiAbstractVisualizationBrowser`, `MiBlMapBrowser`); a front-end does not list its browsers: each browser declares its front-end.
+- Each browser declares its own front-end (`#specificFrontEndClass`, usually inherited from an abstract browser of the front-end: `MiAbstractVisualizationBrowser`, `MiBlAbstractMapBrowser`); a front-end does not list its browsers: each browser declares its front-end.
 - The common browsers are all the concrete browsers that declare no front-end (`#commonBrowserClasses`): a new browser that depends on no graphics library is in every front-end without being declared.
 - The versions of a tool for two front-ends have the same name (e.g. 'Architectural map'): each front-end offers its own version under that name, and at most one browser per name.
 - I am abstract (`#isAbstract`): used alone (no front-end loaded, `#default`), I offer the common browsers only.

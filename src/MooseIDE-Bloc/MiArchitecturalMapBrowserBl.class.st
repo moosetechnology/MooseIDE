@@ -3,8 +3,8 @@ I am a browser that displays an architectural map with Bloc and Toplo, as `MiArc
 Accepted entities: a Moose object (one entity or a group).
 
 ## Collaborators & Context
-- `MiBlMapBrowser`: my superclass, for the Bloc space, its theme, drawing the map in the UI process of the space, and the actions of the menu of the boxes.
-- `MiArchitecturalMapModel` (`specModel`): holds the entities and the settings. It calls me back (`#runVisualization` after a change of the settings) and asks me the layouts it can offer (`#availableMapLayouts`, `#defaultMapLayout`: `MiBlLayout` subclasses).
+- `MiBlAbstractMapBrowser`: my superclass, for the Bloc space, its theme, drawing the map in the UI process of the space, and the actions of the menu of the boxes.
+- `MiArchitecturalMapModel` (`specModel`): holds the entities and the settings. It calls me back (`#runVisualization` after a change of the settings) and asks me the layouts it can offer (`#availableMapLayouts`, `#defaultMapLayout`: `MiBlAbstractLayout` subclasses).
 - `MiArchiBlTreeBuilder` turns the model into a tree of nodes (`#buildTree`), and `MiArchiBlVisualization` (`view`) draws it with the layout of the model (`#newVisualizationOn:`).
 - I am a browser of the Bloc front-end (`MiBlocFrontEnd`), under the name of the Roassal map (`#menuLabel`, hence `#browserName`): with that front-end, the Moose menu offers me:
 	`MiApplication current frontEnd: MiBlocFrontEnd new`
@@ -17,11 +17,11 @@ Accepted entities: a Moose object (one entity or a group).
 - `MiArchitecturalMapBrowserBl open`, or through the architectural map entry with the Bloc front-end.
 - `#followEntities:`: show the map of a collection of entities.
 - `#availableMapLayouts`, `#defaultMapLayout`: the layouts, for the model.
-- The rest comes from `MiBlMapBrowser` (`#runVisualization`, `#space`, `#view`...).
+- The rest comes from `MiBlAbstractMapBrowser` (`#runVisualization`, `#space`, `#view`...).
 "
 Class {
 	#name : 'MiArchitecturalMapBrowserBl',
-	#superclass : 'MiBlMapBrowser',
+	#superclass : 'MiBlAbstractMapBrowser',
 	#category : 'MooseIDE-Bloc-ArchitecturalMap',
 	#package : 'MooseIDE-Bloc',
 	#tag : 'ArchitecturalMap'
@@ -83,7 +83,7 @@ MiArchitecturalMapBrowserBl >> availableDoubleClickActions [
 { #category : 'layouts' }
 MiArchitecturalMapBrowserBl >> availableMapLayouts [
 
-	^ MiBlLayout availableLayouts
+	^ MiBlAbstractLayout availableLayouts
 ]
 
 { #category : 'building' }

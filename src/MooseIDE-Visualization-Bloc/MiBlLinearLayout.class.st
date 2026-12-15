@@ -2,7 +2,7 @@
 I lay out the root nodes of a Bloc map in one column (`BlLinearLayout vertical`).
 
 ## Collaborators & Context
-- `MiBlLayout`: my superclass, see it for how layouts are chosen and applied.
+- `MiBlAbstractLayout`: my superclass, see it for how layouts are chosen and applied.
 - `BlLinearLayout`: does the work.
 
 ## Assumptions & Invariants
@@ -13,7 +13,7 @@ I lay out the root nodes of a Bloc map in one column (`BlLinearLayout vertical`)
 "
 Class {
 	#name : 'MiBlLinearLayout',
-	#superclass : 'MiBlLayout',
+	#superclass : 'MiBlAbstractLayout',
 	#category : 'MooseIDE-Visualization-Bloc-layouts',
 	#package : 'MooseIDE-Visualization-Bloc',
 	#tag : 'layouts'
