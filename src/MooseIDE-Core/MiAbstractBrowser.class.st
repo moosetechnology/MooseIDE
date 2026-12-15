@@ -422,6 +422,12 @@ MiAbstractBrowser class >> taskbarIcon [
 
 ]
 
+{ #category : 'specs' }
+MiAbstractBrowser class >> title [ 
+
+	self subclassResponsibility 
+]
+
 { #category : 'actions' }
 MiAbstractBrowser >> beFrozen [
 
