@@ -1,5 +1,5 @@
 Class {
-	#name : 'MiBrokerageTest',
+	#name : 'MiApplicationBrokerageTest',
 	#superclass : 'MiAbstractApplicationTest',
 	#instVars : [
 		'mockProducer',
@@ -12,7 +12,7 @@ Class {
 }
 
 { #category : 'initialization' }
-MiBrokerageTest >> setUp [
+MiApplicationBrokerageTest >> setUp [
 	super setUp.
 	mockConsumer := Mock named: 'consumer'.
 	mockProducer := Mock named: 'producer'.
@@ -20,7 +20,7 @@ MiBrokerageTest >> setUp [
 ]
 
 { #category : 'tests' }
-MiBrokerageTest >> testConsumeItemFromProducerConsumerShouldNotConsumeItsOwnItem [
+MiApplicationBrokerageTest >> testConsumeItemFromProducerConsumerShouldNotConsumeItsOwnItem [
 
 	application registerProducer: mockProducerConsumer for: Integer.
 	application registerConsumer: mockProducerConsumer for: Integer.
@@ -30,13 +30,13 @@ MiBrokerageTest >> testConsumeItemFromProducerConsumerShouldNotConsumeItsOwnItem
 ]
 
 { #category : 'tests' }
-MiBrokerageTest >> testConsumeItemNoConsumer [
+MiApplicationBrokerageTest >> testConsumeItemNoConsumer [
 	application consumeItem: #blah.
 	mockConsumer should not receive consume: Any.
 ]
 
 { #category : 'tests' }
-MiBrokerageTest >> testConsumeItemWithConsumer [
+MiApplicationBrokerageTest >> testConsumeItemWithConsumer [
 	application registerConsumer: mockConsumer for: Integer. 
 	application consumeItem: 42.
 
@@ -44,13 +44,13 @@ MiBrokerageTest >> testConsumeItemWithConsumer [
 ]
 
 { #category : 'tests' }
-MiBrokerageTest >> testItemsForNoProducers [
+MiApplicationBrokerageTest >> testItemsForNoProducers [
 	self assertCollection: (application itemsFor: Integer) hasSameElements: #()
 
 ]
 
 { #category : 'tests' }
-MiBrokerageTest >> testItemsForOneProducer [
+MiApplicationBrokerageTest >> testItemsForOneProducer [
 	(mockProducer stub itemsFor: Integer) willReturn: #(42 25).
 	application registerProducer: mockProducer for: Integer.
 	self assertCollection: (application itemsFor: Integer) hasSameElements: #(42 25)
@@ -58,7 +58,7 @@ MiBrokerageTest >> testItemsForOneProducer [
 ]
 
 { #category : 'tests' }
-MiBrokerageTest >> testItemsForTwoProducers [
+MiApplicationBrokerageTest >> testItemsForTwoProducers [
 	| otherProducer |
 	(mockProducer stub itemsFor: Integer) willReturn: #(42).
 	application registerProducer: mockProducer for: Integer.
@@ -72,19 +72,19 @@ MiBrokerageTest >> testItemsForTwoProducers [
 ]
 
 { #category : 'tests' }
-MiBrokerageTest >> testProducedDoesNotMatchConsumeSuperClass [
+MiApplicationBrokerageTest >> testProducedDoesNotMatchConsumeSuperClass [
 	self deny: (application produced: Integer matchConsumed: LargeNegativeInteger)
 
 ]
 
 { #category : 'tests' }
-MiBrokerageTest >> testProducedItemNoConsumer [
+MiApplicationBrokerageTest >> testProducedItemNoConsumer [
 	application consumeItem: #blah.
 	mockConsumer should not receive consume: Any.
 ]
 
 { #category : 'tests' }
-MiBrokerageTest >> testProducedMatchConsumeClassUseTrait [
+MiApplicationBrokerageTest >> testProducedMatchConsumeClassUseTrait [
 
 	self assert:
 		(application
@@ -93,25 +93,25 @@ MiBrokerageTest >> testProducedMatchConsumeClassUseTrait [
 ]
 
 { #category : 'tests' }
-MiBrokerageTest >> testProducedMatchConsumeSameClass [
+MiApplicationBrokerageTest >> testProducedMatchConsumeSameClass [
 	self assert: (application produced: Integer matchConsumed: Integer)
 
 ]
 
 { #category : 'tests' }
-MiBrokerageTest >> testProducedMatchConsumeSubclass [
+MiApplicationBrokerageTest >> testProducedMatchConsumeSubclass [
 	self assert: (application produced: LargeNegativeInteger matchConsumed: Integer)
 
 ]
 
 { #category : 'tests' }
-MiBrokerageTest >> testProducedMatchConsumeTraitUseTrait [
+MiApplicationBrokerageTest >> testProducedMatchConsumeTraitUseTrait [
 	self assert: (application produced: FamixTClass matchConsumed: FamixTWithComments)
 
 ]
 
 { #category : 'tests' }
-MiBrokerageTest >> testRegisterConsumer [
+MiApplicationBrokerageTest >> testRegisterConsumer [
 	self assert: (application consumersOf: Integer) size equals: 0.
 
 	application registerConsumer: mockConsumer for: Integer.
@@ -121,7 +121,7 @@ MiBrokerageTest >> testRegisterConsumer [
 ]
 
 { #category : 'tests' }
-MiBrokerageTest >> testRegisterConsumerForSiblingClass [
+MiApplicationBrokerageTest >> testRegisterConsumerForSiblingClass [
 	self assert: (application consumersOf: LargeNegativeInteger) size equals: 0.
 
 	application registerConsumer: mockConsumer for: LargePositiveInteger.
@@ -131,7 +131,7 @@ MiBrokerageTest >> testRegisterConsumerForSiblingClass [
 ]
 
 { #category : 'tests' }
-MiBrokerageTest >> testRegisterConsumerForSuperClass [
+MiApplicationBrokerageTest >> testRegisterConsumerForSuperClass [
 	self assert: (application consumersOf: LargeNegativeInteger) size equals: 0.
 
 	application registerConsumer: mockConsumer for: Number.
@@ -141,7 +141,7 @@ MiBrokerageTest >> testRegisterConsumerForSuperClass [
 ]
 
 { #category : 'tests' }
-MiBrokerageTest >> testRegisterProducer [
+MiApplicationBrokerageTest >> testRegisterProducer [
 	self assert: (application producersOf: Integer) size equals: 0.
 
 	application registerProducer: mockProducer for: Integer.
@@ -151,7 +151,7 @@ MiBrokerageTest >> testRegisterProducer [
 ]
 
 { #category : 'tests' }
-MiBrokerageTest >> testRemoveItemFromProducerConsumerShouldNotRemoveItsOwnItem [
+MiApplicationBrokerageTest >> testRemoveItemFromProducerConsumerShouldNotRemoveItsOwnItem [
 
 	application registerProducer: mockProducerConsumer for: Integer.
 	application registerConsumer: mockProducerConsumer for: Integer.
@@ -161,13 +161,13 @@ MiBrokerageTest >> testRemoveItemFromProducerConsumerShouldNotRemoveItsOwnItem [
 ]
 
 { #category : 'tests' }
-MiBrokerageTest >> testRemoveItemNoConsumer [
+MiApplicationBrokerageTest >> testRemoveItemNoConsumer [
 	application removeItem: #blah.
 	mockConsumer should not receive remove: Any.
 ]
 
 { #category : 'tests' }
-MiBrokerageTest >> testRemoveItemWithConsumer [
+MiApplicationBrokerageTest >> testRemoveItemWithConsumer [
 	application registerConsumer: mockConsumer for: Integer. 
 	application removeItem: 42.
 
@@ -175,7 +175,7 @@ MiBrokerageTest >> testRemoveItemWithConsumer [
 ]
 
 { #category : 'tests' }
-MiBrokerageTest >> testUnregisterConsumer [
+MiApplicationBrokerageTest >> testUnregisterConsumer [
 	application registerConsumer: mockConsumer for: Integer.
 	self assert: (application consumersOf: Integer) size equals: 1.
 
@@ -185,7 +185,7 @@ MiBrokerageTest >> testUnregisterConsumer [
 ]
 
 { #category : 'tests' }
-MiBrokerageTest >> testUnregisterProducer [
+MiApplicationBrokerageTest >> testUnregisterProducer [
 	application registerProducer: mockProducer for: Integer.
 	self assert: (application producersOf: Integer) size equals: 1.
 
@@ -195,7 +195,7 @@ MiBrokerageTest >> testUnregisterProducer [
 ]
 
 { #category : 'tests' }
-MiBrokerageTest >> testUpdateItemFromProducerConsumerShouldNotUpdateItsOwnItem [
+MiApplicationBrokerageTest >> testUpdateItemFromProducerConsumerShouldNotUpdateItsOwnItem [
 
 	application registerProducer: mockProducerConsumer for: Integer.
 	application registerConsumer: mockProducerConsumer for: Integer.
@@ -205,13 +205,13 @@ MiBrokerageTest >> testUpdateItemFromProducerConsumerShouldNotUpdateItsOwnItem [
 ]
 
 { #category : 'tests' }
-MiBrokerageTest >> testUpdateItemNoConsumer [
+MiApplicationBrokerageTest >> testUpdateItemNoConsumer [
 	application updateItem: #blah.
 	mockConsumer should not receive update: Any.
 ]
 
 { #category : 'tests' }
-MiBrokerageTest >> testUpdateItemWithConsumer [
+MiApplicationBrokerageTest >> testUpdateItemWithConsumer [
 	application registerConsumer: mockConsumer for: Integer. 
 	application updateItem: 42.
 
