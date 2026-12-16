@@ -40,7 +40,7 @@ MiCriticModel >> addChild: aRuleComponent [
 
 	selectedRule addChild: aRuleComponent.
 	ruleComponents add: aRuleComponent.
-	browser updateRulesList
+	browser updateCBEntitiesTree
 ]
 
 { #category : 'adding' }
@@ -50,7 +50,7 @@ MiCriticModel >> addChild: aRuleComponent toContext: aContext [
 		ifFalse: [ ^ self ].
 	aContext addChild: aRuleComponent.
 	ruleComponents add: aRuleComponent.
-	browser updateRulesList
+	browser updateCBEntitiesTree
 ]
 
 { #category : 'adding' }
@@ -116,7 +116,7 @@ MiCriticModel >> getAllViolations [
 MiCriticModel >> hasBeenEdited: aRuleComponent [
 	self removeRuleViolations: aRuleComponent.
 	aRuleComponent resetExecutionOfTree.
-	browser updateRulesList.
+	browser updateCBEntitiesTree.
 	browser updateResultList: self getAllViolations
 ]
 
@@ -182,7 +182,7 @@ MiCriticModel >> ruleComponents [
 ]
 
 { #category : 'running' }
-MiCriticModel >> run [
+MiCriticModel >> runAllRules [
 
 	rootContext runDownTree: entities withCallback: [ :aName |
 		self browser updateStatusLabel: 'Running critic ' , aName , '.' ].

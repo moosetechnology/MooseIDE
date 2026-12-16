@@ -87,7 +87,7 @@ MiCriticModelTest >> testContextOf [
 	
 	classEntity := FamixJavaClass named: 'Test'. 
 	model entities: { stubEntity. deadEntity. classEntity } asMooseGroup.
-	model run.
+	model runAllRules.
 	self assertCollection: (model contextOf: model rootContext) hasSameElements: model entities.
 	self assertCollection: (model contextOf: classes) hasSameElements: { classEntity }.
 	self assertCollection: (model contextOf: stubCondition) hasSameElements: { stubEntity. deadEntity }.
@@ -117,7 +117,7 @@ MiCriticModelTest >> testDeleteRuleComponent [
 { #category : 'tests' }
 MiCriticModelTest >> testGetAllViolations [
 	model entities: { stubEntity. deadEntity } asMooseGroup.
-	model run.
+	model runAllRules.
 	self assert: model getAllViolations class equals: FamixCBViolationGroup.
 	self assertCollection: model getAllViolations allEntities includesAll: { stubEntity. deadEntity }  
 	
@@ -127,7 +127,7 @@ MiCriticModelTest >> testGetAllViolations [
 MiCriticModelTest >> testHasBeenEdited [
 
 	model entities: { stubEntity } asMooseGroup.
-	model run.
+	model runAllRules.
 	self assert: (model violations includesKey: stubCondition) equals: true.
 	self assert: model rootContext children anyOne name equals: 'test1'.
 	
@@ -167,7 +167,7 @@ MiCriticModelTest >> testRemoveChildFromContext [
 MiCriticModelTest >> testRemoveRuleViolations [
 	self assert: (model violations includesKey: stubCondition) equals: false.
 	model entities: { } asMooseGroup.
-	model run.
+	model runAllRules.
 	self assert: (model violations includesKey: stubCondition) equals: true.
 	model removeRuleViolations: stubCondition.
 	self assert: (model violations includesKey: stubCondition) equals: false.
@@ -177,7 +177,7 @@ MiCriticModelTest >> testRemoveRuleViolations [
 { #category : 'tests' }
 MiCriticModelTest >> testRun [	
 	model entities: { stubEntity. deadEntity } asMooseGroup.
-	model run.
+	model runAllRules.
 	self assert: model violations size equals: 2.
 	self assertCollection: ((model violationsOf: stubCondition) allEntities) includesAll: {stubEntity}.
 	self assertCollection: ((model violationsOf: deadCondition) allEntities) includesAll: { stubEntity. deadEntity }.
@@ -228,7 +228,7 @@ MiCriticModelTest >> testSetOutput [
 { #category : 'tests' }
 MiCriticModelTest >> testViolationsOf [
 	model entities: { stubEntity. deadEntity } asMooseGroup.
-	model run.
+	model runAllRules.
 	self assert: (model violationsOf: stubCondition) class equals: FamixCBViolationGroup.
 	self assertCollection: (model violationsOf: stubCondition) allEntities hasSameElements: { stubEntity }
 ]

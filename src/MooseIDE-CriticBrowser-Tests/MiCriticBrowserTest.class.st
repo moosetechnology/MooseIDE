@@ -146,7 +146,7 @@ MiCriticBrowserTest >> testChildrenFor [
 	rootContext addChild: stubRule.
 	browser specModel
 		entities: entity;
-		run.
+		runAllRules.
 
 	browser updateResultList: browser specModel getAllViolations.
 	self
@@ -175,7 +175,7 @@ MiCriticBrowserTest >> testDeleteSelectedRule [
 	rootContext
 		addChild: stubRule;
 		addChild: deadRule.
-	browser updateRulesList.
+	browser updateCBEntitiesTree.
 	self assert: browser specModel rootContext children size equals: 2.
 	self browserRulesTree selectItem: stubRule.
 	browser deleteSelectedRule.
@@ -198,7 +198,7 @@ MiCriticBrowserTest >> testEntitiesForActionsAreViolatingEntities [
 		entities: {
 				entity.
 				entityStub } asMooseGroup;
-		run.
+		runAllRules.
 	browser updateResultList: browser specModel getAllViolations.
 
 	self assert: browser miSelectedEntities isEmpty.
@@ -341,7 +341,7 @@ MiCriticBrowserTest >> testRunButtonAction [
 	rootContext addChild: stubRule.
 
 	"runButtonAction without fork and updates"
-	browser specModel run.
+	browser specModel runAllRules.
 
 	self assert: browser specModel violations size equals: 1
 ]
@@ -361,8 +361,8 @@ MiCriticBrowserTest >> testSelectedRules [
 	browser specModel addChild: stubRule toContext: rootContext.
 	browser specModel addChild: methodsContext toContext: rootContext.
 	browser specModel addChild: deadRule toContext: methodsContext.
-	browser specModel run.
-	browser updateRulesList.
+	browser specModel runAllRules.
+	browser updateCBEntitiesTree.
 	browser updateResultList: browser specModel getAllViolations.
 	self browserRulesTree selectItem: stubRule.
 	self assert: self browserRulesResultTree roots flatten size equals: 1.
@@ -434,7 +434,7 @@ MiCriticBrowserTest >> testUnselectPrintsCompleteOutput [
 		addChild: deadRule.
 
 	"runButtonAction without fork and updates"
-	browser specModel run.
+	browser specModel runAllRules.
 	self browserRulesTree selectItem: stubRule.
 	self browserRulesTree unselectAll.
 	self assert: self browserRulesResultTree roots flatten size equals: 3
@@ -444,7 +444,7 @@ MiCriticBrowserTest >> testUnselectPrintsCompleteOutput [
 MiCriticBrowserTest >> testUpdateEntitiesList [
 
 	browser specModel entities: stubEntity.
-	browser updateEntitiesList: browser specModel entities.
+	browser updateEntitiesTree: browser specModel entities.
 	self
 		assert: self browserEntitiesListTree roots flatten size
 		equals: 1

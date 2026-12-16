@@ -181,7 +181,7 @@ MiCriticBrowser >> deleteSelectedRule [
 	specModel deleteRuleComponent: rules selectedItem.
 	rules roots: { specModel rootContext }.
 	self updateResultList: specModel getAllViolations.
-	self updateRulesList
+	self updateCBEntitiesTree
 ]
 
 { #category : 'initialization' }
@@ -221,8 +221,8 @@ MiCriticBrowser >> exportRulesToStream: aStream [
 MiCriticBrowser >> followEntities: aCollection [
 
 	super followEntities: aCollection.
-	self updateEntitiesList: specModel entities.
-	self updateRulesList.
+	self updateEntitiesTree: specModel entities.
+	self updateCBEntitiesTree.
 	self updateResultList: {  }
 ]
 
@@ -240,7 +240,7 @@ MiCriticBrowser >> importRules [
 		fileReference readStreamDo: [ :stream |
 			self importRulesFromStream: stream.
 			Notification signal: 'Import successful!' ] ].
-	self updateRulesList
+	self updateCBEntitiesTree
 ]
 
 { #category : 'import-export' }
@@ -360,13 +360,13 @@ MiCriticBrowser >> openEditRuleComponentDialog [
 MiCriticBrowser >> runAllRules [
 	"Executes the queries on the entities stored in the model, then prints the results"
 
-	self specModel run.
+	self specModel runAllRules.
 
 	[
-		self specModel run.
+		self specModel runAllRules.
 		self updateStatusLabel: 'Updating display...'.
 		self updateResultList: specModel getAllViolations.
-		self updateRulesList.
+		self updateCBEntitiesTree.
 		self updateStatusLabel: 'Critics finished.' ] fork
 ]
 
@@ -374,7 +374,7 @@ MiCriticBrowser >> runAllRules [
 MiCriticBrowser >> runSelectedCondition [
 
 	specModel runCondition: rules selectedItem.
-	self updateRulesList.
+	self updateCBEntitiesTree.
 	^ self updateResultList: specModel getAllViolations
 ]
 
@@ -391,11 +391,11 @@ MiCriticBrowser >> showSelectedRuleResult [
 	rules selectedItem
 		ifNotNil: [
 			self updateResultList: (specModel violationsOf: rules selectedItem).
-			self updateEntitiesList:
+			self updateEntitiesTree:
 				(specModel contextOf: rules selectedItem) asMooseGroup ]
 		ifNil: [
 			self updateResultList: specModel getAllViolations.
-			self updateEntitiesList: specModel entities ]
+			self updateEntitiesTree: specModel entities ]
 ]
 
 { #category : 'actions' }
@@ -406,7 +406,14 @@ MiCriticBrowser >> tagRuleResult [
 ]
 
 { #category : 'updating' }
-MiCriticBrowser >> updateEntitiesList: aCollection [
+MiCriticBrowser >> updateCBEntitiesTree [
+
+	rules updateRootsKeepingSelection: rules roots.
+	rules expandAll
+]
+
+{ #category : 'updating' }
+MiCriticBrowser >> updateEntitiesTree: aCollection [
 
 	| roots |
 	roots := (aCollection allEntityTypes collect: [ :type |
@@ -439,13 +446,6 @@ MiCriticBrowser >> updateResultList: aCollection [
 
 	self updateToolbar.
 	rulesResult expandAll
-]
-
-{ #category : 'updating' }
-MiCriticBrowser >> updateRulesList [
-
-	rules updateRootsKeepingSelection: rules roots.
-	rules expandAll
 ]
 
 { #category : 'actions' }
