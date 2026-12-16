@@ -33,5 +33,5 @@ MiCBEditRuleCommand >> canBeExecuted [
 { #category : 'executing' }
 MiCBEditRuleCommand >> execute [
 
-	self context openEditRuleComponentDialog
+	self context openEditRuleDialog
 ]

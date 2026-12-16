@@ -60,8 +60,8 @@ MiCriticModelTest >> testAddChildToContext [
 
 	self removeAllFromRootContext.
 	model addChild: stubCondition toContext: model rootContext. 
-	self assert: model ruleComponents size equals: 1.
-	self assert: model ruleComponents anyOne equals: stubCondition.
+	self assert: model rules size equals: 1.
+	self assert: model rules anyOne equals: stubCondition.
 	self assert: model rootContext children anyOne equals: stubCondition
 	
 ]
@@ -107,9 +107,9 @@ MiCriticModelTest >> testCreateHierarchyTree [
 ]
 
 { #category : 'tests' }
-MiCriticModelTest >> testDeleteRuleComponent [
+MiCriticModelTest >> testDeleteRule [
 	self assert: model rootContext children size equals: 2.
-	model deleteRuleComponent: stubCondition.
+	model deleteRule: stubCondition.
 	self assert: model rootContext children size equals: 1.
 	self assert: model rootContext children anyOne equals: deadCondition
 ]
@@ -138,7 +138,7 @@ MiCriticModelTest >> testHasBeenEdited [
 ]
 
 { #category : 'tests' }
-MiCriticModelTest >> testRemoveBranchFromRuleComponents [
+MiCriticModelTest >> testRemoveBranchFromRules [
 
 	| context |
 	self removeAllFromRootContext.
@@ -148,17 +148,17 @@ MiCriticModelTest >> testRemoveBranchFromRuleComponents [
 	model addChild: stubCondition toContext: model rootContext.
 	model addChild: context toContext: model rootContext.
 	model addChild: deadCondition toContext: context.
-	self assert: model ruleComponents size equals: 3.
-	model removeBranchFromRuleComponents: context.
-	self assert: model ruleComponents size equals: 1.
-	self assert: model ruleComponents anyOne equals: stubCondition
+	self assert: model rules size equals: 3.
+	model removeBranchFromRules: context.
+	self assert: model rules size equals: 1.
+	self assert: model rules anyOne equals: stubCondition
 ]
 
 { #category : 'tests' }
 MiCriticModelTest >> testRemoveChildFromContext [
 
 	model removeChild: stubCondition fromContext: model rootContext.
-	self assert: model ruleComponents size equals: 1.
+	self assert: model rules size equals: 1.
 	self assert: model rootContext children size equals: 1.
 	self assert: model rootContext children anyOne equals: deadCondition.
 ]

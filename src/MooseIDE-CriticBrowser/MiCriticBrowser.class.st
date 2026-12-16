@@ -6,7 +6,7 @@ Highlight: none.
 Propagate: the violations of the selected rule, or of all the rules when none is selected; if there are none, the entities selected in the list of entities.
 
 Collaborators:
-- MiCriticModel, my model, keeps the entities, the tree of rules (rule components in contexts) and the violations, and runs the rules;
+- MiCriticModel, my model, keeps the entities, the tree of rules (conditions in contexts) and the violations, and runs the rules;
 - entitiesList, the list of received entities; the rules tree and rulesResult, the violations of the selected rule;
 - statusLabel, updated while the rules run.
 
@@ -62,11 +62,11 @@ MiCriticBrowser class >> buildRuleCommandsGroupWith: presenterInstance [
 ]
 
 { #category : 'initialization' }
-MiCriticBrowser class >> childrenForContext: aRuleComponent [
+MiCriticBrowser class >> childrenForContext: aRule [
 	"Content of children block for rules list"
 
-	^ aRuleComponent isCBCondition
-		  ifFalse: [ aRuleComponent children sorted: #printString ascending ]
+	^ aRule isCBCondition
+		  ifFalse: [ aRule children sorted: #printString ascending ]
 		  ifTrue: [ {  } ]
 ]
 
@@ -77,9 +77,9 @@ MiCriticBrowser class >> defaultPreferredExtent [
 ]
 
 { #category : 'initialization' }
-MiCriticBrowser class >> iconForRuleComponent: aRuleComponent [
+MiCriticBrowser class >> iconForRule: aRule [
 
-	^ aRuleComponent isCBCondition
+	^ aRule isCBCondition
 		  ifTrue: [ self iconNamed: #radioButtonOn ]
 		  ifFalse: [ self iconNamed: #radioButtonSelected ]
 ]
@@ -178,20 +178,20 @@ MiCriticBrowser >> defaultLayout [
 { #category : 'deleting' }
 MiCriticBrowser >> deleteSelectedRule [
 
-	specModel deleteRuleComponent: rules selectedItem.
+	specModel deleteRule: rules selectedItem.
 	rules roots: { specModel rootContext }.
 	self updateResultList: specModel getAllViolations.
-	self updateCBEntitiesTree
+	self updateRulesTree
 ]
 
 { #category : 'initialization' }
-MiCriticBrowser >> displayRule: aRuleComponent [
+MiCriticBrowser >> displayRule: aRule [
 
 	^ specModel violations
-		  at: aRuleComponent
+		  at: aRule
 		  ifPresent: [ :violations |
-			  aRuleComponent name , ' (' , violations size asString , ')' ]
-		  ifAbsent: [ aRuleComponent name ]
+			  aRule name , ' (' , violations size asString , ')' ]
+		  ifAbsent: [ aRule name ]
 ]
 
 { #category : 'import-export' }
@@ -212,7 +212,7 @@ MiCriticBrowser >> exportRules [
 { #category : 'import-export' }
 MiCriticBrowser >> exportRulesToStream: aStream [
 
-	specModel ruleComponents do: [ :el |
+	specModel rules do: [ :el |
 		(STONWriter on: aStream) nextPut: el ].
 	(STONWriter on: aStream) nextPut: specModel createHierarchyTree
 ]
@@ -222,7 +222,7 @@ MiCriticBrowser >> followEntities: aCollection [
 
 	super followEntities: aCollection.
 	self updateEntitiesTree: specModel entities.
-	self updateCBEntitiesTree.
+	self updateRulesTree.
 	self updateResultList: {  }
 ]
 
@@ -240,7 +240,7 @@ MiCriticBrowser >> importRules [
 		fileReference readStreamDo: [ :stream |
 			self importRulesFromStream: stream.
 			Notification signal: 'Import successful!' ] ].
-	self updateCBEntitiesTree
+	self updateRulesTree
 ]
 
 { #category : 'import-export' }
@@ -298,7 +298,7 @@ MiCriticBrowser >> initializeLists [
 	rules
 		items: { self specModel rootContext };
 		display: [ :each | self displayRule: each ];
-		displayIcon: [ :each | self class iconForRuleComponent: each ];
+		displayIcon: [ :each | self class iconForRule: each ];
 		children: [ :each | self class childrenForContext: each ];
 		contextMenu: [ (self class buildRuleCommandsGroupWith: self) asMenuPresenter ];
 		beSingleSelection;
@@ -329,7 +329,7 @@ MiCriticBrowser >> initializeStatusLabel [
 ]
 
 { #category : 'actions' }
-MiCriticBrowser >> moveCurrentRuleComponentToContext: aFamixCBContext [
+MiCriticBrowser >> moveCurrentRuleToContext: aFamixCBContext [
 
 	| selectedRule |
 	selectedRule := specModel selectedRule.
@@ -343,7 +343,7 @@ MiCriticBrowser >> moveCurrentRuleComponentToContext: aFamixCBContext [
 ]
 
 { #category : 'actions' }
-MiCriticBrowser >> openEditRuleComponentDialog [
+MiCriticBrowser >> openEditRuleDialog [
 
 	^ rules selectedItem class = FamixCBCondition
 		  ifTrue: [
@@ -364,7 +364,7 @@ MiCriticBrowser >> runAllRules [
 		self specModel runAllRules.
 		self updateStatusLabel: 'Updating display...'.
 		self updateResultList: specModel getAllViolations.
-		self updateCBEntitiesTree.
+		self updateRulesTree.
 		self updateStatusLabel: 'Critics finished.' ] fork
 ]
 
@@ -372,7 +372,7 @@ MiCriticBrowser >> runAllRules [
 MiCriticBrowser >> runSelectedCondition [
 
 	specModel runCondition: rules selectedItem.
-	self updateCBEntitiesTree.
+	self updateRulesTree.
 	^ self updateResultList: specModel getAllViolations
 ]
 
@@ -401,13 +401,6 @@ MiCriticBrowser >> tagRuleResult [
 
 	rules selectedItem tagRuleResult. 
 
-]
-
-{ #category : 'updating' }
-MiCriticBrowser >> updateCBEntitiesTree [
-
-	rules updateRootsKeepingSelection: rules roots.
-	rules expandAll
 ]
 
 { #category : 'updating' }
@@ -444,6 +437,13 @@ MiCriticBrowser >> updateResultList: aCollection [
 
 	self updateToolbar.
 	rulesResult expandAll
+]
+
+{ #category : 'updating' }
+MiCriticBrowser >> updateRulesTree [
+
+	rules updateRootsKeepingSelection: rules roots.
+	rules expandAll
 ]
 
 { #category : 'actions' }

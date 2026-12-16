@@ -13,7 +13,7 @@ Class {
 MiCBMoveToContextCommand class >> availableContextsIn: aPresenter [
 
 	^ { aPresenter specModel rootContext }
-	  , (aPresenter specModel ruleComponents select: [ :component |
+	  , (aPresenter specModel rules select: [ :component |
 				   component isCBContext and: [
 						   component ~= aPresenter selectedRule and: [
 							   (component allParents includes: aPresenter selectedRule) not ] ] ])
@@ -78,7 +78,7 @@ MiCBMoveToContextCommand >> canBeExecuted [
 { #category : 'executing' }
 MiCBMoveToContextCommand >> execute [
 
-	self context moveCurrentRuleComponentToContext: self targetContext 
+	self context moveCurrentRuleToContext: self targetContext 
 ]
 
 { #category : 'accessing' }

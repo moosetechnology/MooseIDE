@@ -175,7 +175,7 @@ MiCriticBrowserTest >> testDeleteSelectedRule [
 	rootContext
 		addChild: stubRule;
 		addChild: deadRule.
-	browser updateCBEntitiesTree.
+	browser updateRulesTree.
 	self assert: browser specModel rootContext children size equals: 2.
 	self browserRulesTree selectItem: stubRule.
 	browser deleteSelectedRule.
@@ -308,7 +308,7 @@ MiCriticBrowserTest >> testMoveCondition [
 	browser specModel addChild: newContext toContext: rootContext.
 	self assert: rootContext children size equals: 2.
 	self browserRulesTree selectItem: stubRule.
-	browser moveCurrentRuleComponentToContext: newContext.
+	browser moveCurrentRuleToContext: newContext.
 
 	self assert: rootContext children size equals: 1.
 	self deny: (rootContext children includes: stubRule).
@@ -326,7 +326,7 @@ MiCriticBrowserTest >> testMoveContext [
 	browser specModel addChild: newContext toContext: rootContext.
 	self assert: rootContext children size equals: 2.
 	self browserRulesTree selectItem: childContext.
-	browser moveCurrentRuleComponentToContext: newContext.
+	browser moveCurrentRuleToContext: newContext.
 
 	self assert: rootContext children size equals: 1.
 	self deny: (rootContext children includes: childContext).
@@ -362,7 +362,7 @@ MiCriticBrowserTest >> testSelectedRules [
 	browser specModel addChild: methodsContext toContext: rootContext.
 	browser specModel addChild: deadRule toContext: methodsContext.
 	browser specModel runAllRules.
-	browser updateCBEntitiesTree.
+	browser updateRulesTree.
 	browser updateResultList: browser specModel getAllViolations.
 	self browserRulesTree selectItem: stubRule.
 	self assert: self browserRulesResultTree roots flatten size equals: 1.
