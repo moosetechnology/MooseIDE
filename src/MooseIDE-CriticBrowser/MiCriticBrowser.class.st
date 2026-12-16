@@ -360,8 +360,6 @@ MiCriticBrowser >> openEditRuleComponentDialog [
 MiCriticBrowser >> runAllRules [
 	"Executes the queries on the entities stored in the model, then prints the results"
 
-	self specModel runAllRules.
-
 	[
 		self specModel runAllRules.
 		self updateStatusLabel: 'Updating display...'.
