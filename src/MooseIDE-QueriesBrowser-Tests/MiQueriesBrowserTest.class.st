@@ -141,7 +141,7 @@ MiQueriesBrowserTest >> testInitializePresenters [
 		hasSameElements: helper classesAndMethods.
 
 	self assert: browser layout isNotNil.
-	self assert: self queryCodePresenter class equals: QueryCodePresenter.
+	self assert: self queryCodePresenter class equals: MiQueryCodePresenter.
 	self assert: self queryCodePresenterText isNotEmpty.
 	self
 		assert: self queryResultTreePresenter class

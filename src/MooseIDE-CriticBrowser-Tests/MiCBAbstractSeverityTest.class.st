@@ -15,7 +15,6 @@ MiCBAbstractSeverityTest >> testLevelValueIsDifferentForEverySubclass [
 	levels := FamixCBAbstractSeverity allSubclasses collect: [ :subclass |
 		          subclass level ].
 
-	levels do: [ :lvl |
-		self assert: (lvl class inheritsFromOrEqualTo: Integer) equals: true ].
+	levels do: [ :lvl | self assert: lvl isInteger ].
 	self assert: levels size = levels asSet size equals: true
 ]

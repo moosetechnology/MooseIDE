@@ -1,8 +1,8 @@
 "
-I lay out the root nodes of a Bloc map in rows, from left to right, wrapping at a fixed width (`BlFlowLayout horizontal`). I am the default layout of the Bloc architectural map (`MiArchitecturalMapBrowserBl`).
+I lay out the root nodes of a Bloc map in rows, from left to right, wrapping at a fixed width (`BlFlowLayout horizontal`). I am the default layout of the Bloc architectural map (`MiBlArchitecturalMapBrowser`).
 
 ## Collaborators & Context
-- `MiBlLayout`: my superclass, see it for how layouts are chosen and applied.
+- `MiBlAbstractLayout`: my superclass, see it for how layouts are chosen and applied.
 - `BlFlowLayout`: does the work.
 
 ## Assumptions & Invariants
@@ -13,7 +13,7 @@ I lay out the root nodes of a Bloc map in rows, from left to right, wrapping at 
 "
 Class {
 	#name : 'MiBlFlowLayout',
-	#superclass : 'MiBlLayout',
+	#superclass : 'MiBlAbstractLayout',
 	#category : 'MooseIDE-Visualization-Bloc-layouts',
 	#package : 'MooseIDE-Visualization-Bloc',
 	#tag : 'layouts'

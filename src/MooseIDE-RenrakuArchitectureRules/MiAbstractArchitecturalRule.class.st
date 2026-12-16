@@ -57,16 +57,13 @@ MiAbstractArchitecturalRule >> isMooseIDEClass: aClass [
 	^ aClass isMeta not and: [ aClass package name beginsWith: 'MooseIDE-' ]
 ]
 
-{ #category : 'testing' }
-MiAbstractArchitecturalRule >> isTool: aClass [
-	"A tool is a browser or a model (see #isBrowser: and #isModel:)"
-
-	^ (self isBrowser: aClass) or: [ self isModel: aClass ]
-]
-
 { #category : 'accessing' }
-MiAbstractArchitecturalRule >> modelNameFor: aBrowserClass [
-	"By convention, the model of MiXyzBrowser is MiXyzModel"
+MiAbstractArchitecturalRule >> modelClassFor: aBrowserClass [
+	"The class of the model aBrowserClass creates, read from the source of its class-side #newModel, which is ^ MiXyzModel new.
+	Nil when the browser inherits the default #newModel of MiAbstractBrowser: it has no model"
 
-	^ ((aBrowserClass name allButLast: 'Browser' size) , 'Model') asSymbol
+	| newModel |
+	newModel := aBrowserClass class lookupSelector: #newModel.
+	newModel methodClass = MiAbstractBrowser class ifTrue: [ ^ nil ].
+	^ newModel ast statements last value receiver binding value
 ]

@@ -71,7 +71,7 @@ MiCriticModel >> addViolationsFor: aCondition [
 { #category : 'accessing' }
 MiCriticModel >> contextOf: aRuleComponent [
 
-	^ (aRuleComponent class inheritsFromOrEqualTo: FamixCBContext)
+	^ (aRuleComponent class includesBehavior: FamixCBContext)
 		  ifTrue: [ aRuleComponent entities ifNil: [ entities ] ]
 		  ifFalse: [ self contextOf: aRuleComponent parent ]
 ]

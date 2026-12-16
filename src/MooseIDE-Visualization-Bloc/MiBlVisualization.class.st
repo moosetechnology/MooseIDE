@@ -2,12 +2,12 @@
 I am the abstract superclass of the maps drawn with Bloc and Toplo: nested boxes for a tree of `MiBlNode`, arrows for the `MiBlDependency` between them. I hold what the maps share: pan and zoom, dragging boxes, selection, highlight of the dependencies, context menus, expand/collapse. A subclass decides where the root boxes go (`#fillBoxesLayer`) and can add menu items.
 
 ## Collaborators & Context
-- Subclasses: `MiArchiBlVisualization` (architectural map), `MiButterflyBlVisualization` (butterfly map).
-- `browser` (a `MiArchitecturalMapBrowserBl`, optional: nil in some tests): told the selected entities (`MiAbstractBrowser>>#selectedEntities:`, which keeps them in its model); inspects and propagates entities for the menu of the boxes.
+- Subclasses: `MiBlArchiVisualization` (architectural map), `MiBlButterflyVisualization` (butterfly map).
+- `browser` (a `MiBlArchitecturalMapBrowser`, optional: nil in some tests): told the selected entities (`MiAbstractBrowser>>#selectedEntities:`, which keeps them in its model); inspects and propagates entities for the menu of the boxes.
 - Vocabulary: a *node* is model data (a `MiBlNode` of the tree, for an entity or a tag); a *box* is the Bloc element drawn for a node (`#boxOf:`, `#nodeOf:`); the *viewport* is the outermost Bloc element, the one shown, holding everything else.
-- `tree`: any object answering `#roots` (the root `MiBlNode`s) and `#visibleDependencies` (the `MiBlDependency`s between the nodes shown), e.g. `MiArchiBlTreeBuilder`.
+- `tree`: any object answering `#roots` (the root `MiBlNode`s) and `#visibleDependencies` (the `MiBlDependency`s between the nodes shown), e.g. `MiBlArchiTreeBuilder`.
 - `tokenSource`: an element already in a space (the space root). Its Toplo theme gives the colors (`#tokenNamed:`).
-- The browser of the map (`MiArchitecturalMapBrowserBl>>#showTree:`) creates a subclass of me in the Bloc UI process and puts my `#viewport` in its space.
+- The browser of the map (`MiBlArchitecturalMapBrowser>>#showTree:`) creates a subclass of me in the Bloc UI process and puts my `#viewport` in its space.
 - The Bloc elements I build: `viewport` (fills its parent, clips, gets the mouse) > `canvas` (frame layout with padding; moved and scaled) > from bottom to top `boxesLayer`, `selectionLayer`, `halosLayer`, `linesLayer`.
 - `MiBlGridLayout` lays out the children of an expanded box; `MiBlFittingBasicLayout` replaces the layout of a container whose children were moved by hand.
 - Bloc documentation followed (github.com/pharo-graphics/Bloc, doc/): LayoutAndConstraints (position is a request; layout handlers change only what differs) and GraphicalPatterns (zoom and pan).
@@ -135,7 +135,7 @@ MiBlVisualization >> backgroundFor: aNode [
 
 { #category : 'interactions' }
 MiBlVisualization >> beDoubleClickable: aBox [
-	"A double click on aBox asks the browser to act on the entity of its node (MiBlMapBrowser>>#doubleClickOnEntity:). It stops there: the boxes around do not get it"
+	"A double click on aBox asks the browser to act on the entity of its node (MiBlAbstractMapBrowser>>#doubleClickOnEntity:). It stops there: the boxes around do not get it"
 
 	aBox addEventHandlerOn: BlDoubleClickEvent do: [ :event |
 			event consume.
@@ -279,7 +279,7 @@ MiBlVisualization >> browser [
 
 { #category : 'accessing' }
 MiBlVisualization >> browser: aBrowser [
-	"The browser showing me (e.g. a MiArchitecturalMapBrowserBl): told the selected entities (#selectedEntities:), and asked by the menu of a box to inspect or propagate the entity of the node (#inspectEntity:, #propagateEntity:). Optional: without browser (nil), the selection is not told and these items do nothing"
+	"The browser showing me (e.g. a MiBlArchitecturalMapBrowser): told the selected entities (#selectedEntities:), and asked by the menu of a box to inspect or propagate the entity of the node (#inspectEntity:, #propagateEntity:). Optional: without browser (nil), the selection is not told and these items do nothing"
 
 	browser := aBrowser
 ]

@@ -3,7 +3,7 @@ I am a Bloc basic layout (children placed at their `position:`) that also suppor
 
 ## Collaborators & Context
 - `BlBasicLayout`: places each child at the position it requested. Its measure (from `BlLayout`) does not support fitContent: an element with a basic layout and fitContent stays 0@0.
-- `MiArchiBlVisualization>>#freezeLayoutOf:` gives me to a container of boxes at the first move of one of its children: the boxes stay where they are, and the container grows to contain them when one is moved or drawn again bigger (expanded).
+- `MiBlArchiVisualization>>#freezeLayoutOf:` gives me to a container of boxes at the first move of one of its children: the boxes stay where they are, and the container grows to contain them when one is moved or drawn again bigger (expanded).
 
 ## Assumptions & Invariants
 - The size is computed during the measure, from the position requested by each child (`constraints position`, applied in the same layout pass) and its measured extent. So it is right in the same pass, even for a child just added or resized.

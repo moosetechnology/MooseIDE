@@ -173,7 +173,7 @@ MiArchitecturalRuntimeTest >> selectIn: aBrowser [
 
 { #category : 'selecting' }
 MiArchitecturalRuntimeTest >> selectInBlocMapBrowser: aBrowser [
-	"The Bloc maps draw in the UI process of their space (MiBlMapBrowser>>#showTree:): wait for the drawing, then select there the first box, as a click does, and answer its entity"
+	"The Bloc maps draw in the UI process of their space (MiBlAbstractMapBrowser>>#showTree:): wait for the drawing, then select there the first box, as a click does, and answer its entity"
 
 	| view node |
 	aBrowser space deferAndSettle: [ ].
@@ -193,7 +193,13 @@ MiArchitecturalRuntimeTest >> selectInMiAggregatorBrowser: aBrowser [
 ]
 
 { #category : 'selecting' }
-MiArchitecturalRuntimeTest >> selectInMiArchitecturalMapBrowserBl: aBrowser [
+MiArchitecturalRuntimeTest >> selectInMiBlArchitecturalMapBrowser: aBrowser [
+
+	^ self selectInBlocMapBrowser: aBrowser
+]
+
+{ #category : 'selecting' }
+MiArchitecturalRuntimeTest >> selectInMiBlButterflyMapBrowser: aBrowser [
 
 	^ self selectInBlocMapBrowser: aBrowser
 ]
@@ -207,12 +213,6 @@ MiArchitecturalRuntimeTest >> selectInMiBusLogBrowser: aBrowser [
 	list := aBrowser instVarNamed: 'list'.
 	list selectIndex: 1.
 	^ list selectedItem entities
-]
-
-{ #category : 'selecting' }
-MiArchitecturalRuntimeTest >> selectInMiButterflyMapBrowserBl: aBrowser [
-
-	^ self selectInBlocMapBrowser: aBrowser
 ]
 
 { #category : 'selecting' }

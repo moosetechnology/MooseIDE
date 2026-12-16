@@ -133,7 +133,7 @@ MiSaveQueriesCommand >> putChildrenInPlace: topSortQueries [
 	toBeAdded := topSortCopy select: [ :each | each parent isNil ].
 	trees := toBeAdded collect: [ :each |
 		         topSortCopy remove: each.
-		         TreeQueryHolder
+		         MiTreeQueryHolder
 			         tree: (OrderedCollection with: each)
 			         index: (topSortQueries indexOf: each) ].
 

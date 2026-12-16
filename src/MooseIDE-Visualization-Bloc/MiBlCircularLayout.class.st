@@ -2,7 +2,7 @@
 I lay out the root nodes of a Bloc map on a circle (`MiBlFittingCircularLayout`).
 
 ## Collaborators & Context
-- `MiBlLayout`: my superclass, see it for how layouts are chosen and applied.
+- `MiBlAbstractLayout`: my superclass, see it for how layouts are chosen and applied.
 - `MiBlFittingCircularLayout`: does the work. It sizes the circle from the boxes, at each layout pass.
 
 ## Assumptions & Invariants
@@ -14,7 +14,7 @@ I lay out the root nodes of a Bloc map on a circle (`MiBlFittingCircularLayout`)
 "
 Class {
 	#name : 'MiBlCircularLayout',
-	#superclass : 'MiBlLayout',
+	#superclass : 'MiBlAbstractLayout',
 	#category : 'MooseIDE-Visualization-Bloc-layouts',
 	#package : 'MooseIDE-Visualization-Bloc',
 	#tag : 'layouts'

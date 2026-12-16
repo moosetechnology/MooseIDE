@@ -62,7 +62,7 @@ MiManualQueryPresenter >> initializePresenters [
 { #category : 'initialization' }
 MiManualQueryPresenter >> initializeQueryCoder [
 
-	queryCoder := self instantiate: QueryCompilerPresenter on: self.
+	queryCoder := self instantiate: MiQueryCompilerPresenter on: self.
 ]
 
 { #category : 'as yet unclassified' }

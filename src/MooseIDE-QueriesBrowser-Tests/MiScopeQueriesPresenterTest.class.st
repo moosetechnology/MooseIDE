@@ -116,7 +116,7 @@ MiScopeQueriesPresenterTest >> testNoScopesForADirection [
 
 	self
 		assert: self scopesDropList class
-		identicalTo: NoPossibleQueryPresenter
+		identicalTo: MiNoPossibleQueryPresenter
 ]
 
 { #category : 'tests' }
@@ -142,7 +142,7 @@ MiScopeQueriesPresenterTest >> testPresentersOnImpossibleQuery [
 
 	self
 		assert: self scopesDropList class
-		identicalTo: NoPossibleQueryPresenter
+		identicalTo: MiNoPossibleQueryPresenter
 ]
 
 { #category : 'tests' }

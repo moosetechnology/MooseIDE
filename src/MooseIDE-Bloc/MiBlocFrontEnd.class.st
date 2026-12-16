@@ -3,7 +3,7 @@ I am the Bloc front-end of MooseIDE: the browsers drawn with Bloc and Toplo, plu
 
 ## Collaborators & Context
 - `MiFrontEnd`: my superclass, which offers my browsers with the common ones, under their names.
-- My browsers are those that answer me from `#specificFrontEndClass` (class side): `MiBlMapBrowser` (in my package, MooseIDE-Bloc) and its subclasses, also in my package, one tag per tool with the visualizations and tests of the tool: `MiArchitecturalMapBrowserBl` (tag ArchitecturalMap), `MiButterflyMapBrowserBl` (tag ButterflyMap). The generic visualization is in MooseIDE-Visualization-Bloc.
+- My browsers are those that answer me from `#specificFrontEndClass` (class side): `MiBlAbstractMapBrowser` (in my package, MooseIDE-Bloc) and its subclasses, also in my package, one tag per tool with the visualizations and tests of the tool: `MiBlArchitecturalMapBrowser` (tag ArchitecturalMap), `MiBlButterflyMapBrowser` (tag ButterflyMap). The generic visualization is in MooseIDE-Visualization-Bloc.
 - `MiApplication>>#frontEnd:` installs me.
 
 ## Assumptions & Invariants
