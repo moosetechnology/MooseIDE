@@ -29,7 +29,7 @@ MiCoUsageMapSettings >> defaultInnerBoxScaleType [
 ]
 
 { #category : 'accessing - defaults' }
-MiCoUsageMapSettings >> defaultThreshold75 [
+MiCoUsageMapSettings >> defaultThresholdPercent [
 	^ 75
 ]
 
@@ -86,11 +86,11 @@ MiCoUsageMapSettings >> scaleTypes [
 ]
 
 { #category : 'accessing' }
-MiCoUsageMapSettings >> threshold75PercentGroup [
-	^ self propertiesMap at: #threshold75 ifAbsent: [ self defaultThreshold75 ]
+MiCoUsageMapSettings >> thresholdPercent [
+	^ self propertiesMap at: #thresholdPercent ifAbsent: [ self defaultThresholdPercent ]
 ]
 
 { #category : 'accessing' }
-MiCoUsageMapSettings >> threshold75PercentGroup: aNumber [
-	self propertiesMap at: #threshold75 put: aNumber
+MiCoUsageMapSettings >> thresholdPercent: aNumber [
+	self propertiesMap at: #thresholdPercent put: aNumber
 ]

@@ -80,13 +80,13 @@ MiCoUsageMapBrowserTest >> testCanOpenSettings [
 { #category : 'tests' }
 MiCoUsageMapBrowserTest >> testConsumerProducer [
 	self assert: ((browser application consumersOf: FamixTag) 
-		anySatisfy: [ :each | each = browser mapVisualization ]).
+		anySatisfy: [ :each | each = browser visualization ]).
 	
 	self assert: ((browser application consumersOf: FamixTagAssociation) 
-		anySatisfy: [ :each | each = browser mapVisualization ]).
+		anySatisfy: [ :each | each = browser visualization ]).
 	
 	self assert: ((browser application producersOf: FamixTagAssociation)
-		anySatisfy: [ :each | each = browser mapVisualization ])
+		anySatisfy: [ :each | each = browser visualization ])
 ]
 
 { #category : 'tests' }

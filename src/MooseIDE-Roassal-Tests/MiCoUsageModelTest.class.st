@@ -115,7 +115,7 @@ MiCoUsageModelTest >> testAutomaticColorSeveralInnerBoxAndAboveThreshold [
 	specModel setTag: tag onInnerBox: (specModel getInnerBoxNamed: #att3).
 	specModel setTag: tag onInnerBox: (specModel getInnerBoxNamed: #att4).
 
-	specModel settings threshold75PercentGroup: 65. 
+	specModel settings thresholdPercent: 65. 
 	specModel automaticColor.
 
 	self
@@ -131,7 +131,7 @@ MiCoUsageModelTest >> testAutomaticColorSeveralInnerBoxAndBelowThreshold [
 	tag := specModel currentMooseModel tagNamed: 'aTag'.
 	specModel setTag: tag onInnerBox: (specModel getInnerBoxNamed: #att3).
 
-	specModel settings threshold75PercentGroup: 65.
+	specModel settings thresholdPercent: 65.
 	specModel automaticColor.
 
 	self assertEmpty: (specModel containerBoxNamed: #method3) mooseEntity allTags

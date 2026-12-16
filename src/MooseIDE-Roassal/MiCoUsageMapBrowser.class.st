@@ -115,11 +115,6 @@ MiCoUsageMapBrowser >> initializePresenters [
 	application registerProducer: mainPresenter for: FamixTagAssociation
 ]
 
-{ #category : 'accessing' }
-MiCoUsageMapBrowser >> mapVisualization [
-	^ mainPresenter
-]
-
 { #category : 'actions' }
 MiCoUsageMapBrowser >> openSettings [
 	"note: should use default settings infrastructure"
@@ -151,4 +146,9 @@ MiCoUsageMapBrowser >> update [
 MiCoUsageMapBrowser >> updateBoxColor: aMiCoBox fromTags: tags [
 
 	mainPresenter updateBoxColor: aMiCoBox fromTags: tags
+]
+
+{ #category : 'accessing' }
+MiCoUsageMapBrowser >> visualization [
+	^ mainPresenter
 ]

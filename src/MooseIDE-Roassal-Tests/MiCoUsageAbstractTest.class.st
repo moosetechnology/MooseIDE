@@ -41,7 +41,7 @@ MiCoUsageAbstractTest >> setUp [
 	browser := self browserClass openForTests: application.
 	browser followEntities: mooseModel allMethods.
 
-	visualization := browser mapVisualization.
+	visualization := browser visualization.
 	builder := visualization mapBuilder
 ]
 
