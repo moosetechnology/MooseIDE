@@ -41,7 +41,7 @@ MiSelectTagCommand >> newMenu [
 
 	^ SpMenuPresenter new
 		  addGroup: [ :group |
-			  self tagsList do: [ :tag |
+			  self tagList do: [ :tag |
 					  group addItem: [ :item |
 							  item
 								  name: tag name;
@@ -58,7 +58,7 @@ MiSelectTagCommand >> selectedTag: aTag [
 ]
 
 { #category : 'accessing' }
-MiSelectTagCommand >> tagsList [
+MiSelectTagCommand >> tagList [
 
 	^ self context tagList
 ]

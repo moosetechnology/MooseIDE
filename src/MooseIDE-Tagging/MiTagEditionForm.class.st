@@ -11,7 +11,7 @@ MiTagEditionForm >> checkFormInputs [
 
 	
 	self specModel currentTag isIntent ifFalse: [
-		(self specModel getTagNamed: nameField text) ifNotNil: [ :tag |
+		(self specModel tagNamed: nameField text) ifNotNil: [ :tag |
 			self specModel currentTag = tag ifFalse: [
 				| popup |
 				(popup := self newPopover)

@@ -708,6 +708,13 @@ MiAbstractBrowser >> selectedTag: aTag [
 	self updateToolbar
 ]
 
+{ #category : 'accessing' }
+MiAbstractBrowser >> selectedTagName [
+	^self selectedTag
+		ifNil: [ '' ]
+		ifNotNil: [ :tag | tag name ]
+]
+
 { #category : 'initialization' }
 MiAbstractBrowser >> setModelBeforeInitialization: aBrowserModel [
 	aBrowserModel ifNil: [ ^self ].
@@ -744,13 +751,6 @@ MiAbstractBrowser >> tagList [
 	^ self specModel
 		  ifNil: [ #(  ) ]
 		  ifNotNil: [ :model | model tagList ]
-]
-
-{ #category : 'accessing' }
-MiAbstractBrowser >> tagName [
-	^self selectedTag
-		ifNil: [ '' ]
-		ifNotNil: [ :tag | tag name ]
 ]
 
 { #category : 'actions' }

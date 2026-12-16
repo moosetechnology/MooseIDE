@@ -30,7 +30,7 @@ MiTagExtentPageTest >> setUp [
 	browser setTagTo: tag.
 
 	(entities first: 3)
-		do: [ :e | browser specModel tagEntityNotYourself: e ].
+		do: [ :e | browser specModel tagEntity: e ].
 
 	browser followEntities: entities asMooseGroup
 ]
