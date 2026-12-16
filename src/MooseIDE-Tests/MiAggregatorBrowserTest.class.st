@@ -1,5 +1,5 @@
 Class {
-	#name : 'MiAccumulatorBrowserTest',
+	#name : 'MiAggregatorBrowserTest',
 	#superclass : 'MiAbstractBrowserTest',
 	#category : 'MooseIDE-Tests-Browsers',
 	#package : 'MooseIDE-Tests',
@@ -7,20 +7,20 @@ Class {
 }
 
 { #category : 'running' }
-MiAccumulatorBrowserTest >> browserClass [
+MiAggregatorBrowserTest >> browserClass [
 
 	^MiAggregatorBrowser
 ]
 
 { #category : 'running' }
-MiAccumulatorBrowserTest >> mooseObjects [
+MiAggregatorBrowserTest >> mooseObjects [
 	"overriding because aggregatorBrowser cannot accept MooseObject-s"
 
 	^{ self anEntity: 'a' . self anEntity: 'b' }
 ]
 
 { #category : 'tests' }
-MiAccumulatorBrowserTest >> testActivateActionButtons [
+MiAggregatorBrowserTest >> testActivateActionButtons [
 
 	| entities |
 	browser actionButtons do: [ :button | self deny: button isEnabled ].
@@ -33,7 +33,7 @@ MiAccumulatorBrowserTest >> testActivateActionButtons [
 ]
 
 { #category : 'tests - opening' }
-MiAccumulatorBrowserTest >> testCanOpenOnMooseEntity [
+MiAggregatorBrowserTest >> testCanOpenOnMooseEntity [
 
 	| newBrowser |
 	self application miPropagate: { self anEntity: 'a' }.
@@ -45,7 +45,7 @@ MiAccumulatorBrowserTest >> testCanOpenOnMooseEntity [
 ]
 
 { #category : 'running' }
-MiAccumulatorBrowserTest >> testCanPropagateAfterFollow [
+MiAggregatorBrowserTest >> testCanPropagateAfterFollow [
 	"With nothing selected, the actions work on all the received entities"
 
 	| entities |
@@ -58,14 +58,14 @@ MiAccumulatorBrowserTest >> testCanPropagateAfterFollow [
 ]
 
 { #category : 'running' }
-MiAccumulatorBrowserTest >> testCannotPropagateWhenEmpty [
+MiAggregatorBrowserTest >> testCannotPropagateWhenEmpty [
 
 	self deny: browser canPropagate.
 
 ]
 
 { #category : 'running' }
-MiAccumulatorBrowserTest >> testClearEntities [
+MiAggregatorBrowserTest >> testClearEntities [
 
 	browser followEntities: self mooseObjects.
 
@@ -76,7 +76,7 @@ MiAccumulatorBrowserTest >> testClearEntities [
 ]
 
 { #category : 'tests - buses' }
-MiAccumulatorBrowserTest >> testFollowBusTriggersSelectEntity [
+MiAggregatorBrowserTest >> testFollowBusTriggersSelectEntity [
 
 	| propagatedEntity |
 	propagatedEntity := { self anEntity: 'a' }.
@@ -90,7 +90,7 @@ MiAccumulatorBrowserTest >> testFollowBusTriggersSelectEntity [
 ]
 
 { #category : 'running' }
-MiAccumulatorBrowserTest >> testFollowEntity [
+MiAggregatorBrowserTest >> testFollowEntity [
 
 	self assertEmpty: browser specModel entities.
 
@@ -100,7 +100,7 @@ MiAccumulatorBrowserTest >> testFollowEntity [
 ]
 
 { #category : 'running' }
-MiAccumulatorBrowserTest >> testMiSelectedEntitiesWithSelection [
+MiAggregatorBrowserTest >> testMiSelectedEntitiesWithSelection [
 
 	| entities |
 	entities := self mooseObjects.
@@ -113,7 +113,7 @@ MiAccumulatorBrowserTest >> testMiSelectedEntitiesWithSelection [
 ]
 
 { #category : 'running' }
-MiAccumulatorBrowserTest >> testMiSelectedEntitiesWithoutSelection [
+MiAggregatorBrowserTest >> testMiSelectedEntitiesWithoutSelection [
 
 	browser followEntities: self mooseObjects.
 
@@ -122,7 +122,7 @@ MiAccumulatorBrowserTest >> testMiSelectedEntitiesWithoutSelection [
 ]
 
 { #category : 'running' }
-MiAccumulatorBrowserTest >> testRemoveEntities [
+MiAggregatorBrowserTest >> testRemoveEntities [
 
 	| entities |
 	entities := self mooseObjects.
