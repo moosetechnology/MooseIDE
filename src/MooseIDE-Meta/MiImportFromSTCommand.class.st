@@ -33,5 +33,5 @@ MiImportFromSTCommand class >> defaultName [
 { #category : 'accessing' }
 MiImportFromSTCommand class >> importForm [
 
-	^ MiImportModelFromSmalltalkDialog
+	^ MiImportModelFromStDialog
 ]

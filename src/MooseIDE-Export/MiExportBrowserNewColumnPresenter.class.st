@@ -6,7 +6,7 @@ Class {
 		'closeButton',
 		'block',
 		'name',
-		'exportModel'
+		'specModel'
 	],
 	#category : 'MooseIDE-Export-Browser',
 	#package : 'MooseIDE-Export',
@@ -18,7 +18,7 @@ MiExportBrowserNewColumnPresenter >> addButtonAction [
 
 	| producedBlock |
 	producedBlock := Smalltalk compiler evaluate: block text.
-	exportModel addColumnForQuery: producedBlock withName: name text.
+	specModel addColumnForQuery: producedBlock withName: name text.
 	self window close
 ]
 
@@ -39,18 +39,6 @@ MiExportBrowserNewColumnPresenter >> defaultLayout [
 { #category : 'accessing' }
 MiExportBrowserNewColumnPresenter >> defaultTitle [
 	^ 'Create Query Column'
-]
-
-{ #category : 'accessing' }
-MiExportBrowserNewColumnPresenter >> exportModel [
-
-	^ exportModel
-]
-
-{ #category : 'accessing' }
-MiExportBrowserNewColumnPresenter >> exportModel: anObject [
-
-	exportModel := anObject
 ]
 
 { #category : 'accessing' }
@@ -82,4 +70,16 @@ MiExportBrowserNewColumnPresenter >> initializeWindow: aWindowPresenter [
 	super initializeWindow: aWindowPresenter.
 	aWindowPresenter
 		title: self defaultTitle
+]
+
+{ #category : 'accessing' }
+MiExportBrowserNewColumnPresenter >> specModel [
+
+	^ specModel
+]
+
+{ #category : 'accessing' }
+MiExportBrowserNewColumnPresenter >> specModel: anObject [
+
+	specModel := anObject
 ]

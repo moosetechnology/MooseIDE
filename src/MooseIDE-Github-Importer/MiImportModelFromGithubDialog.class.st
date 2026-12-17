@@ -9,7 +9,7 @@ I can be opened:
 - from the Moose world menu entry ""Github Importer""
 "
 Class {
-	#name : 'MiGithubImportPresenter',
+	#name : 'MiImportModelFromGithubDialog',
 	#superclass : 'MiImportModelDialog',
 	#instVars : [
 		'organizationInput',
@@ -25,7 +25,7 @@ Class {
 }
 
 { #category : 'world menu' }
-MiGithubImportPresenter class >> menuCommandOn: aBuilder [
+MiImportModelFromGithubDialog class >> menuCommandOn: aBuilder [
 
 	<worldMenu>
 	^ aBuilder
@@ -39,25 +39,25 @@ MiGithubImportPresenter class >> menuCommandOn: aBuilder [
 ]
 
 { #category : 'specs' }
-MiGithubImportPresenter class >> title [
+MiImportModelFromGithubDialog class >> title [
 
 	^ 'Github Importer'
 ]
 
 { #category : 'specs' }
-MiGithubImportPresenter class >> windowExtent [
+MiImportModelFromGithubDialog class >> windowExtent [
 
 	^ 600 @ 700
 ]
 
 { #category : 'action' }
-MiGithubImportPresenter >> clearVersions [
+MiImportModelFromGithubDialog >> clearVersions [
 
 	versionsPresenter clearVersions
 ]
 
 { #category : 'layout' }
-MiGithubImportPresenter >> defaultLayout [
+MiImportModelFromGithubDialog >> defaultLayout [
 
 	^ SpBoxLayout newTopToBottom
 		  add: (SpBoxLayout newLeftToRight
@@ -74,7 +74,7 @@ MiGithubImportPresenter >> defaultLayout [
 ]
 
 { #category : 'action' }
-MiGithubImportPresenter >> importModel [
+MiImportModelFromGithubDialog >> importModel [
 	"Like MiImportModelFromFoldersDialog, I import several models: the check that they are not empty is adapted from MiImportModelDialog>>importModel for a single model."
 
 	| mooseModelsWrapper |
@@ -85,7 +85,7 @@ MiGithubImportPresenter >> importModel [
 ]
 
 { #category : 'initialization' }
-MiGithubImportPresenter >> initializePresenters [
+MiImportModelFromGithubDialog >> initializePresenters [
 
 	super initializePresenters.
 	organizationInput := self newTextInput
@@ -121,7 +121,7 @@ MiGithubImportPresenter >> initializePresenters [
 ]
 
 { #category : 'action' }
-MiGithubImportPresenter >> loadVersionsForSelectedRepository [
+MiImportModelFromGithubDialog >> loadVersionsForSelectedRepository [
 
 	| repository |
 	repository := MiGithubRepository fromFullName: (repositoriesTable selection selectedItem at: 'full_name').
@@ -133,35 +133,35 @@ MiGithubImportPresenter >> loadVersionsForSelectedRepository [
 ]
 
 { #category : 'action' }
-MiGithubImportPresenter >> openTokenDialog [
+MiImportModelFromGithubDialog >> openTokenDialog [
 
 	MiGithubTokenPresenter new openDialog centeredRelativeTo: self window
 ]
 
 { #category : 'accessing' }
-MiGithubImportPresenter >> organizationInput [
+MiImportModelFromGithubDialog >> organizationInput [
 	^ organizationInput
 ]
 
 { #category : 'action' }
-MiGithubImportPresenter >> privateImportModel [
+MiImportModelFromGithubDialog >> privateImportModel [
 	"I download the sources of the selected versions and parse them into models."
 
 	^ MiMooseModelsWrapper models: (MiGithubImporter downloadAndImport: versionsPresenter selectedVersions from: versionsPresenter repository)
 ]
 
 { #category : 'accessing' }
-MiGithubImportPresenter >> repositoriesTable [
+MiImportModelFromGithubDialog >> repositoriesTable [
 	^ repositoriesTable
 ]
 
 { #category : 'accessing' }
-MiGithubImportPresenter >> repositoryNameInput [
+MiImportModelFromGithubDialog >> repositoryNameInput [
 	^ repositoryNameInput
 ]
 
 { #category : 'action' }
-MiGithubImportPresenter >> searchRepositories [
+MiImportModelFromGithubDialog >> searchRepositories [
 
 	(organizationInput text isEmpty and: [ repositoryNameInput text isEmpty ]) ifTrue: [
 			self alert: 'Enter at least a part of the organization or of the project name.'.
@@ -178,7 +178,7 @@ MiGithubImportPresenter >> searchRepositories [
 ]
 
 { #category : 'action' }
-MiGithubImportPresenter >> shouldCreateCache [
+MiImportModelFromGithubDialog >> shouldCreateCache [
 	"The models browser can be absent (dialog opened from the world menu), in that case I use the default."
 
 	self application currentModelsBrowser ifNil: [ ^ true ].
@@ -186,7 +186,7 @@ MiGithubImportPresenter >> shouldCreateCache [
 ]
 
 { #category : 'action' }
-MiGithubImportPresenter >> showVersionsFor: aRepository [
+MiImportModelFromGithubDialog >> showVersionsFor: aRepository [
 
 	(MiGithubImporter isLanguageSupported: aRepository primaryLanguage) ifFalse: [
 			self alert: ('The project "{1}" is written in {2}. Only Java projects are supported for now.' format: {
@@ -200,12 +200,12 @@ MiGithubImportPresenter >> showVersionsFor: aRepository [
 ]
 
 { #category : 'action' }
-MiGithubImportPresenter >> validateImportForm [
+MiImportModelFromGithubDialog >> validateImportForm [
 
 	versionsPresenter selectedVersions ifEmpty: [ self error: 'Please select at least one version to import.' ]
 ]
 
 { #category : 'accessing' }
-MiGithubImportPresenter >> versionsPresenter [
+MiImportModelFromGithubDialog >> versionsPresenter [
 	^ versionsPresenter
 ]

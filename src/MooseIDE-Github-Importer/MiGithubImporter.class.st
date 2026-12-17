@@ -3,7 +3,7 @@ I download the sources of versions of a Github project (see MiGithubRepository a
 
 The sources are kept on disk in the 'github-moose-cache' directory next to the image, with one folder per project and one folder per version, so that the user can read the code.
 
-For each downloaded version, I parse its folder with VerveineJ through FamixJavaFoldersImporter. I do not install the models: it is the role of the import dialog (see MiGithubImportPresenter), which installs them with the cache setting of the models browser.
+For each downloaded version, I parse its folder with VerveineJ through FamixJavaFoldersImporter. I do not install the models: it is the role of the import dialog (see MiImportModelFromGithubDialog), which installs them with the cache setting of the models browser.
 
 Note: for now I only support Java projects. The check is done before with MiGithubImporter class>>isLanguageSupported:.
 

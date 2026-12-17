@@ -1,5 +1,5 @@
 "
-I am the command to open the Github importer UI (see MiGithubImportPresenter). I am displayed in the ""Import"" toolbar of the models browser with the other import commands.
+I am the command to open the Github importer UI (see MiImportModelFromGithubDialog). I am displayed in the ""Import"" toolbar of the models browser with the other import commands.
 "
 Class {
 	#name : 'MiImportFromGithubCommand',
@@ -36,5 +36,5 @@ MiImportFromGithubCommand class >> defaultName [
 { #category : 'accessing' }
 MiImportFromGithubCommand class >> importForm [
 
-	^ MiGithubImportPresenter
+	^ MiImportModelFromGithubDialog
 ]

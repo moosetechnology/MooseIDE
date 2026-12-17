@@ -2,7 +2,7 @@
 Dialog used to import models from Pharo
 "
 Class {
-	#name : 'MiImportModelFromSmalltalkDialog',
+	#name : 'MiImportModelFromStDialog',
 	#superclass : 'MiImportModelDialog',
 	#instVars : [
 		'modelNameField',
@@ -22,31 +22,31 @@ Class {
 }
 
 { #category : 'accessing' }
-MiImportModelFromSmalltalkDialog class >> fullWindowExtent [
+MiImportModelFromStDialog class >> fullWindowExtent [
 
 	^ 500 @ 700
 ]
 
 { #category : 'opening' }
-MiImportModelFromSmalltalkDialog class >> open [
+MiImportModelFromStDialog class >> open [
 
 	<script>
 	^ super open
 ]
 
 { #category : 'specs' }
-MiImportModelFromSmalltalkDialog class >> title [
+MiImportModelFromStDialog class >> title [
 	^ 'Import model from Pharo image'
 ]
 
 { #category : 'accessing' }
-MiImportModelFromSmalltalkDialog class >> windowExtent [
+MiImportModelFromStDialog class >> windowExtent [
 
 	^ 500 @ 400
 ]
 
 { #category : 'action' }
-MiImportModelFromSmalltalkDialog >> addContext: aContext [
+MiImportModelFromStDialog >> addContext: aContext [
 
 	entitiesToImport add: aContext.
 
@@ -57,7 +57,7 @@ MiImportModelFromSmalltalkDialog >> addContext: aContext [
 ]
 
 { #category : 'advanced settings' }
-MiImportModelFromSmalltalkDialog >> advancedSettingsLayout [
+MiImportModelFromStDialog >> advancedSettingsLayout [
 
 	^ SpBoxLayout newTopToBottom
 		  spacing: 5;
@@ -78,13 +78,13 @@ MiImportModelFromSmalltalkDialog >> advancedSettingsLayout [
 ]
 
 { #category : 'action' }
-MiImportModelFromSmalltalkDialog >> candidateClass [
+MiImportModelFromStDialog >> candidateClass [
 
 	^ invocationStrategyDroplist selectedItem
 ]
 
 { #category : 'layout' }
-MiImportModelFromSmalltalkDialog >> defaultLayout [
+MiImportModelFromStDialog >> defaultLayout [
 
 	^ SpBoxLayout newTopToBottom
 		  spacing: 10;
@@ -100,7 +100,7 @@ MiImportModelFromSmalltalkDialog >> defaultLayout [
 ]
 
 { #category : 'advanced settings' }
-MiImportModelFromSmalltalkDialog >> hideAdvancedSettings [
+MiImportModelFromStDialog >> hideAdvancedSettings [
 
 	advancedSettingsButton icon: (self iconNamed: #arrowDown).
 	self withWindowDo: [ :window |
@@ -109,13 +109,13 @@ MiImportModelFromSmalltalkDialog >> hideAdvancedSettings [
 ]
 
 { #category : 'action' }
-MiImportModelFromSmalltalkDialog >> importingContext [
+MiImportModelFromStDialog >> importingContext [
 
 	^ importingContext
 ]
 
 { #category : 'initialization' }
-MiImportModelFromSmalltalkDialog >> initialize [
+MiImportModelFromStDialog >> initialize [
 
 	importingContext := FamixStImporterContext new.
 	entitiesToImport := FamixStImporterContext entityDependencies keys asSet.
@@ -124,14 +124,14 @@ MiImportModelFromSmalltalkDialog >> initialize [
 ]
 
 { #category : 'initialization' }
-MiImportModelFromSmalltalkDialog >> initializeAdvancedSettingsPresenters [
+MiImportModelFromStDialog >> initializeAdvancedSettingsPresenters [
 
 	self initializeConfigurationCheckBoxes.
 	self initializeInvocationStrategyDroplist
 ]
 
 { #category : 'initialization' }
-MiImportModelFromSmalltalkDialog >> initializeConfigurationCheckBoxes [
+MiImportModelFromStDialog >> initializeConfigurationCheckBoxes [
 
 	classesAndMetaclassesCheckBox := self newCheckBox
 		label: 'Merge classes and metaclasses';
@@ -155,7 +155,7 @@ MiImportModelFromSmalltalkDialog >> initializeConfigurationCheckBoxes [
 ]
 
 { #category : 'initialization' }
-MiImportModelFromSmalltalkDialog >> initializeEntitiesCheckBoxes [
+MiImportModelFromStDialog >> initializeEntitiesCheckBoxes [
 
 	| checkBoxesLayout |
 	checkBoxesLayout := SpBoxLayout newLeftToRight.
@@ -179,7 +179,7 @@ MiImportModelFromSmalltalkDialog >> initializeEntitiesCheckBoxes [
 ]
 
 { #category : 'initialization' }
-MiImportModelFromSmalltalkDialog >> initializeInvocationStrategyDroplist [
+MiImportModelFromStDialog >> initializeInvocationStrategyDroplist [
 
 	invocationStrategyDroplist := self newDropList
 			items: AbstractCandidateListOperator allSubclasses;
@@ -189,7 +189,7 @@ MiImportModelFromSmalltalkDialog >> initializeInvocationStrategyDroplist [
 ]
 
 { #category : 'initialization' }
-MiImportModelFromSmalltalkDialog >> initializePresenters [
+MiImportModelFromStDialog >> initializePresenters [
 
 	modelNameField := self newTextInput text: 'MooseModel'.
 
@@ -206,13 +206,13 @@ MiImportModelFromSmalltalkDialog >> initializePresenters [
 ]
 
 { #category : 'action' }
-MiImportModelFromSmalltalkDialog >> modelName [
+MiImportModelFromStDialog >> modelName [
 
 	^ modelNameField text
 ]
 
 { #category : 'action' }
-MiImportModelFromSmalltalkDialog >> privateImportModel [
+MiImportModelFromStDialog >> privateImportModel [
 
 	| mooseModel |
 	self setImportingContext.
@@ -228,7 +228,7 @@ MiImportModelFromSmalltalkDialog >> privateImportModel [
 ]
 
 { #category : 'action' }
-MiImportModelFromSmalltalkDialog >> removeContext: aContext [
+MiImportModelFromStDialog >> removeContext: aContext [
 
 	entitiesToImport remove: aContext.
 
@@ -239,20 +239,20 @@ MiImportModelFromSmalltalkDialog >> removeContext: aContext [
 ]
 
 { #category : 'action' }
-MiImportModelFromSmalltalkDialog >> selectedPackages [
+MiImportModelFromStDialog >> selectedPackages [
 
 	^ packagesSelector chosenItems
 ]
 
 { #category : 'action' }
-MiImportModelFromSmalltalkDialog >> setImportingContext [
+MiImportModelFromStDialog >> setImportingContext [
 
 	entitiesToImport do: [ :each | 
 		importingContext perform: ('import' , each) asSymbol ]
 ]
 
 { #category : 'advanced settings' }
-MiImportModelFromSmalltalkDialog >> showAdvancedSettings [
+MiImportModelFromStDialog >> showAdvancedSettings [
 
 	advancedSettingsButton icon: (self iconNamed: #arrowUp).
 	self withWindowDo: [ :window |
@@ -264,13 +264,13 @@ MiImportModelFromSmalltalkDialog >> showAdvancedSettings [
 ]
 
 { #category : 'advanced settings' }
-MiImportModelFromSmalltalkDialog >> simpleLayout [
+MiImportModelFromStDialog >> simpleLayout [
 
 	^ SpBoxLayout newVertical
 ]
 
 { #category : 'action' }
-MiImportModelFromSmalltalkDialog >> validateImportForm [
+MiImportModelFromStDialog >> validateImportForm [
 
 	"checks that required fields are properly filled in"
 

@@ -2,13 +2,13 @@ Class {
 	#name : 'MiSettingsPresenter',
 	#superclass : 'MiPresenter',
 	#instVars : [
-		'browserModel',
 		'configuration',
 		'saveButton',
 		'cancelButton',
 		'loadButton',
 		'okButton',
-		'settingsLayout'
+		'settingsLayout',
+		'specModel'
 	],
 	#category : 'MooseIDE-Core-Settings',
 	#package : 'MooseIDE-Core',
@@ -18,7 +18,7 @@ Class {
 { #category : 'visiting' }
 MiSettingsPresenter >> acceptChanges [
 
-	browserModel updateFromConfiguration: configuration
+	specModel updateFromConfiguration: configuration
 ]
 
 { #category : 'adding' }
@@ -42,7 +42,7 @@ MiSettingsPresenter >> defaultLayout [
 { #category : 'accessing' }
 MiSettingsPresenter >> defaultSettingsFileName [
 
-	^ browserModel toolName asCamelCase , 'Settings.ston'
+	^ specModel toolName asCamelCase , 'Settings.ston'
 ]
 
 { #category : 'initialization' }
@@ -50,7 +50,7 @@ MiSettingsPresenter >> initializeDialogWindow: aSpDialogWindowPresenter [
 
 	super initializeDialogWindow: aSpDialogWindowPresenter.
 
-	aSpDialogWindowPresenter initialExtent: browserModel settingsPresenterExtent.
+	aSpDialogWindowPresenter initialExtent: specModel settingsPresenterExtent.
 	aSpDialogWindowPresenter toolbar: self toolbar.
 
 	aSpDialogWindowPresenter okAction: [ self acceptChanges ]
@@ -86,7 +86,7 @@ MiSettingsPresenter >> loadSettings [
 { #category : 'initialization' }
 MiSettingsPresenter >> resetToDefault [
 
-	configuration := browserModel defaultConfiguration.
+	configuration := specModel defaultConfiguration.
 	self initializePresenters
 ]
 
@@ -109,7 +109,7 @@ MiSettingsPresenter >> saveSettings [
 { #category : 'accessing - model' }
 MiSettingsPresenter >> setModelBeforeInitialization: aSpecModel [
 
-	browserModel := aSpecModel.
+	specModel := aSpecModel.
 	configuration := aSpecModel currentConfiguration
 ]
 
@@ -140,5 +140,5 @@ MiSettingsPresenter >> toolbar [
 { #category : 'accessing' }
 MiSettingsPresenter >> windowTitle [
 
-	^ browserModel toolName , ' settings'
+	^ specModel toolName , ' settings'
 ]
