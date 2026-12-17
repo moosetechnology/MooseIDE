@@ -1,5 +1,8 @@
+"
+Tests of MiTagCreationPresenter, opened through MiTagBrowser>>createTag.
+"
 Class {
-	#name : 'MiTagCreationFormTest',
+	#name : 'MiTagCreationPresenterTest',
 	#superclass : 'MiTagPresenterTest',
 	#instVars : [
 		'creationForm'
@@ -9,26 +12,26 @@ Class {
 }
 
 { #category : 'helpers' }
-MiTagCreationFormTest >> presenterClass [
+MiTagCreationPresenterTest >> presenterClass [
 
-	^ MiTagCreationForm 
+	^ MiTagCreationPresenter 
 ]
 
 { #category : 'helpers' }
-MiTagCreationFormTest >> presenterOwner [
+MiTagCreationPresenterTest >> presenterOwner [
 
 	^ browser
 ]
 
 { #category : 'running' }
-MiTagCreationFormTest >> setUp [
+MiTagCreationPresenterTest >> setUp [
 
 	super setUp.
 	creationForm := browser createTag
 ]
 
 { #category : 'running' }
-MiTagCreationFormTest >> tearDown [
+MiTagCreationPresenterTest >> tearDown [
 
 	creationForm close.
 
@@ -36,7 +39,7 @@ MiTagCreationFormTest >> tearDown [
 ]
 
 { #category : 'tests' }
-MiTagCreationFormTest >> testCancelTagCreation [
+MiTagCreationPresenterTest >> testCancelTagCreation [
 
 	self assert: creationForm isDisplayed.
 	self assert: browser specModel allTags size equals: 0.
@@ -49,7 +52,7 @@ MiTagCreationFormTest >> testCancelTagCreation [
 ]
 
 { #category : 'tests' }
-MiTagCreationFormTest >> testCategoryDropListContainsCategories [
+MiTagCreationPresenterTest >> testCategoryDropListContainsCategories [
 
 	self
 		createCategory: 'Category001';
@@ -60,14 +63,14 @@ MiTagCreationFormTest >> testCategoryDropListContainsCategories [
 ]
 
 { #category : 'tests' }
-MiTagCreationFormTest >> testExtentTagDefault [
+MiTagCreationPresenterTest >> testExtentTagDefault [
 
 	self assert: creationForm extentButton state equals: true.
 	self deny: creationForm queryListLabeled isVisible
 ]
 
 { #category : 'tests' }
-MiTagCreationFormTest >> testIsConsumerOfFQAbstractQuery [
+MiTagCreationPresenterTest >> testIsConsumerOfFQAbstractQuery [
 
 	self skip: #TODO.
 
@@ -77,7 +80,7 @@ MiTagCreationFormTest >> testIsConsumerOfFQAbstractQuery [
 ]
 
 { #category : 'tests' }
-MiTagCreationFormTest >> testQueryDropListFetchQueriesFromQueriesProducer [
+MiTagCreationPresenterTest >> testQueryDropListFetchQueriesFromQueriesProducer [
 
 	| mockProducer query |
 	mockProducer := Mock named: 'producer'.
@@ -93,7 +96,7 @@ MiTagCreationFormTest >> testQueryDropListFetchQueriesFromQueriesProducer [
 ]
 
 { #category : 'tests' }
-MiTagCreationFormTest >> testSetExtentTag [
+MiTagCreationPresenterTest >> testSetExtentTag [
 
 	self deny: creationForm intentButton state.
 	
@@ -106,7 +109,7 @@ MiTagCreationFormTest >> testSetExtentTag [
 ]
 
 { #category : 'tests' }
-MiTagCreationFormTest >> testSetIntentTag [
+MiTagCreationPresenterTest >> testSetIntentTag [
 
 	self deny: creationForm intentButton state.
 	
@@ -119,7 +122,7 @@ MiTagCreationFormTest >> testSetIntentTag [
 ]
 
 { #category : 'tests' }
-MiTagCreationFormTest >> testShouldNotSubmitWithoutName [
+MiTagCreationPresenterTest >> testShouldNotSubmitWithoutName [
 
 	creationForm submit.
 
@@ -127,7 +130,7 @@ MiTagCreationFormTest >> testShouldNotSubmitWithoutName [
 ]
 
 { #category : 'tests' }
-MiTagCreationFormTest >> testSubmitCreatesATag [
+MiTagCreationPresenterTest >> testSubmitCreatesATag [
 
 	self assert: browser specModel allTags size equals: 0.
 

@@ -127,9 +127,9 @@ MiTagBrowser >> consume: anObject [
 
 { #category : 'initialization' }
 MiTagBrowser >> createTag [
-	"returning the MiTagCreationForm allows to test it"
+	"returning the MiTagCreationPresenter allows to test it"
 
-	^MiTagCreationForm new 
+	^MiTagCreationPresenter new 
 		tagBrowser: self ;
 		open ;
 		yourself
@@ -143,9 +143,9 @@ MiTagBrowser >> descriptionPage [
 
 { #category : 'initialization' }
 MiTagBrowser >> editCurrentTag [
-	"returning the MiTagCreationForm allows to test it"
+	"returning the MiTagCreationPresenter allows to test it"
 
-	^MiTagEditionForm new 
+	^MiTagEditionPresenter new 
 		tagBrowser: self ;
 		open ;
 		yourself
@@ -153,9 +153,9 @@ MiTagBrowser >> editCurrentTag [
 
 { #category : 'initialization' }
 MiTagBrowser >> editTag: aTag [
-	"returning the MiTagCreationForm allows to test it"
+	"returning the MiTagCreationPresenter allows to test it"
 
-	^MiTagEditionForm new 
+	^MiTagEditionPresenter new 
 		tagBrowser: self ;
 		fillFormWithTag: aTag ;
 		open ;

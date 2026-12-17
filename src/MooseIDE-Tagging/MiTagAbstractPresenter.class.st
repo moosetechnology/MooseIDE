@@ -1,9 +1,11 @@
 "
-the page that allows to enter information about the tag (like its name and category)
-This is the right part of the tag browser
+Purpose: abstract presenter of the right part of the tag browser, a form to enter the information of a tag (name, description, color, category, query).
+Collaborators: MiTagBrowser (tagBrowser, its owner and the access to MiTagModel), MiTagCreationPresenter and MiTagEditionPresenter (concrete subclasses).
+Invariants: #title gives the window title (#windowTitle, the Spec hook, answers it); subclasses override #title.
+Main API: #title, #windowTitle, #submit, #initializeLayout.
 "
 Class {
-	#name : 'MiTagAbstractForm',
+	#name : 'MiTagAbstractPresenter',
 	#superclass : 'SpPresenter',
 	#instVars : [
 		'colorPicker',
@@ -22,44 +24,44 @@ Class {
 }
 
 { #category : 'accessing' }
-MiTagAbstractForm >> cancelButton [
+MiTagAbstractPresenter >> cancelButton [
 
 	^ cancelButton
 ]
 
 { #category : 'accessing' }
-MiTagAbstractForm >> categorySelection [
+MiTagAbstractPresenter >> categorySelection [
 
 	^ categorySelection
 ]
 
 { #category : 'initialization' }
-MiTagAbstractForm >> checkFormInputs [
+MiTagAbstractPresenter >> checkFormInputs [
 
 	nameField text ifEmpty: [ ^ false ].
 	^ true
 ]
 
 { #category : 'initialization' }
-MiTagAbstractForm >> close [
+MiTagAbstractPresenter >> close [
 
 	owner close
 ]
 
 { #category : 'brokerage' }
-MiTagAbstractForm >> consume: aQuery [
+MiTagAbstractPresenter >> consume: aQuery [
 
 	self updateQueryList
 ]
 
 { #category : 'initialization' }
-MiTagAbstractForm >> fetchQueries [
+MiTagAbstractPresenter >> fetchQueries [
 
 	^ (tagBrowser application itemsFor: FQAbstractQuery) asOrderedCollection
 ]
 
 { #category : 'initialization' }
-MiTagAbstractForm >> formLayout [
+MiTagAbstractPresenter >> formLayout [
 
 	^ SpBoxLayout newTopToBottom
 		  spacing: 10;
@@ -85,7 +87,7 @@ MiTagAbstractForm >> formLayout [
 ]
 
 { #category : 'initialization' }
-MiTagAbstractForm >> initialize [
+MiTagAbstractPresenter >> initialize [
 
 	super initialize.
 	isIntent := false.
@@ -93,7 +95,7 @@ MiTagAbstractForm >> initialize [
 ]
 
 { #category : 'initialization' }
-MiTagAbstractForm >> initializeDialogButtonsLayout [
+MiTagAbstractPresenter >> initializeDialogButtonsLayout [
 
 	^SpBoxLayout newLeftToRight
 		hAlignEnd ;
@@ -103,13 +105,13 @@ MiTagAbstractForm >> initializeDialogButtonsLayout [
 ]
 
 { #category : 'initialization' }
-MiTagAbstractForm >> initializeFormLayout [
+MiTagAbstractPresenter >> initializeFormLayout [
 
 	self subclassResponsibility
 ]
 
 { #category : 'initialization' }
-MiTagAbstractForm >> initializeLayout [
+MiTagAbstractPresenter >> initializeLayout [
 
 	| sep colorPickerWidth colorPickerLayout |
 	self layout: (SpBoxLayout newTopToBottom spacing: 5).
@@ -144,7 +146,7 @@ MiTagAbstractForm >> initializeLayout [
 ]
 
 { #category : 'initialization' }
-MiTagAbstractForm >> initializePresenters [
+MiTagAbstractPresenter >> initializePresenters [
 
 	submitButton := self newButton 
 		label: 'Add' ;
@@ -162,7 +164,7 @@ MiTagAbstractForm >> initializePresenters [
 ]
 
 { #category : 'initialization' }
-MiTagAbstractForm >> initializeTagDescriptionPresenters [
+MiTagAbstractPresenter >> initializeTagDescriptionPresenters [
 
 	nameField := self newTextInput.
 	descriptionField := self newText.
@@ -180,37 +182,37 @@ MiTagAbstractForm >> initializeTagDescriptionPresenters [
 ]
 
 { #category : 'testing' }
-MiTagAbstractForm >> isIntentSubmit [
+MiTagAbstractPresenter >> isIntentSubmit [
 
 	self subclassResponsibility 
 ]
 
 { #category : 'accessing' }
-MiTagAbstractForm >> nameField [
+MiTagAbstractPresenter >> nameField [
 
 	^ nameField
 ]
 
 { #category : 'testing' }
-MiTagAbstractForm >> notIntentSubmit [
+MiTagAbstractPresenter >> notIntentSubmit [
 
 	self subclassResponsibility 
 ]
 
 { #category : 'accessing' }
-MiTagAbstractForm >> queryList [
+MiTagAbstractPresenter >> queryList [
 
 	^ queryList
 ]
 
 { #category : 'brokerage' }
-MiTagAbstractForm >> remove: aQuery [
+MiTagAbstractPresenter >> remove: aQuery [
 
 	self updateQueryList
 ]
 
 { #category : 'initialization' }
-MiTagAbstractForm >> reset [
+MiTagAbstractPresenter >> reset [
 
 	colorPicker setColor: Color random.
 	nameField text: ''.
@@ -221,14 +223,14 @@ MiTagAbstractForm >> reset [
 ]
 
 { #category : 'private' }
-MiTagAbstractForm >> setExtentForm [
+MiTagAbstractPresenter >> setExtentForm [
 
 	isIntent := false.
 	self update
 ]
 
 { #category : 'private' }
-MiTagAbstractForm >> setIntentForm [
+MiTagAbstractPresenter >> setIntentForm [
 
 	isIntent := true.
 
@@ -236,13 +238,13 @@ MiTagAbstractForm >> setIntentForm [
 ]
 
 { #category : 'accessing' }
-MiTagAbstractForm >> specModel [
+MiTagAbstractPresenter >> specModel [
 
 	^tagBrowser specModel
 ]
 
 { #category : 'initialization' }
-MiTagAbstractForm >> stringForQuery: aQuery [
+MiTagAbstractPresenter >> stringForQuery: aQuery [
 
 	| queryText contractor |
 	queryText := aQuery ifNil: [ '' ] ifNotNil: [ 
@@ -257,7 +259,7 @@ MiTagAbstractForm >> stringForQuery: aQuery [
 ]
 
 { #category : 'initialization' }
-MiTagAbstractForm >> submit [
+MiTagAbstractPresenter >> submit [
 
 	| tag |
 	self checkFormInputs ifFalse: [ ^ self ].
@@ -275,34 +277,41 @@ MiTagAbstractForm >> submit [
 ]
 
 { #category : 'accessing' }
-MiTagAbstractForm >> submitButton [
+MiTagAbstractPresenter >> submitButton [
 
 	^ submitButton
 ]
 
 { #category : 'accessing' }
-MiTagAbstractForm >> tagBrowser: aTagBrowser [
+MiTagAbstractPresenter >> tagBrowser: aTagBrowser [
 
 	tagBrowser := aTagBrowser.
 	self updateQueryList.
 	self updateCategories
 ]
 
+{ #category : 'accessing' }
+MiTagAbstractPresenter >> title [
+
+	^ 'Create tag'
+]
+
 { #category : 'private' }
-MiTagAbstractForm >> updateCategories [
+MiTagAbstractPresenter >> updateCategories [
 	"allow to have no category, hence the first nil element"
 
 	categorySelection items: { nil }, (self specModel allCategories)
 ]
 
 { #category : 'accessing' }
-MiTagAbstractForm >> updateQueryList [
+MiTagAbstractPresenter >> updateQueryList [
 
 	queryList items: self fetchQueries
 ]
 
-{ #category : 'accessing - deprecated' }
-MiTagAbstractForm >> windowTitle [ 
+{ #category : 'accessing' }
+MiTagAbstractPresenter >> windowTitle [
+	"Spec hook for the window title"
 
-	^'Create tag'
+	^ self title
 ]
