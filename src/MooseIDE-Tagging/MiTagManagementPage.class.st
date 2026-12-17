@@ -7,10 +7,10 @@ Class {
 	#instVars : [
 		'categoryManagement',
 		'tagList',
-		'tagModel',
 		'addTagButton',
 		'btnIsExtent',
-		'btnIsIntent'
+		'btnIsIntent',
+		'specModel'
 	],
 	#category : 'MooseIDE-Tagging-Browser',
 	#package : 'MooseIDE-Tagging',
@@ -28,7 +28,7 @@ MiTagManagementPage >> computeExtentTagList [
 
 	^ btnIsExtent state
 		  ifTrue: [
-				  tagModel currentCategory
+				  specModel currentCategory
 					  ifNil: [ self specModel allTags ]
 					  ifNotNil: [ :currentTag | currentTag markedTags asMooseGroup ] ]
 		  ifFalse: [ #(  ) ]
@@ -39,7 +39,7 @@ MiTagManagementPage >> computeIntentTagList [
 
 	^ btnIsIntent state
 		  ifTrue: [
-				  tagModel currentCategory
+				  specModel currentCategory
 					  ifNil: [ self specModel dynamicTags ]
 					  ifNotNil: [ :currentCat |
 						  self specModel dynamicTags select: [ :tag |
@@ -70,14 +70,14 @@ MiTagManagementPage >> connectPresenters [
 { #category : 'action' }
 MiTagManagementPage >> deleteCurrentTag [
 
-	tagModel deleteCurrentTag.
+	specModel deleteCurrentTag.
 	self refreshTagList
 ]
 
 { #category : 'action' }
 MiTagManagementPage >> editCurrentTag [
 
-	tagModel editCurrentTag
+	specModel editCurrentTag
 ]
 
 { #category : 'accessing' }
@@ -115,7 +115,7 @@ MiTagManagementPage >> initializeLayout [
 { #category : 'initialization' }
 MiTagManagementPage >> initializePresenters [
 
-	categoryManagement := self instantiate: MiTagCategoriesPresenter on: tagModel.
+	categoryManagement := self instantiate: MiTagCategoriesPresenter on: specModel.
 
 	btnIsExtent := self newToggleButton
 		state: true;
@@ -197,7 +197,7 @@ MiTagManagementPage >> setIconForButton: aBtn [
 { #category : 'initialization' }
 MiTagManagementPage >> setModelBeforeInitialization: aTagModel [
 
-	tagModel := aTagModel
+	specModel := aTagModel
 ]
 
 { #category : 'action' }
@@ -210,7 +210,7 @@ MiTagManagementPage >> setTagTo: aTag [
 { #category : 'accessing' }
 MiTagManagementPage >> specModel [
 
-	^ owner specModel
+	^ specModel
 ]
 
 { #category : 'accessing' }
@@ -235,10 +235,4 @@ MiTagManagementPage >> tagListMenu [
 						  name: 'Delete';
 						  iconName: #glamorousClose;
 						  action: [ self deleteCurrentTag ] ] ]
-]
-
-{ #category : 'accessing' }
-MiTagManagementPage >> tagModel [
-
-	^ owner specModel
 ]
