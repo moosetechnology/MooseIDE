@@ -9,8 +9,7 @@ Class {
 		'tagList',
 		'addTagButton',
 		'btnIsExtent',
-		'btnIsIntent',
-		'specModel'
+		'btnIsIntent'
 	],
 	#category : 'MooseIDE-Tagging-Browser',
 	#package : 'MooseIDE-Tagging',
@@ -28,7 +27,7 @@ MiTagManagementPage >> computeExtentTagList [
 
 	^ btnIsExtent state
 		  ifTrue: [
-				  specModel currentCategory
+				  self specModel currentCategory
 					  ifNil: [ self specModel allTags ]
 					  ifNotNil: [ :currentTag | currentTag markedTags asMooseGroup ] ]
 		  ifFalse: [ #(  ) ]
@@ -39,7 +38,7 @@ MiTagManagementPage >> computeIntentTagList [
 
 	^ btnIsIntent state
 		  ifTrue: [
-				  specModel currentCategory
+				  self specModel currentCategory
 					  ifNil: [ self specModel dynamicTags ]
 					  ifNotNil: [ :currentCat |
 						  self specModel dynamicTags select: [ :tag |
@@ -70,14 +69,14 @@ MiTagManagementPage >> connectPresenters [
 { #category : 'action' }
 MiTagManagementPage >> deleteCurrentTag [
 
-	specModel deleteCurrentTag.
+	self specModel deleteCurrentTag.
 	self refreshTagList
 ]
 
 { #category : 'action' }
 MiTagManagementPage >> editCurrentTag [
 
-	specModel editCurrentTag
+	self specModel editCurrentTag
 ]
 
 { #category : 'accessing' }
@@ -115,7 +114,7 @@ MiTagManagementPage >> initializeLayout [
 { #category : 'initialization' }
 MiTagManagementPage >> initializePresenters [
 
-	categoryManagement := self instantiate: MiTagCategoriesPresenter on: specModel.
+	categoryManagement := self instantiate: MiTagCategoriesPresenter on: self specModel.
 
 	btnIsExtent := self newToggleButton
 		state: true;
@@ -194,12 +193,6 @@ MiTagManagementPage >> setIconForButton: aBtn [
 				  ifFalse: [ #checkboxUnselected ]))
 ]
 
-{ #category : 'initialization' }
-MiTagManagementPage >> setModelBeforeInitialization: aTagModel [
-
-	specModel := aTagModel
-]
-
 { #category : 'action' }
 MiTagManagementPage >> setTagTo: aTag [
 
@@ -210,7 +203,7 @@ MiTagManagementPage >> setTagTo: aTag [
 { #category : 'accessing' }
 MiTagManagementPage >> specModel [
 
-	^ specModel
+	^ owner specModel
 ]
 
 { #category : 'accessing' }
