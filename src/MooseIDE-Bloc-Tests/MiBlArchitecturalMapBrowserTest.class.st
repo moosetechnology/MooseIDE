@@ -18,8 +18,8 @@ MiBlArchitecturalMapBrowserTest >> browserClass [
 { #category : 'tests' }
 MiBlArchitecturalMapBrowserTest >> testAvailableLayoutsAreTheBlocOnes [
 
-	self assert: browser specModel availableLayouts equals: MiBlAbstractLayout availableLayouts.
-	browser specModel availableLayouts do: [ :each | self assert: each layoutName isString ]
+	self assert: browser specModel availableMapLayouts equals: MiBlAbstractLayout availableLayouts.
+	browser specModel availableMapLayouts do: [ :each | self assert: each layoutName isString ]
 ]
 
 { #category : 'tests' }

@@ -78,8 +78,8 @@ MiAbstractArchitecturalMapBrowserTest >> testSettingsAction [
 { #category : 'tests' }
 MiAbstractArchitecturalMapBrowserTest >> testSettingsAvailableLayouts [
 
-	self assert: browser specModel availableLayouts isNotEmpty.
-	self assert: (browser specModel availableLayouts includes: browser specModel layout)
+	self assert: browser specModel availableMapLayouts isNotEmpty.
+	self assert: (browser specModel availableMapLayouts includes: browser specModel layout)
 ]
 
 { #category : 'tests' }
