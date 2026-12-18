@@ -46,7 +46,6 @@ MiBrowserPassesSelectionToModelTest >> exemptions [
 		  (#MiDSMBrowser -> 'selects through matrix cells, not checked yet').
 		  (#MiClassBlueprintBrowser -> 'its selection is the displayed type, not a canvas selection, see #1707').
 		  (#MiLayerVisualizationBrowser -> 'needs a language-specific model, none is loaded').
-		  (#MiMetaBrowser -> 'cannot open: its properties slot clashes with Spec''s, to fix in #1704').
 		  (#MiDuplicationBrowser -> 'does not pass its selection to its model, to fix in #1701').
 		  (#MiFilesBrowser -> 'does not pass its selection to its model, to fix in #1702').
 		  (#MiExportBrowser -> 'does not pass its selection to its model, to fix in #1703') }

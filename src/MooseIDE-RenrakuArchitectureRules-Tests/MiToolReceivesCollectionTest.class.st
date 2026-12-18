@@ -43,6 +43,5 @@ MiToolReceivesCollectionTest >> exemptions [
 	^ {
 		  (#MiInspectorBrowser -> 'CI excludes MiInspectorBrowserTest (.smalltalk.ston), to check later').
 		  (#MiLayerVisualizationBrowser -> 'needs a language-specific model, none is loaded').
-		  (#MiLogsBrowser -> 'never follows entities, it only logs what the buses carry').
-		  (#MiMetaBrowser -> 'cannot open: its properties slot clashes with Spec''s, to fix in #1704') }
+		  (#MiLogsBrowser -> 'never follows entities, it only logs what the buses carry') }
 ]
