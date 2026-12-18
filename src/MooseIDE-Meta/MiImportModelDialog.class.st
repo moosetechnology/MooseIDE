@@ -55,12 +55,15 @@ MiImportModelDialog >> importModelStep1Import [
 
 { #category : 'action' }
 MiImportModelDialog >> importModelStep2Install: mooseModel [
+	"A model imported when no other model exists is propagated (see #propagateFirstModel:)"
 
-	mooseModel ifNotNil: [
-		mooseModel installWithCache: self shouldCreateCache.
-		self withWindowDo: [ :window | window close ].
-		self updateBrowserWith: mooseModel
-	]
+	| isFirstModel |
+	mooseModel ifNil: [ ^ self ].
+	isFirstModel := MooseModel root isEmpty.
+	mooseModel installWithCache: self shouldCreateCache.
+	self withWindowDo: [ :window | window close ].
+	self updateBrowserWith: mooseModel.
+	isFirstModel ifTrue: [ self propagateFirstModel: mooseModel ]
 ]
 
 { #category : 'action' }
@@ -101,10 +104,33 @@ MiImportModelDialog >> privateImportModel [
 	self subclassResponsibility
 ]
 
+{ #category : 'action' }
+MiImportModelDialog >> propagateFirstModel: mooseModel [
+	"Propagates the first model imported, as the Propagate button of the models browser would: on its buses, without the stubs when it filters them.
+	An import of several models (a MiMooseModelsWrapper) propagates nothing: which one the user wants is not known. A wrapper holding one model is a single model."
+
+	| model modelsBrowser |
+	model := self singleModelIn: mooseModel.
+	model ifNil: [ ^ self ].
+	modelsBrowser := self application currentModelsBrowser.
+	modelsBrowser updateForNewModel: model.
+	self application miPropagate: modelsBrowser miSelectedItemToPropagate on: modelsBrowser buses
+]
+
 { #category : 'testing' }
 MiImportModelDialog >> shouldCreateCache [
 
 	^ self application currentModelsBrowser specModel shouldCreateCache 
+]
+
+{ #category : 'action' }
+MiImportModelDialog >> singleModelIn: anImportResult [
+	"The Moose model an import created, or nil when it created several"
+
+	(anImportResult isKindOf: MiMooseModelsWrapper) ifFalse: [ ^ anImportResult ].
+	^ anImportResult models size = 1
+		  ifTrue: [ anImportResult models first ]
+		  ifFalse: [ nil ]
 ]
 
 { #category : 'action' }

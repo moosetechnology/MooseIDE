@@ -29,6 +29,13 @@ MiModelsBrowserTest >> defaultEntityToSelect [
 ]
 
 { #category : 'running' }
+MiModelsBrowserTest >> importDialog [
+	"The dialog the models browser opens to import a file"
+
+	^ browser importFromFileUI
+]
+
+{ #category : 'running' }
 MiModelsBrowserTest >> newModel: aString [
 
 	| model |
@@ -36,6 +43,16 @@ MiModelsBrowserTest >> newModel: aString [
 	model := FamixStModel named: aString.
 	MooseModel root add: model.
 
+	^ model
+]
+
+{ #category : 'running' }
+MiModelsBrowserTest >> newModelWithAClass: aString [
+	"A model not yet installed, as an import creates it"
+
+	| model |
+	model := FamixStModel named: aString.
+	model newClassNamed: 'AClass'.
 	^ model
 ]
 
@@ -136,6 +153,41 @@ MiModelsBrowserTest >> testFilterStubsSettingsWithoutStub [
 		equals: 'Class2'
 ]
 
+{ #category : 'tests - propagation' }
+MiModelsBrowserTest >> testFirstImportOfOneWrappedModelIsPropagated [
+
+	| model |
+	model := self newModelWithAClass: 'first'.
+
+	self importDialog importModelStep2Install: (MiMooseModelsWrapper models: { model }).
+
+	self assert: self bus logger logs size equals: 1.
+	self assertCollection: self bus logger mostRecentEntities asOrderedCollection hasSameElements: model entities
+]
+
+{ #category : 'tests - propagation' }
+MiModelsBrowserTest >> testFirstImportOfSeveralModelsIsNotPropagated [
+
+	self importDialog importModelStep2Install: (MiMooseModelsWrapper models: {
+				 (self newModelWithAClass: 'first').
+				 (self newModelWithAClass: 'second') }).
+
+	self assert: MooseModel root size equals: 2.
+	self assertEmpty: self bus logger logs
+]
+
+{ #category : 'tests - propagation' }
+MiModelsBrowserTest >> testFirstImportedModelIsPropagated [
+
+	| model |
+	model := self newModelWithAClass: 'first'.
+
+	self importDialog importModelStep2Install: model.
+
+	self assert: self bus logger logs size equals: 1.
+	self assertCollection: self bus logger mostRecentEntities asOrderedCollection hasSameElements: model entities
+]
+
 { #category : 'tests' }
 MiModelsBrowserTest >> testHandleDropFileImportsModel [
 
@@ -155,6 +207,16 @@ MiModelsBrowserTest >> testHandleDropFileImportsModel [
 		browser updateList ] ensure: [ file delete ].
 
 	self assert: browser specModel entities size equals: 1
+]
+
+{ #category : 'tests - propagation' }
+MiModelsBrowserTest >> testImportedModelIsNotPropagatedWhenModelsExist [
+
+	self newModel: 'existing'.
+
+	self importDialog importModelStep2Install: (self newModelWithAClass: 'second').
+
+	self assertEmpty: self bus logger logs
 ]
 
 { #category : 'tests' }
