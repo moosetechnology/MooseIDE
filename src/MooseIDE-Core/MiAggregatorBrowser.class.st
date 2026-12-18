@@ -41,7 +41,7 @@ MiAggregatorBrowser class >> isInMooseMenu [
 { #category : 'world menu' }
 MiAggregatorBrowser class >> menuItem [
 
-	^#AccumulatorBrowser
+	^#AggregatorBrowser
 ]
 
 { #category : 'world menu' }

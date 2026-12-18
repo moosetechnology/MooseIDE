@@ -1,8 +1,8 @@
 "
-I test the import flow of MiGithubImportPresenter with a stubbed privateImportModel: the imported models are checked not to be empty and are answered in a MiMooseModelsWrapper.
+I test the import flow of MiImportModelFromGithubDialog with a stubbed privateImportModel: the imported models are checked not to be empty and are answered in a MiMooseModelsWrapper.
 "
 Class {
-	#name : 'MiGithubImportPresenterTest',
+	#name : 'MiImportModelFromGithubDialogTest',
 	#superclass : 'TestCase',
 	#category : 'MooseIDE-Github-Importer-Tests-Tests',
 	#package : 'MooseIDE-Github-Importer-Tests',
@@ -10,10 +10,10 @@ Class {
 }
 
 { #category : 'tests' }
-MiGithubImportPresenterTest >> testImportModelWithEmptyModel [
+MiImportModelFromGithubDialogTest >> testImportModelWithEmptyModel [
 
 	| presenter |
-	presenter := MiGithubImportPresenterStub new
+	presenter := MiImportModelFromGithubDialogStub new
 		             importedModels: { FamixStModel new };
 		             yourself.
 
@@ -21,12 +21,12 @@ MiGithubImportPresenterTest >> testImportModelWithEmptyModel [
 ]
 
 { #category : 'tests' }
-MiGithubImportPresenterTest >> testImportModelWithModels [
+MiImportModelFromGithubDialogTest >> testImportModelWithModels [
 
 	| presenter modelsWrapper model |
 	model := FamixStModel new.
 	model newClassNamed: 'AClass'.
-	presenter := MiGithubImportPresenterStub new
+	presenter := MiImportModelFromGithubDialogStub new
 		             importedModels: { model };
 		             yourself.
 	modelsWrapper := presenter importModel.

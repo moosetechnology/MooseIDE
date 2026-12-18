@@ -19,7 +19,7 @@ Main API:
 - settings: #hasSettings, #modelImportIsAutomatic, #shouldCreateCache.
 "
 Class {
-	#name : 'MiModelsModel',
+	#name : 'MiModelsBrowserModel',
 	#superclass : 'MiAbstractModel',
 	#instVars : [
 		'selected',
@@ -33,7 +33,7 @@ Class {
 }
 
 { #category : 'settings management' }
-MiModelsModel class >> defaultConfiguration [
+MiModelsBrowserModel class >> defaultConfiguration [
 
 	^ MiModelsSettingsConfiguration new
 		  shouldCreateCache: self defaultShouldCreateCache;
@@ -43,37 +43,37 @@ MiModelsModel class >> defaultConfiguration [
 ]
 
 { #category : 'settings management' }
-MiModelsModel class >> defaultFilterStubs [
+MiModelsBrowserModel class >> defaultFilterStubs [
 
 	^ true
 ]
 
 { #category : 'settings management' }
-MiModelsModel class >> defaultModelImportIsAutomatic [
+MiModelsBrowserModel class >> defaultModelImportIsAutomatic [
 
 	^ false
 ]
 
 { #category : 'settings management' }
-MiModelsModel class >> defaultShouldCreateCache [
+MiModelsBrowserModel class >> defaultShouldCreateCache [
 
 	^ false
 ]
 
 { #category : 'updating' }
-MiModelsModel >> allModelRootBrowser [
+MiModelsBrowserModel >> allModelRootBrowser [
 
 	^ browser application allBrowsers: MiModelsBrowser
 ]
 
 { #category : 'accessing' }
-MiModelsModel >> availableMooseModels [
+MiModelsBrowserModel >> availableMooseModels [
 
 	^ MooseModel root entities
 ]
 
 { #category : 'settings management' }
-MiModelsModel >> currentConfiguration [
+MiModelsBrowserModel >> currentConfiguration [
 
 	^ MiModelsSettingsConfiguration new
 		  shouldCreateCache: shouldCreateCache;
@@ -83,39 +83,39 @@ MiModelsModel >> currentConfiguration [
 ]
 
 { #category : 'accessing' }
-MiModelsModel >> currentMooseModel [
+MiModelsBrowserModel >> currentMooseModel [
 
 	^ self selected
 ]
 
 { #category : 'settings management' }
-MiModelsModel >> defaultConfiguration [
+MiModelsBrowserModel >> defaultConfiguration [
 
 	^ self class defaultConfiguration
 ]
 
 { #category : 'accessing' }
-MiModelsModel >> entitiesForActions [
+MiModelsBrowserModel >> entitiesForActions [
 	"The actions work on the selected Moose model, without its stubs when they are filtered (see #selectedModel). My #entities are models, not entities to act on: with no selection there is nothing to act on"
 
 	^ self selectedModel
 ]
 
 { #category : 'testing' }
-MiModelsModel >> hasSettings [
+MiModelsBrowserModel >> hasSettings [
 
 	^ true
 ]
 
 { #category : 'initialization' }
-MiModelsModel >> initialize [
+MiModelsBrowserModel >> initialize [
 
 	super initialize.
 	entities := self availableMooseModels
 ]
 
 { #category : 'initialization' }
-MiModelsModel >> initializeSettings [
+MiModelsBrowserModel >> initializeSettings [
 
 	shouldCreateCache := self class defaultShouldCreateCache.
 	shouldFilterStubs := self class defaultFilterStubs.
@@ -123,33 +123,33 @@ MiModelsModel >> initializeSettings [
 ]
 
 { #category : 'accessing' }
-MiModelsModel >> miSelectedEntities [
+MiModelsBrowserModel >> miSelectedEntities [
 	"The selected Moose model, itself a collection of entities; empty when none is selected"
 
 	^ selected ifNil: [ #(  ) ]
 ]
 
 { #category : 'settings' }
-MiModelsModel >> modelImportIsAutomatic [
+MiModelsBrowserModel >> modelImportIsAutomatic [
 
 	^ modelImportIsAutomatic
 ]
 
 { #category : 'accessing' }
-MiModelsModel >> selected [
+MiModelsBrowserModel >> selected [
 
 	^ selected
 ]
 
 { #category : 'accessing' }
-MiModelsModel >> selected: aMooseModel [
+MiModelsBrowserModel >> selected: aMooseModel [
 
 	selected := aMooseModel.
 	browser updateToolbar
 ]
 
 { #category : 'accessing' }
-MiModelsModel >> selectedModel [
+MiModelsBrowserModel >> selectedModel [
 	"The selected Moose model, without its stubs when they are filtered. Empty when no model is selected"
 
 	self selected ifNil: [ ^ #(  ) ].
@@ -158,20 +158,20 @@ MiModelsModel >> selectedModel [
 ]
 
 { #category : 'settings management' }
-MiModelsModel >> settingsPresenterExtent [
+MiModelsBrowserModel >> settingsPresenterExtent [
 	"Large extent because checkboxes are large"
 
 	^ 475 @ 250
 ]
 
 { #category : 'settings' }
-MiModelsModel >> shouldCreateCache [
+MiModelsBrowserModel >> shouldCreateCache [
 
 	^ shouldCreateCache
 ]
 
 { #category : 'settings management' }
-MiModelsModel >> updateFromConfiguration: aConfiguration [
+MiModelsBrowserModel >> updateFromConfiguration: aConfiguration [
 
 	shouldCreateCache := aConfiguration shouldCreateCache.
 	shouldFilterStubs := aConfiguration filterStubs.
@@ -179,7 +179,7 @@ MiModelsModel >> updateFromConfiguration: aConfiguration [
 ]
 
 { #category : 'updating' }
-MiModelsModel >> updateMooseModelsList [
+MiModelsBrowserModel >> updateMooseModelsList [
 
 	entities := self availableMooseModels.
 	browser listOfMooseModels: entities

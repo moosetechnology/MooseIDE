@@ -35,8 +35,8 @@ MiCoUsageMapSettingsPresenter >> connectPresenters [
 	
 	threshold 
 		model: settings  ;
-		get: #threshold75PercentGroup;
-		set: #threshold75PercentGroup:;
+		get: #thresholdPercent;
+		set: #thresholdPercent:;
 		range: (10 to: 100).
 
 	rangeInnerWidth

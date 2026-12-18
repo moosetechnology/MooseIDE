@@ -234,14 +234,6 @@ MiTagModel >> entitiesTaggedWithCurrentTag [
 	^ self mooseModel entitiesTaggedWith: self currentTag
 ]
 
-{ #category : 'accessing' }
-MiTagModel >> getTagNamed: tagName [
-
-	^ [ self mooseModel findTagNamed: tagName ]
-		  on: NotFound
-		  do: [ nil ]
-]
-
 { #category : 'initialization' }
 MiTagModel >> initialize [
 
@@ -287,9 +279,17 @@ MiTagModel >> setTagTo: aTag [
 ]
 
 { #category : 'accessing' }
-MiTagModel >> tagEntityNotYourself: anEntity [
+MiTagModel >> tagEntity: anEntity [
 
 	self tagEntity: anEntity with: self currentTag
+]
+
+{ #category : 'accessing' }
+MiTagModel >> tagNamed: tagName [
+
+	^ [ self mooseModel findTagNamed: tagName ]
+		  on: NotFound
+		  do: [ nil ]
 ]
 
 { #category : 'accessing' }

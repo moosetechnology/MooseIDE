@@ -14,7 +14,7 @@ Invariants:
 Main API: #selectedEntities, #selectedEntities:, #miSelectedEntities, #entities, #entities:.
 "
 Class {
-	#name : 'MiMetaModel',
+	#name : 'MiMetaBrowserModel',
 	#superclass : 'MiAbstractModel',
 	#category : 'MooseIDE-Meta-MetaBrowser',
 	#package : 'MooseIDE-Meta',
@@ -22,7 +22,7 @@ Class {
 }
 
 { #category : 'accessing' }
-MiMetaModel >> miSelectedEntities [
+MiMetaBrowserModel >> miSelectedEntities [
 	"The selected class of the metamodel, as a collection (empty when none is selected)"
 
 	^ selectedEntities

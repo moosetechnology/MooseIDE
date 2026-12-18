@@ -6,7 +6,7 @@ Highlight: none.
 Propagate: the selected class of the metamodel.
 
 Collaborators:
-- MiMetaModel, my model, keeps the selected metamodel class;
+- MiMetaBrowserModel, my model, keeps the selected metamodel class;
 - entities, the tree of the metamodel classes (roots are the classes directly under Moose.Entity);
 - propertiesRelationsTable and propertiesPropertiesTable, the relations and properties of the selected class;
 - commentNoteBook, with the comment of the selected class and the code of its getter and setter;
@@ -87,7 +87,7 @@ MiMetaBrowser class >> menuPriority [
 { #category : 'instance creation' }
 MiMetaBrowser class >> newModel [
 
-	^ MiMetaModel new
+	^ MiMetaBrowserModel new
 ]
 
 { #category : 'instance creation' }

@@ -78,7 +78,7 @@ MiTagCategoriesPresenter >> initializePresenters [
 	self refreshCategoryList.
 	addCategoryButton := self newButton icon: (self iconNamed: #smallAdd).
 	categoryCreationForm := self
-		                        instantiate: MiTagCategoryCreationForm
+		                        instantiate: MiTagCategoryCreationPresenter
 		                        on: tagModel.
 	mainPresenter := MiPresenter new
 		                 layout: (SpBoxLayout newLeftToRight

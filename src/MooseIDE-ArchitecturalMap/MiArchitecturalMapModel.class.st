@@ -153,7 +153,7 @@ MiArchitecturalMapModel >> availableDoubleClickActions [
 ]
 
 { #category : 'accessing' }
-MiArchitecturalMapModel >> availableLayouts [
+MiArchitecturalMapModel >> availableMapLayouts [
 	"The layouts my browser (the front-end) can lay out the map with"
 
 	^ browser availableMapLayouts
@@ -230,7 +230,7 @@ MiArchitecturalMapModel >> currentConfiguration [
 		  associationTypesMode: associationTypesMode;
 		  availableDoubleClickActions: self availableDoubleClickActions;
 		  doubleClickAction: doubleClickAction;
-		  availableLayouts: self availableLayouts;
+		  availableLayouts: self availableMapLayouts;
 		  layout: layout;
 		  availableTags: self availableTags;
 		  tags: tags copy;
@@ -253,8 +253,8 @@ MiArchitecturalMapModel >> defaultConfiguration [
 		  associationTypesMode: #all;
 		  availableDoubleClickActions: self availableDoubleClickActions;
 		  doubleClickAction: self defaultDoubleClickAction;
-		  availableLayouts: self availableLayouts;
-		  layout: self defaultLayout;
+		  availableLayouts: self availableMapLayouts;
+		  layout: self defaultMapLayout;
 		  availableTags: self availableTags;
 		  tags: self class defaultTags;
 		  tagsMode: #none;
@@ -275,7 +275,7 @@ MiArchitecturalMapModel >> defaultDoubleClickAction [
 ]
 
 { #category : 'accessing' }
-MiArchitecturalMapModel >> defaultLayout [
+MiArchitecturalMapModel >> defaultMapLayout [
 
 	^ browser defaultMapLayout
 ]
@@ -330,7 +330,7 @@ MiArchitecturalMapModel >> initializeSettings [
 	childrenQuery := self defaultChildrenQuery.
 	hideReceivedEntities := self class defaultHideReceivedEntities.
 	doubleClickAction := self defaultDoubleClickAction.
-	layout := self defaultLayout.
+	layout := self defaultMapLayout.
 	hideMegamorphicInvocations := self class defaultHideMegamorphicInvocations.
 	megamorphicTreshold := self class defaultMegamorphicTreshold.
 	showDirectoriesAsRootNodes := self class defaultShowDirectoriesAsRootNodes.

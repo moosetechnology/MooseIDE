@@ -200,7 +200,7 @@ MiExportBrowser >> customQueryButton [
 		  icon: (self iconNamed: #mooseEvaluator);
 		  action: [
 				  MiExportBrowserNewColumnPresenter new
-					  exportModel: self specModel;
+					  specModel: self specModel;
 					  open ];
 		  yourself
 ]

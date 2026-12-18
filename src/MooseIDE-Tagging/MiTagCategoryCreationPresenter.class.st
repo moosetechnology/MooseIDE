@@ -1,5 +1,11 @@
+"
+Purpose: small presenter to create a new tag category by entering its name.
+Collaborators: MiTagCategoriesPresenter (its owner, which opens and closes it), MiTagModel (creates the category).
+Invariants: closes itself through its owner after a submit or a cancel.
+Main API: #submit.
+"
 Class {
-	#name : 'MiTagCategoryCreationForm',
+	#name : 'MiTagCategoryCreationPresenter',
 	#superclass : 'MiPresenter',
 	#instVars : [
 		'nameField',
@@ -13,20 +19,20 @@ Class {
 }
 
 { #category : 'accessing' }
-MiTagCategoryCreationForm >> cancelButton [
+MiTagCategoryCreationPresenter >> cancelButton [
 
 	^ cancelButton
 ]
 
 { #category : 'initialization' }
-MiTagCategoryCreationForm >> connectPresenters [
+MiTagCategoryCreationPresenter >> connectPresenters [
 
 	submitButton action: [ self submit ].
 	cancelButton action: [ self owner closeCategoryCreationForm ]
 ]
 
 { #category : 'initialization' }
-MiTagCategoryCreationForm >> initializeLayout [
+MiTagCategoryCreationPresenter >> initializeLayout [
 
 	self layout: (SpBoxLayout newLeftToRight
 			 spacing: 2;
@@ -40,7 +46,7 @@ MiTagCategoryCreationForm >> initializeLayout [
 ]
 
 { #category : 'initialization' }
-MiTagCategoryCreationForm >> initializePresenters [
+MiTagCategoryCreationPresenter >> initializePresenters [
 
 	nameField := self newTextInput placeholder: 'Enter name'.
 	cancelButton := self newButton icon: (self iconNamed: #delete).
@@ -49,19 +55,19 @@ MiTagCategoryCreationForm >> initializePresenters [
 ]
 
 { #category : 'initialization' }
-MiTagCategoryCreationForm >> reset [
+MiTagCategoryCreationPresenter >> reset [
 
 	nameField text: ''
 ]
 
 { #category : 'initialization' }
-MiTagCategoryCreationForm >> setModelBeforeInitialization: aTagModel [
+MiTagCategoryCreationPresenter >> setModelBeforeInitialization: aTagModel [
 
 	tagModel := aTagModel
 ]
 
 { #category : 'initialization' }
-MiTagCategoryCreationForm >> submit [
+MiTagCategoryCreationPresenter >> submit [
 
 	nameField text ifEmpty: [ ^ self ].
 	tagModel addCategory: nameField text.

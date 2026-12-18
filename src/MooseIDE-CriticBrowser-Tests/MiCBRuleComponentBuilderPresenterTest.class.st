@@ -66,7 +66,7 @@ MiCBRuleComponentBuilderPresenterTest >> setUpBuilderAsEditor [
 	contextToEdit := self ruleComponentToEdit.
 
 	browser specModel addChildToRootContext: contextToEdit.
-	browser updateRulesList.
+	browser updateRulesTree.
 
 	(browser presenterAt: #rules) selectItem: contextToEdit.
 

@@ -1,5 +1,5 @@
 "
-I am the bottom panel of the Github importer window (see MiGithubImportPresenter): I display the versions (tags, branches, releases and pull requests) of the Github repository selected by the user (see MiGithubRepository) and I let the user select one or more of them with checkboxes. The import itself is triggered by MiGithubImportPresenter which reads my #selectedVersions.
+I am the bottom panel of the Github importer window (see MiImportModelFromGithubDialog): I display the versions (tags, branches, releases and pull requests) of the Github repository selected by the user (see MiGithubRepository) and I let the user select one or more of them with checkboxes. The import itself is triggered by MiImportModelFromGithubDialog which reads my #selectedVersions.
 
 Setting a new list of versions with #versions: resets the checked versions since they belong to the previously selected project.
 "

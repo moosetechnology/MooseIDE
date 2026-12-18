@@ -7,7 +7,6 @@ Class {
 	#instVars : [
 		'categoryManagement',
 		'tagList',
-		'tagModel',
 		'addTagButton',
 		'btnIsExtent',
 		'btnIsIntent'
@@ -28,7 +27,7 @@ MiTagManagementPage >> computeExtentTagList [
 
 	^ btnIsExtent state
 		  ifTrue: [
-				  tagModel currentCategory
+				  self specModel currentCategory
 					  ifNil: [ self specModel allTags ]
 					  ifNotNil: [ :currentTag | currentTag markedTags asMooseGroup ] ]
 		  ifFalse: [ #(  ) ]
@@ -39,7 +38,7 @@ MiTagManagementPage >> computeIntentTagList [
 
 	^ btnIsIntent state
 		  ifTrue: [
-				  tagModel currentCategory
+				  self specModel currentCategory
 					  ifNil: [ self specModel dynamicTags ]
 					  ifNotNil: [ :currentCat |
 						  self specModel dynamicTags select: [ :tag |
@@ -70,14 +69,14 @@ MiTagManagementPage >> connectPresenters [
 { #category : 'action' }
 MiTagManagementPage >> deleteCurrentTag [
 
-	tagModel deleteCurrentTag.
+	self specModel deleteCurrentTag.
 	self refreshTagList
 ]
 
 { #category : 'action' }
 MiTagManagementPage >> editCurrentTag [
 
-	tagModel editCurrentTag
+	self specModel editCurrentTag
 ]
 
 { #category : 'accessing' }
@@ -115,7 +114,7 @@ MiTagManagementPage >> initializeLayout [
 { #category : 'initialization' }
 MiTagManagementPage >> initializePresenters [
 
-	categoryManagement := self instantiate: MiTagCategoriesPresenter on: tagModel.
+	categoryManagement := self instantiate: MiTagCategoriesPresenter on: self specModel.
 
 	btnIsExtent := self newToggleButton
 		state: true;
@@ -194,12 +193,6 @@ MiTagManagementPage >> setIconForButton: aBtn [
 				  ifFalse: [ #checkboxUnselected ]))
 ]
 
-{ #category : 'initialization' }
-MiTagManagementPage >> setModelBeforeInitialization: aTagModel [
-
-	tagModel := aTagModel
-]
-
 { #category : 'action' }
 MiTagManagementPage >> setTagTo: aTag [
 
@@ -235,10 +228,4 @@ MiTagManagementPage >> tagListMenu [
 						  name: 'Delete';
 						  iconName: #glamorousClose;
 						  action: [ self deleteCurrentTag ] ] ]
-]
-
-{ #category : 'accessing' }
-MiTagManagementPage >> tagModel [
-
-	^ owner specModel
 ]

@@ -38,7 +38,7 @@ MiTagCommand >> canBeExecuted [
 { #category : 'accessing' }
 MiTagCommand >> dynamicName [
 
-	^ context tagName
+	^ context selectedTagName
 ]
 
 { #category : 'executing' }

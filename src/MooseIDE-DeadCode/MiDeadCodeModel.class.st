@@ -88,7 +88,7 @@ MiDeadCodeModel >> clearChosenRules [
 ]
 
 { #category : 'actions' }
-MiDeadCodeModel >> clearDeads [
+MiDeadCodeModel >> clearDeadEntities [
 
 	deadEntities removeAll.
 
@@ -126,7 +126,7 @@ MiDeadCodeModel >> entities: aCollection [
 	super entities: aCollection.
 	browser candidateEntities: aCollection.
 	browser updateChosenRules.
-	self clearDeads
+	self clearDeadEntities
 ]
 
 { #category : 'accessing' }
@@ -169,7 +169,7 @@ MiDeadCodeModel >> initializeSettings [
 ]
 
 { #category : 'actions' }
-MiDeadCodeModel >> isNewDead: anEntity [
+MiDeadCodeModel >> isNewDeadEntity: anEntity [
 	"is a newDead if
 	 - not already dead
 	 - not saved by refutting heuristics
@@ -207,7 +207,7 @@ MiDeadCodeModel >> oneRoundRecursion [
 
 	deadEntities copy do: [ :dead |
 		(dead queryOutgoing: FamixTInvocation) opposites do: [ :invoked |
-			(self isNewDead: invoked) ifTrue: [
+			(self isNewDeadEntity: invoked) ifTrue: [
 				self addDeadEntity: invoked.
 				addedDeads := true
 			]
@@ -261,12 +261,12 @@ MiDeadCodeModel >> rulesSortBlock [
 ]
 
 { #category : 'actions' }
-MiDeadCodeModel >> runComputation [
+MiDeadCodeModel >> run [
 	"First compute all dead entities according to the chosen rules
 	 Then compute dead entities only used by already dead entities
 	 In the end restrict the result to be within the initial list of candidate (followed) entities"
 
-	self clearDeads.
+	self clearDeadEntities.
 
 	"First step"
 	self entities do: [ :entity | self applyChosenRules: entity ].

@@ -97,6 +97,18 @@ MiCoUsageMapModel >> containerEntities [
 	^ self entities
 ]
 
+{ #category : 'instance creation' }
+MiCoUsageMapModel >> createInnerBoxFor: anObject [
+	| tags |
+	tags := anObject allTagAssociations collect: [ :asso | asso tag ].
+	tags := tags
+		ifEmpty: [ nil ]
+		ifNotEmpty: [ tags anyOne ].
+	^ MiCoInnerBox new
+		mooseEntity: anObject;
+		yourself
+]
+
 { #category : 'accessing' }
 MiCoUsageMapModel >> entities: aCollection [
 	"The received entities are the containers of the map"
@@ -134,7 +146,7 @@ MiCoUsageMapModel >> getInnerBoxNamed: aByteString [
 MiCoUsageMapModel >> getOrCreateInnerBoxFor: object [
 
 	^ (self getInnerBoxFor: object)
-		ifNil: [ innerBoxes add: (self newInnerBoxFor: object) ]
+		ifNil: [ innerBoxes add: (self createInnerBoxFor: object) ]
 ]
 
 { #category : 'initialization' }
@@ -219,7 +231,7 @@ MiCoUsageMapModel >> largestTag: groupsByTag in: containerBox [
 			tag := groupTag.
 			largestGroup := group size ] ].
 
-	^(largestGroup / containerBox innerBoxes size) >= self threshold 
+	^(largestGroup / containerBox innerBoxes size) >= self thresholdRatio 
 		ifTrue: [ tag ]
 		ifFalse: [ nil ]
 ]
@@ -239,18 +251,6 @@ MiCoUsageMapModel >> newContainerBoxFor: anObject [
 		ifEmpty: [ nil ]
 		ifNotEmpty: [ tags anyOne ]."
 	^ MiCoContainerBox new
-		mooseEntity: anObject;
-		yourself
-]
-
-{ #category : 'instance creation' }
-MiCoUsageMapModel >> newInnerBoxFor: anObject [
-	| tags |
-	tags := anObject allTagAssociations collect: [ :asso | asso tag ].
-	tags := tags
-		ifEmpty: [ nil ]
-		ifNotEmpty: [ tags anyOne ].
-	^ MiCoInnerBox new
 		mooseEntity: anObject;
 		yourself
 ]
@@ -345,9 +345,9 @@ MiCoUsageMapModel >> tagEntity: aMooseEntity with: aTag [
 ]
 
 { #category : 'settings' }
-MiCoUsageMapModel >> threshold [
+MiCoUsageMapModel >> thresholdRatio [
 
-	^self settings threshold75PercentGroup/100.0
+	^self settings thresholdPercent/100.0
 ]
 
 { #category : 'accessing' }

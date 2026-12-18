@@ -54,9 +54,9 @@ MiDeadCodeModelTest >> testIsNewDead [
 		candidates: { entity3 }.
 	model deadEntities add: entity1.
 
-	self deny: (model isNewDead: entity1).
-	self assert: (model isNewDead: entity2).
-	self deny: (model isNewDead: entity3)
+	self deny: (model isNewDeadEntity: entity1).
+	self assert: (model isNewDeadEntity: entity2).
+	self deny: (model isNewDeadEntity: entity3)
 
 ]
 
@@ -95,7 +95,7 @@ MiDeadCodeModelTest >> testRecursionRoundInvokedByDead [
 	model deadEntities add: entity1.
 
 	self assert: model deadEntities size equals: 1.
-	model runComputation.
+	model run.
 	self assert: model deadEntities size equals: 2
 ]
 
@@ -116,7 +116,7 @@ MiDeadCodeModelTest >> testRecursionRoundInvokedByDeadRecursively [
 	model deadEntities add: entity1.
 
 	self assert: model deadEntities size equals: 1.
-	model runComputation.
+	model run.
 	self assert: model deadEntities size equals: 3
 ]
 
@@ -133,7 +133,7 @@ MiDeadCodeModelTest >> testRecursionRoundInvokedByNotDead [
 	model deadEntities add: entity1.
 
 	self assert: model deadEntities size equals: 1.
-	model runComputation.
+	model run.
 	self assert: model deadEntities size equals: 1
 ]
 
@@ -154,7 +154,7 @@ MiDeadCodeModelTest >> testRecursionRoundNotAddingOutsideFollwedEntities [
 	model deadEntities add: entity1.
 
 	self assert: model deadEntities size equals: 1.
-	model runComputation.
+	model run.
 	self assert: model deadEntities size equals: 2
 ]
 
@@ -172,7 +172,7 @@ MiDeadCodeModelTest >> testRecursionRoundProtectedByHeursitic [
 	model chooseRules: { MiDeadTestNamingConventionRule new }.
 
 	self assert: model deadEntities size equals: 1.
-	model runComputation.
+	model run.
 	self assert: model deadEntities size equals: 1
 ]
 
@@ -258,7 +258,7 @@ MiDeadCodeModelTest >> testRunDeadNotRefuted [
 	model entities: { self pharoMethod: 'whateverFunctionality' inClass: 'IsAClassTest' }.
 
 	self assert: model deadEntities size equals: 0.
-	model runComputation.
+	model run.
 	self assert: model deadEntities size equals: 1
 ]
 
@@ -268,7 +268,7 @@ MiDeadCodeModelTest >> testRunNoDead [
 	model entities: { self pharoInvokedMethod: 'someFunctionality' }.
 
 	self assert: model deadEntities size equals: 0.
-	model runComputation.
+	model run.
 	self assert: model deadEntities size equals: 0
 ]
 
@@ -278,7 +278,7 @@ MiDeadCodeModelTest >> testRunOneDead [
 	model entities: { FamixStMethod new }.
 
 	self assert: model deadEntities size equals: 0.
-	model runComputation.
+	model run.
 	self assert: model deadEntities size equals: 1
 ]
 
@@ -291,7 +291,7 @@ MiDeadCodeModelTest >> testRunRefutedDead [
 	model entities: { self pharoMethod: 'testWhateverFunctionality' inClass: 'IsAClassTest' }.
 
 	self assert: model deadEntities size equals: 0.
-	model runComputation.
+	model run.
 	self assert: model deadEntities size equals: 0
 ]
 

@@ -35,7 +35,7 @@ MiTagExtentPage >> add [
 		^ self ].
 
 	incomingEntitiesFilteringList selectedItems do: [ :entity |
-		self specModel tagEntityNotYourself: entity ].
+		self specModel tagEntity: entity ].
 
 	self refreshTaggedEntitiesList.
 	self refreshEntitiesList.
@@ -47,7 +47,7 @@ MiTagExtentPage >> addAll [
 
 	self currentTag ifNil: [ ^ self ].
 	incomingEntitiesFilteringList items do: [ :entity |
-		self specModel tagEntityNotYourself: entity ].
+		self specModel tagEntity: entity ].
 	self refreshTaggedEntitiesList.
 	self refreshEntitiesList.
 	self refreshBrowserToolbar

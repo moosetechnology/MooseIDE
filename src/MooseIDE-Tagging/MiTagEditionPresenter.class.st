@@ -1,17 +1,23 @@
+"
+Purpose: presenter to edit an existing tag (name, description, color, category, query).
+Collaborators: MiTagBrowser (opens it through #editTag:), MiTagModel (updates the tag).
+Invariants: inherits from MiTagAbstractPresenter; the title is Edit tag.
+Main API: #title, #submit.
+"
 Class {
-	#name : 'MiTagEditionForm',
-	#superclass : 'MiTagAbstractForm',
+	#name : 'MiTagEditionPresenter',
+	#superclass : 'MiTagAbstractPresenter',
 	#category : 'MooseIDE-Tagging-Browser',
 	#package : 'MooseIDE-Tagging',
 	#tag : 'Browser'
 }
 
 { #category : 'initialization' }
-MiTagEditionForm >> checkFormInputs [
+MiTagEditionPresenter >> checkFormInputs [
 
 	
 	self specModel currentTag isIntent ifFalse: [
-		(self specModel getTagNamed: nameField text) ifNotNil: [ :tag |
+		(self specModel tagNamed: nameField text) ifNotNil: [ :tag |
 			self specModel currentTag = tag ifFalse: [
 				| popup |
 				(popup := self newPopover)
@@ -33,7 +39,7 @@ MiTagEditionForm >> checkFormInputs [
 ]
 
 { #category : 'accessing' }
-MiTagEditionForm >> fillFormWithTag: aTag [
+MiTagEditionPresenter >> fillFormWithTag: aTag [
 
 	aTag ifNil: [ ^ self ].
 	aTag isIntent
@@ -43,25 +49,19 @@ MiTagEditionForm >> fillFormWithTag: aTag [
 ]
 
 { #category : 'accessing' }
-MiTagEditionForm >> fillWithCurrentTag [
+MiTagEditionPresenter >> fillWithCurrentTag [
 
 	self fillFormWithTag: self specModel currentTag
 ]
 
 { #category : 'initialization' }
-MiTagEditionForm >> formTitle [
-
-	^ 'Edit tag'
-]
-
-{ #category : 'initialization' }
-MiTagEditionForm >> initializeFormLayout [
+MiTagEditionPresenter >> initializeFormLayout [
 
 	^ self formLayout 
 ]
 
 { #category : 'initialization' }
-MiTagEditionForm >> initializePresenters [
+MiTagEditionPresenter >> initializePresenters [
 
 	super initializePresenters.
 
@@ -71,7 +71,7 @@ MiTagEditionForm >> initializePresenters [
 ]
 
 { #category : 'initialization' }
-MiTagEditionForm >> isIntentSubmit [
+MiTagEditionPresenter >> isIntentSubmit [
 
 	self specModel
 		editCurrentDynamicTag: nameField text
@@ -82,7 +82,7 @@ MiTagEditionForm >> isIntentSubmit [
 ]
 
 { #category : 'initialization' }
-MiTagEditionForm >> notIntentSubmit [
+MiTagEditionPresenter >> notIntentSubmit [
 
 	self specModel
 		editCurrentTag: nameField text
@@ -92,7 +92,7 @@ MiTagEditionForm >> notIntentSubmit [
 ]
 
 { #category : 'accessing' }
-MiTagEditionForm >> setDynamicTag: aTag [
+MiTagEditionPresenter >> setDynamicTag: aTag [
 
 	self setIntentForm.
 	aTag name ifNotNil: [ :name | nameField text: name ].
@@ -107,7 +107,7 @@ MiTagEditionForm >> setDynamicTag: aTag [
 ]
 
 { #category : 'accessing' }
-MiTagEditionForm >> setTag: aTag [
+MiTagEditionPresenter >> setTag: aTag [
 
 	self setExtentForm.
 	aTag name ifNotNil: [ :name | nameField text: name ].
@@ -118,7 +118,7 @@ MiTagEditionForm >> setTag: aTag [
 ]
 
 { #category : 'initialization' }
-MiTagEditionForm >> submit [
+MiTagEditionPresenter >> submit [
 
 	self checkFormInputs ifFalse: [ ^ self ].
 
@@ -131,7 +131,7 @@ MiTagEditionForm >> submit [
 ]
 
 { #category : 'accessing' }
-MiTagEditionForm >> title [
+MiTagEditionPresenter >> title [
 
 	^ 'Edit tag'
 ]

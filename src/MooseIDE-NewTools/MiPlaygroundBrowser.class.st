@@ -56,12 +56,6 @@ MiPlaygroundBrowser class >> defaultPreferredExtent [
 	^ StPlaygroundPresenter defaultPreferredExtent
 ]
 
-{ #category : 'accessing' }
-MiPlaygroundBrowser class >> defaultTitle [ 
-
-	^ 'Moose Playground'
-]
-
 { #category : 'class initialization' }
 MiPlaygroundBrowser class >> initialize [
 	"Make playground active by default"

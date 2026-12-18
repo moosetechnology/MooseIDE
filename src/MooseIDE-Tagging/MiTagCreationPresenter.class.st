@@ -1,6 +1,12 @@
+"
+Purpose: presenter to create a new tag, either static (extent, entities tagged explicitly) or dynamic (intent, entities tagged by a query).
+Collaborators: MiTagBrowser (opens it through #createTag), MiTagModel (creates the tag).
+Invariants: inherits from MiTagAbstractPresenter; the title is Create tag.
+Main API: #setExtentForm, #setIntentForm, #submit.
+"
 Class {
-	#name : 'MiTagCreationForm',
-	#superclass : 'MiTagAbstractForm',
+	#name : 'MiTagCreationPresenter',
+	#superclass : 'MiTagAbstractPresenter',
 	#instVars : [
 		'intentButton',
 		'extentButton',
@@ -12,20 +18,20 @@ Class {
 }
 
 { #category : 'private' }
-MiTagCreationForm >> connectPresenters [
+MiTagCreationPresenter >> connectPresenters [
 
 	extentButton action: [ self setExtentForm ].
 	intentButton action: [ self setIntentForm ].
 ]
 
 { #category : 'accessing' }
-MiTagCreationForm >> extentButton [
+MiTagCreationPresenter >> extentButton [
 
 	^ extentButton
 ]
 
 { #category : 'initialization' }
-MiTagCreationForm >> initializeFormLayout [
+MiTagCreationPresenter >> initializeFormLayout [
 
 	^ SpBoxLayout newTopToBottom
 		  spacing: 5;
@@ -40,7 +46,7 @@ MiTagCreationForm >> initializeFormLayout [
 ]
 
 { #category : 'initialization' }
-MiTagCreationForm >> initializePresenters [
+MiTagCreationPresenter >> initializePresenters [
 	
 	extentButton := self newToggleButton
 		state: true;
@@ -52,7 +58,7 @@ MiTagCreationForm >> initializePresenters [
 ]
 
 { #category : 'initialization' }
-MiTagCreationForm >> initializeTagDescriptionPresenters [
+MiTagCreationPresenter >> initializeTagDescriptionPresenters [
 
 	super initializeTagDescriptionPresenters. 
 	queryListLabeled := MiPresenter new
@@ -65,13 +71,13 @@ MiTagCreationForm >> initializeTagDescriptionPresenters [
 ]
 
 { #category : 'accessing' }
-MiTagCreationForm >> intentButton [
+MiTagCreationPresenter >> intentButton [
 
 	^ intentButton
 ]
 
 { #category : 'testing' }
-MiTagCreationForm >> isIntentSubmit [
+MiTagCreationPresenter >> isIntentSubmit [
 
 	self specModel
 		createDynamicTag: nameField text
@@ -82,7 +88,7 @@ MiTagCreationForm >> isIntentSubmit [
 ]
 
 { #category : 'testing' }
-MiTagCreationForm >> notIntentSubmit [
+MiTagCreationPresenter >> notIntentSubmit [
 
 	self specModel
 				createTag: nameField text
@@ -92,13 +98,13 @@ MiTagCreationForm >> notIntentSubmit [
 ]
 
 { #category : 'accessing' }
-MiTagCreationForm >> queryListLabeled [
+MiTagCreationPresenter >> queryListLabeled [
 
 	^ queryListLabeled
 ]
 
 { #category : 'private' }
-MiTagCreationForm >> setExtentForm [
+MiTagCreationPresenter >> setExtentForm [
 
 	isIntent ifFalse: [ 
 		extentButton state: true.
@@ -110,7 +116,7 @@ MiTagCreationForm >> setExtentForm [
 ]
 
 { #category : 'private' }
-MiTagCreationForm >> setIntentForm [
+MiTagCreationPresenter >> setIntentForm [
 
 	isIntent ifTrue: [ 
 		intentButton state: true.

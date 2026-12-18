@@ -1,11 +1,11 @@
 "
 I am the model of MiCriticBrowser.
 
-Purpose: keep the entities to check, the rules (rule components organized in a tree of contexts, from a root context), and the violations found by running the rules on the entities.
+Purpose: keep the entities to check, the rules (organized in a tree of contexts, from a root context), and the violations found by running the rules on the entities.
 
 Collaborators:
 - browser: MiCriticBrowser, whose status label I update while running the rules;
-- rootContext and ruleComponents: the tree of rules (contexts and conditions);
+- rootContext and rules: the tree of rules (contexts and conditions);
 - the violations, each linking a violating entity to the violated rule.
 
 Invariants:
@@ -15,8 +15,8 @@ Invariants:
 
 Main API:
 - #entities:, #entities, #miSelectedEntities, #entitiesForActions;
-- #addChildToRootContext:, #addChild:toContext:, #removeChild:fromContext:, #deleteRuleComponent:;
-- #run, #runCondition:, #resetResults;
+- #addChildToRootContext:, #addChild:toContext:, #removeChild:fromContext:, #deleteRule:;
+- #runAllRules, #runCondition:, #resetResults;
 - #getAllViolations, #violationsOf:, #selectedRule, #selectedRule:.
 "
 Class {
@@ -24,9 +24,9 @@ Class {
 	#superclass : 'MiAbstractModel',
 	#instVars : [
 		'rootContext',
-		'ruleComponents',
 		'violations',
-		'selectedRule'
+		'selectedRule',
+		'rules'
 	],
 	#category : 'MooseIDE-CriticBrowser-Model',
 	#package : 'MooseIDE-CriticBrowser',
@@ -34,29 +34,29 @@ Class {
 }
 
 { #category : 'adding' }
-MiCriticModel >> addChild: aRuleComponent [
+MiCriticModel >> addChild: aRule [
 
 	selectedRule isCBCondition ifTrue: [ ^ self ].
 
-	selectedRule addChild: aRuleComponent.
-	ruleComponents add: aRuleComponent.
-	browser updateRulesList
+	selectedRule addChild: aRule.
+	rules add: aRule.
+	browser updateRulesTree
 ]
 
 { #category : 'adding' }
-MiCriticModel >> addChild: aRuleComponent toContext: aContext [
+MiCriticModel >> addChild: aRule toContext: aContext [
 
-	(aContext = rootContext or: [ ruleComponents includes: aContext ]) 
+	(aContext = rootContext or: [ rules includes: aContext ]) 
 		ifFalse: [ ^ self ].
-	aContext addChild: aRuleComponent.
-	ruleComponents add: aRuleComponent.
-	browser updateRulesList
+	aContext addChild: aRule.
+	rules add: aRule.
+	browser updateRulesTree
 ]
 
 { #category : 'adding' }
-MiCriticModel >> addChildToRootContext: aRuleComponent [
-	rootContext addChild: aRuleComponent.
-	ruleComponents add: aRuleComponent
+MiCriticModel >> addChildToRootContext: aRule [
+	rootContext addChild: aRule.
+	rules add: aRule
 	
 ]
 
@@ -69,24 +69,24 @@ MiCriticModel >> addViolationsFor: aCondition [
 ]
 
 { #category : 'accessing' }
-MiCriticModel >> contextOf: aRuleComponent [
+MiCriticModel >> contextOf: aRule [
 
-	^ (aRuleComponent class includesBehavior: FamixCBContext)
-		  ifTrue: [ aRuleComponent entities ifNil: [ entities ] ]
-		  ifFalse: [ self contextOf: aRuleComponent parent ]
+	^ (aRule class includesBehavior: FamixCBContext)
+		  ifTrue: [ aRule entities ifNil: [ entities ] ]
+		  ifFalse: [ self contextOf: aRule parent ]
 ]
 
 { #category : 'running' }
 MiCriticModel >> createHierarchyTree [
-"creates a list with the index of the parent of each rule component in the ruleComponents
+"creates a list with the index of the parent of each rule in the rules
  used to export the rules (and represents the hierarchy)"
-	^ ruleComponents collect: [ :el | ruleComponents indexOf: el parent ]
+	^ rules collect: [ :el | rules indexOf: el parent ]
 ]
 
 { #category : 'removing' }
-MiCriticModel >> deleteRuleComponent: aRuleComponent [
+MiCriticModel >> deleteRule: aRule [
 
-	self removeChild: aRuleComponent fromContext: aRuleComponent parent
+	self removeChild: aRule fromContext: aRule parent
 ]
 
 { #category : 'accessing' }
@@ -113,10 +113,10 @@ MiCriticModel >> getAllViolations [
 ]
 
 { #category : 'testing' }
-MiCriticModel >> hasBeenEdited: aRuleComponent [
-	self removeRuleViolations: aRuleComponent.
-	aRuleComponent resetExecutionOfTree.
-	browser updateRulesList.
+MiCriticModel >> hasBeenEdited: aRule [
+	self removeRuleViolations: aRule.
+	aRule resetExecutionOfTree.
+	browser updateRulesTree.
 	browser updateResultList: self getAllViolations
 ]
 
@@ -126,7 +126,7 @@ MiCriticModel >> initialize [
 	super initialize.
 	entities := MooseGroup new.
 	rootContext := (FamixCBRootContext named: 'Root context (all entities)' on: '[ :col | col ]').
-	ruleComponents := OrderedCollection new.
+	rules := OrderedCollection new.
 	violations := Dictionary new
 ]
 
@@ -138,30 +138,30 @@ MiCriticModel >> miSelectedEntities [
 ]
 
 { #category : 'removing' }
-MiCriticModel >> removeBranchFromRuleComponents: aRuleComponent [
+MiCriticModel >> removeBranchFromRules: aRule [
 
-	ruleComponents remove: aRuleComponent ifAbsent: [  ].
-	aRuleComponent class = FamixCBContext ifTrue: [
-		aRuleComponent children do: [ :child |
-			self removeBranchFromRuleComponents: child ] ]
+	rules remove: aRule ifAbsent: [  ].
+	aRule class = FamixCBContext ifTrue: [
+		aRule children do: [ :child |
+			self removeBranchFromRules: child ] ]
 ]
 
 { #category : 'adding' }
-MiCriticModel >> removeChild: aRuleComponent fromContext: aContext [
+MiCriticModel >> removeChild: aRule fromContext: aContext [
 
-	(aContext = rootContext or: [ ruleComponents includes: aContext ])
+	(aContext = rootContext or: [ rules includes: aContext ])
 		ifFalse: [ ^ self ].
-	aRuleComponent removeSelfFromTree.
-	self removeBranchFromRuleComponents: aRuleComponent.
-	self removeRuleViolations: aRuleComponent
+	aRule removeSelfFromTree.
+	self removeBranchFromRules: aRule.
+	self removeRuleViolations: aRule
 ]
 
 { #category : 'removing' }
-MiCriticModel >> removeRuleViolations: aRuleComponent [
+MiCriticModel >> removeRuleViolations: aRule [
 
-	aRuleComponent class = FamixCBContext
-		ifTrue: [ aRuleComponent children do: [ :child | self removeRuleViolations: child ] ]
-		ifFalse: [ violations removeKey: aRuleComponent ifAbsent: [  ] ] 
+	aRule class = FamixCBContext
+		ifTrue: [ aRule children do: [ :child | self removeRuleViolations: child ] ]
+		ifFalse: [ violations removeKey: aRule ifAbsent: [  ] ] 
 ]
 
 { #category : 'removing' }
@@ -176,13 +176,13 @@ MiCriticModel >> rootContext [
 ]
 
 { #category : 'accessing - tests' }
-MiCriticModel >> ruleComponents [
+MiCriticModel >> rules [
 "used for testing purposes, do not access outside of tests"
-	^ ruleComponents
+	^ rules
 ]
 
 { #category : 'running' }
-MiCriticModel >> run [
+MiCriticModel >> runAllRules [
 
 	rootContext runDownTree: entities withCallback: [ :aName |
 		self browser updateStatusLabel: 'Running critic ' , aName , '.' ].
@@ -222,7 +222,7 @@ MiCriticModel >> selectedRule: anObject [
 MiCriticModel >> violatingEntities [
 	"The entities violating the selected rule, or any rule when none is selected"
 
-	^ (selectedRule ifNil: [ self getAllViolations ] ifNotNil: [ :ruleComponent | self violationsOf: ruleComponent ]) collect:
+	^ (selectedRule ifNil: [ self getAllViolations ] ifNotNil: [ :rule | self violationsOf: rule ]) collect:
 		  #violatingEntity
 ]
 
@@ -233,22 +233,22 @@ MiCriticModel >> violations [
 ]
 
 { #category : 'accessing' }
-MiCriticModel >> violationsOf: aRuleComponent [
+MiCriticModel >> violationsOf: aRule [
 	"Returns violations for a given condition or childs of the selected context"
 
-	^ (self violationsOf: aRuleComponent in: MooseGroup new) specialize
+	^ (self violationsOf: aRule in: MooseGroup new) specialize
 ]
 
 { #category : 'accessing' }
-MiCriticModel >> violationsOf: aRuleComponent in: aMooseGroup [
+MiCriticModel >> violationsOf: aRule in: aMooseGroup [
 	"returns violations for a given condition or childs of the selected context"
 
-	aRuleComponent isCBContext
+	aRule isCBContext
 		ifTrue: [
-			aRuleComponent children do: [ :child |
+			aRule children do: [ :child |
 				self violationsOf: child in: aMooseGroup ] ]
 		ifFalse: [
 			aMooseGroup addAll:
-				(self violations at: aRuleComponent ifAbsent: [ MooseGroup new ]) ].
+				(self violations at: aRule ifAbsent: [ MooseGroup new ]) ].
 	^ aMooseGroup
 ]

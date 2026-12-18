@@ -206,7 +206,7 @@ MiQueriesBrowser >> initializeResultTreePresenter [
 { #category : 'brokerage' }
 MiQueriesBrowser >> itemsFor: aClass [
 
-	^ specModel queriesOfType: aClass
+	^ specModel queriesOfClass: aClass
 ]
 
 { #category : 'accessing' }

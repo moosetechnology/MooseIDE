@@ -6,7 +6,7 @@ Highlight: none (it could highlight the model containing the received entity).
 Propagate: the selected model.
 
 Collaborators:
-- MiModelsModel, my model, keeps the list of models and the selected one, and the import settings;
+- MiModelsBrowserModel, my model, keeps the list of models and the selected one, and the import settings;
 - modelsTable, the list of the Moose models, filterable;
 - the import dialog (#importFromFileUI).
 
@@ -92,7 +92,7 @@ MiModelsBrowser class >> menuPriority [
 { #category : 'instance creation' }
 MiModelsBrowser class >> newModel [
 
-	^ MiModelsModel new
+	^ MiModelsBrowserModel new
 ]
 
 { #category : 'instance creation' }
