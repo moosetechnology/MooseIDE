@@ -34,7 +34,8 @@ Class {
 		'commentSetterPage',
 		'commentCommentPage',
 		'getterCode',
-		'setterCode'
+		'setterCode',
+		'propertiesNotebook'
 	],
 	#category : 'MooseIDE-Roassal-MetaBrowser',
 	#package : 'MooseIDE-Roassal',
@@ -116,13 +117,14 @@ MiMetaBrowser >> canFollowEntities: receivedEntities [
 
 { #category : 'actions' }
 MiMetaBrowser >> followEntities: aCollection [
+	"An entity without metamodel (a bare MooseEntity) has no metamodel to show"
 
 	| entity |
 	super followEntities: aCollection.
 	aCollection ifEmpty: [ ^ self ].
 	entity := aCollection anyOne.
-	entities roots: (entity metamodel classes select: [ :class |
-			 class superclass fullName = 'Moose.Entity' ]).
+	entity metamodel ifNil: [ ^ self ].
+	entities roots: (entity metamodel classes select: [ :class | class superclass fullName = 'Moose.Entity' ]).
 	self selected: entity metadescription.
 	map
 		rootEntities: entity metamodel classes;
@@ -168,7 +170,7 @@ MiMetaBrowser >> initializeLayout [
 	left := SpPanedLayout newTopToBottom
 		        add: (SpPanedLayout newLeftToRight
 				         add: entities;
-				         add: properties;
+				         add: propertiesNotebook;
 				         yourself);
 		        add: map;
 		        yourself.
@@ -201,7 +203,7 @@ MiMetaBrowser >> initializePresenters [
 { #category : 'initialization' }
 MiMetaBrowser >> initializeProperties [
 
-	properties := self newNotebook.
+	propertiesNotebook := self newNotebook.
 	propertiesRelationsTable := self newTable
 		                            addColumn:
 			                            (SpImageTableColumn
@@ -226,7 +228,7 @@ MiMetaBrowser >> initializeProperties [
 		self updateCommentOf: property ].
 	propertiesPropertiesTable whenSelectedDo: [ :property | 
 		self updateCommentOf: property ].
-	properties
+	propertiesNotebook
 		addPageTitle: 'Relations' provider: [ propertiesRelationsTable ];
 		addPageTitle: 'Properties' provider: [ propertiesPropertiesTable ]
 ]
@@ -237,7 +239,7 @@ MiMetaBrowser >> selected: anEntity [
 	specModel selectedEntities: { anEntity }.
 	self updateCommentOf: anEntity.
 	self updateProperty.
-	self window updateToolbar
+	self updateToolbar
 ]
 
 { #category : 'initialization' }
