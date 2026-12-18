@@ -148,7 +148,7 @@ MiApplication >> consumeItem: anItem from: aProducer [
 ]
 
 { #category : 'brokerage' }
-MiApplication >> consumeItemsFrom: aProducer ofType: aClass [
+MiApplication >> consumeItemsFrom: aProducer ofClass: aClass [
 
 	(aProducer itemsFor: aClass) do: [ :anItem | 
 		self consumeItem: anItem ]

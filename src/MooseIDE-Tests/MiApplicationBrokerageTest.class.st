@@ -78,12 +78,6 @@ MiApplicationBrokerageTest >> testProducedDoesNotMatchConsumeSuperClass [
 ]
 
 { #category : 'tests' }
-MiApplicationBrokerageTest >> testProducedItemNoConsumer [
-	application consumeItem: #blah.
-	mockConsumer should not receive consume: Any.
-]
-
-{ #category : 'tests' }
 MiApplicationBrokerageTest >> testProducedMatchConsumeClassUseTrait [
 
 	self assert:

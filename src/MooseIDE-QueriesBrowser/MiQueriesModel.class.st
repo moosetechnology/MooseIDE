@@ -69,7 +69,7 @@ MiQueriesModel >> miSelectedEntities [
 ]
 
 { #category : 'brokerage' }
-MiQueriesModel >> queriesOfType: aFamixQueryClass [
+MiQueriesModel >> queriesOfClass: aFamixQueryClass [
 
 	^ self rootQuery allChildren select: [ :query |
 		  query isKindOf: aFamixQueryClass ]
