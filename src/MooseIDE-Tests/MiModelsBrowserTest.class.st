@@ -191,7 +191,7 @@ MiModelsBrowserTest >> testFirstImportedModelIsPropagated [
 { #category : 'tests' }
 MiModelsBrowserTest >> testHandleDropFileImportsModel [
 
-	| file |
+	| file deadline |
 	file := self stModelFile.
 
 	self assertEmpty: browser specModel entities.
@@ -199,12 +199,14 @@ MiModelsBrowserTest >> testHandleDropFileImportsModel [
 	self settingNamed: #modelImportIsAutomatic setValue: true.
 	browser handleDropFile: file.
 
-	"Must wait a bit to ensure model finishes importing.
+	"The import runs in a background process: wait until it finishes, for 5 seconds at most.
 	 Also need to update list manually because only browsers in MiApplication are updated
 	 and this one is in MiApplicationTest"
+	deadline := DateAndTime now + 5 seconds.
 	[
-		0.1 second wait.
-		browser updateList ] ensure: [ file delete ].
+		[
+			browser updateList.
+			browser specModel entities isEmpty and: [ DateAndTime now < deadline ] ] whileTrue: [ 50 milliSeconds wait ] ] ensure: [ file delete ].
 
 	self assert: browser specModel entities size equals: 1
 ]

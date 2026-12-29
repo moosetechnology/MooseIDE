@@ -30,7 +30,8 @@ MiCoInnerEntitiesAttributeAccessExtractor >> attributeAccessorInvocations: anEnt
 		do: [ :invoc |
 			invoc candidates
 				do: [ :mth |
-					mth isAccessor ifTrue: [ attributes  addAll: (self directAttributeAccesses: mth) ]
+					"a candidate can be a function, which is no accessor"
+					((mth usesFamixTrait: FamixTMethod) and: [ mth isAccessor ]) ifTrue: [ attributes  addAll: (self directAttributeAccesses: mth) ]
 			]
 		].
 
@@ -40,15 +41,17 @@ MiCoInnerEntitiesAttributeAccessExtractor >> attributeAccessorInvocations: anEnt
 
 { #category : 'execute' }
 MiCoInnerEntitiesAttributeAccessExtractor >> directAttributeAccesses: entityWithAccesses [
+	"an access can have several candidate variables, or none"
 
 	^entityWithAccesses accesses
-		collect: [ :access | access variable ]
-		thenSelect: [ :var | var isAttribute ]
+		flatCollect: [ :access | access candidates select: [ :var | var isAttribute ] ]
 ]
 
 { #category : 'execute' }
 MiCoInnerEntitiesAttributeAccessExtractor >> innerEntitiesFor: anEntity [
+	"A method accesses attributes itself. The attributes of a class or a package are the ones its methods access"
 
-	^(self directAttributeAccesses: anEntity) , (self attributeAccessorInvocations: anEntity)
-
+	^ (anEntity containedEntitiesOfType: FamixTWithStatements)
+		  flatCollect: [ :behavioural | (self directAttributeAccesses: behavioural) , (self attributeAccessorInvocations: behavioural) ]
+		  as: OrderedCollection
 ]

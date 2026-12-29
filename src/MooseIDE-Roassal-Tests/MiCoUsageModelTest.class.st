@@ -70,6 +70,28 @@ MiCoUsageModelTest >> test03AttributeWidth [
 ]
 
 { #category : 'tests' }
+MiCoUsageModelTest >> testAccessWithSeveralCandidates [
+
+	| fixture |
+	fixture := MiCoUsageTestFamixFixture new.
+	fixture newAccess
+		accessor: fixture method2;
+		candidates: {
+			fixture att3.
+			fixture att4 }.
+
+	specModel entities: {
+		fixture method1.
+		fixture method2 }.
+
+	self assertCollection: (specModel innerBoxes collect: #mooseEntity) hasSameElements: {
+		fixture att1.
+		fixture att3.
+		fixture att4.
+		fixture att6 }
+]
+
+{ #category : 'tests' }
 MiCoUsageModelTest >> testAutomaticColorOneTaggedInnerBox [
 
 	| tag |
@@ -138,6 +160,26 @@ MiCoUsageModelTest >> testAutomaticColorSeveralInnerBoxAndBelowThreshold [
 ]
 
 { #category : 'tests' }
+MiCoUsageModelTest >> testClassAsContainer [
+
+	| fixture class |
+	fixture := MiCoUsageTestFamixFixture new.
+	class := fixture newClassNamed: 'aClass'.
+	class
+		addMethod: fixture method1;
+		addMethod: fixture method3.
+
+	specModel entities: { class }.
+
+	self assertCollection: (specModel innerBoxes collect: #mooseEntity) hasSameElements: {
+		fixture att1.
+		fixture att3.
+		fixture att4.
+		fixture att5 }.
+	self assert: ((specModel getInnerBoxNamed: #att1) numberOfUsesOn: specModel containerBoxes anyOne) equals: 3
+]
+
+{ #category : 'tests' }
 MiCoUsageModelTest >> testLastTagInitialization [
 
 	self assert: specModel selectedTag equals: nil
@@ -153,4 +195,14 @@ MiCoUsageModelTest >> testLastTagWithTag [
 
 	self assert: specModel selectedTag equals: tag.
 
+]
+
+{ #category : 'tests' }
+MiCoUsageModelTest >> testTagAsContainer [
+	"A tag has no dependencies to query: its box is empty"
+
+	specModel entities: { (MiCoUsageTestFamixFixture new tagNamed: 'aTag') }.
+
+	self assert: specModel containerBoxes size equals: 1.
+	self assertEmpty: specModel innerBoxes
 ]
