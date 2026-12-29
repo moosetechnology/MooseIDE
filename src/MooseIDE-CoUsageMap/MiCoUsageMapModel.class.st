@@ -38,10 +38,13 @@ Class {
 MiCoUsageMapModel >> allAttributesFor: aMiCoMethod [
 	"should return a list of associations(a Bag), for each association:
 	key is the object
-	value is the number of uses of that object is used by aMiCoMethod"
+	value is the number of uses of that object is used by aMiCoMethod
+	An entity without dependencies to query, such as a tag or an association, uses nothing"
 
-	^[ self settings innerBoxExtractor new innerEntitiesFor: aMiCoMethod mooseEntity ]
-		onErrorDo: [ :ex | ex traceCr. #() ].
+	| entity |
+	entity := aMiCoMethod mooseEntity.
+	(entity respondsTo: #containedEntitiesOfType:) ifFalse: [ ^ #(  ) ].
+	^ self settings innerBoxExtractor new innerEntitiesFor: entity
 ]
 
 { #category : 'tagging' }

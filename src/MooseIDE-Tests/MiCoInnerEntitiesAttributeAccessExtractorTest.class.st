@@ -71,3 +71,28 @@ MiCoInnerEntitiesAttributeAccessExtractorTest >> testInnerEntitiesFor [
 		assertCollection: (extractor innerEntitiesFor: mooseModel method3)
 		hasSameElements: { mooseModel att3 . mooseModel att4 . mooseModel att5 }.
 ]
+
+{ #category : 'tests' }
+MiCoInnerEntitiesAttributeAccessExtractorTest >> testInnerEntitiesForAttribute [
+
+	self assertEmpty: (extractor innerEntitiesFor: mooseModel att1)
+]
+
+{ #category : 'tests' }
+MiCoInnerEntitiesAttributeAccessExtractorTest >> testInnerEntitiesForClass [
+
+	| class |
+	class := mooseModel newClassNamed: 'aClass'.
+	class
+		addMethod: mooseModel method1;
+		addMethod: mooseModel method2;
+		addMethod: mooseModel method4.
+
+	self assert: (extractor innerEntitiesFor: class) asBag equals: {
+		mooseModel att1.
+		mooseModel att1.
+		mooseModel att1.
+		mooseModel att6.
+		mooseModel att6.
+		mooseModel att6 } asBag
+]
