@@ -70,11 +70,12 @@ BaselineOfMooseIDE >> defineDependencies: spec [
 	self hierarchicalVisualizations: spec.
 	self pharoAIHierachicalClustering: spec.
 	self interactiveNotebook: spec.
-	self classBlueprint: spec.
 	self blocAndToplo: spec.
 	self architecturalConstraints: spec.
 
-	spec for: #WithFamix do: [ self famixQueries: spec ]
+	spec for: #WithFamix do: [
+		self famixQueries: spec.
+		self classBlueprint: spec ]
 ]
 
 { #category : 'groups' }
@@ -162,11 +163,13 @@ BaselineOfMooseIDE >> defineMooseCriticsPackages: spec [
 
 { #category : 'dependencies' }
 BaselineOfMooseIDE >> defineMooseDependencies: spec [
+	"Famix comes first: a project declared before it brings the version of Famix of its own baseline"
 
 	self famix: spec.
 	self famixTagging: spec.
 	self famixReplication: spec.
-	self famixQueries: spec
+	self famixQueries: spec.
+	self classBlueprint: spec
 ]
 
 { #category : 'packages' }
