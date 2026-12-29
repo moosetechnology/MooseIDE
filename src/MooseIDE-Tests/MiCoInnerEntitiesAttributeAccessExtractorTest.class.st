@@ -55,9 +55,32 @@ MiCoInnerEntitiesAttributeAccessExtractorTest >> testDirectAttributeAccessesMult
 ]
 
 { #category : 'tests' }
+MiCoInnerEntitiesAttributeAccessExtractorTest >> testDirectAttributeAccessesNoCandidate [
+
+	mooseModel newAccess accessor: mooseModel method2.
+
+	self assertEmpty: (extractor directAttributeAccesses: mooseModel method2)
+]
+
+{ #category : 'tests' }
 MiCoInnerEntitiesAttributeAccessExtractorTest >> testDirectAttributeAccessesNone [
 
 	self assert: (extractor directAttributeAccesses: mooseModel method2) size equals: 0
+]
+
+{ #category : 'tests' }
+MiCoInnerEntitiesAttributeAccessExtractorTest >> testDirectAttributeAccessesSeveralCandidates [
+
+	mooseModel newAccess
+		accessor: mooseModel method2;
+		candidates: {
+			mooseModel att3.
+			mooseModel var2.
+			mooseModel att4 }.
+
+	self assertCollection: (extractor directAttributeAccesses: mooseModel method2) hasSameElements: {
+		mooseModel att3.
+		mooseModel att4 }
 ]
 
 { #category : 'tests' }

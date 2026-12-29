@@ -70,6 +70,28 @@ MiCoUsageModelTest >> test03AttributeWidth [
 ]
 
 { #category : 'tests' }
+MiCoUsageModelTest >> testAccessWithSeveralCandidates [
+
+	| fixture |
+	fixture := MiCoUsageTestFamixFixture new.
+	fixture newAccess
+		accessor: fixture method2;
+		candidates: {
+			fixture att3.
+			fixture att4 }.
+
+	specModel entities: {
+		fixture method1.
+		fixture method2 }.
+
+	self assertCollection: (specModel innerBoxes collect: #mooseEntity) hasSameElements: {
+		fixture att1.
+		fixture att3.
+		fixture att4.
+		fixture att6 }
+]
+
+{ #category : 'tests' }
 MiCoUsageModelTest >> testAutomaticColorOneTaggedInnerBox [
 
 	| tag |

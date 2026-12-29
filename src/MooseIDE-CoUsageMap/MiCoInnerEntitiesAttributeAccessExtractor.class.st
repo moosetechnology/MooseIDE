@@ -41,10 +41,10 @@ MiCoInnerEntitiesAttributeAccessExtractor >> attributeAccessorInvocations: anEnt
 
 { #category : 'execute' }
 MiCoInnerEntitiesAttributeAccessExtractor >> directAttributeAccesses: entityWithAccesses [
+	"an access can have several candidate variables, or none"
 
 	^entityWithAccesses accesses
-		collect: [ :access | access variable ]
-		thenSelect: [ :var | var isAttribute ]
+		flatCollect: [ :access | access candidates select: [ :var | var isAttribute ] ]
 ]
 
 { #category : 'execute' }
