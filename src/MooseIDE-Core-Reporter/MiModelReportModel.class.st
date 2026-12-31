@@ -137,9 +137,11 @@ MiModelReportModel >> document [
 		
 	self title: ('Dashboard : '  , mooseModel name).
 
-	self sectionPackages.
-	self sectionClasses.
-	self sectionMethods.
+	self subtitle: 'Model'.
+	self line: (self numericValue: 'Number of entities' value: mooseModel size).
+	mooseModel allModelPackages ifNotEmpty: [ self sectionPackages ].
+	mooseModel allModelClasses ifNotEmpty: [ self sectionClasses ].
+	mooseModel allModelMethods ifNotEmpty: [ self sectionMethods ].
 
 ]
 
@@ -375,11 +377,11 @@ MiModelReportModel >> sectionPackages [
 	self line:
 		(self numericValue: 'Number of Packages' value: number).
 	self line:
-		(self numericValue: 'Mean number of classes' value: (self floatAsString: (allClasses size / number))).
+		(self numericValue: 'Mean number of classes' value: (number isZero ifTrue: [ 'n/a' ] ifFalse: [ self floatAsString: (allClasses size / number) ])).
 	self line:
 		(self numericValue: 'Total number of classes' value: allClasses size).
 	self line:
-		(self numericValue: 'Total number of lines of code' value: (allClasses sum: #numberOfLinesOfCode)).
+		(self numericValue: 'Total number of lines of code' value: (allClasses inject: 0 into: [ :sum :entity | sum + entity numberOfLinesOfCode ])).
 	self line: ''
 
 ]
@@ -431,8 +433,7 @@ MiModelReportModel >> subSectionSpecialList: collection description: aString [
 
 	self line: (self numericValue: 'Number' value: collection size).
 
-	self bulletList: ((collection collect: [:c | self fullyQualifiedName: c ])
-		sorted: [:a :b | a mooseName < b mooseName]).
+	self bulletList: ((collection collect: [ :c | self fullyQualifiedName: c ]) sorted).
 
 ]
 
